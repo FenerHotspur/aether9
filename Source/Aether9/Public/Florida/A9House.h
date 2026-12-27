@@ -1,0 +1,81 @@
+// A9House.h : içinde yaşanan ev. Gövde ve bütün hareketli parçaları (kapı, dolap, çekmece, musluk, ocak, lamba, televizyon ...) tek aktördür.
+// Her parça tek tuşla (E / X) tek iş yapar; işin görüntüsü, sesi ve odanın ışığı birlikte değişir. Parça listesi: Kaynak_Varliklar/Paket/<ev>/parca.json.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "A9House.generated.h"
+
+class UA9MediaSet;
+class UAudioComponent;
+class UMaterialInstanceDynamic;
+class USoundAttenuation;
+class USoundBase;
+class UStaticMesh;
+class UStaticMeshComponent;
+
+USTRUCT(BlueprintType)
+struct FA9Part
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Name;
+	/** Kapi, Kapak, Firin: döner. Kayan, Cekmece: kayar. Musluk, Su, Sifon, Goz, Lamba, Klima, TV, Radyo, Telefon: kendi işini yapar. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Kind;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TObjectPtr<UStaticMesh> Mesh;
+	/** Menteşe ya da ray başlangıcı, evin kendi ekseninde, cm. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FVector At = FVector::ZeroVector;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FVector Axis = FVector::UpVector;
+	/** Dönme derecesi ya da kayma, cm. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") float Amount = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") int32 Room = -1;
+	/** Musluğun akan suyu: öteki parçanın adı. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Stream;
+};
+
+UCLASS()
+class AETHER9_API AA9House : public AActor
+{
+	GENERATED_BODY()
+public:
+	AA9House();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	/** Bakılan parça; işi olmayan yüzey için -1. */
+	int32 PartOf(const UPrimitiveComponent* C) const;
+	void Use(int32 Part, const APawn* Who);
+	/** Bakılan parça hafifçe aydınlanır. */
+	void Focus(int32 Part);
+	/** Bu noktayı içine alan oda: 0 salon, 1 mutfak, 2 yatak, 3 banyo, 4 giysi odası; dışarısı -1. */
+	int32 RoomAt(const FVector& World) const;
+	/** Dinleyen evin içindeyse 0, dışında 1: açık havanın sesi buna göre kısılır ve boğulur. */
+	float Openness(const FVector& World) const;
+	/** Ayağın altındaki döşeme: Hali, Tahta, Fayans. */
+	const TCHAR* FloorAt(const FVector& World) const;
+	FString Report() const;
+	int32 Find(FName Name) const;
+
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
+
+private:
+	struct FMove { float Want = 0.f, At = 0.f, Speed = 0.f, Hold = 0.f; bool bOn = false, bLive = false; int32 Press = 0; };
+	void Play(const TCHAR* Name, const FVector& At, float Level, float Pitch = 1.f) const;
+	UAudioComponent* Loop(int32 Part, const TCHAR* Name, float Level);
+	void Hush(int32 Part, float Fade);
+	void Pose(int32 Part);
+	bool Blocked(int32 Part, float Next) const;
+	void Lamps(float Dt);
+	void Air();
+
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Comps;
+	UPROPERTY(Transient) TMap<int32, TObjectPtr<UAudioComponent>> Loops;
+	UPROPERTY(Transient) TMap<int32, TObjectPtr<UA9MediaSet>> Sets;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Skin;
+	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Tone;
+	TArray<FMove> Moves;
+	float Lamp[5] = { 0.f, 0.f, 0.f, 0.f, 0.f }, LampWant[5] = { 0.f, 0.f, 0.f, 0.f, 0.f };
+	float Inner[3] = { -1.f, -1.f, -1.f };
+	int32 Lit = -1, Heard = -2;
+	bool bLampDirty = true;
+};

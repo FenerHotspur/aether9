@@ -17,7 +17,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "EngineUtils.h"
+#include "Components/AudioComponent.h"
 #include "Florida/A9Car.h"
+#include "Florida/A9House.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -30,6 +32,7 @@
 #include "Components/DirectionalLightComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Sound/SoundBase.h"
+#include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Florida, Log, All);
 
@@ -132,7 +135,8 @@ void AA9Walker::OnUse() { Use(); }
 
 void AA9Walker::Use()
 {
-	if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
+	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
+	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
 	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { C->Enter(this); }
 }
 
@@ -174,6 +178,27 @@ void AA9Walker::Tick(float Dt)
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Bak), false, this);
 	const FVector A = Eye->GetComponentLocation(), B = A + GetControlRotation().Vector() * 240.0;
 	GetWorld()->SweepMultiByChannel(Hits, A, B, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(16.f), Q);
+	// Evin parçaları: önce tam bakılan, sonra yakınından geçilen; duvarın arkasındaki alınmaz.
+	AA9House* Was = Home.Get(); Home = nullptr; HomePart = -1;
+	{
+		FHitResult W; FCollisionQueryParams Qc(SCENE_QUERY_STAT(A9BakEv), true, this);
+		const bool bHit = GetWorld()->LineTraceSingleByChannel(W, A, A + (B - A) * 0.9, ECC_Visibility, Qc);
+		if (AA9House* E = bHit ? Cast<AA9House>(W.GetActor()) : nullptr) { HomePart = E->PartOf(W.GetComponent()); if (HomePart >= 0) { Home = E; } }
+		if (HomePart < 0)
+		{
+			TArray<FHitResult> Close; const FVector End = bHit ? W.ImpactPoint : A + (B - A) * 0.9;
+			GetWorld()->SweepMultiByObjectType(Close, A, End, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldDynamic), FCollisionShape::MakeSphere(9.f), Qc);
+			float Best = 1.0e6f;
+			for (const FHitResult& H : Close)
+			{
+				AA9House* E = Cast<AA9House>(H.GetActor()); const int32 k = E ? E->PartOf(H.GetComponent()) : -1;
+				const float Off = k >= 0 ? static_cast<float>(FMath::PointDistToLine(H.ImpactPoint, (B - A).GetSafeNormal(), A)) : 1.0e6f;
+				if (Off < Best) { Best = Off; Home = E; HomePart = k; }
+			}
+		}
+		if (Was && Was != Home.Get()) { Was->Focus(-1); }
+		if (Home.IsValid()) { Home->Focus(HomePart); }
+	}
 	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } }
 	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (AA9Door* D = Cast<AA9Door>(H.GetActor())) { Look = D; break; } } } }
 }
@@ -212,7 +237,8 @@ void AA9Walker::Step(float Dt)
 	{
 		const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(H.GetComponent());
 		const FString N = C && C->GetStaticMesh() ? C->GetStaticMesh()->GetName() : FString();
-		if (N.Contains(TEXT("_Oda")) || N.Contains(TEXT("SM_EV_Ev")) || N.Contains(TEXT("Iskele")) || N.Contains(TEXT("Merdiven"))) { Floor = TEXT("Tahta"); }
+		if (const AA9House* E = Cast<AA9House>(H.GetActor())) { Floor = E->FloorAt(H.ImpactPoint); }
+		else if (N.Contains(TEXT("_Oda")) || N.Contains(TEXT("SM_EV_Ev")) || N.Contains(TEXT("Iskele")) || N.Contains(TEXT("Merdiven"))) { Floor = TEXT("Tahta"); }
 		else if (N.Contains(TEXT("Avlu")) || N.Contains(TEXT("Cakil"))) { Floor = TEXT("Cakil"); }
 		else if (!N.IsEmpty()) { Floor = TEXT("Asfalt"); }
 	}
@@ -340,12 +366,59 @@ void AA9FloridaMode::Tick(float Dt)
 		for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { const FVector S = -It->GetLightComponent()->GetForwardVector(); I->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(S.X, S.Y, S.Z, 1.f)); if (Sky) { Sky->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::Atan2(S.Y, S.X))); } break; }
 	}
 	if (const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0); C && Sky) { Sky->SetWorldLocation(C->GetCameraLocation()); }
+	Outside(Dt);
 	// Zeminden düşen olursa sessiz kalınmaz: kayda yazılır ve oyuncu düştüğü yerin üstüne konur.
 	if (APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); P && P->GetActorLocation().Z < -5000.0)
 	{
 		UE_LOG(LogA9Florida, Error, TEXT("[A9] FLORIDA DUSTU: %.1f %.1f"), P->GetActorLocation().X * 0.01, P->GetActorLocation().Y * 0.01);
 		P->SetActorLocation(FVector(P->GetActorLocation().X, P->GetActorLocation().Y, 3000.0), false, nullptr, ETeleportType::TeleportPhysics);
 	}
+}
+
+void AA9FloridaMode::Outside(float Dt)
+{
+	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!Cam || !P) { return; }
+	auto Start = [this](TObjectPtr<UAudioComponent>& C, const TCHAR* Name, bool bPlace)
+	{
+		if (C) { return; }
+		USoundWave* S = LoadObject<USoundWave>(nullptr, *FString::Printf(TEXT("/Game/Florida/Ses/SW_YE_%s.SW_YE_%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!S) { static TSet<FString> Told; if (!Told.Contains(Name)) { Told.Add(Name); UE_LOG(LogA9Florida, Error, TEXT("[A9] EKSIK SES: SW_YE_%s"), Name); } return; }
+		S->bLooping = true;
+		C = NewObject<UAudioComponent>(this);
+		C->bAutoDestroy = false; C->bAllowSpatialization = bPlace; C->SetUsingAbsoluteLocation(true);
+		if (bPlace)
+		{
+			C->bOverrideAttenuation = true; FSoundAttenuationSettings& A = C->AttenuationOverrides;
+			A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(1500.f); A.FalloffDistance = 42000.f; A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -48.f;
+			A.bAttenuateWithLPF = true; A.LPFRadiusMin = 3000.f; A.LPFRadiusMax = 40000.f; A.LPFFrequencyAtMin = 16000.f; A.LPFFrequencyAtMax = 700.f;
+		}
+		C->bEnableLowPassFilter = true; C->SetSound(S); C->SetVolumeMultiplier(0.001f); C->RegisterComponent(); C->Play(FMath::FRandRange(0.f, 6.f));
+	};
+	Start(Wind, TEXT("Ruzgar"), false); Start(Bugs, TEXT("Bocek_Gun"), false); Start(Surf, TEXT("Dalga"), true);
+	const FVector At = Cam->GetCameraLocation();
+	// Kıyı: iki saniyede bir doğuya doğru ilk su aranır; dalga sesi oradan gelir.
+	ShoreIn -= Dt;
+	if (ShoreIn <= 0.f)
+	{
+		ShoreIn = 2.f; ShoreFar = 1.0e6f;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Kiyi), false, P);
+		for (double X = 0.0; X <= 60000.0; X += FMath::Max(800.0, X * 0.06))
+		{
+			FHitResult H; const FVector T(At.X + X, At.Y, 0.0);
+			if (GetWorld()->LineTraceSingleByChannel(H, T + FVector(0.0, 0.0, 6000.0), T - FVector(0.0, 0.0, 3000.0), ECC_Pawn, Q) && H.ImpactPoint.Z < -90.0 && T.X > 90000.0) { Shore = FVector(T.X, T.Y, -60.0); ShoreFar = static_cast<float>(X); break; }
+		}
+	}
+	float Want = 1.f;
+	for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { Want = FMath::Min(Want, It->Openness(At)); }
+	if (Cast<AA9Car>(P)) { Want = FMath::Min(Want, 0.35f); }
+	Open = FMath::FInterpTo(Open, Want, Dt, 5.f);
+	const float Cut = 650.f * FMath::Pow(30.f, Open);
+	const float Beach = FMath::Clamp(1.f - ShoreFar / 9000.f, 0.f, 1.f);
+	if (Wind) { Wind->SetVolumeMultiplier(FMath::Max(0.001f, Open * (0.30f + 0.35f * Beach + 0.02f * static_cast<float>(P->GetVelocity().Size() * 0.01)))); Wind->SetLowPassFilterFrequency(Cut); }
+	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.22f * (1.f - Beach))); Bugs->SetLowPassFilterFrequency(Cut); }
+	if (Surf) { Surf->SetWorldLocation(ShoreFar < 9.0e5f ? Shore : FVector(1.0e7, 0.0, 0.0)); Surf->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.95f)); Surf->SetLowPassFilterFrequency(Cut); }
 }
 
 // ---------------------------------------------------------------------------
@@ -371,6 +444,22 @@ namespace
 		}
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } }
+		else if (A[0] == TEXT("ev"))      // ev | ev parça: durum ya da parçayı kullan;  evbak parça: önüne geçip bak
+		{
+			for (TActorIterator<AA9House> It(W); It; ++It)
+			{
+				if (const int32 k = A.IsValidIndex(1) ? It->Find(FName(*A[1])) : INDEX_NONE; k != INDEX_NONE) { It->Use(k, P); } else if (A.IsValidIndex(1)) { UE_LOG(LogA9Florida, Error, TEXT("[A9] EV PARCASI YOK %s"), *A[1]); }
+				UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report());
+			}
+		}
+		else if (A[0] == TEXT("evgit"))      // evgit x y z yaw pitch: evin kendi ekseninde (Blender, metre)
+		{
+			for (TActorIterator<AA9House> It(W); It; ++It)
+			{
+				P->SetActorLocation(It->GetActorTransform().TransformPosition(FVector(F(1) * 100.0, -F(2) * 100.0, F(3) * 100.0 + 90.0)), false, nullptr, ETeleportType::TeleportPhysics);
+				PC->SetControlRotation(FRotator(F(5), It->GetActorRotation().Yaw - F(4), 0.0));
+			}
+		}
 		else if (A[0] == TEXT("tara"))      // bütün harita ve 500 m çevresi: 5 m aralıkla zemin var mı, yürünemeyecek kadar dik yer nerede
 		{
 			int32 Points = 0, Holes = 0, Steep = 0, Wet = 0; FString Where; FCollisionQueryParams Q(NAME_None, true, P);

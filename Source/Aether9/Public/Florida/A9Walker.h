@@ -7,6 +7,8 @@
 #include "A9Walker.generated.h"
 
 class AA9Car;
+class AA9House;
+class UAudioComponent;
 class UCameraComponent;
 class UInputAction;
 class UInputMappingContext;
@@ -46,6 +48,8 @@ private:
 	UPROPERTY() TObjectPtr<UInputMappingContext> Keys;
 	UPROPERTY() TArray<TObjectPtr<UInputAction>> Acts;
 	TWeakObjectPtr<AActor> Look;
+	TWeakObjectPtr<AA9House> Home;      // bakılan ev ve parçası
+	int32 HomePart = -1;
 	FVector2D Stick = FVector2D::ZeroVector;
 	float Walked = 0.f, Dip = 0.f, DipV = 0.f, Bob = 0.f;
 	int32 LastFoot = 0;
@@ -85,5 +89,12 @@ public:
 	/** Yeni harita mı: eski dünyanın kendi kendine çalışan bölümleri orada susar. */
 	static bool Is(const UWorld* World);
 private:
+	void Outside(float Dt);
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Sky;
+	/** Açık havanın sesi: rüzgâr, böcekler, dalga. Yere göre değişir, evin içinde kısılır ve boğulur. */
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Wind;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Bugs;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Surf;
+	FVector Shore = FVector::ZeroVector;
+	float ShoreIn = 0.f, ShoreFar = 1.0e6f, Open = 1.f;
 };

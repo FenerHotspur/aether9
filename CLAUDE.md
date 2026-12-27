@@ -99,3 +99,6 @@ Routine production decisions are mine: do, test, fix, report; do not ask what co
 ## Picture and sound together (owner's decision, 2026-12-27 17:03)
 "Every environment, building, interior, vehicle, character and interactive object must receive its finished visual and audio implementation together." "No silent environments. No unfinished visuals. No placeholder audio. No disconnected effects." MetaSounds and spatial audio; sound follows gameplay, physics, machinery, weather and people. Nothing is finished while it is silent.
 **His own picture packs come first (16:55, 16:56):** before a building or street is started, look through `Documentation/SAHIBIN_PAKETLERI.csv` and use his photoreal signs, walls, surfaces and objects; report which were used.
+
+## Nothing at random (owner's directive, 2026-12-27 17:10)
+"Every asset must belong exactly where it is placed, with a clear environmental, historical or functional reason." "Build Florida as a believable real place, not a randomly assembled game map." Every placed thing gets a row in `Documentation/YERLESIM_DEFTERI.csv` (where, why, source, how certain); no row, no placement.

@@ -1,0 +1,347 @@
+// A9House.cpp : bkz. A9House.h. Parçalar yalnız hareket ederken işler; duran ev kare süresine yük olmaz.
+
+#include "Florida/A9House.h"
+
+#include "Components/AudioComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Media/A9MediaSet.h"
+#include "Sound/ReverbEffect.h"
+#include "Sound/SoundAttenuation.h"
+#include "Sound/SoundWave.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9House, Log, All);
+
+namespace
+{
+	USoundBase* Wave(const TCHAR* Name)
+	{
+		const FString P = FString::Printf(TEXT("/Game/Florida/Ses/SW_YE_%s.SW_YE_%s"), Name, Name);
+		USoundBase* S = LoadObject<USoundBase>(nullptr, *P, nullptr, LOAD_NoWarn | LOAD_Quiet);
+		static TSet<FString> Told;
+		if (!S && !Told.Contains(P)) { Told.Add(P); UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK SES: %s"), *P); }
+		return S;
+	}
+	bool Turns(FName K) { return K == TEXT("Kapi") || K == TEXT("Kapak") || K == TEXT("Firin") || K == TEXT("Musluk") || K == TEXT("Sifon") || K == TEXT("Lamba") || K == TEXT("Telefon"); }
+	bool Slides(FName K) { return K == TEXT("Kayan") || K == TEXT("Cekmece"); }
+	/** Bir parçanın açılış ve kapanış sesi. */
+	void Voices(const FA9Part& P, const TCHAR*& Open, const TCHAR*& Shut)
+	{
+		const FString N = P.Name.ToString();
+		if (P.Kind == TEXT("Cekmece")) { Open = TEXT("Cekmece_Ac"); Shut = TEXT("Cekmece_Kapa"); }
+		else if (P.Kind == TEXT("Kayan")) { Open = TEXT("Cam_Ac"); Shut = TEXT("Cam_Kapa"); }
+		else if (P.Kind == TEXT("Firin")) { Open = TEXT("Firin_Ac"); Shut = TEXT("Firin_Kapa"); }
+		else if (N.StartsWith(TEXT("Buz"))) { Open = TEXT("Buz_Ac"); Shut = TEXT("Buz_Kapa"); }
+		else if (N == TEXT("Ecza")) { Open = TEXT("Ecza_Ac"); Shut = TEXT("Ecza_Kapa"); }
+		else if (N == TEXT("Kapak")) { Open = Shut = TEXT("Kapak"); }
+		else if (P.Kind == TEXT("Kapak")) { Open = TEXT("Dolap_Ac"); Shut = TEXT("Dolap_Kapa"); }
+		else { Open = TEXT("Kapi_Ac"); Shut = TEXT("Kapi_Kapa"); }
+	}
+}
+
+AA9House::AA9House()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Body = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Govde"));
+	RootComponent = Body;
+	Body->SetMobility(EComponentMobility::Static);
+	Body->SetCollisionProfileName(TEXT("BlockAll"));
+}
+
+int32 AA9House::Find(FName Name) const { return Parts.IndexOfByPredicate([Name](const FA9Part& P) { return P.Name == Name; }); }
+
+int32 AA9House::PartOf(const UPrimitiveComponent* C) const
+{
+	const int32 i = Comps.IndexOfByPredicate([C](const TObjectPtr<UStaticMeshComponent>& X) { return X.Get() == C; });
+	return i != INDEX_NONE && Parts[i].Kind != TEXT("Su") ? i : -1;
+}
+
+void AA9House::BeginPlay()
+{
+	Super::BeginPlay();
+	Near = NewObject<USoundAttenuation>(this);
+	FSoundAttenuationSettings& A = Near->Attenuation;
+	A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(60.f); A.FalloffDistance = 1500.f;
+	A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -40.f;
+	A.bEnableReverbSend = true; A.ReverbSendMethod = EReverbSendMethod::Linear; A.ReverbWetLevelMin = 0.25f; A.ReverbWetLevelMax = 0.7f; A.ReverbDistanceMin = 60.f; A.ReverbDistanceMax = 700.f;
+	A.bEnableOcclusion = true; A.OcclusionTraceChannel = ECC_Visibility; A.bUseComplexCollisionForOcclusion = true;      // duvarın ardındaki musluk boğuk gelir, kapı açılınca açılır
+	A.OcclusionLowPassFilterFrequency = 900.f; A.OcclusionVolumeAttenuation = 0.45f; A.OcclusionInterpolationTime = 0.35f;
+
+	if (Body->GetStaticMesh() && Body->GetMaterial(0)) { Skin = Body->CreateDynamicMaterialInstance(0); }
+	else { UE_LOG(LogA9House, Error, TEXT("[A9] EV: govde modeli ya da malzemesi yok")); }
+	const FVector O = GetActorLocation(); const double Yaw = FMath::DegreesToRadians(GetActorRotation().Yaw);
+	if (Skin)
+	{
+		Skin->SetVectorParameterValue(TEXT("EvYer"), FLinearColor(O.X, O.Y, O.Z, 0.f));
+		Skin->SetVectorParameterValue(TEXT("EvYon"), FLinearColor(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.f, 0.f));
+	}
+	Moves.SetNum(Parts.Num());
+	int32 Missing = 0;
+	for (int32 i = 0; i < Parts.Num(); ++i)
+	{
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		Comps.Add(C);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(Parts[i].Mesh);
+		C->SetupAttachment(Body);
+		C->SetRelativeLocation(Parts[i].At);
+		C->SetCastShadow(false);
+		C->SetCachedMaxDrawDistance(4500.f);
+		const bool bWater = Parts[i].Kind == TEXT("Su");
+		C->SetCollisionProfileName(bWater ? TEXT("NoCollision") : TEXT("BlockAllDynamic"));
+		if (Parts[i].Kind != TEXT("Kapi") && Parts[i].Kind != TEXT("Kayan")) { C->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore); }      // dolap kapağı oyuncuyu sıkıştırmaz
+		if (bWater || Parts[i].Kind == TEXT("Radyo")) { C->SetVisibility(false); }
+		C->RegisterComponent();
+		if (Skin && !bWater && Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(TEXT("SM_YE_"))) { C->SetMaterial(0, Skin); }
+		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(TEXT("SM_YE_"));      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
+		for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, bOurs ? 0.f : 1.f); }
+		if (!Parts[i].Mesh) { ++Missing; }
+		if (Parts[i].Kind == TEXT("TV") || Parts[i].Kind == TEXT("Radyo"))
+		{
+			// Alıcı ve yayınlar eski üssün kendi sistemidir (UA9MediaSet); burada yalnız yeri ve ekran ölçüsü verilir.
+			const bool bTv = Parts[i].Kind == TEXT("TV");
+			UA9MediaSet* S = NewObject<UA9MediaSet>(this);
+			S->SetupAttachment(Body);
+			const FVector F = Parts[i].Axis.GetSafeNormal2D();
+			S->SetRelativeTransform(FTransform(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), 0.0), Parts[i].At + (bTv ? F * 0.6 : FVector(0.0, 0.0, -8.0)), bTv ? FVector(1.0, 1.82, 1.25) : FVector::OneVector));
+			S->RegisterComponent();
+			S->Build(bTv, !bTv, bTv ? 4.0 : 1240.0, 0, 1.f);
+			Sets.Add(i, S);
+		}
+	}
+	if (const int32 F = Find(TEXT("Buzdolabi")); F != INDEX_NONE) { Loop(F, TEXT("BuzUgultu"), 0.30f); }
+	bLampDirty = true; Lamps(0.f);
+	UE_LOG(LogA9House, Display, TEXT("[A9] EV: %d parca, %d modeli yok"), Parts.Num(), Missing);
+}
+
+void AA9House::Play(const TCHAR* Name, const FVector& At, float Level, float Pitch) const
+{
+	if (USoundBase* S = Wave(Name)) { UGameplayStatics::PlaySoundAtLocation(this, S, At, FRotator::ZeroRotator, Level, Pitch * FMath::FRandRange(0.97f, 1.03f), 0.f, Near); }
+}
+
+UAudioComponent* AA9House::Loop(int32 Part, const TCHAR* Name, float Level)
+{
+	Hush(Part, 0.05f);
+	USoundWave* S = Cast<USoundWave>(Wave(Name));
+	if (!S) { return nullptr; }
+	S->bLooping = true;
+	UAudioComponent* C = NewObject<UAudioComponent>(this);
+	C->bAutoDestroy = false; C->SetupAttachment(Comps[Part]); C->AttenuationSettings = Near;
+	C->SetSound(S); C->SetVolumeMultiplier(Level); C->RegisterComponent();
+	C->FadeIn(0.18f, 1.f);
+	Loops.Add(Part, C);
+	return C;
+}
+
+void AA9House::Hush(int32 Part, float Fade)
+{
+	TObjectPtr<UAudioComponent> C;
+	if (Loops.RemoveAndCopyValue(Part, C) && C) { C->bAutoDestroy = true; C->FadeOut(Fade, 0.f); }
+}
+
+void AA9House::Pose(int32 i)
+{
+	const FA9Part& P = Parts[i];
+	if (Slides(P.Kind)) { Comps[i]->SetRelativeLocation(P.At + P.Axis * Moves[i].At); return; }
+	FVector Lift = FVector::ZeroVector;
+	if (P.Kind == TEXT("Telefon") && P.Amount != 0.f) { Lift = FVector(0.0, 0.0, 16.0) * (Moves[i].At / P.Amount); }
+	Comps[i]->SetRelativeLocationAndRotation(P.At + Lift, FQuat(P.Axis.GetSafeNormal(), FMath::DegreesToRadians(Moves[i].At)));
+}
+
+/** Oda kapısının önünde biri varsa kanat durur ve bekler. */
+bool AA9House::Blocked(int32 i, float Next) const
+{
+	if (Parts[i].Kind != TEXT("Kapi") || Parts[i].Name.ToString().StartsWith(TEXT("Buz"))) { return false; }
+	const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!P || !Parts[i].Mesh) { return false; }
+	const FVector H = GetActorTransform().InverseTransformPosition(P->GetActorLocation()) - Parts[i].At;
+	const FBox B = Parts[i].Mesh->GetBoundingBox();
+	auto Gap = [&](float Deg)
+	{
+		const FVector L = FQuat(Parts[i].Axis.GetSafeNormal(), FMath::DegreesToRadians(Deg)).UnrotateVector(H);
+		return FMath::Sqrt(FMath::Square(FMath::Max3(B.Min.X - L.X, 0.0, L.X - B.Max.X)) + FMath::Square(FMath::Max3(B.Min.Y - L.Y, 0.0, L.Y - B.Max.Y)));
+	};
+	return Gap(Next) < 30.0 && Gap(Next) < Gap(Moves[i].At);
+}
+
+void AA9House::Use(int32 i, const APawn* Who)
+{
+	if (!Parts.IsValidIndex(i)) { return; }
+	const FA9Part& P = Parts[i]; FMove& M = Moves[i];
+	const FVector At = Comps[i]->Bounds.Origin;
+	const FName K = P.Kind;
+	if (K == TEXT("TV") || K == TEXT("Radyo"))
+	{
+		// Tek tuş: aç, sıradaki yayın, son yayından sonra kapat.
+		UA9MediaSet* S = Sets.FindRef(i);
+		const int32 Last = 2;
+		if (!S->IsOn()) { M.Press = 1; S->TuneTo(K == TEXT("TV") ? 4.0 : 1240.0); S->SetOn(true); Play(K == TEXT("TV") ? TEXT("TV_Ac") : TEXT("Dugme"), At, 0.8f); }
+		else if (M.Press < Last) { ++M.Press; S->TuneTo(K == TEXT("TV") ? 9.0 : 880.0); Play(TEXT("Dugme"), At, 0.7f); }
+		else { S->SetOn(false); M.Press = 0; Play(TEXT("Dugme"), At, 0.7f); }
+		M.bOn = S->IsOn();
+	}
+	else if (K == TEXT("Lamba"))
+	{
+		if (P.Room >= 0 && P.Room < 5) { LampWant[P.Room] = LampWant[P.Room] > 0.5f ? 0.f : 1.f; M.bOn = LampWant[P.Room] > 0.5f; bLampDirty = true; }
+		M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
+		if (P.Amount == 0.f) { M.Hold = 0.30f; Play(TEXT("Ip"), At, 0.7f); } else { Play(TEXT("Lamba"), At, 0.6f, M.bOn ? 1.05f : 0.93f); }
+	}
+	else if (K == TEXT("Musluk"))
+	{
+		M.bOn = !M.bOn; M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
+		const int32 S = Find(P.Stream);
+		if (S != INDEX_NONE)
+		{
+			Comps[S]->SetVisibility(M.bOn); Moves[S].bOn = M.bOn;
+			if (M.bOn) { const bool bShower = P.Stream == TEXT("SuDus"); Loop(S, bShower ? TEXT("Dus") : TEXT("Musluk"), bShower ? 0.9f : 0.65f); } else { Hush(S, 0.35f); }
+		}
+		Play(TEXT("Dugme"), At, 0.35f, 0.8f);
+	}
+	else if (K == TEXT("Sifon")) { if (!M.bLive) { M.Want = P.Amount; M.Hold = 0.45f; M.bLive = true; Play(TEXT("Sifon"), At, 0.9f); } }
+	else if (K == TEXT("Goz")) { M.bOn = !M.bOn; M.bLive = true; Play(TEXT("Dugme"), At, 0.6f); if (M.bOn) { Loop(i, TEXT("Goz_Isin"), 0.7f); } else { Hush(i, 0.8f); } }
+	else if (K == TEXT("Klima")) { M.bOn = !M.bOn; Play(TEXT("Klima_Ac"), At, 0.8f, M.bOn ? 1.f : 0.85f); if (M.bOn) { Loop(i, TEXT("Klima"), 0.75f); } else { Hush(i, 0.9f); } }
+	else if (K == TEXT("Telefon"))
+	{
+		M.bOn = !M.bOn; M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
+		Play(M.bOn ? TEXT("Tel_Kaldir") : TEXT("Tel_Koy"), At, 0.8f);
+		if (M.bOn) { Loop(i, TEXT("Tel_Ses"), 0.22f); } else { Hush(i, 0.02f); }
+	}
+	else if (Turns(K) || Slides(K))
+	{
+		const TCHAR *Open = nullptr, *Shut = nullptr; Voices(P, Open, Shut);
+		M.bOn = !M.bOn; M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
+		if (M.bOn) { Play(Open, At, 0.8f); } else if (Slides(K)) { Play(Shut, At, 0.8f); }
+	}
+	UE_LOG(LogA9House, Display, TEXT("[A9] EV %s %s"), *P.Name.ToString(), M.bOn ? TEXT("acik") : TEXT("kapali"));
+}
+
+void AA9House::Focus(int32 i)
+{
+	if (i == Lit) { return; }
+	auto Ours = [this](int32 k) { return Comps.IsValidIndex(k) && Parts[k].Name != TEXT("KapiOn"); };
+	if (Ours(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 0.f); }
+	Lit = i;
+	if (Ours(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 1.f); }
+}
+
+void AA9House::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	Dt = FMath::Min(Dt, 0.05f);
+	for (int32 i = 0; i < Moves.Num(); ++i)
+	{
+		FMove& M = Moves[i];
+		if (!M.bLive) { continue; }
+		const FA9Part& P = Parts[i];
+		if (P.Kind == TEXT("Goz"))      // tel yavaş ısınır, daha yavaş soğur
+		{
+			M.At = FMath::FInterpTo(M.At, M.bOn ? 1.f : 0.f, Dt, M.bOn ? 0.55f : 0.30f);
+			if (FMath::Abs(M.At - (M.bOn ? 1.f : 0.f)) < 0.004f) { M.At = M.bOn ? 1.f : 0.f; M.bLive = false; }
+			Comps[i]->SetCustomPrimitiveDataFloat(1, M.At);
+			continue;
+		}
+		if (P.Kind == TEXT("Lamba") && P.Amount == 0.f)      // ip çekilir, geri gelir
+		{
+			M.Hold -= Dt; Comps[i]->SetRelativeLocation(P.At - FVector(0.0, 0.0, 5.0 * FMath::Sin(PI * FMath::Clamp(M.Hold / 0.30f, 0.f, 1.f))));
+			if (M.Hold <= 0.f) { M.bLive = false; }
+			continue;
+		}
+		if (P.Kind == TEXT("Sifon")) { M.Hold -= Dt; if (M.Hold <= 0.f) { M.Want = 0.f; } }
+		const float K = P.Kind == TEXT("Kapi") ? 26.f : P.Kind == TEXT("Lamba") || P.Kind == TEXT("Sifon") ? 420.f : 48.f, D = 2.f * FMath::Sqrt(K) * 0.88f;
+		M.Speed += ((M.Want - M.At) * K - M.Speed * D) * Dt;
+		const float Next = M.At + M.Speed * Dt;
+		if (Blocked(i, Next)) { M.Speed = 0.f; continue; }
+		M.At = Next;
+		const float Scale = FMath::Max(FMath::Abs(P.Amount), 1.f);
+		if (FMath::Abs(M.Want - M.At) < Scale * 0.004f && FMath::Abs(M.Speed) < Scale * 0.05f && M.Hold <= 0.f)
+		{
+			M.At = M.Want; M.Speed = 0.f; M.bLive = false;
+			if (M.Want == 0.f && (P.Kind == TEXT("Kapi") || P.Kind == TEXT("Kapak") || P.Kind == TEXT("Firin")))
+			{
+				const TCHAR *Open = nullptr, *Shut = nullptr; Voices(P, Open, Shut); Play(Shut, Comps[i]->Bounds.Origin, 0.75f);
+			}
+		}
+		Pose(i);
+		if (P.Kind == TEXT("Kapi") || P.Kind == TEXT("Firin")) { bLampDirty = true; }
+	}
+	Lamps(Dt);
+	Air();
+}
+
+/** Odaların lambaları ve dolapların içi: tek malzeme okur. */
+void AA9House::Lamps(float Dt)
+{
+	if (!bLampDirty || !Skin) { return; }
+	bool bMoving = false;
+	for (int32 k = 0; k < 5; ++k)
+	{
+		Lamp[k] = Dt > 0.f ? FMath::FInterpConstantTo(Lamp[k], LampWant[k], Dt, 9.f) : LampWant[k];
+		bMoving |= Lamp[k] != LampWant[k];
+	}
+	auto Ajar = [this](const TCHAR* N) { const int32 i = Find(N); return i != INDEX_NONE && Parts[i].Amount != 0.f ? FMath::Clamp(FMath::Abs(Moves[i].At / Parts[i].Amount) * 8.f, 0.f, 1.f) : 0.f; };
+	const float In[3] = { Ajar(TEXT("Buzdolabi")), Ajar(TEXT("Buzluk")), Ajar(TEXT("Firin")) };
+	Skin->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3]));
+	Skin->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]);
+	Skin->SetVectorParameterValue(TEXT("Ic"), FLinearColor(In[0], In[1], In[2], 0.f));
+	bLampDirty = bMoving;
+}
+
+int32 AA9House::RoomAt(const FVector& World) const
+{
+	const FVector L = GetActorTransform().InverseTransformPosition(World) * 0.01;
+	const double X = L.X, Y = -L.Y;
+	if (L.Z < -0.6 || L.Z > 2.7 || X < -6.9 || X > 3.4 || Y < 0.1 || Y > 7.95) { return -1; }
+	if (X > -2.6) { if (Y < 1.24 && X < -0.8) { return -1; } return Y < 4.55 ? 0 : 1; }
+	return Y < 4.25 ? 2 : X > -5.15 ? 3 : 4;
+}
+
+const TCHAR* AA9House::FloorAt(const FVector& World) const
+{
+	const FVector L = GetActorTransform().InverseTransformPosition(World) * 0.01;
+	switch (RoomAt(World)) { case 0: return L.X > -0.79 ? TEXT("Hali") : TEXT("Asfalt"); case 1: case 3: return TEXT("Asfalt"); default: return TEXT("Tahta"); }
+}
+
+float AA9House::Openness(const FVector& World) const
+{
+	const int32 R = RoomAt(World);
+	if (R < 0) { return 1.f; }
+	const int32 G = Find(TEXT("KapiBahce"));
+	const float Glass = G != INDEX_NONE && Parts[G].Amount != 0.f ? FMath::Clamp(Moves[G].At / Parts[G].Amount, 0.f, 1.f) : 0.f;
+	return (R == 1 ? 0.14f + 0.50f * Glass : R == 0 ? 0.12f + 0.22f * Glass : R == 4 ? 0.04f : 0.09f);
+}
+
+/** Dinleyen odaya girince o odanın yankısı ve durgun havası; çıkınca ikisi de çekilir. */
+void AA9House::Air()
+{
+	const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!C) { return; }
+	const int32 R = RoomAt(C->GetCameraLocation());
+	if (R == Heard) { return; }
+	Heard = R;
+	if (R < 0)
+	{
+		UGameplayStatics::DeactivateReverbEffect(this, TEXT("Ev"));
+		if (Tone) { Tone->FadeOut(0.6f, 0.f); }
+		return;
+	}
+	static const float Decay[5] = { 0.42f, 0.62f, 0.38f, 0.95f, 0.26f }, Wet[5] = { 0.30f, 0.42f, 0.26f, 0.62f, 0.18f }, High[5] = { 0.45f, 0.75f, 0.40f, 0.86f, 0.25f };
+	UReverbEffect* E = NewObject<UReverbEffect>(this);
+	E->DecayTime = Decay[R]; E->DecayHFRatio = High[R]; E->Gain = Wet[R]; E->GainHF = High[R]; E->Density = 0.9f; E->Diffusion = 0.85f; E->ReflectionsGain = 0.35f; E->ReflectionsDelay = 0.004f; E->LateGain = 0.8f; E->LateDelay = 0.009f;
+	UGameplayStatics::ActivateReverbEffect(this, E, TEXT("Ev"), 1.f, 1.f, 0.4f);
+	if (!Tone)
+	{
+		if (USoundWave* S = Cast<USoundWave>(Wave(TEXT("Oda")))) { S->bLooping = true; Tone = UGameplayStatics::CreateSound2D(this, S, 0.5f); if (Tone) { Tone->bAutoDestroy = false; } }
+	}
+	if (Tone && !Tone->IsPlaying()) { Tone->FadeIn(0.8f, 1.f); } else if (Tone) { Tone->AdjustVolume(0.5f, 1.f); }
+}
+
+FString AA9House::Report() const
+{
+	FString S;
+	for (int32 i = 0; i < Parts.Num(); ++i) { if (Moves.IsValidIndex(i) && (Moves[i].bOn || Moves[i].At != 0.f)) { S += FString::Printf(TEXT(" %s=%.0f"), *Parts[i].Name.ToString(), Moves[i].At); } }
+	return FString::Printf(TEXT("EV acik:%s | lamba %.1f %.1f %.1f %.1f %.1f | dongu %d | oda %d"), *S, Lamp[0], Lamp[1], Lamp[2], Lamp[3], Lamp[4], Loops.Num(), Heard);
+}

@@ -1,0 +1,9 @@
+Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
+2,Arazi 2016 x 2016 m,-700..1316,-1500..516,,Port Canaveral'ın güneyi; gerçek yükseklik,USGS 3DEP 1 m; 1951 ve 1976 paftaları,57% ölçülmüş; 30% yeniden kurulmuş; 13% su ve yaklaşık
+2,Çevre arazisi 10 x 10 km,,,,Ufukta gerçek kıyı ve lagün görünür,USGS 3DEP 10 m,ölçülmüş
+2,Deniz ve lagün yüzeyi (-1.20 m),,,,Atlantik ve Banana River,1976 paftası kıyı çizgisi,yaklaşık derinlik
+3,Yollar 18.6 km (35 parça),,,,Güzergâhlar haritadan; kot araziye göre,USGS 1976 (345395),güzergâh gerçek; genişlik yaklaşık
+3,Kesik beyaz orta çizgi,,,,1969: sarı orta çizgi 1971'den önce zorunlu değil,MUTCD 1961 ve 1971,gerçek kural
+4,Oyuncunun evi (1961 bahçe evi),700,102.6,ön yüz güneye,1976 haritasındaki Kasaba_guney sokağına cepheli boş parsel; sahile 200 m; bina çekme mesafesi 13.4 m (sokak ekseninden),USGS 1976; ev tipi: sahibin resimleri florida70/17 ve FUTURE CITY,sokak gerçek; ev kurgu
+4,Kaldırım; bordür; posta kutusu; 24 m sokak parçası,700,116,,Evin önü; araba yolu ve kaldırım aynı parselin parçası,aynı,kurgu
+4,Kamyonet,705.45,106.8,sokağa dik,Kendi araba yolunda durur,,kurgu
