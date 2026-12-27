@@ -25,7 +25,7 @@ def kald(cat):
     for _ in range(9): a,b_=rg.integers(40,h-40,2);cv2.circle(t,(int(a),int(b_)),int(rg.integers(3,8)),(96,102,106),-1,cv2.LINE_AA)      # ezilmiş sakız, yağ
     return cv2.GaussianBlur(t,(0,0),.5)
 kp('kald0',kald(0),1840,1004);kp('kald1',kald(1),2564,1004)
-a_=cv2.imread(W2+'asfalt.png')[:,:,:3].astype('f');a_=a_[190:610,330:750];a_=cv2.resize(a_,(800,800),interpolation=cv2.INTER_CUBIC);a_=a_*(1+.10*g(.9,.9,800,800))[...,None];kp('asfalt',a_*1.35,3290,1004)
+a_=cv2.imread(W2+'asfalt.png')[:,:,:3].astype('f');a_=a_[190:610,330:750];a_=cv2.resize(a_,(800,800),interpolation=cv2.INTER_CUBIC);a_=a_*(1+.10*g(.9,.9,800,800))[...,None];b_=cv2.GaussianBlur(a_.astype('f'),(0,0),30);a_=b_.mean((0,1))+(a_-b_)*.42+(b_-b_.mean((0,1)))*.35;kp('asfalt',a_*1.22,3290,1004)      # yeni sokak: çatlak az, renk düzgün
 # ---- çatı: beyaz çakıl serpilmiş kırma asfalt kiremit
 def kiremit(h=800,w=800):
     yy,xx=np.mgrid[0:h,0:w].astype('f');r=(yy//40).astype(int);u=(xx+(r%2)*50+(r*37)%23)%100;ton=rg.uniform(.86,1.10,(40,16))[r,((xx+(r%2)*50)//100).astype(int)];t=np.float32((196,204,206))*ton[...,None]*(1+.10*g(1.1,1.1,h,w)+.04*g(40,40,h,w))[...,None];t*=(1-.45*np.exp(-((yy%40)/2.6)**2)-.30*(u<2.2))[...,None];k=np.clip(g(10,70,h,w)*.6-.55,0,1);return t*(1-.35*k[...,None])
@@ -148,6 +148,9 @@ for i in range(n):                                                              
     for j in range(4): ya,yb=-10.10-j*1.65,-10.10-(j+1)*1.65;zz=lambda y:-.275+.07*(1-((y+13.4)/3.3)**2);a,b=-12+i*2,-10+i*2;r_=(i*7+j*3)%4;U_=[(0,1),(1,1),(1,0),(0,0)];q([(a,yb,zz(yb)),(b,yb,zz(yb)),(b,ya,zz(ya)),(a,ya,zz(ya))],[bol('asfalt',*w) for w in U_[r_:]+U_[:r_]])
 # posta kutusu, tanıtım levhası, sokak ızgarası
 bo((3.35,-8.75,-.2),(3.35,-8.75,.95),.045,'beyaz',4);ku((3.35,-8.78,1.02),(.17,.44,.13),'siva');tor((3.35,-9.0,1.085),(0,1,0),((0,.085),(.44,.085)),'siva',14);ku((3.445,-8.9,1.14),(.012,.03,.15),'mercan')
+print('sokak',say());yaz_('SM_FC_Yol')
+# tanıtım levhası yalnız mahallenin başında durur: ayrı model
+V.clear();F.clear();U.clear();M.clear()
 for x in(-10.6,-8.6): bo((x,-5.2,-.2),(x,-5.2,1.95),.04,'beyaz',8)
 ku((-9.6,-5.24,1.30),(2.0,.035,1.25),'beyaz',{3:'tabela',2:'tabela'})
-print('sokak',say());yaz_('SM_FC_Yol')
+print('levha',say());yaz_('SM_FC_Levha')

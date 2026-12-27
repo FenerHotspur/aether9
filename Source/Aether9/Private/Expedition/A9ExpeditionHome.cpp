@@ -89,7 +89,7 @@ namespace A9Base
 				const FVector2D P = FutIn(L, H);
 				if (FMath::Abs(P.X) > 12.5) { continue; }
 				if (FMath::Abs(P.X - 3.35) < 0.10 + Grow && FMath::Abs(P.Y + 8.78) < 0.24 + Grow) { return false; }      // posta kutusu
-				if (P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
+				if (L.Side < 0.0 && L.Row == 0 && P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
 				if (!L.bHouse) { continue; }
 				for (const FHomeBlock& B : FutSolid) { if (P.X > B.X0 - Grow && P.X < B.X1 + Grow && P.Y > B.Y0 - Grow && P.Y < B.Y1 + Grow) { return false; } }
 			}
@@ -170,6 +170,7 @@ void AA9ExpeditionController::BuildHome()
 		// İki yanın sokak parçası ortada üst üste biner: şehir yanı 1,2 cm aşağıdadır, titreme olmaz.
 		const FTransform T = HomePlace(FutMid + L.Side * FutFront, FutFirst + L.Row * FutStep, -90.0 * L.Side, 0.22 - (L.Side < 0.0 ? 0.012 : 0.0));
 		HomePart.Add(AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcYol"), Tunnel, T, false));
+		if (L.Side < 0.0 && L.Row == 0) { HomePart.Add(AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcLevha"), Tunnel, T, true)); }      // tanıtım levhası yalnız sokağın başında
 		if (!L.bHouse) { continue; }
 		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcEv"), Tunnel, T, true);
 		if (C) { for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, L.Paint[k]); } C->SetCullDistance(60000.f); HomePart.Add(C); }

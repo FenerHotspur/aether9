@@ -80,3 +80,4 @@ Müze yapılacak, ama en son (sahibin kararı, 2026-12-26 13:00). Hazır malzeme
 ## Fab'da kendi ücretsiz paketimiz (sahibin fikri, 27 Aralık 2026 03:33)
 Sıra: Future City bittikten sonra. İlk paket: 1961 evi "The Orbit" ve kaldırım seti; sonra "1960'lar uzay üssü". Yalnız sıfırdan bizim yaptığımız modeller; Fab, City Sample, MetaHuman ya da onlardan türeyen hiçbir şey girmez. "Generated with AI" etiketi işaretlenir. Hesap, sözleşme ve yayın sahibindir.
 Ek (03:34, "hepsini yükle"): araçlar tek pakette, "Port Halcyon Motor Pool, 1960s": kamyonet, motosiklet, bisiklet, sedan, steyşın, polis, minibüs, otobüs, traktör, vinç, vagon. Huey dışarıda (gerçek aracın kopyası sayılabilir). İsmænd pakete girmez, yalnız oyunda kalır (sahibin kararı, 03:35). Önce gerçek modele benzerlik ve amblem kontrolü, sonra teker ayrımı, adlandırma, vitrin resimleri.
+Karar (03:40): paketler şimdilik bekler; sonra Fab yerine önce FYR mağazasında ücretsiz verilir.
