@@ -457,7 +457,11 @@ FString A9Base::StuckRides()
 			for (const FVector2D& K : { FVector2D(R.Nose, R.Half), FVector2D(R.Nose, -R.Half), FVector2D(R.Nose, 0.0), FVector2D((R.Nose - R.Tail) * 0.5, R.Half), FVector2D((R.Nose - R.Tail) * 0.5, -R.Half), FVector2D(-R.Tail, R.Half), FVector2D(-R.Tail, -R.Half), FVector2D(-R.Tail, 0.0) })
 			{
 				const FVector P = RidePark[i] + FRotator(0.0, RideParkYaw[i], 0.0).RotateVector(FVector(K.X + Go, K.Y, 0.0));
-				bHit |= !InYard(P) || Hits(P, 0.0) || HitsCar(P, 0.0);
+				if (bHit) { continue; }
+				// Sınır yalnız üs içinde InYard'dır; çiftlik ve kasaba kendi yürüme haritasını kullanır.
+				const bool bBase = InYard(RidePark[i]), bEdge = bBase && !InYard(P), bCar = HitsCar(P, 0.0);
+				bHit = bEdge || bCar || Hits(P, 0.0);
+				if (bHit) { Bad += FString::Printf(TEXT("%.1f m, %.1f %.1f %s "), Go, P.X, P.Y, bEdge ? TEXT("sinir") : bCar ? TEXT("araba") : TEXT("engel")); }
 			}
 		}
 		if (bHit) { Bad += FString::Printf(TEXT("%s "), R.Mesh); }
