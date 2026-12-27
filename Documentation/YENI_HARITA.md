@@ -52,3 +52,7 @@ Sınama: bütün 2 × 2 km yürünür, her yol sürülür, motosiklet ve bisikle
 
 ## 14:21, mağaza araştırması (yapımı durdurmaz)
 Fab ve Marketplace araştırması: her aday için ad, yapımcı, bağlantı, önizleme, fiyat, lisans, UE5 uyumu, dönem uygunluğu, RX 560X etkisi, bizde var mı, öneri (USE / TEST / OPTIMIZE / SKIP). "Never purchase or download anything without my approval." "Do not interrupt building progress with endless research." Teslim: aranabilir katalog, karşılaştırma, kısa liste.
+
+## 14:25, Ay ve Mars KORUMALIDIR (salt okunur)
+"DO NOT MODIFY, REBUILD, REPLACE, MIGRATE, OVERWRITE OR DELETE THEM." Arazi, ışık, malzeme, Blueprint, C++, çarpışma, varlık, ayar değişmez; klasörleri taşınmaz ve adlandırılmaz; Florida sınaması için kullanılmaz; bağımlılık kırılmaz. "Before any operation that could affect these protected maps, stop and request my explicit approval." İleride Florida, Ay ve Mars aynı oyunda ayrı dünyalar olacak ve görev, uzay aracı, yolculuk sistemleriyle bağlanacak.
+**Uygulama:** Florida kurucusu yalnız `/Game/Florida` altına yazar; eski haritayı açmaz; kaydetme yalnız Florida paketleriyle sınırlıdır; her kurulumdan önce ve sonra Florida dışındaki bütün Content dosyalarının sha256 özeti karşılaştırılır.

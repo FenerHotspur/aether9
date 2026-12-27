@@ -1,22 +1,20 @@
 # YENİ EARTH BASE haritasını kurar: /Game/Florida/Maps/L_A9_Florida (World Partition). Eski haritalara dokunmaz.
 #   UnrealEditor.exe Aether9.uproject -ExecutePythonScript="Tools/a9_fl_kur.py"      Rapor: Saved/A9_FL_Kur.json
 import unreal,traceback
-_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ev_kur.py',encoding='utf-8').read()
-_t=open(_p+'Tools/a9_tn_kur.py',encoding='utf-8').read();exec(_t[:_t.index("@adim('Malzemeler')")]);R['hata']=[];G='/Game/Florida/'
-def kaydet(): json.dump(R,open(P+'Saved/A9_FL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
+# KORUMA (sahibin kuralı, 27 Aralık 2026 14:25): Ay ve Mars salt okunur. Bu betik yalnız /Game/Florida altına yazar; eski kurucuları çalıştırmaz, eski haritayı açmaz.
+_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_er_kur.py',encoding='utf-8').read()
+exec(_e[:_e.index('# ------------------------------------------------ dokular')].replace('A9_Kur_Izler','A9_FL_Izler').replace('A9_ER_Kur','A9_FL_Kur').replace("G='/Game/Aether9/EarthReturn/'","G='/Game/Florida/'"))
+exec(_e[_e.index("E=unreal;M3="):_e.index("def mi(ad,kl,ebeveyn")]);TOHUM=False;ZORLA=set()
+_m=open(_p+'Tools/a9_mars_kur.py',encoding='utf-8').read();exec([l for l in _m.split('\n') if l.startswith('GUR=')][0])      # gürültü işlevi: yalnız metin
+_x=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read();exec([l for l in _x.split('\n') if l.startswith('HAVA=')][0])
+MPC=unreal.load_asset('/Game/Aether9/EarthReturn/Data/MPC_EarthReturn')                                                   # yalnız okunur
 HAR='/Game/Florida/Maps/L_A9_Florida';KF=P+'Kaynak_Varliklar/Florida/';ESK='/Game/Aether9/EarthSide/';ea=unreal.get_editor_subsystem(unreal.EditorActorSubsystem);le=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem);ue=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 cmd=lambda c: unreal.SystemLibrary.execute_console_command(ue.get_editor_world(),c)
-@adim('Eski haritanın güneşi (yalnız okunur)')
-def _():
-    le.load_level('/Game/_Project/Maps/A9_Demo_Kokpit');G_=[]
-    for a in ea.get_all_level_actors():
-        if isinstance(a,unreal.DirectionalLight):
-            c=a.light_component;G_.append(dict(ad=a.get_actor_label(),guc=c.intensity,renk=str(c.light_color),yon=str(a.get_actor_rotation()),mob=str(c.mobility),gorunur=c.is_visible(),kaskat=c.get_editor_property('dynamic_shadow_cascades')))
-    R['gunes']=G_
+GUNES=75000.                                                                       # eski dünyanın güneşi (A9_Demo_Kokpit.umap dosyasından okundu)
 @adim('Zemin malzemesi')
 def _():
     global MZ,MS
-    G0=globals()['G'];t=iceri(KF+'T_FL_Maske.png','Textures','T_FL_Maske')
+    t=iceri(KF+'T_FL_Maske.png','Textures','T_FL_Maske')
     for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t);T_={n:eal.load_asset(ESK+'Textures/T_EV_'+n) for n in('Cim','Saman','Cakil')}
     for n,v in T_.items():
@@ -41,7 +39,7 @@ float z=wp.z*.01;float kum=max(smoothstep(-.35,-.75,z+(g2-.5)*.5),smoothstep(900
     m.cik(m.h(HAVA.replace('nw.z','1.')+dal+'float3 v=normalize(cam-wp);float fr=.02+.98*pow(1.-saturate(dot(n,v)),5.);float3 r=reflect(-v,n);float3 gk=lerp(float3(.62,.72,.82),float3(.16,.33,.66),saturate(r.z*1.6));float3 su=lerp(float3(.055,.165,.170),float3(.030,.095,.130),smoothstep(0.,40000.,wp.x-100000.));float pa=pow(saturate(dot(r,normalize(SunDir.xyz))),420.)*9.;return ((su*(1.-fr)+gk*fr+pa*float3(1.,.94,.82))*T+pus*(1.-T)*.92)*lerp(1.,.06,Safak.x)*Nit.x;',wp=wp,cam=cam,t=tm,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
 D=dict(faz=0,bek=0.)
 def kur1():
-    if eal.does_asset_exist(HAR): R['not']='harita vardi, yeniden kuruluyor';le.load_level('/Game/_Project/Maps/L_Test');eal.delete_directory('/Game/Florida/Maps')
+    if eal.does_asset_exist(HAR): R['not']='harita vardi, yeniden kuruluyor';unreal.EditorLoadingAndSavingUtils.new_blank_map(False);eal.delete_directory('/Game/Florida/Maps')
     ok=le.new_level(HAR,True);R['harita']=bool(ok);w=ue.get_editor_world();R['dunya']=w.get_path_name()
     cmd('a9.FlArazi %sarazi.r16 2017 -70000 -150000 15 %s'%(KF,MZ.get_path_name()))
 def koy(yol,x,y,z=0.,yaw=0.,ad=None,s=1.,mal=None,carp=True):
@@ -52,18 +50,21 @@ def koy(yol,x,y,z=0.,yaw=0.,ad=None,s=1.,mal=None,carp=True):
     if mal: c.set_material(0,mal)
     if not carp: c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     return a
-def kati(yol):      # modelin gerçek üçgenleri çarpışmadır; eski dünya motor çarpışması kullanmadığı için etkilenmez. Değişenler rapora yazılır.
-    o=eal.load_asset(yol)
-    if not o: R['hata'].append('model yok '+yol);return
-    b=o.get_editor_property('body_setup')
-    if b and b.get_editor_property('collision_trace_flag')!=unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: b.set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False);R.setdefault('kati',[]).append(yol)
+def kati(yol):      # gerçek üçgenleri çarpışma olan kopya: asıl varlığa dokunulmaz; yalnız geometri çoğalır, dokular ve malzemeler ortaktır
+    ad=yol.split('/')[-1];y='/Game/Florida/Modeller/'+ad
+    if not eal.does_asset_exist(y):
+        if not eal.duplicate_asset(yol,y): R['hata'].append('kopya olmadi '+yol);return yol
+        R.setdefault('kati',[]).append(yol)
+    o=eal.load_asset(y);b=o.get_editor_property('body_setup')
+    if b and b.get_editor_property('collision_trace_flag')!=unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: b.set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False)
+    return y
 def kur2():
-    g=(R.get('gunes') or [{}]);g=max(g,key=lambda q:q.get('guc',0) if q.get('gorunur') else -1);s=ea.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,20000),unreal.Rotator(0.,-56.,35.));c=s.light_component;c.set_mobility(unreal.ComponentMobility.MOVABLE);c.set_intensity(g.get('guc',10.));c.set_light_color(unreal.LinearColor(1.,.94,.83,1.));s.set_actor_label('Gunes')
+    s=ea.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,20000),unreal.Rotator(0.,-56.,35.));c=s.light_component;c.set_mobility(unreal.ComponentMobility.MOVABLE);c.set_intensity(GUNES);c.set_light_color(unreal.LinearColor(1.,.94,.83,1.));s.set_actor_label('Gunes')
     for k,v in dict(dynamic_shadow_distance_movable_light=11000.,dynamic_shadow_cascades=3,cascade_distribution_exponent=3.,contact_shadow_length=.035).items(): c.set_editor_property(k,v)
     PL='/Engine/BasicShapes/Plane';koy(PL,308.,-492.,-1.2,ad='Deniz',s=90.,mal=MS,carp=False)
     M=ESK+'Meshes/'
-    kati(M+'SM_EV_Yol');n=0;y=66.
-    while y>-1236.: koy(M+'SM_EV_Yol',47.25,y,.0,ad='Yol_%03d'%n);y-=24.;n+=1
+    YO=kati(M+'SM_EV_Yol');n=0;y=66.
+    while y>-1236.: koy(YO,47.25,y,.0,ad='Yol_%03d'%n);y-=24.;n+=1
     R['yol']=n
     ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(4300.,-20000.,150.),unreal.Rotator(0.,0.,-90.));ps.set_actor_label('Baslangic')
     for r,x,y,yaw in((3,50.5,-206.,-90.),(0,50.5,-222.,-90.),(8,50.8,-240.,-90.)):
@@ -76,7 +77,9 @@ def tik(dt):
         f=D['faz'];D['faz']+=1;R['faz']=f;kaydet()
         if f==0: kur1();D['bek']=12.
         elif f==1: kur2();D['bek']=8.
-        elif f==2: R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True,True));D['bek']=6.
+        elif f==2: 
+            K_=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];ic=[x for x in K_ if '/Florida/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in K_ if x not in ic][:40]      # Florida dışındaki kirli paket KAYDEDİLMEZ
+            R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_packages(ic,True));R['kaydedilen']=len(ic);D['bek']=6.
         elif f==3: R['kirli']=[str(x.get_name()) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()][:9];R['aktor']=len(ea.get_all_level_actors());R['bitti']=True;kaydet();unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
     except Exception: R['hata'].append(traceback.format_exc()[-1500:]);kaydet();unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
 HH=unreal.register_slate_post_tick_callback(tik)
