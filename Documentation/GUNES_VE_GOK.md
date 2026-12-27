@@ -8,7 +8,7 @@ Görev metni: `gorev_gunes_2026-12-27.txt`. Ay ve Mars haritalarının ışığ�
 | Ay'ın yeri ve evresi | aynı | aynı; 1.485 an | en büyük 0,364°; evre 0,003 |
 | Yaz saati | nisanın son pazarı - ekimin son pazarı | Uniform Time Act, 1967-1973 | gerçek kural; öteki yıllar için YAKLAŞIK |
 | Gök rengi | Rayleigh + Mie + ozon, tek saçılma; çoklu saçılma yaklaşık ve renklendirilmiş | Bruneton 2008, Hillaire 2020 katsayıları | BASİTLEŞTİRME |
-| Göğün ve dolgunun gücü | SkyGain 0,90, FillGain 2,3, Ay 8 kat | görüntü kararı | ölçü DEĞİL |
+| Göğün ve dolgunun gücü | SkyGain 1,12, FillGain 2,3, Ay 8 kat | görüntü kararı | ölçü DEĞİL |
 | Gözün alışması | ışığın 0,58. kuvveti, karanlıkta 0,22 | görüntü kararı | ölçü DEĞİL |
 | Bulut | 1000-2600 m, yazın günlük gidişi (sabah açık, ikindi yığılma) | Florida deniz meltemi iklimi | biçim gürültüden; belirli bir günün göğü değil |
 | Yıldızlar | 108 parlak yıldız gerçek yerinde | PyEphem listesi | sönükler ve Samanyolu dolgu: UYDURMA yerler, gerçek dağılım |
