@@ -681,6 +681,12 @@ void AA9ExpeditionController::BuildSite()
 			ArchiveFront = AddMesh(FString(EdMesh) + TEXT("SM_OF_Dis"), Site, T, false);
 			if (ArchiveFront) { ArchiveFront->SetCastShadow(true); } else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_OF_Dis")); }
 		}
+		{
+			// MAY'IN GARAJI (Tools/a9_mg_may_garaj.py): içi dışı tek parça, ışığı birlikte hesaplanmıştır. Kapısı helikopter pistine bakar.
+			const FTransform T(FRotator(0.0, 80.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(A9Base::MayX, -A9Base::MayY).GetRotated(260.0)), 0.17) * 100.0);
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_MG_Oda"), Site, T, true)) { C->SetLightingChannels(false, true, false); }
+			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_MG_Oda")); }
+		}
 		ControlHouse = Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
 		Place(TEXT("Iskele"), 72.0, 24.0, 0.10, 90.0);
@@ -800,6 +806,7 @@ void AA9ExpeditionController::BuildSite()
 			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < (Plant.bTree ? 45.0 : 26.0))) { continue; }
 			const FVector2D Q = (P - MouthAt).GetRotated(-260.0);      // çıkış tünelinin yeri
 			if (Q.X > -62.0 && Q.X < 110.0 && FMath::Abs(Q.Y) < (Plant.bTree ? 50.0 : 26.0)) { continue; }
+			if (FMath::Abs(Q.X - A9Base::MayX) < (Plant.bTree ? 9.0 : 5.6) && -Q.Y > A9Base::MayY - 13.5 && -Q.Y < A9Base::MayY + 6.0) { continue; }      // MAY'ın garajının yeri
 {
 				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
 				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;

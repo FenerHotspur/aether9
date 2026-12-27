@@ -244,8 +244,18 @@ namespace
 	const FVector2D Pothole[] = { { 70.0, 123.0 }, { 88.4, 126.0 }, { 100.4, -22.0 }, { 60.0, -50.6 }, { 149.0, -12.0 }, { 54.6, 125.8 } };
 	bool InPothole(const FVector& P) { for (const FVector2D& H : Pothole) { if (FVector2D::DistSquared(FVector2D(P.X, P.Y), H) < 0.55 * 0.55) { return true; } } return false; }
 	bool InBlock(const FVector& L, double X, double Y, double HX, double HY, double Grow) { return FMath::Abs(L.X - X) < HX + Grow && FMath::Abs(L.Y - Y) < HY + Grow; }
+	/** MAY'ın garajı: duvarlar ve eşya, garajın ekseninde (x sağa, y içeri). Tools/a9_mg_may_garaj.py -> kati.json. */
+	const double MayWall[][4] = { { -3.25, -3.05, 0.00, 11.00 }, { 3.05, 3.25, 0.00, 11.00 }, { -3.25, 3.25, 10.80, 11.00 }, { -3.25, -2.58, 0.00, 0.20 }, { 2.58, 3.25, 0.00, 0.20 }, { 2.48, 3.35, -1.35, 0.25 }, { -3.35, -2.48, -1.35, 0.25 }, { 3.30, 4.00, 0.05, 0.78 }, { 3.25, 4.20, 1.70, 10.90 }, { -3.05, -2.25, 1.55, 4.35 }, { -3.05, -2.45, 4.55, 5.35 }, { 2.35, 3.05, 4.70, 6.20 }, { 2.25, 3.05, 7.10, 8.40 }, { 2.57, 3.05, 9.15, 10.55 }, { -3.05, -1.00, 9.80, 10.80 }, { -1.10, 0.05, 10.40, 10.80 }, { 2.30, 3.05, 0.75, 1.25 } };
+	bool MayHits(const FVector& L, double Grow)
+	{
+		const double X = A9Base::MayX - L.X, Y = A9Base::MayY - L.Y;
+		if (FMath::Abs(X) > 5.0 || Y < -2.5 || Y > 12.0) { return false; }
+		for (const double (&B)[4] : MayWall) { if (X > B[0] - Grow && X < B[1] + Grow && Y > B[2] - Grow && Y < B[3] + Grow) { return true; } }
+		return false;
+	}
 	bool Hits(const FVector& L, double Grow)
 	{
+		if (MayHits(L, Grow)) { return true; }
 		if (A9Base::AtLamp(L.X, L.Y, Grow) || A9Cargo::Hits(L.X, L.Y, Grow) || A9Yard::Hits(L.X, L.Y, Grow) || A9Chain::Hits(L.X, L.Y, Grow) || A9Weld::Hits(L.X, L.Y, Grow)) { return true; }
 		for (const FBlock& B : Solid) { if (InBlock(L, B.X, B.Y, B.HX, B.HY, Grow)) { return true; } }
 		for (double Y : Homes) { if (InBlock(L, 32.2, Y, 4.1, 6.1, Grow) || InBlock(L, 30.0, Y + 8.6, 1.3, 2.7, Grow) || InBlock(L, 42.2, Y + 5.2, 0.12, 0.28, Grow)) { return true; } }
@@ -259,7 +269,7 @@ namespace
 	bool InYard(const FVector& L) { return L.X >= 4.0 && L.X < (L.Y > 50.0 ? 172.0 : 135.6) && L.Y > -73.0 && L.Y < 193.0; }
 	/** Göl kıyısı ve iskele: suya ancak ayak bileğine kadar girilir. */
 	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25) && !InBlock(L, 64.55, -104.34, 1.50, 0.20, 0.12) && !InBlock(L, 66.40, -105.72, 0.22, 0.14, 0.10); }
-	bool OnRoad(const FVector& L) { return (A9Base::InHome(L.X, L.Y) && A9Base::HomeRoadAt(L.X, L.Y)) || A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
+	bool OnRoad(const FVector& L) { return (A9Base::InHome(L.X, L.Y) && A9Base::HomeRoadAt(L.X, L.Y)) || A9Base::InGarage(L.X, L.Y) || (FMath::Abs(L.X - A9Base::MayX) < 3.6 && L.Y > A9Base::MayY - 11.0 && L.Y < A9Base::MayY + 4.0) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<float> CVarDash(TEXT("a9.Gosterge"), 420.f, TEXT("Araçta gösterge lambasının ışık şiddeti; pozlamaya göre ayarlıdır."));
 	TAutoConsoleVariable<float> CVarBeam(TEXT("a9.Far"), 1.8e7f, TEXT("Araç farının ışık şiddeti. Üssün pozlaması gündüze göre sabittir; gerçek 12.000 kandela bu pozlamada görünmez, değer göze göre ayarlıdır."));
@@ -290,6 +300,7 @@ namespace
 
 FVector& A9Base::CarAt() { return VanAt; }
 double& A9Base::CarYaw() { return VanYaw; }
+bool A9Base::InMayGarage(double X, double Y) { return FMath::Abs(X - MayX) < 3.25 && Y > MayY - 11.0 && Y < MayY + 0.1; }
 bool A9Base::InGarage(double X, double Y) { return FMath::Abs(X - GarageX) < 9.6 && FMath::Abs(Y - GarageY) < 5.75; }
 bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2) && (Indoors() || !Walled(X, Y, 0.22)); }
 FVector A9Base::ToBase(const FVector& P) { return ToTunnel(P); }
@@ -537,7 +548,14 @@ void AA9ExpeditionController::TickCooling(float Dt)
 		const float Rate = (Was - MetalHeat[i]) / FMath::Max(Dt, 0.0001f) * (i == May ? 0.85f : 0.45f);
 		if (FMath::FRand() > Rate * Dt) { continue; }
 		const float Loud = static_cast<float>((i == May ? 0.62 : 0.40) / (1.0 + Far * Far / 14.0)) * FMath::FRandRange(0.45f, 1.f);
-		PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Tik_%d"), FMath::RandRange(1, 8)), Loud, FMath::FRandRange(0.88f, 1.10f));
+		const FString Tick = FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Tik_%d"), FMath::RandRange(1, 8));
+		const float Tone = FMath::FRandRange(0.88f, 1.10f);
+		PlayOne(*Tick, Loud, Tone);
+		if (A9Base::InMayGarage(Me.X, Me.Y))      // beton duvarlar: 6 m karşıdan 35 ms sonra döner
+		{
+			FTimerHandle Back;
+			GetWorldTimerManager().SetTimer(Back, FTimerDelegate::CreateWeakLambda(this, [this, Tick, Loud, Tone]() { PlayOne(*Tick, Loud * 0.30f, Tone * 0.985f); }), 0.037f, false);
+		}
 		++CoolTicks;
 	}
 }
@@ -960,7 +978,7 @@ bool AA9ExpeditionController::UnderRoof() const
 	if (bAboard || IsIndoors() || (LiftSide > 0 && ToArm(WalkAt).X > 9.45)) { return true; }
 	if (LiftSide >= -1) { return false; }
 	const FVector L = ToTunnel(bDriving ? FromTunnel(VanAt) : WalkAt);
-	return A9Base::FutureRoof(L.X, L.Y) || A9Base::InGarage(L.X, L.Y) || A9Base::InSilo(L.X, L.Y) || (L.X > -62.0 && L.X < 0.5 && FMath::Abs(L.Y) < 6.0) || In(L, 101.0, 139.0, 11.5, 57.0);      // garaj, SILO-4 (yerin altı), çıkış tüneli ve brifing odası, Hangar B
+	return A9Base::FutureRoof(L.X, L.Y) || A9Base::InMayGarage(L.X, L.Y) || A9Base::InGarage(L.X, L.Y) || A9Base::InSilo(L.X, L.Y) || (L.X > -62.0 && L.X < 0.5 && FMath::Abs(L.Y) < 6.0) || In(L, 101.0, 139.0, 11.5, 57.0);      // garaj, SILO-4 (yerin altı), çıkış tüneli ve brifing odası, Hangar B
 }
 
 /** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
@@ -1398,7 +1416,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 {
 	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); if (IsIndoors()) { PassIndoor(-1); } Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
 	if (Command == TEXT("metal")) { if (B > 0.f) { MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)] = B; CoolTicks = 0; } return FString::Printf(TEXT("METAL arac %d: %.0f C ustu, tik %d"), FMath::RoundToInt32(A), MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)], CoolTicks); }
-	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
+	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else if (K == 23) { PutWalker(FVector(47.25 - C, 2318.5 + B, 0.0)); } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
 	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
 	else if (Command == TEXT("harita")) { return MapTest(FMath::RoundToInt32(A)); }

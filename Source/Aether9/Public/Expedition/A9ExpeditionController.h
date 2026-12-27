@@ -116,6 +116,9 @@ namespace A9Base
 	constexpr int32 SolidW = 604, SolidH = 3480;
 	bool Walled(double X, double Y, double Grow);
 	bool FutureRoof(double X, double Y);
+	/** MAY'ın garajı (Tools/a9_mg_may_garaj.py): ön duvarın ortası; kapısı +Y'ye, helikopter pistine bakar. */
+	constexpr double MayX = 128.0, MayY = 115.5;
+	bool InMayGarage(double X, double Y);
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);

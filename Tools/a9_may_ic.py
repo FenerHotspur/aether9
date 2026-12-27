@@ -50,7 +50,7 @@ def ic_kur():
     for y in Y_: V+=[(x+(.03 if abs(y)>.85 else 0),y,z-(.045 if abs(y)>.85 and z>1.98 else 0)) for x,z in PR]
     for k in range(len(Y_)-1):
         for i in range(n-1): F.append((k*n+i,k*n+i+1,(k+1)*n+i+1,(k+1)*n+i))
-    nes('gogus',V,F,'i_gri')
+    uvl(nes('gogus',V,F,'i_gri'),lambda c,n:('i_gri',(c.y*.62+.56),(c.z-1.6)*.9+(-.40-c.x)*1.3))
     y0,y1,z0,z1=DY(P0[2]),DY(P0[0]),DZ(P0[3]),DZ(P0[1]);uvl(kutu((-.660,(y0+y1)/2,(z0+z1)/2),(.020,y1-y0,z1-z0),'i_tabla',.004),lambda c,n,y0=y0,y1=y1,z0=z0,z1=z1:('i_tabla',(y1-c.y)/(y1-y0),(z1-c.z)/(z1-z0)))
     ty0,ty1,tz0,tz1=DY(697),DY(498),DZ(487),DZ(405);uvl(kutu((-.658,(ty0+ty1)/2,(tz0+tz1)/2),(.018,ty1-ty0,tz1-tz0),'i_torpido',.004),lambda c,n:('i_torpido',(ty1-c.y)/(ty1-ty0),(tz1-c.z)/(tz1-tz0)));don((-.668,DY(598),DZ(424)),'x',[(.004,-.022),(.013,-.020),(.013,0)],'i_krom',18)
     for k,(p,q,r_) in KD.items():

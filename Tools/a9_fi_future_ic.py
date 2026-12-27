@@ -5,8 +5,15 @@ s=open('/home/claude/aether9/Tools/a9_ei_ev_ici.py',encoding='utf-8').read();b=s
 P17=cv2.imwrite and cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paketler_2612/florida70/asil/17_ev_salon.jpg')
 def duzle(t,r,k=.75): g=cv2.GaussianBlur(t,(0,0),r);return t*(g.mean((0,1))/np.maximum(g,4))**k
 def kes(P,w,h,ox=0,oy=0,s=1.): return pers(P17,[(ox+x*s,oy+y*s) for x,y in P],w,h)
-t=duzle(kes([(30,560),(500,545),(505,686),(30,686)],508,254,0,760),70);t=np.vstack([t,t[:,::-1]]);t+=(t-cv2.GaussianBlur(t,(0,0),3))*.25;t=t**.72;t*=np.float32((104,140,164))/t.mean((0,1));A[446:954,2954:3462,:3]=np.clip(t*(1+.05*ncd(508,508,1.1))[...,None],0,255)      # kanepe kumaşı
+t=duzle(kes([(30,560),(500,545),(505,686),(30,686)],508,254,0,760),70);t=np.vstack([t,t[:,::-1]]);t+=(t-cv2.GaussianBlur(t,(0,0),3))*.25;t=np.clip(t,1,255)**.72;t*=np.float32((104,140,164))/t.mean((0,1));t=t.mean((0,1))+(t-t.mean((0,1)))*.62;A[446:954,2954:3462,:3]=np.clip(t*(1+.05*ncd(508,508,1.1))[...,None],0,255)      # kanepe kumaşı
 pr=kes([(428,125),(575,70),(575,530),(428,530)],147,430,1750,0,1/.9).mean((0,1));x_,y_,w_,h_=Y['lambri'];l=A[y_:y_+h_,x_:x_+w_,:3].astype('f');A[y_:y_+h_,x_:x_+w_,:3]=np.clip(l/l.mean((0,1))*pr*1.32,0,255)      # kaplama: kendi damarı, resmin bal rengi
+l=A[y_:y_+h_,x_:x_+w_].astype('f');n_=h_//5;w0=(np.arange(n_)/n_)[:,None,None];l=np.vstack([l[:n_]*w0+l[h_-n_:]*(1-w0),l[n_:h_-n_]]);A[y_:y_+h_,x_:x_+w_]=np.clip(cv2.resize(l,(w_,h_),interpolation=cv2.INTER_CUBIC),0,255)      # üst üste gelen parçaların ek yeri görünmez
+# duvardaki resimler: sahibin kendi resimlerinden, 1960'ların solmuş baskısı gibi (beyaz kenar, sarı ton)
+def baski(ad,yol,x0,y0,x1,kenar=.05,sol=.35):
+    x_,y_,w_,h_=Y[ad];I=cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paketler_2612/'+yol).astype('f');W_=I.shape[1];a=x0*W_;g_=(x1-x0)*W_;q=I[int(y0*I.shape[0]):int(y0*I.shape[0]+g_*h_/w_),int(a):int(a+g_)];k=int(w_*kenar);q=cv2.resize(q,(w_-2*k,h_-2*k),interpolation=cv2.INTER_AREA)
+    m=q.mean(2,keepdims=True);q=m+(q-m)*(1-sol*.6);q=(q/255*(1-.12*sol)+.10*sol)*np.float32((205,232,250))*(1+.02*ncd(q.shape[0],q.shape[1],1.1))[...,None];B=np.full((h_,w_,3),(214,234,240),np.float32);B[k:h_-k,k:w_-k]=q;A[y_:y_+h_,x_:x_+w_,:3]=np.clip(B,0,255)
+baski('foto0','renkli_dunya/asil/02_colorful_ranch_houses_street.jpg',.02,.30,.40);baski('foto1','renkli_dunya/asil/06_turquoise_lagoon_vivid_skybox.jpg',.60,.25,.98);baski('foto2','renkli_dunya/asil/01_bright_green_tropical_vegetation.jpg',.50,.18,.90)
+baski('manzara0','florida70/asil/13_bataklik.jpg',.30,.10,.92,.0,.6);baski('manzara1','renkli_dunya/asil/06_turquoise_lagoon_vivid_skybox.jpg',.02,.38,.42,.0,.6)
 h=duzle(P17[1090:1430,1330:1840].astype('f'),60,.9);h=cv2.resize(h,(508,508),interpolation=cv2.INTER_CUBIC);h+=(h-cv2.GaussianBlur(h,(0,0),4))*.7;h=np.hstack([h[:,:254],h[:,:254][:,::-1]]);yuzey('hali',2,1600,508,446,(h*1.15*(1+.10*ncd(508,508,1.6))[...,None])[:446],245)
 yuzey('terrazzo',514,1600,760,446,Y2('terrazzo',760,446,1.08),84)
 yuzey('deniz',1278,1600,360,300,kes([(282,392),(400,377),(402,512),(282,523)],360,300,1750,0,1/.9),110)

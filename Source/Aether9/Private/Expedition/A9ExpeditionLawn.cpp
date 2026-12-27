@@ -35,7 +35,7 @@ namespace
 	{
 		int32 Kind = 0;
 		Up = A9Base::BikeRoad(X, Y, Kind);
-		return Kind == A9Bike::Grass && A9Base::WalkOpen(X, Y);
+		return Kind == A9Bike::Grass && A9Base::WalkOpen(X, Y) && !A9Base::FutureRoof(X, Y) && !A9Base::InMayGarage(X, Y);      // döşemeden çimen çıkmaz
 	}
 }
 
