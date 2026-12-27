@@ -21,3 +21,5 @@ Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
 | 11:19 | v42 paketli senaryolar: iniş, yakıt, Future City, açılış, garaj, Ay günü, Soyuz 1, Mars | DÜZELDİ | ge_p_*; eksik varlık yok |
 | 11:25 | v42 öz test: 231 geçti, 1 kaldı. Sessiz film klipleri 19-21 bilgisayarda eksikti, kondu | DÜZELDİ | A9_OzTest_v42_paket2.txt |
 | 11:25 | Araç testi traktör ve İsmænd'i yanlış alanla ölçüyordu (test düzeltildi, denenmedi); çekicinin önündeki engel | AÇIK | sırada |
+| 12:42 | MAY: binerken açılan kapı, kalkan kaput kapakları, altında altı silindirli dizel; kaput açıkken motor çabuk soğur | DÜZELDİ | ge_maykapi, gerçek tuş, 1280x720 ort. 119 FPS |
+| 12:42 | Hangardaki çekici: önündeki bariyere 1,6 m vardı, dönemiyordu; park yeri geri alındı | DÜZELDİ | öz test 232 geçti, 0 kaldı |
