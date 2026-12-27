@@ -26,3 +26,4 @@
 - Lokantanın zemin ışığı yeniden pişti (levha 3 cm indi); iş 66'da YOK. Sıradaki kurulumda gider, sonra `ln1` ile zemin bakılır.
 - Sonra: v45 paketi, ardından Bakkal (sahibin 10 resmi). Benzinci için yeni resim İSTEME: sahibin verdiklerine bak (florida70/asil, Alet/Kaynak/aether9_fuel_*, yağ varili, Paketler_2612/2712), gerekirse uyarla.
 - Benzinci resimleri GELDİ (22:41): Kaynak_Varliklar/Florida/Benzinci/sahip | Tamirhane (22:43) ve Motel (22:46) resimleri de GELDİ, aynı düzende. Bakkal, Benzinci, Tamirhane, Motel için resim tamam. Çarşı ve sinema da GELDİ (22:48): Florida/Carsi/sahip.
+- Araç, bitki, direk ve kum resimleri de geldi (22:51): Florida/Cevre/sahip. Sıradaki ağaç turunda 04, 05, 06 kullanılacak.
