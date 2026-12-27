@@ -1258,6 +1258,19 @@ private:
 	void BuildStreet(class USceneComponent* Frame);
 	void ClearStreet();
 	void TickStreet();
+	/** MAY'ın pompa dolabı: helikoptere yakıt (A9ExpeditionBowser.cpp). */
+	void TickBowser(float Dt);
+	void ClearBowser();
+	void StopBowser(const TCHAR* Why);
+	bool NearBowser() const;
+	bool UseBowser();
+	FVector FuelMouth() const;
+	FString BowserUse() const;
+	FString BowserText(float Kg = 0.f);
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> BowserHose;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> BowserNozzle;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BowserLoop[2];      // makara, pompa
+	double BowserDrawn = -1.0; float BowserPump = 0.f;
 	/** Benzin pompası (A9ExpeditionPump.cpp). */
 	void TickPump(float Dt);
 	void ClearPump();

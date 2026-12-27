@@ -1009,6 +1009,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	TickLamps(Dt);
 	TickStreet();
 	TickPump(Dt);
+	TickBowser(Dt);
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
@@ -1229,6 +1230,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	if (Street) { Street->DestroyComponent(); Street = nullptr; }
 	ClearStreet();
 	ClearPump();
+	ClearBowser();
 	if (Press) { Press->DestroyComponent(); Press = nullptr; }
 	if (CountClock) { CountClock->DestroyComponent(); CountClock = nullptr; }
 	if (Motes) { Motes->DestroyComponent(); Motes = nullptr; }
@@ -1475,6 +1477,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("binis")) { BoardTrain(A > 0.f); if (B != 0.0) { WalkYaw = static_cast<float>(B); } return RailText(0.f); }
 	else if (Command == TEXT("tren")) { return RailText(A); }
 	else if (Command == TEXT("hat")) { PutOnRail(A, B, false); return RailText(0.f); }
+	else if (Command == TEXT("yakit")) { return BowserText(A); }
 	else if (Command == TEXT("boya")) { if (B > 0.f) { PaintTest(FMath::RoundToInt32(A), B); } return PaintText(); }
 	else if (Command == TEXT("kaynak")) { if (A > 0.f) { UseWeld(); } return WeldText(); }
 	else if (Command == TEXT("zincir")) { if (A > 0.f) { ChainTest = A; } return ChainText(); }
@@ -1842,6 +1845,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (const FString Own = OpenUse(); !Own.IsEmpty()) { Use = Own; }
 			else if (const FString Can = PaintUse(); !Can.IsEmpty()) { Use = Can; }
+			else if (const FString Fuel = BowserUse(); !Fuel.IsEmpty()) { Use = Fuel; }
 			else if (NearWeld() >= 0) { Use = WeldHint(); }
 			else if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : RideDoor(At) == Tug ? TEXT("Drive the tow tug") : RideDoor(At) == Fork ? TEXT("Drive the forklift") : RideDoor(At) == May ? TEXT("Drive MAY") : TEXT("Drive İsmænd"); }
@@ -1889,6 +1893,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !PaintUse().IsEmpty() && UsePaint()) { bPaintHeld = PaintAim() >= 0; return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearWeld() >= 0) { UseWeld(); return; }
+	if (LiftSide < -1 && NearBowser() && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseBowser()) { return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }

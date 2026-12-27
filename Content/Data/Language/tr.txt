@@ -6272,3 +6272,5 @@ Put it back	Yerine koy
 Take the sanding block	Zımpara takozunu al
 Hold: sand the paint off	Basılı tut: boyayı zımparala
 Hold: spray	Basılı tut: püskürt
+Fuel the helicopter	Helikoptere yakıt ver
+Close the valve	Vanayı kapat
