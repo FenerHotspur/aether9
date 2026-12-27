@@ -571,7 +571,7 @@ void AA9BaseSite::HomeBody(int32 I, float Dt, const FTransform& Room, const FVec
 	{
 		UStaticMeshComponent* X = FaultPart(TEXT("/Engine/BasicShapes/Plane.Plane"));
 		X->SetCastShadow(false);
-		if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetHiddenInGame(true); }
+		if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetHiddenInGame(true); }
 		HomeShade.Add(X);
 	}
 	for (int32 s = 0; s < 2; ++s)

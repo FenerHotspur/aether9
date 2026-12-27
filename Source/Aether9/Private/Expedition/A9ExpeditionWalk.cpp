@@ -56,7 +56,7 @@ namespace A9Base
 		if (InRail(X, Y)) { return RailUp(X, Y); }
 		if (InHome(X, Y)) { return HomeUp(X, Y); }
 		if (InGarage(X, Y)) { return 0.03; }
-		if (FMath::Abs(X - MayX) < 3.25 && Y > MayY - 11.0 && Y < MayY + 1.0) { return FMath::Lerp(0.17, PlainUp(X, Y), FMath::Clamp(Y - MayY, 0.0, 1.0)); }      // MAY'ın garajının döşemesi; altındaki arazi kesiktir (Tools/a9_mg_arazi.py)
+		if (FMath::Abs(X - MayX) < 3.25 && Y > MayY - 11.0 && Y < MayY + 1.0) { return FMath::Lerp(0.05, PlainUp(X, Y), FMath::Clamp(Y - MayY, 0.0, 1.0)); }      // MAY'ın garajının döşemesi (sahada 0,17; tünel ekseninde 0,05); altındaki arazi kesiktir (Tools/a9_mg_arazi.py)
 		const double G = PlainUp(X, Y);
 		if (!ByLake(X, Y)) { return G; }
 		if (OnDock(X, Y)) { return FMath::Lerp(G, 0.18, FMath::Clamp((X - 55.7) / 0.5, 0.0, 1.0)); }
@@ -179,7 +179,7 @@ namespace
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4, 0, 0, 0, 6 }, RideVoice[RideN] = { 0, 1, 2, 0, 3, 4, 3, 3, 5 };      // ses 3: kapısız, kornasız, radyosuz (traktör); 4: korna yerine dondurmacı çanı
 	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0, 600.0, 600.0, 600.0, 550.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0, 3800.0, 2800.0, 2600.0, 2300.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0, 900.0, 700.0, 600.0, 450.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85, 1.0, 1.6, 2.0, 0.66 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32, 1.0, 0.5, 0.4, 0.9 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
 	constexpr bool RideAir[RideN] = { false, true, true, false, false, false, false, false, true };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(68.94, 2335.14, 0.0), FVector(41.15, 468.50, 0.0), FVector(129.74, 136.24, 0.16), FVector(125.6, 131.5, 0.16), FVector(128.0, 113.2, 0.05) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(68.94, 2335.14, 0.0), FVector(41.15, 468.50, 0.0), FVector(129.74, 136.24, 0.16), FVector(125.6, 131.5, 0.16), FVector(128.0, 113.2, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
 	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0, 270.0, -12.0, 180.0, 90.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
 	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4], RidePark[5], RidePark[6], RidePark[7], RidePark[8] };
 	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4], RideParkYaw[5], RideParkYaw[6], RideParkYaw[7], RideParkYaw[8] };

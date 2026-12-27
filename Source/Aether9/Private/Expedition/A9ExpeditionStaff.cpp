@@ -161,7 +161,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 				for (TObjectPtr<UStaticMeshComponent>& X : S.Shade)
 				{
 					X = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false);
-					if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetVisibility(false); }
+					if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetVisibility(false); }
 				}
 				UE_LOG(LogA9Staff, Display, TEXT("[A9] KADRO %s geldi: %.1f %.1f"), Jobs[i].Name, P.X, P.Y);
 			}

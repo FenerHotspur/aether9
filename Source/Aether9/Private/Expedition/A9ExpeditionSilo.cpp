@@ -424,7 +424,7 @@ void AA9ExpeditionController::BuildSiloTools()
 	for (const FContact& K : { FContact{ SiloCrateAt, 0.0, 1.20, 0.86 }, FContact{ SiloBenchAt, SiloBenchYaw, 2.70, 1.35 } })
 	{
 		UStaticMeshComponent* C = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform(FRotator(0.0, -K.Yaw, 0.0), SiloUe(SiloAt + K.At + FVector(0.0, 0.0, 0.02)), FVector(K.L, K.W, 1.0)), false);
-		UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (C && Y) { C->SetMaterial(0, Y); C->SetCastShadow(false); } else if (C) { C->SetVisibility(false); }
 		Silo.Add(C);
 	}

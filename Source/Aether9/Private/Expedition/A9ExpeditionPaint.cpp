@@ -199,7 +199,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 		{
 			if (bIn && !Under[i].IsValid())
 			{
-				UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, i == 0 ? TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge") : TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+				UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, i == 0 ? TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge") : TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 				UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
 				if (C) { C->SetMaterial(0, Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
 			}
