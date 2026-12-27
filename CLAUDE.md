@@ -100,5 +100,8 @@ Routine production decisions are mine: do, test, fix, report; do not ask what co
 "Every environment, building, interior, vehicle, character and interactive object must receive its finished visual and audio implementation together." "No silent environments. No unfinished visuals. No placeholder audio. No disconnected effects." MetaSounds and spatial audio; sound follows gameplay, physics, machinery, weather and people. Nothing is finished while it is silent.
 **His own picture packs come first (16:55, 16:56):** before a building or street is started, look through `Documentation/SAHIBIN_PAKETLERI.csv` and use his photoreal signs, walls, surfaces and objects; report which were used.
 
+## One sky (owner, 2026-12-27 17:52 and 18:09)
+The Sun has top priority: one global Sun, sky, weather and light system for the whole Florida map (`Documentation/GUNES_VE_GOK.md`). Every Florida surface, interior and sound reads `MPC_FL_Hava` / `AA9Sky`; no second sun, no private light constants. **The time of day never jumps**; it flows (one day = two hours). Moon and Mars lighting is not touched.
+
 ## Nothing at random (owner's directive, 2026-12-27 17:10)
 "Every asset must belong exactly where it is placed, with a clear environmental, historical or functional reason." "Build Florida as a believable real place, not a randomly assembled game map." Every placed thing gets a row in `Documentation/YERLESIM_DEFTERI.csv` (where, why, source, how certain); no row, no placement.

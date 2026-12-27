@@ -77,12 +77,18 @@ CX0,CX1=-6.86,-5.20;dose_('parke',(CX0,BY0,0),(1,0,0),(0,1,0),CX1-CX0,BY1-BY0,3.
 duvar((CX1,BY0,0),(-1,0,0),CX1-CX0,ZT,[(CX1+5.56,CX1+6.36,0,2.05)],**SI);duvar((CX0,BY0,0),(0,1,0),BY1-BY0,ZT,(),**SI);duvar((CX0,BY1,0),(1,0,0),CX1-CX0,ZT,(),**SI);duvar((CX1,BY1,0),(0,-1,0),BY1-BY0,ZT,(),**SI)
 [ku((x_,4.25,1.03),(.05,.16,2.06),'mese') for x_ in(-6.385,-5.535)];ku((-5.96,4.25,2.075),(.90,.17,.06),'mese')
 boru([(CX1-.32,BY0,1.70),(CX1-.32,6.45,1.70)],.016,'krom',10);ku((CX1-.24,5.38,1.86),(.46,2.14,.03),'mese')
-def giysi(y,ad,boy,g=.40):
-    x=CX1-.32;boru([(x,y,1.72),(x,y,1.66),(x-g/2,y,1.56),(x+g/2,y,1.56),(x,y,1.66)],.004,'krom',5);K_=[(x-.09,1.63),(x-g/2-.02,1.545),(x-g/2-.05,1.30),(x-g/2-.01,1.54-boy),(x+g/2+.01,1.54-boy),(x+g/2+.05,1.30),(x+g/2+.02,1.545),(x+.09,1.63)]
+def giysi(y,ad,boy,g=.40):      # askıdaki gömlek: omuzdan dökülen kumaş, kıvrımlı etek, iki kol
+    x=CX1-.32;boru([(x,y,1.72),(x,y,1.66),(x-g/2,y,1.56),(x+g/2,y,1.56),(x,y,1.66)],.004,'krom',5);n,m=22,11;zt,zb=1.635,1.54-boy;fz=y*37.
+    def nk(i,j):
+        t=j/(m-1);z=zt+(zb-zt)*t**1.35;a=2*math.pi*i/n;om=min(1.,((zt-z)/.085)) if z>zt-.085 else 1.;w=(.075+(g/2-.055)*om)*(1-.05*math.sin(math.pi*t));d=.020+.020*om+.012*t;k=t*(.010*math.sin(5*a+fz)+.006*math.sin(9*a+2*fz));return (x+(w+k*.6)*math.cos(a),y+(d+k)*math.sin(a),z+(.012*math.sin(3*a+fz)*t if j==m-1 else 0.))
+    P=[[nk(i,j) for i in range(n)] for j in range(m)];uk=lambda p:bol(ad,min(max(.5+(p[0]-x)/.62,.01),.99),min(max((1.66-p[2])/1.25,.01),.99))
+    for j in range(m-1):
+        for i in range(n): c=[P[j][i],P[j+1][i],P[j+1][(i+1)%n],P[j][(i+1)%n]];q(c,[uk(p) for p in c])
     for s_ in(1,-1):
-        P=[(a,y+s_*(.035 if 0<i<7 else .02),b) for i,(a,b) in enumerate(K_)];c=(x,y+s_*.05,1.25)
-        for i in range(8): T_=[c,P[i],P[(i+1)%8]];u_=[bol(ad,.5+(p[0]-x)/.62,min(max((1.66-p[2])/1.15,0),1)) for p in T_];q(T_[::s_],u_[::s_])
-    for i in range(8): j=(i+1)%8;q([(K_[i][0],y-.03,K_[i][1]),(K_[j][0],y-.03,K_[j][1]),(K_[j][0],y+.03,K_[j][1]),(K_[i][0],y+.03,K_[i][1])],[bol(ad,.5,.5)]*4)
+        KL=[];h=[(g/2-.045,1.565,.050,.026),(g/2+.012,1.52,.046,.030),(g/2+.030,1.38,.040,.030),(g/2+.030,1.20,.036,.027),(g/2+.022,1.06,.032,.022)]
+        for l_,(dx,z,rx,ry) in enumerate(h): KL.append([(x+s_*dx+rx*math.cos(a),y+.012*math.sin(l_*2+fz)+(ry+.004*math.sin(3*a+l_))*math.sin(a),z) for a in(2*math.pi*k/10 for k in range(10))])
+        for A_,B_ in zip(KL,KL[1:]):
+            for i in range(10): c=[A_[i],B_[i],B_[(i+1)%10],A_[(i+1)%10]];q(c,[uk(p) for p in c])
 for i,(ad_,b_) in enumerate((('kbeyaz',.76),('gomlek',.76),('kbeyaz',.74),('khaki',.78),('kmavi',.76),('koyu',1.02),('kkahve',.80),('kmavi',.76),('khaki',.98))): giysi(4.52+.145*i,ad_,b_)
 for i,(w_,d_,h_,ad_) in enumerate(((.34,.42,.22,'hasir'),(.30,.36,.16,'krem'),(.38,.44,.26,'bej'))): ku((CX1-.24,4.66+.62*i,1.875+h_/2),(w_,d_,h_),ad_)
 [ku((CX1-.30+.02*(i%2),4.55+.27*i,.05),(.28,.09,.09),('koyu','deri','deri','beyaz')[i//2]) or 0 for i in range(6)]
@@ -214,6 +220,7 @@ yer(govde,-2.25,4.24,.597,math.pi*1.5);par('Telefon','Telefon',-2.25,4.24,.597,m
 # lamba düğmeleri: her oda kendi lambası
 dil=lambda:(ku((0,.004,0),(.010,.012,.026),'beyaz'))
 for ad,X9,Y9,Z9,a9,od in(('LmbSalon',-.90,1.278,1.18,0.,0),('LmbMutfak',.62,4.618,1.18,0.,1),('LmbYatak',-2.668,2.85,1.18,math.pi/2,2),('LmbBanyo',BX1-.008,7.22,1.22,math.pi/2,3)): par(ad,'Lamba',X9,Y9,Z9,a9,(0,0,0),(1,0,0),34,dil,oda=od)
+ku((-.90,1.274,1.31),(.075,.008,.115),'krem');par('LmbVeranda','Lamba',-.90,1.278,1.31,0.,(0,0,0),(1,0,0),34,dil,oda=5)
 par('LmbGiysi','Lamba',-5.95,5.9,1.75,0.,(0,0,0),(0,0,-1),0,lambda:(tor((0,0,-.03),(0,0,1),[(0,.004),(.012,.009),(.026,.006),(.03,.002)],'beyaz',10)),oda=4)
 json.dump([{k:v for k,v in p.items()} for p in PR],open('/home/claude/aether9/Kaynak_Varliklar/Paket/OyuncuEvi/parca.json','w'),indent=0)
 """
@@ -227,6 +234,7 @@ dg("yer(telefon,-2.25,4.24,.597,math.pi*1.5)","0")
 dg("for x0,x1,y in((-2.0,-.68,7.88),): [ku((x,y,1.05),(.045,.03,2.02),'celik') for x in(x0+.05,x1-.02)];[ku(((x0+x1)/2,y,z),(x1-x0-.04,.03,.05),'celik') for z in(.05,2.03)]","0")
 i=S_.index("yer(lambda:(ku((0,.24,.42),(1.30,.46,.78),'ceviz')");j=S_.index(";cerc('manzara1'",i);S_=S_[:i]+"0"+S_[j:]
 dg("boru([(tx+.10,ty+.19,.735),(tx+.125,ty+.19,.735),(tx+.125,ty+.12,.725)],.007,'krom',6);","");dg("ku((lx+.0,BY1-.055,1.52),(.44,.11,.60),'seramik');","")
+PAR+="\n_y=Y['cicek'];json.dump([-7.0,-4.6,(_y[0]-2)/A.shape[1],(_y[0]+_y[2]+2)/A.shape[1],1-(_y[1]+_y[3]+2)/A.shape[0],1-(_y[1]-2)/A.shape[0]],open('/tmp/t/ye_ortu.json','w'))\n"
 i=S_.index("print('köşe'");S_=S_[:i]+PAR+S_[i:]
 dg("exec(k1[:k1.index(\"json.dump\")]","exec(k1[:k1.index(\"json.dump\")].replace(\"l=me.uv_layers.new(name='UV0')\",\"at=me.attributes.new('parca','INT','FACE');pn=np.zeros(len(F),np.int32);[pn.__setitem__(slice(*p['yuz']),i+1) for i,p in enumerate(PR)];at.data.foreach_set('value',pn);l=me.uv_layers.new(name='UV0')\")")
 exec(compile(S_,'ye','exec'))

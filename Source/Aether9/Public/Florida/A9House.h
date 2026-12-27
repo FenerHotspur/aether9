@@ -13,6 +13,8 @@ class USoundAttenuation;
 class USoundBase;
 class UStaticMesh;
 class UStaticMeshComponent;
+class UPointLightComponent;
+class AStaticMeshActor;
 
 USTRUCT(BlueprintType)
 struct FA9Part
@@ -56,6 +58,8 @@ public:
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
+	/** Evin dış kabuğu: veranda lambasının camı onun üstündedir. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TObjectPtr<AStaticMeshActor> Shell;
 
 private:
 	struct FMove { float Want = 0.f, At = 0.f, Speed = 0.f, Hold = 0.f; bool bOn = false, bLive = false; int32 Press = 0; };
@@ -78,4 +82,8 @@ private:
 	float Inner[3] = { -1.f, -1.f, -1.f };
 	int32 Lit = -1, Heard = -2;
 	bool bLampDirty = true;
+	/** Veranda lambası: "ışığı açık bırak". Açık başlar; gündüz güneşin yanında sönük kalır. */
+	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Porch;
+	bool bPorch = true;
+	float PorchNow = 0.f, PorchShown = -1.f;
 };

@@ -1,10 +1,13 @@
 // A9House.cpp : bkz. A9House.h. Parçalar yalnız hareket ederken işler; duran ev kare süresine yük olmaz.
 
 #include "Florida/A9House.h"
+#include "Florida/A9Sky.h"
 
 #include "Components/AudioComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
@@ -114,6 +117,12 @@ void AA9House::BeginPlay()
 		}
 	}
 	if (const int32 F = Find(TEXT("Buzdolabi")); F != INDEX_NONE) { Loop(F, TEXT("BuzUgultu"), 0.30f); }
+	// Veranda lambası, uydu biçimli avizenin yerinde (Tools/a9_fc_ev.py: -1,70 0,35 2,28).
+	Porch = NewObject<UPointLightComponent>(this);
+	Porch->SetMobility(EComponentMobility::Movable); Porch->SetupAttachment(Body); Porch->SetRelativeLocation(FVector(-170.0, -35.0, 214.0));
+	Porch->SetIntensityUnits(ELightUnits::Candelas); Porch->SetIntensity(0.f); Porch->SetLightColor(FLinearColor(1.f, 0.74f, 0.42f)); Porch->SetAttenuationRadius(1100.f); Porch->SetSourceRadius(9.f); Porch->SetCastShadows(true); Porch->SetVisibility(false);
+	Porch->RegisterComponent();
+	if (const int32 V = Find(TEXT("LmbVeranda")); V != INDEX_NONE) { Moves[V].bOn = true; Moves[V].At = Moves[V].Want = Parts[V].Amount; Pose(V); }
 	bLampDirty = true; Lamps(0.f);
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV: %d parca, %d modeli yok"), Parts.Num(), Missing);
 }
@@ -186,6 +195,7 @@ void AA9House::Use(int32 i, const APawn* Who)
 	}
 	else if (K == TEXT("Lamba"))
 	{
+		if (P.Room == 5) { bPorch = !bPorch; M.bOn = bPorch; }
 		if (P.Room >= 0 && P.Room < 5) { LampWant[P.Room] = LampWant[P.Room] > 0.5f ? 0.f : 1.f; M.bOn = LampWant[P.Room] > 0.5f; bLampDirty = true; }
 		M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
 		if (P.Amount == 0.f) { M.Hold = 0.30f; Play(TEXT("Ip"), At, 0.7f); } else { Play(TEXT("Lamba"), At, 0.6f, M.bOn ? 1.05f : 0.93f); }
@@ -270,6 +280,17 @@ void AA9House::Tick(float Dt)
 	}
 	Lamps(Dt);
 	Air();
+	if (Porch)
+	{
+		// Işığın gücü ekranın birimindedir: 1,5 m öteki beyaz duvar gece 0,55. Gündüz güneşin yanında aynı ampul yirmide birdir (göz kısılır).
+		PorchNow = FMath::FInterpConstantTo(PorchNow, bPorch ? 1.f : 0.f, Dt, 8.f);
+		const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float K = PorchNow * FMath::Lerp(0.05f, 1.f, Sky ? Sky->Night() : 1.f);
+		if (FMath::Abs(K - PorchShown) > 0.004f)
+		{
+			PorchShown = K; Porch->SetIntensity(66000.f * K); Porch->SetVisibility(K > 0.08f);
+			if (Shell) { Shell->GetStaticMeshComponent()->SetCustomPrimitiveDataFloat(3, PorchNow * FMath::Max(0.35f, K)); }
+		}
+	}
 }
 
 /** Odaların lambaları ve dolapların içi: tek malzeme okur. */

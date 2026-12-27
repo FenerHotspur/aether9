@@ -1,0 +1,52 @@
+// A9Sky.h : Florida'nın tek göğü, tek saati, tek havası. Güneş ışığını, gök kubbesini, bulut gölgesini ve bütün yüzeylerin okuduğu MPC_FL_Hava'yı her karede aynı FState'ten yazar.
+// Hesap: A9SunSim.h, A9SkyState.h. Kural: Documentation/GUNES_VE_GOK.md
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "A9Sky.generated.h"
+
+class ADirectionalLight;
+class UMaterialParameterCollection;
+class UStaticMeshComponent;
+class UTextureRenderTarget2D;
+
+UCLASS()
+class AETHER9_API AA9Sky : public AActor
+{
+	GENERATED_BODY()
+public:
+	AA9Sky();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	static AA9Sky* Get(const UWorld* World);
+
+	/** Yerel saat, 0-24. */
+	double Hour = 9.0;
+	int32 Year = 1969, Month = 7, Day = 14;
+	/** Oyun saatinin hızı: bir gün iki saat sürer. Saat hiç atlamaz (sahibin kuralı, 27 Aralık 2026 18:09); tek istisna oyuncunun uyuması. */
+	double Rate = 12.0;
+	/** 0-1; eksi: günün kendi bulutu. */
+	double Cover = -1.0;
+
+	float Night() const { return NightNow; }
+	float Celsius() const { return Heat; }
+	float WindSpeed() const { return Blow; }
+	/** Rüzgârın gittiği yön, dünya ekseninde, uzunluğu m/s. */
+	FVector2D WindTo() const { return Air; }
+	double SunHeight() const { return SunUp; }
+	FString Report() const;
+
+private:
+	void Apply(bool bAll);
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
+	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Air_;
+	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Old;
+	UPROPERTY() TObjectPtr<UTextureRenderTarget2D> Map;
+	UPROPERTY() TObjectPtr<UMaterialInterface> MapMat;
+	TWeakObjectPtr<ADirectionalLight> Lamp;
+	FVector2D Air = FVector2D::ZeroVector, Drift = FVector2D::ZeroVector;
+	float NightNow = 0.f, Heat = 25.f, Blow = 2.f;
+	double SunUp = 0.0, MapHour = -99.0, MapCover = -9.0;
+	double Shown[4] = { 0, 0, 0, 0 };
+};

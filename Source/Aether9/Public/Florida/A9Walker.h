@@ -90,11 +90,14 @@ public:
 	static bool Is(const UWorld* World);
 private:
 	void Outside(float Dt);
-	UPROPERTY() TObjectPtr<UStaticMeshComponent> Sky;
+	UPROPERTY() TObjectPtr<class AA9Sky> Sky;
 	/** Açık havanın sesi: rüzgâr, böcekler, dalga. Yere göre değişir, evin içinde kısılır ve boğulur. */
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Wind;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Bugs;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Surf;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> NightBugs;
+	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> Perch;
+	float BirdIn = 3.f;
 	FVector Shore = FVector::ZeroVector;
 	float ShoreIn = 0.f, ShoreFar = 1.0e6f, Open = 1.f;
 };

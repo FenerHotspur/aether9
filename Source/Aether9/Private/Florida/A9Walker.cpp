@@ -20,6 +20,7 @@
 #include "Components/AudioComponent.h"
 #include "Florida/A9Car.h"
 #include "Florida/A9House.h"
+#include "Florida/A9Sky.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -31,6 +32,7 @@
 #include "Materials/MaterialParameterCollectionInstance.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Engine/DirectionalLight.h"
+#include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "Sound/SoundWave.h"
 
@@ -338,34 +340,12 @@ void AA9FloridaMode::BeginPlay()
 	Super::BeginPlay();
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
-	// Gök: eski dünyanın öğle kubbesi (M_EV_Gok), oyuncuyla gider.
-	SetActorHiddenInGame(false);      // oyun kipi motorun kuralıyla gizli bir aktördür; gök onun parçası olduğu için onunla birlikte gizleniyordu
-	Sky = NewObject<UStaticMeshComponent>(this, TEXT("Gok"));
-	Sky->SetMobility(EComponentMobility::Movable);
-	Sky->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
-	Sky->SetCollisionEnabled(ECollisionEnabled::NoCollision); Sky->SetCastShadow(false);
-	Sky->SetUsingAbsoluteLocation(true); Sky->SetUsingAbsoluteScale(true); Sky->SetTranslucentSortPriority(-20);
-	Sky->RegisterComponent();
-	Sky->SetWorldScale3D(FVector(56000.0));
-	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_EV_Gok.M_EV_Gok"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Sky->SetMaterial(0, M); }
-	else { UE_LOG(LogA9Florida, Error, TEXT("[A9] EKSIK MALZEME: M_EV_Gok")); Sky->SetVisibility(false); }
-	for (int32 i = 0; i < 14; ++i) { Sky->SetCustomPrimitiveDataFloat(i, i == 9 ? 1.f : 0.f); }
-	Sky->SetCustomPrimitiveDataFloat(7, 1.f);
+	Sky = GetWorld()->SpawnActor<AA9Sky>();      // tek gök, tek saat, tek hava
 }
 
 void AA9FloridaMode::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	// Yüzeylerin pişmiş ışığı bu sayıları okur (MPC_EarthReturn): eski dünyayla aynı gün ışığı.
-	static TWeakObjectPtr<UMaterialParameterCollection> Set;
-	if (!Set.IsValid()) { Set = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Aether9/EarthReturn/Data/MPC_EarthReturn.MPC_EarthReturn")); }
-	if (UMaterialParameterCollectionInstance* I = Set.IsValid() ? GetWorld()->GetParameterCollectionInstance(Set.Get()) : nullptr)
-	{
-		I->SetScalarParameterValue(TEXT("Nit"), 17000.f); I->SetScalarParameterValue(TEXT("Safak"), 0.f); I->SetScalarParameterValue(TEXT("Yagis"), 0.f); I->SetScalarParameterValue(TEXT("Karli"), 0.f);
-		I->SetScalarParameterValue(TEXT("Clock"), GetWorld()->GetTimeSeconds());
-		for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { const FVector S = -It->GetLightComponent()->GetForwardVector(); I->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(S.X, S.Y, S.Z, 1.f)); if (Sky) { Sky->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::Atan2(S.Y, S.X))); } break; }
-	}
-	if (const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0); C && Sky) { Sky->SetWorldLocation(C->GetCameraLocation()); }
 	Outside(Dt);
 	// Zeminden düşen olursa sessiz kalınmaz: kayda yazılır ve oyuncu düştüğü yerin üstüne konur.
 	if (APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); P && P->GetActorLocation().Z < -5000.0)
@@ -396,7 +376,7 @@ void AA9FloridaMode::Outside(float Dt)
 		}
 		C->bEnableLowPassFilter = true; C->SetSound(S); C->SetVolumeMultiplier(0.001f); C->RegisterComponent(); C->Play(FMath::FRandRange(0.f, 6.f));
 	};
-	Start(Wind, TEXT("Ruzgar"), false); Start(Bugs, TEXT("Bocek_Gun"), false); Start(Surf, TEXT("Dalga"), true);
+	Start(Wind, TEXT("Ruzgar"), false); Start(Bugs, TEXT("Bocek_Gun"), false); Start(NightBugs, TEXT("Bocek_Gece"), false); Start(Surf, TEXT("Dalga"), true);
 	const FVector At = Cam->GetCameraLocation();
 	// Kıyı: iki saniyede bir doğuya doğru ilk su aranır; dalga sesi oradan gelir.
 	ShoreIn -= Dt;
@@ -416,8 +396,25 @@ void AA9FloridaMode::Outside(float Dt)
 	Open = FMath::FInterpTo(Open, Want, Dt, 5.f);
 	const float Cut = 650.f * FMath::Pow(30.f, Open);
 	const float Beach = FMath::Clamp(1.f - ShoreFar / 9000.f, 0.f, 1.f);
-	if (Wind) { Wind->SetVolumeMultiplier(FMath::Max(0.001f, Open * (0.30f + 0.35f * Beach + 0.02f * static_cast<float>(P->GetVelocity().Size() * 0.01)))); Wind->SetLowPassFilterFrequency(Cut); }
-	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.22f * (1.f - Beach))); Bugs->SetLowPassFilterFrequency(Cut); }
+	// Saat ve hava sesi yönetir: ağustos böceği sıcak gündüzde, cırcır böceği karanlıkta; rüzgâr denizden esince artar.
+	const float Dark = Sky ? Sky->Night() : 0.f, Up = Sky ? static_cast<float>(Sky->SunHeight()) : 40.f, Gust = Sky ? Sky->WindSpeed() / 4.f : 1.f;
+	const float Hot = Sky ? FMath::Clamp((Sky->Celsius() - 21.f) / 8.f, 0.f, 1.f) : 1.f;
+	if (Wind) { Wind->SetVolumeMultiplier(FMath::Max(0.001f, Open * (0.30f * Gust + 0.35f * Beach * Gust + 0.02f * static_cast<float>(P->GetVelocity().Size() * 0.01)))); Wind->SetLowPassFilterFrequency(Cut); }
+	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.22f * (1.f - Beach) * Hot * FMath::Clamp((Up - 4.f) / 14.f, 0.f, 1.f))); Bugs->SetLowPassFilterFrequency(Cut); }
+	if (NightBugs) { NightBugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.24f * (1.f - Beach) * Dark * FMath::Lerp(0.25f, 1.f, Hot))); NightBugs->SetLowPassFilterFrequency(Cut); }
+	// Kuşlar: gün doğarken sık, öğleyin seyrek, gece yok. Her öten gerçek bir yerde durur.
+	BirdIn -= Dt;
+	if (BirdIn <= 0.f && Up > -5.f && Open > 0.05f)
+	{
+		const float Dawn = FMath::Clamp(1.f - FMath::Abs(Up - 4.f) / 16.f, 0.f, 1.f);
+		BirdIn = FMath::FRandRange(0.5f, 1.5f) * FMath::Lerp(11.f, 2.2f, Dawn);
+		const double W = FMath::FRandRange(0.0, UE_TWO_PI), R = FMath::FRandRange(1200.0, 5200.0);
+		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_OY_Kus_%d"), FMath::RandRange(1, 5)), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			if (!Perch) { Perch = NewObject<USoundAttenuation>(this); FSoundAttenuationSettings& A = Perch->Attenuation; A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(700.f); A.FalloffDistance = 8000.f; A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -46.f; }
+			UGameplayStatics::PlaySoundAtLocation(this, S, At + FVector(FMath::Cos(W) * R, FMath::Sin(W) * R, 350.0), FRotator::ZeroRotator, 0.55f * Open, FMath::FRandRange(0.94f, 1.06f), 0.f, Perch);
+		}
+	}
 	if (Surf) { Surf->SetWorldLocation(ShoreFar < 9.0e5f ? Shore : FVector(1.0e7, 0.0, 0.0)); Surf->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.95f)); Surf->SetLowPassFilterFrequency(Cut); }
 }
 

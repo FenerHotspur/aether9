@@ -1,0 +1,11 @@
+(sahibin mesajı, 27 Aralık 2026 17:52)
+GÜNEŞİ İSLERİN BAŞINA AL;  Implement a world-class global Sun, atmospheric and environmental lighting system across the ENTIRE FLORIDA OPEN WORLD in Aether9.
+QUALITY BENCHMARK: HALF-LIFE: ALYX.
+The system must cover every location, building, interior, street, forest, beach, vehicle and environmental asset across Florida.
+Implement realistic astronomical Sun positioning, sunrise, sunset, seasonal solar angles, physically believable lighting, dynamic shadows, atmospheric scattering, cloud interactions, reflections and seamless day/night transitions.
+Synchronize environmental audio, weather, vegetation, temperature and interior lighting with the actual time of day.
+ONE GLOBAL SYSTEM. NO INCONSISTENT LIGHTING, RANDOM LIGHT SOURCES OR UNCONNECTED ENVIRONMENTS.
+Build and test progressively across the entire Florida map. Complete each area before moving to the next. Maintain geographical and architectural authenticity for 1960–1978 Florida.
+Use Unreal Engine 5. Optimize for RX 560X 4GB VRAM. No Lumen or Nanite. Use baked lighting, optimized dynamic lighting and scalable rendering where appropriate.
+Work fully autonomously. Audit existing assets, reuse completed quality assets and never damage existing Moon or Mars worlds.
+FINAL STANDARD: A coherent, believable, living Florida world with Half-Life: Alyx-level visual craftsmanship.
