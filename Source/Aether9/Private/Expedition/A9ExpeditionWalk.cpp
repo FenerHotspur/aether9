@@ -2,6 +2,7 @@
 // Yer hesabı Tools/a9_ks_mesh.py çerçevesindedir (metre, sağ elli). Unreal'e geçerken Y işaret değiştirir: Out(). Bakış açıları Unreal'indir. Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
 
 #include "Expedition/A9ExpeditionController.h"
+#include "UI/A9MapTable.h"
 #include "Florida/A9Car.h"
 #include "Expedition/A9ExpeditionCargo.h"
 
