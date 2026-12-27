@@ -14,7 +14,7 @@ class UAudioComponent;
 
 namespace A9Tom
 {
-	struct FLine { bool bRadio = false; FString Voice, Text[3]; };      // Voice: duraksama işaretleri silinmiş İngilizce; Text: altyazılar
+	struct FLine { bool bRadio = false; TCHAR Who = TEXT('T'); FString Voice, Text[3]; };      // Voice: duraksama işaretleri silinmiş İngilizce; Text: altyazılar
 	struct FBlock { bool bTense = false; TArray<FLine> Lines; };
 	AETHER9_API const TMap<FName, TArray<FBlock>>& Script();
 	AETHER9_API bool SelfTest(FString& Out);
@@ -32,6 +32,11 @@ public:
 
 	/** Bir an yaşandı. Sırası gelmemişse, söylenmişse ya da yeri değilse hiçbir şey olmaz. */
 	static void Say(const UObject* World, FName Key);
+	/** Kurulu sahne: söz hemen başlar, sıra ve ara beklemez. Metinde yoksa false. */
+	static bool Play(const UObject* World, FName Key);
+	/** Sahne sürerken Thomas'ın kendi anları bekler, s. */
+	static void Hush(const UObject* World, float Seconds);
+	static bool Talking(const UObject* World);
 	bool IsSpeaking() const { return Left > 0.f || Job.IsValid(); }
 	FString Debug() const;
 

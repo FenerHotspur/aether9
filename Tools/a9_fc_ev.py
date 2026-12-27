@@ -68,8 +68,8 @@ def denizlik(x0,x1,z,y=0.): ku(((x0+x1)/2,y-.045,z-.03),(x1-x0+.16,.17,.06),'bey
 # ---- gövde
 PEN=[(-6.15,-3.95,.95,2.12),(-.25,2.95,.42,2.26)];GX=(-2.55,-.85)                      # yatak odası, oturma odası; giriş nişi
 duvar('siva',-7.,GX[0],0,H,0.,PEN[:1]);duvar('siva',GX[1],3.5,0,H,0.,PEN[1:])
-yanyuz('siva',GX[0],0,1.2,0,H,1);yanyuz('siva',GX[1],0,1.2,0,H,-1);yuzey('lambri',GX[0],GX[1],0,H,1.2,2.2)
-yanyuz('siva',-7.,0,D,0,H,-1);yanyuz('siva',3.5,0,D,0,H,1);yuzey('siva',-7.,3.5,0,H,D,2.6,-1)
+yanyuz('siva',GX[0],0,1.2,0,H,1);yanyuz('siva',GX[1],0,1.2,0,H,-1);duvar('lambri',GX[0],GX[1],0,H,1.2,[(-2.42,-2.02,.35,2.08),(-1.89,-.95,0,2.08)])      # giriş duvarı: kapı ve yan cam gerçekten açıktır (içi: Tools/a9_fi_future_ic.py)
+yanyuz('siva',-7.,0,D,0,H,-1);yanyuz('siva',3.5,0,D,0,H,1);[yuzey('siva',a_,b_,c_,H,D,2.6,-1) for a_,b_,c_ in((-7.,-2.,0),(.6,3.5,0),(-2.,.6,2.10))];[ku((x_,D-.07,1.05),(.04,.16,2.12),'alu') for x_ in(-2.,.6)];ku((-.7,D-.07,2.12),(2.64,.16,.05),'alu')
 for x0,x1,y0,y1 in((-7.03,GX[0],-.03,0),(GX[1],3.53,-.03,0)): ku(((x0+x1)/2,-.015,-.07),(x1-x0,.05,.17),'gri')
 for s,x in((-1,-7.),(1,3.5)): ku((x+s*.015,D/2,-.07),(.05,D,.17),'gri');P=[(x,D,H),(x,0,H),(x,D/2,H+D/2*.22)];P=P if s<0 else [P[1],P[0],P[2]];q(P,[bol('sacak',*w) for w in((0,1),(1,1),(.5,0))])
 # ---- çatı: 1:4,5 eğim, geniş saçak, açık kiriş uçları, beyaz alın tahtası, oluk
@@ -91,19 +91,8 @@ for x in(a-.08,b+.08): bo((x,-.60,d-.19),(x,-.01,c+.62),.010,'alu',6)
 # ---- oturma odası: resim penceresi ve arkasında gerçek oda
 a,b,c,d=PEN[1];k=.62;cerc(a,b,c,d,.09,d=.08);[ku((x,.09,(c+d)/2),(.045,.08,d-c),'alu') for x in(a+k,b-k)];denizlik(a,b,c)
 for xa,xb in((a,a+k),(b-k,b)): q([(xa,.12,c),(xb,.12,c),(xb,.12,d),(xa,.12,d)],[bol('jaluzi',*z) for z in((0,1),(1,1),(1,0),(0,0))])
-rx0,rx1,ry=-.80,3.44,4.6
-dose('mese',(rx0,.15,.01),(1,0,0),(0,1,0),rx1-rx0,ry-.15,2.,2.);yuzey('lambri',rx0,rx1,0,2.5,ry,2.4);yanyuz('ic',rx0,.15,ry,0,2.5,1);yanyuz('ic',rx1,.15,ry,0,2.5,-1);q([(rx0,ry,2.5),(rx1,ry,2.5),(rx1,.15,2.5),(rx0,.15,2.5)],[bol('ic',*z) for z in((0,1),(1,1),(1,0),(0,0))])
-for s in(0,1): xa=a+k-.02 if s==0 else b-k-.40;q([(xa,.22,.12),(xa+.42,.22,.12),(xa+.42,.22,2.42),(xa,.22,2.42)],[bol('perde',*z) for z in((0,1),(.9,1),(.9,0),(0,0))])
-ku((1.35,ry-.62,.40),(2.05,.80,.20),'kumas');ku((1.35,ry-.28,.68),(2.05,.20,.52),'kumas');[ku((1.35+s*1.0,ry-.62,.55),(.13,.80,.24),'kumas') for s in(-1,1)];[bo((1.35+sx*.9,ry-.62+sy*.32,0),(1.35+sx*.88,ry-.62+sy*.30,.30),.020,'ahsapk',7) for sx in(-1,1) for sy in(-1,1)]
-for x_,ad in((.72,'sari'),(1.95,'siva')): ku((x_,ry-.46,.68),(.40,.14,.36),ad)
-ku((1.35,2.45,.40),(1.15,.52,.04),'ahsapk');[bo((1.35+sx*.48,2.45+sy*.19,0),(1.35+sx*.42,2.45+sy*.16,.38),.016,'ahsapk',7) for sx in(-1,1) for sy in(-1,1)]
-tor((2.95,3.95,0),(0,0,1),((0,.15),(.02,.15),(.03,.014),(1.32,.014),(1.33,.20,'ampul'),(1.62,.13,'ampul')),'pirinc',16);tor((-.42,3.9,0),(0,0,1),((0,.13),(.36,.17),(.37,.15,'toprak')),'mercan',16)
-for j in range(16): t=j*2.39;l=.55+.25*math.sin(j*1.7);p0=np.array((-.42,3.9,.36));p1=p0+np.array((math.cos(t)*l*.35,math.sin(t)*l*.35,l*.8));p2=p0+np.array((math.cos(t)*l*.75,math.sin(t)*l*.75,l*.72));n=np.array((-math.sin(t),math.cos(t),0))*.055;q([tuple(p0),tuple(p1-n),tuple(p2),tuple(p1+n)],[bol('yesil',*z) for z in((0,.5),(.5,1),(1,.5),(.5,0))]);q([tuple(p1+n),tuple(p2),tuple(p1-n),tuple(p0)],[bol('yesil',*z) for z in((.5,0),(1,.5),(.5,1),(0,.5))])
-ku((1.35,ry-.02,1.72),(1.05,.03,.70),'ahsapk',{3:'tablo'})
 # ---- giriş: mercan kapı, üç elmas pencere, yan cam; delikli blok perde; uydu lambası, numara
-ku((-1.42,1.14,1.05),(.94,.05,2.08),'mercan');cerc(-1.93,-.91,0,2.13,1.13,'beyaz',1,.055,.10)
-for i in range(3): z=1.32+i*.26;P=[(-1.42,1.108,z-.10),(-1.32,1.108,z),(-1.42,1.108,z+.10),(-1.52,1.108,z)];q(P,[bol('ampul',.5,.5)]*4);[bo(P[j],P[(j+1)%4],.010,'pirinc',5) for j in range(4)]
-tor((-1.80,1.10,1.02),(0,-1,0),((0,.045),(.012,.045),(.03,.016),(.055,.030),(.075,.026),(.085,0.)),'pirinc',14,False);q([(-2.42,1.18,.35),(-2.02,1.18,.35),(-2.02,1.18,2.08),(-2.42,1.18,2.08)],[bol('jaluzi',*z) for z in((0,1),(.8,1),(.8,0),(0,0))]);cerc(-2.44,-2.0,.33,2.10,1.15)
+cerc(-1.93,-.91,0,2.13,1.13,'beyaz',1,.055,.10);q([(-2.42,1.18,.35),(-2.02,1.18,.35),(-2.02,1.18,2.08),(-2.42,1.18,2.08)],[bol('jaluzi',*z) for z in((0,1),(.8,1),(.8,0),(0,0))]);cerc(-2.44,-2.0,.33,2.10,1.15)
 B=.30;px=-3.28                                                                        # delikli bloklar: daire içinde çapraz
 for i in range(3):
     for j in range(8):
@@ -154,3 +143,10 @@ V.clear();F.clear();U.clear();M.clear()
 for x in(-10.6,-8.6): bo((x,-5.2,-.2),(x,-5.2,1.95),.04,'beyaz',8)
 ku((-9.6,-5.24,1.30),(2.0,.035,1.25),'beyaz',{3:'tabela',2:'tabela'})
 print('levha',say());yaz_('SM_FC_Levha')
+# kapı kanadı ayrı modeldir: menteşesi x = -1,89, y = 1,14
+V.clear();F.clear();U.clear();M.clear()
+ku((-1.42,1.14,1.05),(.94,.05,2.08),'mercan');
+for i in range(3): z=1.32+i*.26;P=[(-1.42,1.108,z-.10),(-1.32,1.108,z),(-1.42,1.108,z+.10),(-1.52,1.108,z)];q(P,[bol('ampul',.5,.5)]*4);[bo(P[j],P[(j+1)%4],.010,'pirinc',5) for j in range(4)]
+tor((-1.80,1.10,1.02),(0,-1,0),((0,.045),(.012,.045),(.03,.016),(.055,.030),(.075,.026),(.085,0.)),'pirinc',14,False)
+V[:]=[(x_+1.89,y_-1.14,z_) for x_,y_,z_ in V]
+print('kapi',say());yaz_('SM_FC_Kapi')

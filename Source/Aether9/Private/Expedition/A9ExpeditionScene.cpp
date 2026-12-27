@@ -1558,6 +1558,7 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 	{
 		UStaticMeshComponent* Neck = TrackNeck[i];
 		if (!Neck || !TrackHead[i]) { continue; }
+		if (i == 0 && Op.Step == EOpen::Dish) { Neck->SetRelativeRotation(FRotator(0.0, TrackYaw[0], 0.0)); TrackHead[0]->SetRelativeRotation(FRotator(TrackPitch[0], 0.0, 0.0)); continue; }      // açılış: çanağı oyuncu çevirir
 		const FVector Pivot = Neck->GetRelativeLocation() + FVector(0.0, 0.0, TrackHead[i]->GetRelativeLocation().Z);
 		const FRotator Aim = (Site->GetComponentTransform().InverseTransformPosition(Stack->GetComponentLocation()) - Pivot).Rotation();
 		const float Rate = i ? 30.f : 4.f;

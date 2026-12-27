@@ -158,3 +158,52 @@ T|Eighty-eight. [2.0] In code, that's a kiss. [1.2] I'm not explaining that to H
 T|Your. [.6] Hand. [.6] Is. [.6] Terrible. [1.6] It's the glove.|Din. [.6] Hånd. [.6] Er. [.6] Elendig. [1.6] Det er handsken.|Elin. [.6] Berbat. [1.6] Eldivenden.
 @conniework !
 T|I know. [1.0] Now. [.6] Work. [1.8] Yes, ma'am.|Det ved jeg. [1.0] Arbejd. [.6] Så. [1.8] Javel.|Biliyorum. [1.0] Hadi. [.6] Çalış. [1.8] Emredersin.
+# THE LAST TRANSMISSION, 8 November 1968 (Documentation/SON_YAYIN.md). op_ blocks are played by the opening itself. H = Aksel Holm, R = Ruth, front desk.
+@op_wake
+T|One. [1.3] Three. [1.5] Two. [1.8] Good morning, fence.|En. [1.3] Tre. [1.5] To. [1.8] Godmorgen, hegn.|Bir. [1.3] Üç. [1.5] İki. [1.8] Günaydın, çit.
+@op_fence
+T|It's the electric fence. It gets into Dad's radio. [1.0] Two weeks on, two weeks off. [1.8] We haven't had a cow since sixty-one.|Det er det elektriske hegn. Det går i fars radio. [1.0] To uger til, to uger fra. [1.8] Vi har ikke haft en ko siden enogtres.|Elektrikli çit. Babamın radyosuna karışıyor. [1.0] İki hafta var, iki hafta yok. [1.8] Altmış birden beri ineğimiz yok.
+@op_coffee
+T|Two cups. [1.2] I still do that. [1.0] The other one can be for later.|To kopper. [1.2] Det gør jeg stadig. [1.0] Den anden kan være til senere.|İki fincan. [1.2] Hâlâ öyle yapıyorum. [1.0] Öteki sonraya kalsın.
+@op_phone
+P|Thomas. Nine o'clock. There's a card here with your name on it.|Thomas. Klokken ni. Der ligger et kort her med dit navn på.|Thomas. Saat dokuz. Burada üstünde adın yazan bir kart var.
+T|What does the card say?|Hvad står der på kortet?|Kartta ne yazıyor?
+P|It says Marlow. [.7] Wear the tie.|Der står Marlow. [.7] Tag slipset på.|Marlow yazıyor. [.7] Kravat tak.
+T|Which tie?|Hvilket slips?|Hangi kravatı?
+P|You have one tie. [.8] And Thomas. It isn't upstairs. It's downstairs. Ask at the front desk.|Du har ét slips. [.8] Og Thomas. Det er ikke ovenpå. Det er nedenunder. Spørg i receptionen.|Bir tane kravatın var. [.8] Bir de, Thomas. Yukarıda değil. Aşağıda. Girişteki masaya sor.
+@op_truck
+T|Don't worry. I'm only going to drive you. [.9] Somebody else can park.|Bare rolig. Jeg skal kun køre dig. [.9] En anden kan parkere.|Merak etme. Seni yalnız süreceğim. [.9] Başkası park eder.
+@op_moon
+T|The Moon is still up. [1.3] It always looks like it forgot something.|Månen er stadig oppe. [1.3] Den ser altid ud, som om den har glemt noget.|Ay hâlâ gökte. [1.3] Hep bir şey unutmuş gibi duruyor.
+@op_lobby
+R|Good morning, Commander. Not the elevator today. The archive. [.8] He asked for you by your father's name.|Godmorgen, Commander. Ikke elevatoren i dag. Arkivet. [.8] Han spurgte efter dig med din fars navn.|Günaydın Komutan. Bugün asansör değil. Arşiv. [.8] Sizi babanızın adıyla sordu.
+T|My father fixed radios.|Min far reparerede radioer.|Babam radyo tamir ederdi.
+R|He said you would say that.|Han sagde, at det ville du sige.|Böyle diyeceğinizi söyledi.
+@op_holm1
+H|You have Walter's ears. [1.2] Sit. Or stand. He always stood.|Du har Walters ører. [1.2] Sid ned. Eller stå. Han stod altid.|Walter'ın kulakları sende. [1.2] Otur. Ya da dur. O hep ayakta dururdu.
+T|You knew my father.|Du kendte min far.|Babamı tanıyordunuz.
+H|My name is Holm. I made small boxes. Your father made them talk. [1.0] What did they tell you he did here?|Mit navn er Holm. Jeg lavede små kasser. Din far fik dem til at tale. [1.0] Hvad har de fortalt dig, at han lavede her?|Adım Holm. Ben küçük kutular yapardım. Baban onları konuştururdu. [1.0] Sana burada ne yaptığını söylediler?
+T|He fixed radios.|Han reparerede radioer.|Radyo tamir etti.
+H|Yes. One radio. [1.6] We put it on a rocket.|Ja. Én radio. [1.6] Vi satte den på en raket.|Evet. Bir tane. [1.6] Onu bir rokete koyduk.
+@op_holm2
+H|Ten years ago tonight. The newspapers were watching the other rocket. That one failed. [1.0] Ours went up forty minutes later, and nobody looked.|For ti år siden i nat. Aviserne holdt øje med den anden raket. Den mislykkedes. [1.0] Vores gik op fyrre minutter senere, og ingen kiggede.|On yıl önce bu gece. Gazeteler öteki rokete bakıyordu. O başaramadı. [1.0] Bizimki kırk dakika sonra kalktı, kimse bakmadı.
+H|A ball of balsa wood. Inside it, your father's radio, and sunlight to run it.|En kugle af balsatræ. Indeni din fars radio, og sollys til at drive den.|Balsa ağacından bir küre. İçinde babanın radyosu, onu çalıştırmaya da güneş ışığı.
+T|Where did it go?|Hvor fløj den hen?|Nereye gitti?
+H|They will tell you it begins with Apollo. [1.8] Apollo was never the first mission.|De vil fortælle dig, at det begynder med Apollo. [1.8] Apollo var aldrig den første mission.|Sana her şeyin Apollo'yla başladığını söyleyecekler. [1.8] İlk görev hiçbir zaman Apollo değildi.
+@op_holm3
+H|I could never prove that it landed. Our dish heard nothing. [1.2] Then Ruth told me you complain about a fence.|Jeg kunne aldrig bevise, at den landede. Vores antenne hørte intet. [1.2] Så fortalte Ruth mig, at du klager over et hegn.|İndiğini hiç kanıtlayamadım. Antenimiz bir şey duymadı. [1.2] Sonra Ruth, bir çitten şikâyet ettiğini söyledi.
+T|Two weeks on. Two weeks off.|To uger til. To uger fra.|İki hafta var. İki hafta yok.
+H|Like daylight. [1.6] On the Moon.|Ligesom dagslys. [1.6] På Månen.|Gün ışığı gibi. [1.6] Ay'da.
+H|It sets at nine fifty-one. Come. The big dish is outside.|Den går ned klokken ni enoghalvtreds. Kom. Den store antenne står udenfor.|Dokuz elli birde batıyor. Gel. Büyük anten dışarıda.
+@op_dish
+H|The motor is dead. You turn it by hand. [.8] Slowly. It is a shy thing.|Motoren er død. Du drejer den med håndkraft. [.8] Langsomt. Den er genert.|Motoru ölü. Elle çevireceksin. [.8] Yavaş. Utangaç bir şeydir.
+@op_signal
+T|One. [2.4] Three. [2.6] Two.|En. [2.4] Tre. [2.6] To.|Bir. [2.4] Üç. [2.6] İki.
+H|It is not counting. It is Morse, from a man with all the time in the world. [1.2] One long. That is T. [1.0] Three long. That is O.|Den tæller ikke. Det er morse fra en mand med al tid i verden. [1.2] Én lang. Det er T. [1.0] Tre lange. Det er O.|Saymıyor. Bu Mors, dünyanın bütün vakti olan bir adamdan. [1.2] Bir uzun. T demek. [1.0] Üç uzun. O demek.
+T|Two long. [2.8] That's me.|To lange. [2.8] Det er mig.|İki uzun. [2.8] Bu benim.
+@op_set
+H|There is more on the wheel, after your name. It is too quiet to hear from here. [1.6] You would have to stand next to it.|Der er mere på hjulet efter dit navn. Det er for svagt til at høre herfra. [1.6] Du ville være nødt til at stå ved siden af den.|Çarkta adından sonrası da var. Buradan duyulmayacak kadar sessiz. [1.6] Yanında durman gerekir.
+T|How far is that?|Hvor langt er der?|Ne kadar uzak?
+H|Upstairs, they are talking about Christmas.|Ovenpå taler de om jul.|Yukarıda Noel'den söz ediyorlar.
+@op_home
+T|I owe that fence an apology.|Jeg skylder det hegn en undskyldning.|O çite bir özür borcum var.

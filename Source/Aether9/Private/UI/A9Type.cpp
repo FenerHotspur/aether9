@@ -249,4 +249,18 @@ FString FA9Pen::KeyOnly(const FString& T)
 }
 
 double FA9Pen::PromptWidth(const FString& T, double Pt) const { return Keys(T, 0.0, 0.0, Pt, Ivory, Amber, false); }
-void FA9Pen::Prompt(const FString& T, double X, double Y, double Pt, const FLinearColor& C, const FLinearColor& Key) const { if (!T.IsEmpty()) { Keys(T, X - PromptWidth(T, Pt) * 0.5, Y, Pt, C, Key, true); } }
+/** Sahibin kararı (27 Aralık 2026 04:57): ekranda tek başına "E" görünmez. Dokunulacak bir şey varsa bakışın altında sessiz bir halka belirir; tuşların listesi duraklatma ekranındadır. */
+static TAutoConsoleVariable<int32> CVarLoneKey(TEXT("a9.TusResmi"), 0, TEXT("Yazısız kipte dokunma işareti: 0 küçük halka, 1 tuşun resmi."));
+void FA9Pen::Prompt(const FString& T, double X, double Y, double Pt, const FLinearColor& C, const FLinearColor& Key) const
+{
+	if (T.IsEmpty()) { return; }
+	if (!bLcd && CVarLoneKey.GetValueOnAnyThread() == 0 && T.Len() <= 15 && KeyOnly(T) == T)
+	{
+		const double Cy = Y + Pt * 0.86 * K, R = 6.5 * K;
+		auto Ring = [&](double Rad, const FLinearColor& Col, double Wide) { TArray<FVector2D> P; for (int32 i = 0; i <= 24; ++i) { const double A = UE_DOUBLE_TWO_PI * i / 24.0; P.Add(FVector2D(X + Rad * FMath::Cos(A), Cy + Rad * FMath::Sin(A))); } Line(P, Col, Wide); };
+		Ring(R + 1.0, FLinearColor(0.f, 0.f, 0.f, 0.35f), 3.0);
+		Ring(R, C, 1.6);
+		Box(X - 1.4 * K, Cy - 1.4 * K, 2.8 * K, 2.8 * K, C);
+		return;
+	}
+	{ Keys(T, X - PromptWidth(T, Pt) * 0.5, Y, Pt, C, Key, true); } }

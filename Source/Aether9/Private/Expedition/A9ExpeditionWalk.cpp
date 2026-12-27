@@ -917,7 +917,7 @@ bool AA9ExpeditionController::UnderRoof() const
 	if (bAboard || IsIndoors() || (LiftSide > 0 && ToArm(WalkAt).X > 9.45)) { return true; }
 	if (LiftSide >= -1) { return false; }
 	const FVector L = ToTunnel(bDriving ? FromTunnel(VanAt) : WalkAt);
-	return A9Base::InGarage(L.X, L.Y) || A9Base::InSilo(L.X, L.Y) || (L.X > -62.0 && L.X < 0.5 && FMath::Abs(L.Y) < 6.0) || In(L, 101.0, 139.0, 11.5, 57.0);      // garaj, SILO-4 (yerin altı), çıkış tüneli ve brifing odası, Hangar B
+	return A9Base::FutureRoof(L.X, L.Y) || A9Base::InGarage(L.X, L.Y) || A9Base::InSilo(L.X, L.Y) || (L.X > -62.0 && L.X < 0.5 && FMath::Abs(L.Y) < 6.0) || In(L, 101.0, 139.0, 11.5, 57.0);      // garaj, SILO-4 (yerin altı), çıkış tüneli ve brifing odası, Hangar B
 }
 
 /** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
@@ -997,6 +997,15 @@ bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Wal
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
+/** Boş duran bir aracı bir yere koyar. */
+void AA9ExpeditionController::ParkRide(int32 Which, const FVector& At, double Yaw)
+{
+	if (Which < 0 || Which >= RideN || (bDriving && RideNow == Which)) { return; }
+	RideAt[Which] = At; RideYaw[Which] = Yaw;
+	if (RideNow == Which) { VanAt = At; VanYaw = Yaw; }
+	if (RideMesh[Which]) { RideMesh[Which]->SetRelativeLocationAndRotation(Out(At) * 100.0, FRotator(0.0, -Yaw, 0.0)); }
+}
+
 void AA9ExpeditionController::PutWalker(const FVector& L) { WalkAt = AtTunnel(L); }
 bool AA9ExpeditionController::WalkerFits() const { return Allowed(WalkAt, LiftSide) && !HitsCrane(ToTunnel(WalkAt), 0.3); }
 bool AA9ExpeditionController::NearCrane() const { return bWalk && LiftSide < -1 && !bDriving && AtCrane(ToTunnel(WalkAt)); }
@@ -1259,7 +1268,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	}
 	bOnDuty = bForce; bMorning = false;
 	MapGo = -1; MapFirst = -1.f;
-	if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; }
+	if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; TryOpening(); }
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
@@ -1344,6 +1353,8 @@ void AA9ExpeditionController::EndWalk()
 
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
+	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
+	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
 	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
 	else if (Command == TEXT("harita")) { return MapTest(FMath::RoundToInt32(A)); }
@@ -1465,6 +1476,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	TickCargo(Dt);
 	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickWeld(Dt);
+	TickOpening(Dt);
 	TickYard(Dt, LiftSide < -1 && !IsMenuUp() && NearYard() == 1 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
@@ -1704,6 +1716,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickRoom(Dt);
 		return;
 	}
+	if (InOpening() && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseOpen()) { return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPaper() >= 0) { ReadPaper(NearPaper()); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSet() >= 0)
 	{
@@ -1719,7 +1732,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		{
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
-			if (NearWeld() >= 0) { Use = WeldHint(); }
+			if (const FString Own = OpenUse(); !Own.IsEmpty()) { Use = Own; }
+			else if (NearWeld() >= 0) { Use = WeldHint(); }
 			else if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : RideDoor(At) == Tug ? TEXT("Drive the tow tug") : RideDoor(At) == Fork ? TEXT("Drive the forklift") : TEXT("Drive İsmænd"); }
 			else if (AtMoto(At)) { Use = MotoFall > 0.f ? TEXT("Lift the motorcycle") : TEXT("Ride the motorcycle"); }

@@ -75,13 +75,14 @@ const TMap<FName, TArray<A9Tom::FBlock>>& A9Tom::Script()
 				B = &M.FindOrAdd(FName(*Name)).AddDefaulted_GetRef();
 				B->bTense = bTense;
 			}
-			else if (B && (L.StartsWith(TEXT("T|")) || L.StartsWith(TEXT("P|"))))
+			else if (B && (L.StartsWith(TEXT("T|")) || L.StartsWith(TEXT("P|")) || L.StartsWith(TEXT("H|")) || L.StartsWith(TEXT("R|"))))
 			{
 				TArray<FString> P;
 				L.ParseIntoArray(P, TEXT("|"), false);
 				if (P.Num() < 4) { continue; }
 				FLine& X = B->Lines.AddDefaulted_GetRef();
 				X.bRadio = P[0] == TEXT("P");
+				X.Who = P[0][0];
 				X.Voice = TomPlain(P[1]);
 				for (int32 i = 0; i < 3; ++i) { X.Text[i] = TomPlain(P[i + 1]); }
 			}
@@ -108,6 +109,33 @@ void UA9TomVoice::Say(const UObject* World, FName Key)
 	const uint8* Told = A9LunarMemory::Get().Tom.Find(Key);
 	if (!B || (Told && *Told >= B->Num())) { return; }
 	T->Asked.Add(Key, T->Clock);
+}
+
+bool UA9TomVoice::Play(const UObject* World, FName Key)
+{
+	const UWorld* W = World ? World->GetWorld() : nullptr;
+	UA9TomVoice* T = W ? W->GetSubsystem<UA9TomVoice>() : nullptr;
+	const TArray<A9Tom::FBlock>* B = A9Tom::Script().Find(Key);
+	if (!T || !B || !B->Num()) { UE_LOG(LogA9Tom, Error, TEXT("[A9] SAHNE SOZU YOK: %s"), *Key.ToString()); return false; }
+	if (T->Voice) { T->Voice->Stop(); T->Voice = nullptr; }
+	T->Now = &(*B)[0];
+	T->Row = 0; T->Left = 0.f;
+	UE_LOG(LogA9Tom, Display, TEXT("[A9] SAHNE %s"), *Key.ToString());
+	T->Next();
+	return true;
+}
+
+void UA9TomVoice::Hush(const UObject* World, float Seconds)
+{
+	const UWorld* W = World ? World->GetWorld() : nullptr;
+	if (UA9TomVoice* T = W ? W->GetSubsystem<UA9TomVoice>() : nullptr) { T->Rest = FMath::Max(T->Rest, Seconds); }
+}
+
+bool UA9TomVoice::Talking(const UObject* World)
+{
+	const UWorld* W = World ? World->GetWorld() : nullptr;
+	const UA9TomVoice* T = W ? W->GetSubsystem<UA9TomVoice>() : nullptr;
+	return T && T->IsSpeaking();
 }
 
 bool UA9TomVoice::Quiet(bool bTense) const
@@ -178,7 +206,7 @@ void UA9TomVoice::Tick(float DeltaTime)
 			W->QueueAudio(reinterpret_cast<const uint8*>(P.GetData()), P.Num() * 2);
 			Voice = UGameplayStatics::SpawnSound2D(this, W, FMath::Max(0.001f, UA9RadioSubsystem::Comm(this)) * (L.bRadio ? 0.75f : 0.9f), 1.f, 0.f, nullptr, false, false);
 		}
-		const FString Who = L.bRadio ? TEXT("Pete") : TEXT("Thomas");
+		const FString Who = L.bRadio ? TEXT("Pete") : L.Who == TEXT('H') ? TEXT("Holm") : L.Who == TEXT('R') ? TEXT("Ruth") : TEXT("Thomas");
 		UA9SubtitleSubsystem::Say(this, TEXT("Tom"), L.bRadio ? A9Subs::EVoice::Radio : A9Subs::EVoice::Person, Who, L.Text[FMath::Clamp(A9Language::Subtitles(), 0, 2)], Left, Who);
 		Job.Reset();
 		return;

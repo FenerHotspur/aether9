@@ -8,3 +8,4 @@ Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
 | 04:44 | Helikopterin çatı haritası (A9_Engel.bin) yürüme haritasının altında ezilmişti (27 Aralık 03:14'ten beri); eski dosya geçmişten geri alındı, yürüme haritası A9_Kati.bin oldu | KODLANDI | log: "catilar bilinmiyor" |
 | 04:45 | SILO-4 içine yağmur ve kar yağıyordu | DÜZELDİ | ge_siloyagmur: dışarıda kar, içeride kuru (yağmur ve kar modunda tünel ve kuyu) |
 | 04:44 | Future City bahçesi: tropik bitki, hindistan cevizi, ahşap direk, yangın musluğu, basamak taşı | DÜZELDİ | ge_bahce, ort. 74,2 / %1 düşük 61,3 FPS |
+| 05:08 | Yakıt kiti (küre tank, buzlu boru ve vana, tanker): `Paketler_2612/yakit_kiti`; rampa yakıt sahası ve helikopter pisti | AÇIK | sırada: açılıştan sonra |

@@ -68,6 +68,16 @@ namespace
 	FVector2D FutIn(const FFutLot& L, const FVector2D& H) { return FVector2D((FutFirst + L.Row * FutStep - H.Y) * L.Side, (H.X - FutMid) * L.Side - FutFront); }
 	const FHomeBlock FutSolid[] = {
 		{ -7.0, -2.55, 0.0, 8.0 }, { -2.55, -0.85, 1.1, 8.0 }, { -0.85, 3.5, 0.0, 8.0 }, { -0.40, 3.10, -0.82, 0.0 }, { -3.75, -2.80, -0.50, -0.34 }, { 4.2, 7.9, 6.1, 8.0 }, { 7.60, 7.90, -0.85, -0.65 }, { 7.60, 7.90, 3.5, 3.7 }, { -7.35, -7.0, 2.85, 3.55 } };
+	/** Örnek ev "The Orbit" (FutLots[0]): içine yürünür. Duvarlar ve eşya, evin ekseninde (Tools/a9_fi_future_ic.py). */
+	const FHomeBlock FutRoom[] = {
+		{ -7.0, -6.86, 0.0, 8.0 }, { -7.0, -2.55, 0.0, 0.14 }, { -2.65, -2.55, 0.0, 3.20 }, { -2.65, -2.55, 4.05, 8.0 }, { -2.55, -1.89, 1.10, 1.26 }, { -0.95, -0.79, 1.10, 1.26 }, { -0.85, -0.79, 0.0, 1.26 }, { -0.85, 3.5, 0.0, 0.14 }, { 3.36, 3.5, 0.0, 8.0 },
+		{ -2.55, -0.70, 4.50, 4.60 }, { 0.35, 3.36, 4.50, 4.60 }, { -7.0, -2.0, 7.86, 8.0 }, { 0.6, 3.5, 7.86, 8.0 }, { -2.0, -0.68, 7.86, 7.92 }, { -6.86, -2.65, 4.20, 8.0 },
+		{ 0.55, 2.70, 3.58, 4.50 }, { 0.90, 2.20, 2.33, 2.91 }, { 2.88, 3.18, 3.98, 4.27 }, { 2.40, 3.36, 0.55, 1.48 }, { -0.46, 0.22, 0.75, 1.45 }, { -2.51, -1.99, 4.02, 4.50 }, { 2.72, 3.36, 4.65, 7.76 },
+		{ -1.55, -0.65, 5.98, 6.86 }, { -2.40, -2.04, 7.30, 7.68 }, { -6.86, -4.78, 1.55, 2.95 }, { -6.86, -6.40, 3.10, 3.58 }, { -5.25, -3.95, 3.70, 4.20 },
+		{ -0.40, 3.10, -0.82, 0.0 }, { -3.75, -2.80, -0.50, -0.34 }, { 4.2, 7.9, 6.1, 8.0 }, { 7.60, 7.90, -0.85, -0.65 }, { 7.60, 7.90, 3.5, 3.7 }, { -7.35, -7.0, 2.85, 3.55 } };
+	/** Kapı kanadı: menteşe x = -1,89, y = 1,14; oyuncu itince içeri açılır. */
+	float FutDoor = 0.f, FutDoorV = 0.f;
+	bool FutInside(const FVector2D& P) { return P.X > -6.9 && P.X < 3.4 && P.Y > 0.1 && P.Y < 7.95 && !(P.X > -2.55 && P.X < -0.85 && P.Y < 1.1); }
 	double HomeProfile(double W)
 	{
 		for (int32 i = 1; i < UE_ARRAY_COUNT(HomeTar); ++i) { if (W < HomeTar[i][0]) { return FMath::Lerp(HomeTar[i - 1][1], HomeTar[i][1], (W - HomeTar[i - 1][0]) / (HomeTar[i][0] - HomeTar[i - 1][0])); } }
@@ -82,6 +92,8 @@ namespace
 namespace A9Base
 {
 	bool InHome(double X, double Y) { return Y > 192.5 && X < 1000.0; }      // kasaba da bu bölgededir
+	/** Future City'nin örnek evinin içi ya da saçağının altı: yağmur girmez. */
+	bool FutureRoof(double X, double Y) { const FVector2D H = HomeIn(X, Y); if (!InHome(X, Y) || !InFuture(H)) { return false; } for (const FFutLot& L : FutLots) { const FVector2D P = FutIn(L, H); if (L.bHouse && P.X > -7.6 && P.X < 8.2 && P.Y > -0.9 && P.Y < 8.9) { return true; } } return false; }
 	double HomeUp(double X, double Y)
 	{
 		if (InTown(X, Y)) { return TownUp(X, Y); }
@@ -90,6 +102,7 @@ namespace A9Base
 		{
 			const double W = FMath::Abs(H.X - FutMid);      // sokağın ortasından uzaklık: asfalt, bordür, çim şeridi, kaldırım, bahçe
 			const double Up = W < 3.3 ? 0.055 - 0.07 * FMath::Square(W / 3.3) : W < 3.75 ? -0.015 : W < 4.0 ? 0.15 : W < 5.3 ? 0.13 : W < 6.8 ? 0.15 : 0.13;
+			{ const FVector2D P = FutIn(FutLots[0], H); if (FutInside(P) || (P.X > -2.6 && P.X < -0.8 && P.Y > -1.1 && P.Y <= 1.1)) { return HomeRaise + 0.26; } }      // örnek evin döşemesi ve kapı önü
 			return HomeRaise + FMath::Lerp(HomeProfile(H.Y), Up, FMath::Clamp((H.Y - 8.0) / 6.0, 0.0, 1.0));
 		}
 		if (H.X < HomeYard) { return HomeRaise + HomeProfile(FMath::Abs(H.Y)); }
@@ -113,6 +126,11 @@ namespace A9Base
 				if (L.Side < 0.0 && L.Row == 0 && P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
 				for (const FFutPlant& T : FutPlants) { if (T.Trunk > 0.0 && FutHas(T, L) && FMath::Square(P.X - T.X) + FMath::Square(P.Y - T.Y) < FMath::Square(T.Trunk + Grow)) { return false; } }
 				if (!L.bHouse) { continue; }
+				if (&L == &FutLots[0])
+				{
+					for (const FHomeBlock& B : FutRoom) { if (P.X > B.X0 - Grow && P.X < B.X1 + Grow && P.Y > B.Y0 - Grow && P.Y < B.Y1 + Grow) { return false; } }
+					continue;
+				}
 				for (const FHomeBlock& B : FutSolid) { if (P.X > B.X0 - Grow && P.X < B.X1 + Grow && P.Y > B.Y0 - Grow && P.Y < B.Y1 + Grow) { return false; } }
 			}
 			return true;
@@ -196,6 +214,9 @@ void AA9ExpeditionController::BuildHome()
 		if (!L.bHouse) { continue; }
 		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcEv"), Tunnel, T, true);
 		if (C) { for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, L.Paint[k]); } C->SetCullDistance(60000.f); HomePart.Add(C); }
+		// İçi bütün evlerde camdan görünür; yalnız örnek evin (ilk parsel) kapısı açılır.
+		if (UStaticMeshComponent* In = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_FI_Oda"), Tunnel, T, false)) { In->SetCastShadow(false); In->SetLightingChannels(false, true, false); In->SetCullDistance(9000.f); HomePart.Add(In); }
+		if (UStaticMeshComponent* Leaf = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcKapi"), Tunnel, FTransform(FVector(-189.0, -114.0, 0.0)) * T, false)) { Leaf->SetCullDistance(12000.f); HomePart.Add(Leaf); if (&L == &FutLots[0]) { FutLeaf = Leaf; FutLeafAt = T; } }
 	}
 	for (const FFutPlant& P : FutPlants)
 	{
@@ -239,6 +260,7 @@ void AA9ExpeditionController::ClearHome()
 	HomeRow.Reset();
 	for (UStaticMeshComponent* C : HomePart) { if (C) { C->DestroyComponent(); } }
 	HomePart.Reset();
+	FutLeaf = nullptr;
 	for (UPointLightComponent* L : HomeLamp) { if (L) { L->DestroyComponent(); } }
 	HomeLamp.Reset();
 	for (UAudioComponent* L : HomeLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
@@ -307,6 +329,7 @@ bool AA9ExpeditionController::AtHome() const { return HomeRow.Num() > 0; }
 float AA9ExpeditionController::HomeHour() const
 {
 	const float Set = CVarHomeHour.GetValueOnGameThread();
+	if (InOpening() && Set < 0.f) { return Op.Hour; }      // açılışın saati: sabah 06.20, akşam 19.45
 	return Set >= 0.f ? FMath::Min(Set, 1.f) : FMath::Clamp((HomeFor - 120.f) / 600.f, 0.f, 1.f);
 }
 
@@ -314,6 +337,7 @@ float AA9ExpeditionController::HomeHour() const
 bool AA9ExpeditionController::TownNoon() const
 {
 	const int32 Set = CVarTownNoon.GetValueOnGameThread();
+	if (InOpening() && Set < 0) { return false; }
 	return (AtTown() || AtHome() || bMorning) && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
 }
 
@@ -343,7 +367,7 @@ void AA9ExpeditionController::TickEveningSky(float Dt)
 		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_EV_Gok.M_EV_Gok"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { EveningSky->SetMaterial(0, M); }
 		else { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK MALZEME: M_EV_Gok")); EveningSky->SetVisibility(false); }
 	}
-	const int32 Set = CVarHomeStorm.GetValueOnGameThread();
+	const int32 Set = InOpening() ? 0 : CVarHomeStorm.GetValueOnGameThread();
 	StormNow = (Set < 0 ? EveningTrips % 3 == 0 : Set > 0) ? 1.f : 0.f;
 	const float Hour = HomeHour(), Late = FMath::SmoothStep(0.35f, 0.62f, Hour), Night = FMath::SmoothStep(0.70f, 0.98f, Hour), Calm = 1.f - StormNow;
 	EveningSky->SetVisibility(true);
@@ -410,6 +434,18 @@ void AA9ExpeditionController::TickHome(float Dt)
 	else if (H.X > HomeRoad + 260.0 && AtTown()) { ClearTown(); }
 	if (bMorning && H.X < -340.0) { bMorning = false; UE_LOG(LogTemp, Display, TEXT("[A9] SERBEST: evden ayrıldı")); }
 	if (!bMorning && H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
+	if (FutLeaf)
+	{
+		// Kapıya dokunulmaz: yürüyen iter, kapı yaylı menteşesinde açılır, geçince yavaşça kapanır.
+		const FVector2D P = FutIn(FutLots[0], H);
+		const double Near = FVector2D::Distance(P, FVector2D(-1.42, 1.14));
+		const float Want = Near < 1.25 && !bDriving && !bBike ? 98.f : 0.f, Was = FutDoor;
+		FutDoorV += ((Want - FutDoor) * (Want > 0.f ? 34.f : 5.f) - FutDoorV * (Want > 0.f ? 10.5f : 4.4f)) * FMath::Min(Dt, 0.05f);
+		FutDoor = FMath::Clamp(FutDoor + FutDoorV * FMath::Min(Dt, 0.05f), 0.f, 104.f);
+		if (Was <= 1.f && FutDoor > 1.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.22f, 1.5f); }
+		if (Was > 1.f && FutDoor <= 1.f) { FutDoor = 0.f; FutDoorV = 0.f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.26f, 0.9f); }
+		FutLeaf->SetRelativeTransform(FTransform(FRotator(0.0, -FutDoor, 0.0), FVector(-189.0, -114.0, 0.0)) * FutLeafAt);
+	}
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;
 	const float Glow = FMath::SmoothStep(0.30f, 0.75f, Hour);
 	for (int32 i = 0; i < HomeLamp.Num(); ++i) { if (HomeLamp[i]) { HomeLamp[i]->SetIntensity(Glow * (i ? 26000.f : 60000.f)); } }

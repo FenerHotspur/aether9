@@ -398,7 +398,8 @@ void AA9ExpeditionController::PassIndoor(int32 Which)
 	UE_LOG(LogA9Indoor, Display, TEXT("[A9] ODA %d -> %d, yer uygun %d"), Was, Inside, WalkerFits() ? 1 : 0);
 }
 
-bool AA9ExpeditionController::IsIndoors() const { return Inside >= 0; }
+bool AA9ExpeditionController::IsIndoors() const { return ::Inside >= 0; }
+int32 AA9ExpeditionController::WhichRoom() const { return ::Inside; }
 
 /** Servis hattının önünde: kahvaltı istenir. */
 bool AA9ExpeditionController::NearFood() const
@@ -710,6 +711,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 /** Odanın sahibi: Joan (arşiv) ve Ruth (danışma). Sözün her biri oyuncunun yaptığı bir şeye bağlıdır; hiçbiri tekrar etmez. */
 void AA9ExpeditionController::TickHost(float Dt)
 {
+	if (InOpening()) { HostFor = 0.f; return; }      // açılışta herkes kendi sahnesinin sözünü söyler
 	const int32 Seat = Inside == 3 ? JoanSeat : Inside == Lobby ? RuthSeat : Inside == Bar ? WaltSeat : -1;
 	if (Seat < 0 || !IndoorCrew.IsValidIndex(Seat) || !IndoorCrew[Seat]) { HostFor = 0.f; return; }
 	HostFor += Dt;

@@ -115,6 +115,7 @@ namespace A9Base
 	constexpr double SolidStep = 0.2, SolidX = -13.0, SolidY = -76.0;
 	constexpr int32 SolidW = 604, SolidH = 3480;
 	bool Walled(double X, double Y, double Grow);
+	bool FutureRoof(double X, double Y);
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);
@@ -695,6 +696,37 @@ private:
 	bool bOnDuty = false, bMorning = false;
 	float SunHigh = -1.f; int32 SunHighSet = 0;
 	void StartAtHome();
+	// ---- SON YAYIN: 8 Kasım 1968, oyunun açılışı (A9ExpeditionOpening.cpp, Documentation/SON_YAYIN.md)
+	enum class EOpen : uint8 { None, Wake, Kitchen, Phone, Road, Lobby, Archive, Dish, Evening, Rise, Done };
+	struct FOpening
+	{
+		EOpen Step = EOpen::None;
+		float For = 0.f, Wait = 0.f, Hush = 0.f, Hour = 0.f, Signal = 0.f, Good = 0.f, Ring = 0.f, Near = 0.f, Turn = 0.f;
+		int32 Beat = 0;
+		bool bFence = false, bCoffee = false, bTruck = false, bMoonSaid = false, bHold = false;
+		double MoonAz = 283.7, MoonAlt = 40.6, MoonRoll = 75.0;
+		FVector HoldAt = FVector::ZeroVector;
+		float HoldYaw = 0.f, HoldPitch = 0.f;
+	} Op;
+	void OpenStep(EOpen Step);
+	void TickOpening(float Dt);
+	FString OpenUse() const;
+	bool UseOpen();
+	void PlaceMoon();
+	void PlaceHolm(float Dt, const FVector& At, double Yaw);
+	void EndOpening();
+	bool TryOpening();
+	int32 WhichRoom() const;                  // içinde olunan oda, yoksa -1 (A9ExpeditionIndoor.cpp)
+	FString OpenText() const;
+	bool InOpening() const { return Op.Step != EOpen::None && Op.Step != EOpen::Done; }
+	void ParkRide(int32 Which, const FVector& At, double Yaw);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> OpenMoon;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> OpenRadio;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> OpenCup;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> OpenHum;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> OpenNoise;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> OpenCrank;
+	UPROPERTY(Transient) TObjectPtr<class AA9CrewBody> Holm;
 	void BackToBase();
 	/** Beyaz maket harita (A9ExpeditionMap.cpp): yeri ve görevi oyuncu seçer. */
 	bool IsMapOpen() const;
@@ -737,6 +769,8 @@ private:
 	FString HomeText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> FutLeaf;      // Future City örnek evinin kapısı
+	FTransform FutLeafAt;
 	// ---- Port Halcyon (A9ExpeditionTown.cpp)
 	void BuildTown();
 	void ClearTown();

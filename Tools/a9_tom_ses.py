@@ -13,7 +13,7 @@ def satirlar():
     for l in open(P+'Content/Data/Talk/tom.txt',encoding='utf-8'):
         l=l.rstrip('\n')
         if l.startswith('@'): k=l[1:].split()[0]
-        elif l[:2] in('T|','P|'): R.append((k,l[0],l.split('|')[1]))
+        elif l[:2] in('T|','P|','H|','R|'): R.append((k,l[0],l.split('|')[1]))
     return R
 duz=lambda t:re.sub(r'\s+',' ',re.sub(r'\[[\d.]+\]','',t)).strip()
 def kelime(t): return re.sub(r"[^a-z' ]",' ',t.lower().replace('twelve-oh-two','1202 ').replace('twenty-one','21').replace('fourty','40')).split()
@@ -24,7 +24,8 @@ def kur():
     K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');g=K.get_voice_style;mix=lambda *a:sum(g(v)*w for v,w in a);RF={}
     o="I looked into it, and he has been here a good deal longer than I have. So I thought about that for a while, and then I went and sat down in the car."
     p="Copy that, Nine. We have you on the board. Take your time, nobody down here is going anywhere before lunch."
-    for ad,st,sp,l,t in(('a',mix(('am_michael',.55),('am_fenrir',.45)),.92,'en-us',o),('b',mix(('bm_george',.45),('am_michael',.55)),.90,'en-gb',o),('c',mix(('am_puck',.5),('am_echo',.5)),.92,'en-us',o),('P',mix(('am_onyx',.6),('bm_lewis',.4)),.95,'en-us',p)): RF[ad]=K.create(t,voice=st,speed=sp,lang=l)[0].astype('float32')
+    for ad,st,sp,l,t in(('a',mix(('am_michael',.55),('am_fenrir',.45)),.92,'en-us',o),('b',mix(('bm_george',.45),('am_michael',.55)),.90,'en-gb',o),('c',mix(('am_puck',.5),('am_echo',.5)),.92,'en-us',o),('P',mix(('am_onyx',.6),('bm_lewis',.4)),.95,'en-us',p),('R',mix(('af_sarah',.6),('af_nicole',.4)),.94,'en-us',o),('H',mix(('bm_lewis',.55),('bm_daniel',.45)),.80,'en-gb','We made it very small, because small was all they would give us. It took two winters. I remember the smell of the glue, and that nobody was in a hurry.')): RF[ad]=K.create(t,voice=st,speed=sp,lang=l)[0].astype('float32')
+    RF['H']=librosa.effects.pitch_shift(RF['H'],sr=SR,n_steps=-1.6).astype('float32')      # yaşlı mühendis: yapay ses, kimsenin sesi değil
     m=D+'sherpa-onnx-pocket-tts-2026-01-26/';T=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=m+'lm_flow.onnx',lm_main=m+'lm_main.onnx',encoder=m+'encoder.onnx',decoder=m+'decoder.onnx',text_conditioner=m+'text_conditioner.onnx',vocab_json=m+'vocab.json',token_scores_json=m+'token_scores.json'),num_threads=2)))
     m=D+'sherpa-onnx-whisper-base.en/';ASR=so.OfflineRecognizer.from_whisper(encoder=m+'base.en-encoder.int8.onnx',decoder=m+'base.en-decoder.int8.onnx',tokens=m+'base.en-tokens.txt')
     so_=so;globals()['so']=so_
@@ -57,7 +58,7 @@ def satir(t,kim,ref):
         p=p.strip()
         if not p: continue
         if p[0]=='[': o.append(np.zeros(int(float(p[1:-1])*SR),'float32'));continue
-        z=cumle(p,'P' if kim=='P' else ref);o.append(z[1]*(.085/max(1e-4,np.sqrt(np.mean(z[1][np.abs(z[1])>.01]**2)))));rap.append((p,round(z[2],2),z[3]));o.append(np.zeros(int(.03*SR),'float32'))
+        z=cumle(p,kim if kim in 'PHR' else ref);o.append(z[1]*(.085/max(1e-4,np.sqrt(np.mean(z[1][np.abs(z[1])>.01]**2)))));rap.append((p,round(z[2],2),z[3]));o.append(np.zeros(int(.03*SR),'float32'))
     x=np.concatenate(o);x=telsiz(x) if kim=='P' else x;m=np.abs(x).max();return x*min(1.,.89/m),rap
 def kubbe(x):
     # SILO-4'ün kubbesi: 17 m yarıçaplı beton çanak sesi ortada duran adama geri toplar. İlk dönüş ~2 x 15 m / 343 = 88 ms, sonra kubbe-zemin arası gidiş gelişler; beton tizi her dönüşte biraz yer. Kuyruk 5 sn civarı.
