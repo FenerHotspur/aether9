@@ -1,0 +1,89 @@
+{
+"Motor": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 96620,
+"mal": [
+"F1_Inconel",
+"F1_Celik",
+"F1_Koyu",
+"MP_Celik",
+"F1_Boru",
+"F1_KapakKirmizi",
+"MP_Krom",
+"MP_Kaucuk",
+"MP_Pas"
+]
+},
+"Agiz_Kapak": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Motor",
+"ucgen": 1232,
+"mal": [
+"F1_KapakKirmizi",
+"MP_Pas"
+]
+},
+"Araba": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 6088,
+"mal": [
+"F1_ArabaBoya",
+"MP_Kaucuk",
+"F1_Kemer",
+"MP_Pas",
+"MP_Lastik"
+]
+},
+"_": {
+"kulak": [
+[
+-183,
+166,
+74
+],
+[
+-183,
+-166,
+74
+],
+[
+115,
+166,
+74
+],
+[
+115,
+-166,
+74
+]
+],
+"mal": [
+"F1_ArabaBoya",
+"F1_Boru",
+"F1_Celik",
+"F1_Inconel",
+"F1_KapakKirmizi",
+"F1_Kemer",
+"F1_Koyu",
+"MP_Celik",
+"MP_Kaucuk",
+"MP_Krom",
+"MP_Lastik",
+"MP_Pas"
+]
+}
+}

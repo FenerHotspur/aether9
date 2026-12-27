@@ -34,3 +34,7 @@ Oyundaki fark, açıkça: gerçek taşımayı CH-47A yaptı; oyunda sahibin iste
 - Çekici ve kurtarıcının kabini, hazır Motor Pool 08 kabininin üstüne giydirilir: gösterge, düğme, pedal, kol, koltuk, kapı donanımı, ses ve sürüş kodu ortak; ölçü, renk, pano dizilişi ve iz her aracın kendinindir.
 - Helikopter kokpiti, oyunda hazır olan Huey kokpitinin üstüne giydirilir. Huey'in kendisi değişmez, kopyası kullanılır.
 - Ay modülü kokpitine dokunulmaz (korunan dünya). MAY'dan parça alınmaz, MAY değişmez.
+
+## F-1'in yol hâli (28 Aralık 02:00, kaynaktan)
+- Uzantılı genişleme oranı 16:1, uzantısız 10:1 (Saturn V News Reference; enginehistory.org RPE08.12). Uzantılı ağız 3,65 m ise uzantısız ağız 3,65 x kök(10/16) = 2,88 m (HESAP). Uzantısız boy, resim 08'deki orandan yaklaşık 3,9 m (YAKLAŞIK); 182,75 inçlik (4,64 m) taşıma arabasına uyar.
+- Oyunda motor uzantısız ve yatay taşınır; ağzı kapakla kapalıdır. Taşıma arabası uzun yolda başka bir aracın üstünde gider (si.edu A19700271001): bizim dorse.
