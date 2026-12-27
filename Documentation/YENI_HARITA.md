@@ -76,3 +76,6 @@ Kaynaklar (laptop `Saved/Cografya`): USGS Cape Canaveral 1:24000, 1951 (345394; 
 
 ## 27 Aralık 2026 17:05, yol çizgisi rengi (dönem)
 Oyunun yılı 1969: iki şeritli yolda orta çizgi **kesik beyaz**; geçmenin yasak olduğu yerde sarı. 1971 yönetmeliği karşı yönleri ayıran bütün orta çizgileri sarı yaptı (MUTCD 1961 ve 1971; kaynak: Texas A&M işaretleme tarihi, Wikipedia MUTCD).
+
+## Ay ve Mars'ın bağlanması (sahibin sorusu, 27 Aralık 2026 19:53; PLAN, yapılmadı)
+Üç ayrı harita kalır, yolculuk bağlar: rampa → kapsül içinde kalkış → yükseklikte Florida bellekten çıkar, Ay haritası yüklenir (kapsülün içi hep ekranda; hedef siyah ekran görülmemesi) → bugünkü Ay haritası, değişmeden → denize iniş → ev. Tarih ve saat ortaktır. 4 GB karta aynı anda tek dünya sığar. Ay ve Mars'a dokunan tek satır için bile önce sahibin onayı alınır. Önkoşul: 6. aşama (rampa).
