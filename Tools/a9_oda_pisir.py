@@ -70,6 +70,8 @@ if AD=='YE':      # her saatin ışığı: R göğün payı (açık ufukta 1), G
     import re as _re;K1={}
     def gok1():
         nt.links.remove(W.inputs[0].links[0]);r2=nt.nodes.new('ShaderNodeValToRGB');nt.links.new(s_.outputs[2],r2.inputs[0]);r2.color_ramp.elements[0].position=0.;r2.color_ramp.elements[0].color=(0,0,0,1);r2.color_ramp.elements[1].position=.004;r2.color_ramp.elements[1].color=(1,1,1,1);nt.links.new(r2.outputs[0],W.inputs[0])
+    for (x_,w_,z_,h_,y_,d_) in((1.365,2.75,1.325,1.85,.10,1),(-5.06,2.2,1.525,1.15,.10,1),(-1.31,1.2,1.05,1.9,7.95,-1),(-.06,1.2,1.05,1.9,7.95,-1)):      # pencereler göğün girdiği kapılardır (portal): aynı örnekle çok daha az gürültü
+        pl=bpy.data.lights.new('portal','AREA');pl.shape='RECTANGLE';pl.size=w_;pl.size_y=h_;pl.cycles.is_portal=True;po=bpy.data.objects.new('portal',pl);po.location=(x_,y_,z_);po.rotation_euler=Vector((0,d_,0)).to_track_quat('-Z','Z').to_euler();sc.collection.objects.link(po)
     gok1();sun.color=(1,1,1);sun.angle=.03;_p0=pisir1
     def pisir1(L_,yalniz=False):
         bpy.ops.object.select_all(action='DESELECT');[o9.select_set(True) for o9 in L_];bpy.context.view_layer.objects.active=L_[0];sc.render.bake.use_clear=True;bpy.ops.object.bake(type='DIFFUSE',pass_filter={'INDIRECT'} if SEK else {'DIRECT','INDIRECT'},margin=0);a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);return a.reshape(B_,B_,4)[::-1,:,:3].copy()
@@ -78,9 +80,9 @@ if AD=='YE':      # her saatin ışığı: R göğün payı (açık ufukta 1), G
         SEK=yon is not None;W.inputs[1].default_value=1. if ad_=='gok' else 0.;sun.energy=math.pi if SEK else 0.;[setattr(l,'energy',o_['guc']*l['pay'] if ad_=='lamba' else 0.) for l in LO];e.inputs[1].default_value=.4 if ad_=='lamba' else 0.
         if SEK: so.rotation_euler=Vector(yon).to_track_quat('-Z','Y').to_euler()
         a=pisir();d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d];print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
-        a=oidn(np.minimum(a,12.));a=yay(a,3);KN.append(a.dot([.33,.34,.33]).astype('f'))
+        KN.append(a.dot([.33,.34,.33]).astype('f'))
     kk1=lambda a,ust:np.sqrt(np.clip(a/ust,0,1));np.save('/tmp/t/ye_isik.npy',np.stack(KN))
-    cv2.imwrite(K+'T_%s_Isik.png'%AD,(np.dstack([kk1(KN[2],.06),kk1(KN[1],.06),kk1(KN[0],.5),kk1(KN[3],4.)])*255+.5).astype('uint8'))
+    YE_SON=True
 for gu,la in((1,0),(0,1)) if AD!='YE' else ():
     kur(gu,la);a=pisir();d=a.sum(2)>1e-6
     if gu and 'kazanc' in o_: a=4.*(1.-np.exp(-a*o_['kazanc']/4.))      # göz içeriye alışır: gündüz odası karanlık görünmez, güneş lekesi yumuşak doyar
@@ -93,3 +95,4 @@ for ad_,o9 in PO.items():
     bpy.ops.export_scene.fbx(filepath=K+'SM_%s_%s.fbx'%(AD,ad_),use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob
 me.transform(Matrix.Scale(100,4));bpy.ops.export_scene.fbx(filepath=K+'SM_%s_Oda.fbx'%AD,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print('bitti %.0f sn'%(time.time()-t0))
+if AD=='YE': import subprocess;subprocess.run(['python3',R+'Tools/a9_isik_duzelt.py',K,'/tmp/t/ye_isik.npy',K+'T_YE_Isik.png'],check=True)

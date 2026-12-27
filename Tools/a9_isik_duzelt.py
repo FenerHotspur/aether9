@@ -1,0 +1,40 @@
+# Işık haritasını adaları tanıyarak temizler: her ada kendi ortalamasına bölünür, gürültü giderilir, geri çarpılır (27 Aralık: karanlık odaların gürültüsü OIDN'den geçiyordu).
+#   python3 Tools/a9_isik_duzelt.py <FBX klasörü> <isik.npy> <cikti.png>      kanallar: R gök, G doğu, B batı, A lamba; dördüncü kök, bkz. M_YE_Esya
+import bpy,sys,glob,numpy as np,cv2
+R='/home/claude/aether9/';exec(open(R+'Tools/a9_oidn.py').read().split('if __name__')[0])
+K_,N_,C_=sys.argv[1:4];K=np.load(N_);B=K.shape[1];AD=np.zeros((B,B),np.int32);n=0
+for f in sorted(glob.glob(K_+'/SM_YE_*.fbx')):
+    bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.fbx(filepath=f)
+    for o in [x for x in bpy.data.objects if x.type=='MESH']:
+        me=o.data
+        if len(me.uv_layers)<2: print('UV1 yok',f);continue
+        u=me.uv_layers[1].data;P=list(range(len(me.polygons)));E={}
+        def bul(i):
+            while P[i]!=i: P[i]=P[P[i]];i=P[i]
+            return i
+        T=[]
+        for p in me.polygons:
+            q=np.array([u[l].uv[:] for l in p.loop_indices])*B;q[:,1]=B-q[:,1];T.append(q);m=len(q)
+            for i in range(m):
+                k=tuple(sorted((tuple(np.round(q[i],1)),tuple(np.round(q[(i+1)%m],1)))));j=E.setdefault(k,p.index);P[bul(p.index)]=bul(j)
+        g={}
+        for i,q in enumerate(T): k=g.setdefault(bul(i),n+len(g)+1);cv2.fillPoly(AD,[np.round((q-.5)*16).astype(np.int32)],k,shift=4)
+        n+=len(g)
+print('ada',n,'dolu %.2f'%(AD>0).mean());C=[]
+D=AD.ravel()
+for i,ust in enumerate((.5,.06,.06,4.)):
+    a=K[i];S=np.bincount(D,a.ravel(),n+1);w=np.bincount(D,minlength=n+1);o=np.maximum(S/np.maximum(w,1),ust*1e-6);O=o[AD]
+    # aşırı parlak tek dokucuk (ateş böceği) adanın ışığını lekelemesin
+    r=np.minimum(a/O,12.);r[AD==0]=1.
+    d=oidn(np.repeat(r[...,None],3,2).astype(np.float32)).mean(2)
+    # hâlâ gürültülü adada (dokucuklar arası fark büyük) ada içinde yumuşatma
+    y=np.abs(d[:,1:]-d[:,:-1])*((AD[:,1:]==AD[:,:-1])&(AD[:,1:]>0));v=np.bincount(AD[:,1:].ravel(),y.ravel(),n+1)/np.maximum(w,1);gk=np.clip((v-.03)/.06,0,1)[AD]
+    m=np.zeros_like(d);t=np.zeros_like(d)
+    for yk in range(-4,5):
+        for xk in range(-4,5):
+            g=np.float32(np.exp(-(xk*xk+yk*yk)/9.));M=np.float32([[1,0,xk],[0,1,yk]]);d2=np.roll(d,(yk,xk),(0,1));e=(np.roll(AD,(yk,xk),(0,1))==AD);m+=g*e*d2;t+=g*e
+    d=d*(1-gk)+m/np.maximum(t,1e-6)*gk;a=np.maximum(d,0)*O
+    for _ in range(4):      # ada kenarının dışına taşır
+        z=(AD==0) if _==0 else z;b=cv2.blur(np.where(z,0,a),(3,3));c=cv2.blur((~z).astype(np.float32),(3,3));h=z&(c>0);a=np.where(h,b/np.maximum(c,1e-6),a);z=z&~h
+    print(i,'gürültülü ada %d'%(v>.06).sum(),flush=True);C.append(np.clip(a/ust,0,1)**.25)
+q=np.dstack([C[2],C[1],C[0],C[3]])*255;q=np.clip(q+np.random.default_rng(1).uniform(-.5,.5,q.shape),0,255);cv2.imwrite(C_,np.round(q).astype('uint8'));np.save('/tmp/t/ye_temiz.npy',np.stack(C))

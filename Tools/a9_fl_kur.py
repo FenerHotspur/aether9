@@ -135,6 +135,7 @@ def _():
     for ad,b,sr in(('Esya',4096,True),('Isik',2048,False)):
         t=iceri(PE+'T_YE_%s.png'%ad,'Ev','T_YE_'+ad)
         for k,v in dict(srgb=sr,compression_settings=TC.TC_BC7,compression_no_alpha=False,max_texture_size=b,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+        if ad=='Isik': t.set_editor_property('compression_settings',TC.TC_VECTOR_DISPLACEMENTMAP)      # dört ayrı ışık bir arada: BC7 karanlık odayı lekeliyordu; sıkıştırmasız 8 bit, 21 MB
         eal.save_loaded_asset(t,False);D2[ad]=t
     LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
     m=MatF('M_YE_Esya','Ev');s=m.n('TextureSample',texture=D2['Esya']);u1=m.n('TextureCoordinate',coordinate_index=1);L=m.n('TextureSample',texture=D2['Isik'],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs');vg=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
@@ -144,8 +145,8 @@ def _():
     # ışık haritası: rgb gün, alfa lambalar. Lambanın payı odadan odaya ayrılır (Lamba: salon, mutfak, yatak, banyo; Lamba5: giysi odası); buzdolabının içi kapağı açılınca yanar.
     # ışık haritası: R göğün payı, G doğudan, B batıdan gelen güneşin sekmesi (doğrudan güneşi gerçek ışık verir), A lambalar. Göz içeriye alışır: kazanç, yumuşak doyum.
     m.cik(m.h('''float3 d=wp-ey;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x)*.01;float z=d.z*.01;
-float la=p.x>-2.6?(p.y<4.55?l0:l1):(p.y<4.25?l2:(p.x>-5.15?l3:l4));float3 k3=vk.rgb*vk.rgb*float3(.5,.06,.06);float3 lg=ga.xyz*k3.r+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);lg*=5.5*pow(max(dot(lg,float3(.3,.59,.11)),1e-5),-.4);lg/=1.+.34*dot(lg,float3(.3,.59,.11));
-float lk=lerp(.62,1.,ev.z);float3 l=max(lg+va*va*4.*la*1.30*lk*float3(1.,.93,.80),.0035);
+float la=p.x>-2.6?(p.y<4.55?l0:l1):(p.y<4.25?l2:(p.x>-5.15?l3:l4));float3 k3=vk.rgb*vk.rgb;k3=k3*k3*float3(.5,.06,.06);float3 lg=ga.xyz*k3.r+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);lg*=5.5*pow(max(dot(lg,float3(.3,.59,.11)),1e-5),-.4);lg/=1.+.34*dot(lg,float3(.3,.59,.11));
+float lk=lerp(.62,1.,ev.z);float3 l=max(lg+va*va*va*va*4.*la*1.30*lk*float3(1.,.93,.80),.0035);
 float bz=(p.x>2.69&&p.y>4.66&&p.y<5.42)?(z<1.05?i0:(z<1.57?i1*.4:0.)):0.;float fr=(p.x>2.70&&p.y>7.0&&p.y<7.77&&z>.13&&z<.74)?i2*.5:0.;l+=(bz+fr)*float3(1.,.93,.80)*.55;
 float3 V=normalize(wp-cam);float3 N=normalize(vg);float3 R=reflect(V,N);float nv=saturate(-dot(V,N));float met=step(.225,s.a)*step(s.a,.268);float r=saturate(s.a);float g=(1.-r)*(1.-r);
 float3 cev=l*lerp(.55,1.25,saturate(R.z*.5+.5));float F=lerp(.04,.62,met);F+=(1.-F)*pow(1.-nv,5.);

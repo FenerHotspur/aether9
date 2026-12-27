@@ -44,7 +44,7 @@ namespace A9Sun
 			O.Sun[I] = Set[I]; O.Moon[I] = MSet[I]; O.Light[I] = LSet[I];
 			O.LightRgb[I] = E0 / Pi * (bSun ? Ts[I] * Ks * Ws : Tm[I] * Km * Wm * MoonGain);
 			O.Disc[I] = E0 / Pi * Ts[I] * Ks * Smooth(-0.9, -0.3, Alt);
-			O.Fill[I] = E0 * FillGain * (Fs[I] * Ks + Fm[I] * Km * MoonGain * 0.5) + (I == 2 ? 0.054 : I == 1 ? 0.036 : 0.029) * O.Night;
+			O.Fill[I] = E0 * FillGain * (Fs[I] * Ks + Fm[I] * Km * MoonGain * 0.5) + (I == 2 ? 0.080 : I == 1 ? 0.056 : 0.046) * O.Night;
 			{ const double Grey = Lum(Fs) * E0 * FillGain * Ks, W = 0.30 + 0.35 * Cover; O.Fill[I] = O.Fill[I] * (1 - W) + Grey * W * (I == 0 ? 1.03 : I == 1 ? 1.0 : 0.95); }      // gölge bütün gökten, buluttan ve havadan dolar: katıksız mavi değildir
 			O.Ground[I] = Soil[I] * (O.LightRgb[I] * std::fmax(L.Z, 0.0) * Veil + O.Fill[I]);
 		}
