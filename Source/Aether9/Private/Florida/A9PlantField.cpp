@@ -4,6 +4,7 @@
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInterface.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "StaticMeshResources.h"
 
@@ -54,6 +55,30 @@ FIntPoint AA9PlantField::Absorb(AActor* Source, bool bSolid, const TArray<FVecto
 	}
 	MarkPackageDirty();
 	return Count;
+}
+
+int32 AA9PlantField::Lay(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Mats, const TArray<FTransform>& At, bool bSolid, bool bShadow, int32 Cull)
+{
+	if (!Mesh || At.Num() == 0) { return 0; }
+	Modify();
+	UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this, MakeUniqueObjectName(this, UHierarchicalInstancedStaticMeshComponent::StaticClass(), Mesh->GetFName()), RF_Transactional);
+	C->CreationMethod = EComponentCreationMethod::Instance;
+	C->SetMobility(EComponentMobility::Static);
+	C->SetStaticMesh(Mesh);
+	for (int32 i = 0; i < Mats.Num(); ++i) { if (Mats[i]) { C->SetMaterial(i, Mats[i]); } }
+	C->InstanceStartCullDistance = Cull * 9 / 10;
+	C->InstanceEndCullDistance = Cull;
+	C->CastShadow = bShadow;
+	C->bCastDynamicShadow = bShadow;
+	C->bReceivesDecals = false;
+	C->SetCanEverAffectNavigation(false);
+	C->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
+	C->SetupAttachment(RootComponent);
+	AddInstanceComponent(C);
+	C->RegisterComponent();
+	C->AddInstances(At, false, true);
+	MarkPackageDirty();
+	return At.Num();
 }
 
 float AA9PlantField::FitTrunk(UStaticMesh* Mesh, float Height)
