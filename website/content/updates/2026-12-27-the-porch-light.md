@@ -13,7 +13,7 @@ This is work for the next demo. You cannot play it yet.
 ## The Last Transmission
 The game now has a beginning. It is 8 November 1968, twenty past six in the morning. Thomas wakes up in the farmhouse because the radio downstairs is humming. You make coffee, you hit the radio, the telephone rings.
 
-So far each scene has been tested on its own, with real key presses. Nobody has yet played it from the first minute to the last.
+The first morning has now been walked in one go by a test player with real key presses: out of bed, down the stairs, radio, coffee, telephone, pickup, road. The later scenes have been tested one at a time. No person has played it from the first minute to the last.
 
 The story is fiction. The dates of sunrise, sunset and the Moon that day are calculated and real.
 
@@ -28,6 +28,6 @@ Our unfinished model suburb from the early sixties has residents now: a couple l
 Their bodies and clothes come from Epic's City Sample Crowds, recoloured for 1969. They are used inside Unreal Engine only and are not in our public repository.
 
 ## Still wrong
-- The opening has not been played end to end.
+- The opening has not been played end to end by a person.
 - May cannot be opened up yet: doors and hood are one piece.
 - None of this has been measured in a packaged build.

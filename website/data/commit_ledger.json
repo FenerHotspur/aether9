@@ -11659,39 +11659,51 @@
       "date": "2026-12-27",
       "kind": "game",
       "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor",
+        "simulated-input"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "Things in the opening answer only when looked at; the paper lies on the kitchen table.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "e01cb414": {
       "date": "2026-12-27",
       "kind": "game",
-      "area": "GRAPHICS",
+      "area": "GAMEPLAY",
       "areas": [
-        "GRAPHICS"
+        "GAMEPLAY"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor",
+        "simulated-input"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "Test helper that walks like a player, with collisions; garage picture on the site retaken.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "89df9291": {
       "date": "2026-12-27",
       "kind": "game",
       "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "The opening closes the map if it is open.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "7f3f5d4a": {
       "date": "2026-12-27",
@@ -11700,72 +11712,90 @@
       "areas": [
         "GRAPHICS"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "May no longer turns white: the paint map is read again after it reaches the card.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "5e219a61": {
       "date": "2026-12-27",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "The fuel hose hangs in a curve; town pin at the shop fronts.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "847b937b": {
       "date": "2026-12-27",
       "kind": "game",
       "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "The opening log line says where the player stands.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "47d47ece": {
       "date": "2026-12-27",
       "kind": "docs",
       "area": "GAMEPLAY",
-      "areas": [],
+      "areas": [
+        "GAMEPLAY"
+      ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "limits": "Text only.",
+      "summary": "Realism register entries for the paper and the night sky.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "8fbdf1b1": {
       "date": "2026-12-27",
       "kind": "game",
       "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "The Courier of 8 November 1968, a labelled reconstruction; papers from 1969 are hidden in the opening.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "77b6be61": {
       "date": "2026-12-27",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
+      "area": "PERFORMANCE",
+      "areas": [
+        "PERFORMANCE"
+      ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "limits": "Not run yet.",
+      "summary": "Batch chain that packages and measures demo v42, and its controls page.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "422edfb7": {
       "date": "2026-12-27",
@@ -11774,26 +11804,31 @@
       "areas": [
         "GRAPHICS"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "Night sky for the Moon-rise scene: 55 real bright stars of 8 November 1968, the rest filler.",
+      "update": "the-porch-light",
+      "reviewed": true
     },
     "1300006f": {
       "date": "2026-12-27",
       "kind": "game",
-      "area": "GRAPHICS",
+      "area": "GAMEPLAY",
       "areas": [
-        "GRAPHICS"
+        "GAMEPLAY"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor",
+        "simulated-input"
+      ],
+      "evidence": "Seen in an editor -game run, 27 December.",
+      "limits": "Not tested in a packaged build.",
+      "summary": "E while a vehicle rolls brakes it and lets the player out; town pin moved off the traffic lane.",
+      "update": "the-porch-light",
+      "reviewed": true
     }
   }
 }
