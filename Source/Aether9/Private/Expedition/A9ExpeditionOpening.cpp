@@ -62,7 +62,7 @@ void AA9ExpeditionController::OpenStep(EOpen Next)
 	case EOpen::Road: bMorning = false; break;
 	case EOpen::Dish: Op.MoonAz = 298.6; Op.MoonAlt = 5.9; Op.MoonRoll = 61.0; break;
 	case EOpen::Evening:
-		Op.Hour = 0.86f; Op.MoonAz = 57.0; Op.MoonAlt = -0.6; Op.MoonRoll = -57.0;
+		Op.Hour = 1.f; Op.MoonAz = 57.0;      /* 19.45: güneş iki saat önce battı */ Op.MoonAlt = -0.6; Op.MoonRoll = -57.0;
 		if (bDriving) { LeaveVan(); }
 		if (WhichRoom() >= 0) { PassIndoor(-1); }
 		ParkRide(3, FromHome(-3.6, -16.6, 0.05), -90.0);
@@ -318,7 +318,6 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	case EOpen::Rise:
 	{
 		// 19.55. Kimse konuşmaz. Ay ufuktan kalkar, radyo uğuldamaya başlar.
-		Op.Hour = FMath::Min(1.f, Op.Hour + Dt / 420.f);
 		Op.MoonAlt = FMath::Min(4.2, -0.6 + Op.For * 0.055); Op.MoonAz = 57.0 + (Op.MoonAlt + 0.6) * 0.62;
 		const float Up = static_cast<float>(FMath::SmoothStep(0.1, 1.1, Op.MoonAlt));
 		Hum = 0.50f * Up; Noise = 0.05f * (1.f - 0.6f * Up);

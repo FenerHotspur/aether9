@@ -379,6 +379,11 @@ void AA9ExpeditionController::TickEveningSky(float Dt)
 	EveningSky->SetCustomPrimitiveDataFloat(8, Noon - Blue);
 	EveningSky->SetCustomPrimitiveDataFloat(9, Blue);
 	EveningSky->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::Atan2(SunL.Y, SunL.X)));
+	// Açık gece: gün batımının rengi kalmaz, yıldızlar 8 Kasım 1968 akşamının yerindedir. Ay yalnız açılışta doğar.
+	EveningSky->SetCustomPrimitiveDataFloat(10, Calm * Night * (1.f - Noon));
+	EveningSky->SetCustomPrimitiveDataFloat(11, InOpening() && Op.MoonAlt > -0.6 ? static_cast<float>(FMath::SmoothStep(-0.3, 3.0, Op.MoonAlt)) : 0.f);
+	EveningSky->SetCustomPrimitiveDataFloat(12, static_cast<float>(FMath::DegreesToRadians(170.0 + Op.MoonAz)));
+	EveningSky->SetCustomPrimitiveDataFloat(13, static_cast<float>(FMath::DegreesToRadians(Op.MoonAlt)));
 	float Flash = 0.f;
 	if (StormNow > 0.f)
 	{

@@ -60,21 +60,22 @@ float n1=q.b(float3(m*.42,1.)),n2=q.n(float3(m*2.3,2.)),n3=q.b(float3(m*.09,3.))
 def _():
     # sahibin dört göğü çepeçevre (Tools/a9_ev_gok.py); yalnız kasaba ve evde yüklenir
     G_=[]
-    for ad in('GokAltin','GokFirtina','GokAlaca','GokGece','Simsek','GokOgle','GokMavi'):
+    for ad in('GokAltin','GokFirtina','GokAlaca','GokGece','Simsek','GokOgle','GokMavi','GokYildiz'):
         t=iceri(P+'Kaynak_Varliklar/Paket/Gok/T_EV_%s.png'%ad,'Textures','T_EV_'+ad)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=4096 if ad!='Simsek' else 1024,address_x=unreal.TextureAddress.TA_WRAP if ad!='Simsek' else unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);G_.append(t)
     m=Mat('M_EV_Gok','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
     par=lambda ad,i:m.n('ScalarParameter',parameter_name=ad,default_value=1. if i==0 else 0.,use_custom_primitive_data=True,primitive_data_index=i)
-    w=[par('A%d'%i,i) for i in range(4)];gy=par('Gunes',4);fl=par('Cak',5);sa=par('SimYon',6);yk=par('SimYakin',7);w5=par('Ogle',8);w6=par('Mavi',9)
+    w=[par('A%d'%i,i) for i in range(4)];gy=par('Gunes',4);fl=par('Cak',5);sa=par('SimYon',6);yk=par('SimYakin',7);w5=par('Ogle',8);w6=par('Mavi',9);wd=par('Derin',10);ag=par('AyIsi',11);ay_=par('AyYon',12);al_=par('AyYuk',13)      # Derin: gerçek yıldızlı gece (Tools/a9_ev_yildiz.py), Ay doğdukça çevresi aydınlanır
     KU='float3 d=normalize(wp-cam);float az=atan2(d.y,d.x);float el=asin(clamp(d.z,-1.,1.));'
     O_=[m.n('TextureObject',texture=t) for t in G_]
     m.cik(m.h(KU+'''SamplerState B=View.MaterialTextureBilinearWrapedSampler;float2 u=float2((az-gy)/6.2831853,1.-saturate(el/1.0471976)*.998-.001);
 float3 s=0.;[branch]if(w0>.001)s+=t0.SampleLevel(B,u,0.).rgb*w0;[branch]if(w1>.001)s+=t1.SampleLevel(B,u,0.).rgb*w1;[branch]if(w2>.001)s+=t2.SampleLevel(B,u,0.).rgb*w2*.62;[branch]if(w3>.001)s+=t3.SampleLevel(B,u,0.).rgb*w3*.55;[branch]if(w5>.001)s+=t5.SampleLevel(B,u,0.).rgb*float3(.83,.90,.99)*w5;[branch]if(w6>.001){float3 mv=t6.SampleLevel(B,u,0.).rgb;s+=mv*lerp(float3(.52,.62,.78),1.,smoothstep(.35,.85,mv.r))*w6*.78;}s/=max(w0+w1+w2+w3+w5+w6,.001);
 float l=max(s.r,max(s.g,s.b));s*=1.+3.5*pow(saturate(l),9.);
+[branch]if(wd>.001){float e1=saturate(el/1.35);float3 g=lerp(float3(.0105,.0145,.0235),float3(.0024,.0040,.0100),pow(e1,.55));float2 yu=float2(frac((az-2.9670597)/6.2831853),1.-saturate(el/1.0471976)*.998-.001);float ti=.80+.20*sin(View.GameTime*(5.+3.*frac(yu.x*917.))+yu.x*4000.+yu.y*2300.);g+=t7.SampleLevel(B,yu,0.).rgb*lerp(1.,ti,exp(-max(el,0.)*2.2))*(1.-.35*ag);float3 md=float3(cos(al_)*cos(ay_),cos(al_)*sin(ay_),sin(al_));float ma=acos(clamp(dot(d,md),-1.,1.));g+=ag*(float3(.060,.048,.034)*exp(-ma*9.)+float3(.0075,.0085,.0110)*exp(-ma*1.6));s=lerp(s,g,wd);}
 [branch]if(fl>.002){float a=az-sa;a-=6.2831853*floor(a/6.2831853+.5);s+=s*float3(3.2,3.5,4.6)*fl*exp(-a*a*1.6)*exp(-max(el,0.)*1.4);float k=max(yk,.25);float2 su=float2(.5+a/(.62*k),1.-el/(.70*k));if(all(su>0.)&&all(su<1.)){float3 b=t4.SampleLevel(B,su,0.).rgb;s+=b*b*float3(7.,7.4,9.5)*saturate(fl*1.6);}}
-return s*1.12*Nit.x;''',t0=O_[0],t1=O_[1],t2=O_[2],t3=O_[3],t4=O_[4],t5=O_[5],t6=O_[6],w5=w5,w6=w6,w0=w[0],w1=w[1],w2=w[2],w3=w[3],gy=gy,fl=fl,sa=sa,yk=yk,wp=wp,cam=cam,mp=('Nit',)),'MP_EMISSIVE_COLOR')
-    m.cik(m.h('float el=normalize(wp-cam).z;return saturate(w0+w1+w2+w3+w5+w6)*smoothstep(-.03,-.005,el);',M1,w5=w5,w6=w6,w0=w[0],w1=w[1],w2=w[2],w3=w[3],wp=wp,cam=cam),'MP_OPACITY');m.bit()
+return s*1.12*Nit.x;''',t0=O_[0],t1=O_[1],t2=O_[2],t3=O_[3],t4=O_[4],t5=O_[5],t6=O_[6],t7=O_[7],wd=wd,ag=ag,ay_=ay_,al_=al_,w5=w5,w6=w6,w0=w[0],w1=w[1],w2=w[2],w3=w[3],gy=gy,fl=fl,sa=sa,yk=yk,wp=wp,cam=cam,mp=('Nit',)),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float el=normalize(wp-cam).z;return saturate(w0+w1+w2+w3+w5+w6+wd)*smoothstep(-.03,-.005,el);',M1,wd=wd,w5=w5,w6=w6,w0=w[0],w1=w[1],w2=w[2],w3=w[3],wp=wp,cam=cam),'MP_OPACITY');m.bit()
     for i in range(3):
         t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/SW_EV_Gok%d.wav'%i,destination_path=EX+'Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
