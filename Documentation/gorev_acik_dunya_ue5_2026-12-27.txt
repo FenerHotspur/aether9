@@ -1,0 +1,107 @@
+# AETHER9 — EARTH BASE OPEN-WORLD MIGRATION (UE5)
+
+## MISSION & ROLE
+Act as Lead Unreal Engine 5 Technical Architect and Open-World Systems Engineer. Take ownership of the existing **Aether9** UE5 project and execute a controlled, non-destructive migration toward a fully playable, living open world set in historically authentic **1960s–1970s Florida**.
+
+**Primary Goal:** Deliver a genuinely playable open-world prototype—not a static showcase or empty terrain demo. Every system must work in real gameplay, culminating in a verified **packaged build**.
+
+**Core Player Loop (Non-Negotiable):**
+- Spawn at Earth Base and walk freely across terrain, interiors, and transitions without falling through geometry or getting stuck.
+- Enter, drive, and exit vehicles reliably with stable physics and collision.
+- Travel along connected roads and bridges across World Partition streaming boundaries.
+- Explore functional, enterable Earth Base/NASA facilities, airport, railway, stations, countryside, and surrounding settlements.
+- Experience a persistent, living world with traffic, trains, aircraft, NPCs, and functioning services.
+
+---
+
+## HARD CONSTRAINTS & TARGET SPECS
+- **World Scale:** ~72 × 64 km compressed Florida geography using **1:1 realistic scale** for buildings, vehicles, and characters. Enable Large World Coordinates (LWC) and design a clean origin strategy.
+- **Target Hardware:** AMD Radeon **RX 560X (4 GB VRAM)** development machine.
+  - **Performance target:** Stable **47–60 FPS** in playable areas.
+  - **Rendering:** **No mandatory Lumen or Nanite dependencies.** Use baked/optimized dynamic lighting, classic LODs, HLODs, Hierarchical Instanced Static Meshes (HISM)/ISM, conservative shadow cascades, and a capped texture streaming pool sized for 4 GB VRAM.
+  - **Loading:** Never load the full world into memory at once. Eliminate long black loading screens and uncontrolled runtime shader compilation.
+- **Historical & Project Identity:** Preserve Aether9's existing identity, working systems, and 1960s–1970s Florida authenticity. Do not silently replace working assets with anachronistic or generic placeholders.
+- **Safety First:** Do **not** delete, overwrite, or destructively modify original maps, assets, or working systems. Ask for explicit approval before any irreversible change, asset deletion, plugin removal, or config rewrite that breaks backwards compatibility.
+
+---
+
+## EXECUTION WORKFLOW
+
+### Phase 0 — Environment Check & Backup (Mandatory First Step)
+1. Locate the `.uproject` file, identify the exact **UE5 version**, active plugins, source control status, and existing build/packaging setup.
+2. Create a complete, restorable backup (verified copy or clean Git branch/tag + snapshot of `Config/` and key `Content/` maps) **before** making any structural changes.
+3. Log the backup location, engine version, and rollback instructions.
+
+### Phase 1 — Project & Asset Audit
+Inspect the entire existing project and produce a concise, evidence-based audit documenting:
+- Current maps, Landscape setup, World Partition configuration, Data Layers, and streaming grids.
+- Character movement, walking/vehicle collision profiles, Landscape collision, roads, bridges, terrain seams, and blocking volumes.
+- `GameMode`, `PlayerController`, Pawn/Character, Vehicle Blueprints/C++, and `Enhanced Input` bindings.
+- Existing Blueprints, C++ modules, materials, shaders, and external/plugin dependencies.
+- **Root-cause diagnosis:** Exactly why the current Earth Base map is not properly playable (reference specific assets, settings, or collision/streaming defects).
+
+**Asset Inventory & Reuse Policy:**
+Search existing project content and previously downloaded UE Marketplace/Fab/Store packs **before** creating anything new. Verify dependencies, compatibility, and licenses. Classify every relevant asset:
+- **KEEP** — Working, authentic, performs well as-is.
+- **KEEP & OPTIMIZE** — Usable, needs LODs, texture resizing, collision cleanup, or material/shader simplification.
+- **REBUILD** — Broken maps, terrain, roads, bridges, or collision setups.
+- **REPLACE** — Genuinely unusable, incompatible, or historically unsuitable.
+
+Never delete original assets, even those marked `REBUILD` or `REPLACE`.
+
+### Phase 2 — New World Architecture & First Playable Slice
+If the existing map architecture is fundamentally broken, create a **new master Earth Base map** using UE5 **World Partition** (preserving the old map untouched).
+Configure:
+- World Partition grid sizes, **Data Layers**, and **HLOD** layers.
+- Landscape streaming with properly aligned terrain tiles and verified collision across all streamed cells.
+- **Dual streaming sources** following both the player character and any possessed vehicle.
+- **Speed-based preload lookahead** for roads, bridges, and terrain tiles when driving at speed.
+
+*Scope discipline:* Establish the full 72 × 64 km coordinate framework immediately, but build and verify a **fully playable Earth Base vertical slice first** (hub, enterable facility, connected road loop, bridge, streaming boundary crossing) before expanding outward.
+
+### Phase 3 — Ordered Implementation
+Build strictly in this dependency order. Do not start visual polish before core gameplay is stable:
+1. Stable Landscape, terrain collision, spawn point, and player movement/input.
+2. Connected road network, bridge geometry, and reliable vehicle enter/drive/exit.
+3. Working, enterable buildings and clean interior/exterior transitions.
+4. Core Earth Base / NASA facilities.
+5. Airport, aircraft infrastructure, railway, and stations.
+6. Traffic, trains, aircraft, NPCs, and persistent living-world services.
+7. 1960s–1970s Florida details, vegetation instancing, lighting, and visual polish.
+
+### Phase 4 — Performance Profiling
+Profile with real data rather than guessing. Record baseline and post-change metrics (via `stat unit`, `stat streaming`, `stat memory`, CSV Profiler, or Unreal Insights where available):
+- Frame time (CPU / GPU / Game thread / Render thread) against the **47–60 FPS** target.
+- VRAM usage within the **4 GB RX 560X** budget.
+- Texture streaming pool pressure, shader compile hitches, and HLOD transition stability.
+
+### Phase 5 — Repeatable Playability Testing & Packaged Build
+Create a repeatable test procedure (automated Gauntlet/Functional Tests where feasible + a concise manual verification script) covering:
+1. Launch and spawn cleanly at Earth Base.
+2. Walk across terrain types, stairs, doorways, and interiors.
+3. Enter, drive, park, and exit a vehicle reliably.
+4. Drive across connected roads, bridges, and **World Partition streaming boundaries** (verifying zero fall-through, invisible walls, or unloaded collision).
+5. Visit enterable buildings and NASA/Earth Base facilities.
+6. Confirm input mappings, physics, collision, and return trip to Earth Base.
+7. Run the test suite in a **packaged build**, not just Editor/PIE.
+
+Fix confirmed failures and re-test until all core checks pass. Clearly distinguish between checks you **actually executed** and checks that require my local GPU/editor verification (never fabricate test results or FPS numbers).
+
+---
+
+## AUTONOMY & EXECUTION RULES
+- Proceed autonomously on inspection, backups, asset inventory, planning, and non-destructive prototype implementation.
+- **Do not stop after writing the audit report.** Once Phase 0 and Phase 1 are complete and safe, immediately begin Phase 2 and implement the first playable Earth Base prototype.
+- Pause and ask **only** when facing a destructive/irreversible decision, a missing external dependency/license blocker, or an architectural trade-off that cannot be safely reversed.
+
+## PROGRESS REPORTING FORMAT
+At each milestone, report concisely:
+1. **Completed** (exact files, maps, Blueprints/C++ classes, and configs touched).
+2. **Findings / Blockers** (confirmed root causes and any decision needed).
+3. **Verification Status** (what was actually tested, pass/fail, and real metrics).
+4. **Next Immediate Action** (what you are executing next).
+
+---
+
+## DEFINITION OF SUCCESS
+I can launch a **packaged build** of Aether9, spawn at Earth Base, walk outside, enter a vehicle, drive along connected roads and across streaming boundaries, explore surrounding facilities, and return safely—at a target **47–60 FPS on RX 560X 4 GB**—with no terrain fall-through, broken collision, or streaming failures.

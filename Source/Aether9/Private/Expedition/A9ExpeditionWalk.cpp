@@ -1827,7 +1827,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lights") },
 				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), RideNow == Tug ? (FMath::Abs(DriveV) < 0.3 && CanHitch() ? HitchHint() : TEXT("")) : RideVoice[RideNow] == 3 ? TEXT("") : TEXT("Radio") },
 				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
-				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT(""), bGate } }, 2);
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT("") } }, 2);
 		}
 		TickTunnel(Dt);
 		return;
