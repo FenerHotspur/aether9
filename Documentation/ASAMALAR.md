@@ -37,3 +37,8 @@ Nasıl uygulanıyor:
 - [ ] Eksikler ve teknik sorunlar
 - [ ] Sistem denetimi (kod modülleri, bağımlılık, durum)
 - [ ] Pişmiş ışığın yeni haritayla uyumu
+
+## Onay ve gece çalışması (sahibin mesajları, 27 Aralık 2026 15:51, 15:56, 15:59)
+- 15:51: "Tamam, çalışma düzenini onaylıyorum." Her bina tamamen biter, ışığı pişer, etkileşimi ve performansı sınanır; sınama bitmeden başka binaya geçilmez. Bütün paketler denetlenir. "Sonraki aşamaya ancak test edilmiş sonuçlarla geçelim."
+- 15:56: tam metin `gorev_en_iyi_acik_dunya_2026-12-27.txt`. Yeni vurgular: yalnız elle etkileşim düzeni korunur; üç MAY garajı; geç gelen doku, siyah yükleme ekranı ve gölgelendirici takılmaları araştırılıp düzeltilir.
+- 15:59: gece boyu kendi başıma çalışılır, soru sorulmaz, ilerleme mesajıyla vakit harcanmaz; riskli ya da izin isteyen iş yapılmaz, yazılır. Durmadan önce ayrıntılı sabah raporu: bitenler, konan varlıklar, çalışan sistemler, sınamalar ve gerçek sonuçları, hatalar, kalanlar, yedek ve Git, tam başlangıç noktası.
