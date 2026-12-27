@@ -118,6 +118,7 @@ void AA9Walker::PawnClientRestart()
 void AA9Walker::OnMove(const FInputActionValue& V)
 {
 	const FVector2D D = V.Get<FVector2D>().GetClampedToMaxSize(1.0);
+	if (Seat != 0) { if (D.Size() > 0.6 && Seat < 3) { Rise(); } return; }
 	const FRotator Yaw(0.0, GetControlRotation().Yaw, 0.0);
 	AddMovementInput(Yaw.Vector(), D.Y); AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), D.X);
 	if (!bRunHeld && D.Size() < 0.5) { bRun = false; }
@@ -135,8 +136,24 @@ void AA9Walker::OnRunToggle() { bRun = !bRun; if (bRun && IsCrouched()) { UnCrou
 void AA9Walker::OnDuck() { if (IsCrouched()) { UnCrouch(); } else { Crouch(); } }
 void AA9Walker::OnUse() { Use(); }
 
+void AA9Walker::Rest(const FVector& EyeAt, float Yaw, bool bBed)
+{
+	if (Seat != 0) { return; }
+	Seat = bBed ? 2 : 1; SeatEye = EyeAt; SeatFrom = Eye->GetComponentLocation(); SeatYaw = Yaw; SeatAt = 0.f; Asleep = 0.f;
+	GetCharacterMovement()->StopMovementImmediately(); GetCharacterMovement()->DisableMovement();
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Florida/Ses/SW_YE_Cekmece_Kapa.SW_YE_Cekmece_Kapa"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, S, EyeAt, 0.12f, 0.45f); }
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU %s"), bBed ? TEXT("uzandi") : TEXT("oturdu"));
+}
+
+void AA9Walker::Rise()
+{
+	Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti"));
+}
+
 void AA9Walker::Use()
 {
+	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
 	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { C->Enter(this); }
@@ -171,6 +188,28 @@ void AA9Walker::Tick(float Dt)
 	const float V = static_cast<float>(GetVelocity().Size2D());
 	const float High = (IsCrouched() ? 46.f : 76.f) - Dip + 0.9f * FMath::Sin(Bob * UE_TWO_PI) * FMath::Clamp(V / 540.f, 0.f, 1.f);
 	Eye->SetRelativeLocation(FVector(0.0, 0.0, FMath::FInterpTo(static_cast<float>(Eye->GetRelativeLocation().Z), High, Dt, IsCrouched() ? 10.f : 16.f)));
+	if (Seat != 0)
+	{
+		SeatAt = FMath::Min(1.f, SeatAt + Dt / (Seat == 2 ? 1.6f : 0.9f));
+		Eye->SetWorldLocation(FMath::Lerp(SeatFrom, SeatEye, FMath::SmoothStep(0.f, 1.f, SeatAt)));
+		APlayerController* PC = Cast<APlayerController>(GetController());
+		if (PC && SeatAt < 1.f) { PC->SetControlRotation(FMath::RInterpTo(PC->GetControlRotation(), FRotator(Seat == 1 ? -4.0 : 38.0, SeatYaw, 0.0), Dt, 4.f)); }
+		AA9Sky* Sky = AA9Sky::Get(GetWorld());
+		if (Seat == 2 && SeatAt >= 1.f && Sky && PC && PC->PlayerCameraManager)
+		{
+			// Göz ağır ağır kapanır. Gece uyuyan 06.45'te, gündüz uzanan bir saat sonra uyanır.
+			if (Asleep == 0.f) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 2.2f, FLinearColor::Black, true, true); }
+			Asleep += Dt;
+			if (Asleep > 2.5f) { const double H = Sky->Hour; SleepLeft = H >= 19.5 ? 30.75 - H : H < 5.5 ? 6.75 - H : 1.0; Seat = 3; }
+		}
+		else if (Seat == 3 && Sky)
+		{
+			const double Step = FMath::Min(SleepLeft, 3.2 * Dt); Sky->Pass(Step); SleepLeft -= Step;      // kapalı gözün ardında saat akar; sabahın sesi gelir
+			if (SleepLeft <= 0.0) { Seat = 4; Asleep = 0.f; if (PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 3.0f, FLinearColor::Black, true, false); } }
+		}
+		else if (Seat == 4) { Asleep += Dt; if (Asleep > 2.2f) { Seat = 1; } }
+		return;
+	}
 	Swim(Dt);
 	if (M->IsMovingOnGround()) { Step(Dt); }
 

@@ -36,9 +36,12 @@ public:
 	FVector2D WindTo() const { return Air; }
 	double SunHeight() const { return SunUp; }
 	FString Report() const;
+	/** Uyku: göz kapalıyken geçen saat. Başka hiçbir yer çağırmaz. */
+	void Pass(double Hours) { Hour += Hours; Turn(); ForgetSteps(); }
 
 private:
 	void Apply(bool bAll);
+	void Turn();
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Air_;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Old;

@@ -31,6 +31,10 @@ public:
 
 	UPROPERTY() TObjectPtr<UCameraComponent> Eye;
 
+	/** Oturur (koltuk, sandalye) ya da uzanır (yatak). Göz oraya yumuşakça gider; yürümek ya da aynı tuş kaldırır. Uzanınca göz kapanır ve saat akar: günün sıçradığı tek yer burasıdır, onu da oyuncu görmez. */
+	void Rest(const FVector& EyeAt, float Yaw, bool bBed);
+	bool Resting() const { return Seat != 0; }
+
 private:
 	void OnMove(const FInputActionValue& V);
 	void OnLook(const FInputActionValue& V);
@@ -54,6 +58,11 @@ private:
 	float Walked = 0.f, Dip = 0.f, DipV = 0.f, Bob = 0.f;
 	int32 LastFoot = 0;
 	bool bRun = false, bRunHeld = false;
+	void Rise();
+	int32 Seat = 0;                 // 0 ayakta, 1 oturuyor, 2 uzandı, 3 uyuyor, 4 uyanıyor
+	FVector SeatEye = FVector::ZeroVector, SeatFrom = FVector::ZeroVector;
+	float SeatAt = 0.f, SeatYaw = 0.f, Asleep = 0.f;
+	double SleepLeft = 0.0;
 };
 
 /** Menteşeli gerçek kapı: gövdesi katıdır, E ile açılır ve kapanır, önüne bir şey gelirse durur. */

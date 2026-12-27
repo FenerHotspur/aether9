@@ -79,7 +79,7 @@ if AD=='YE':      # her saatin ışığı: R göğün payı (açık ufukta 1), G
         a=pisir();d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d];print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
         a=oidn(np.minimum(a,12.));a=yay(a,3);KN.append(a.dot([.33,.34,.33]).astype('f'))
     kk1=lambda a,ust:np.sqrt(np.clip(a/ust,0,1));np.save('/tmp/t/ye_isik.npy',np.stack(KN))
-    cv2.imwrite(K+'T_%s_Isik.png'%AD,(np.dstack([kk1(KN[2],1.),kk1(KN[1],1.),kk1(KN[0],1.),kk1(KN[3],4.)])*255+.5).astype('uint8'))
+    cv2.imwrite(K+'T_%s_Isik.png'%AD,(np.dstack([kk1(KN[2],.06),kk1(KN[1],.06),kk1(KN[0],.5),kk1(KN[3],4.)])*255+.5).astype('uint8'))
 for gu,la in((1,0),(0,1)) if AD!='YE' else ():
     kur(gu,la);a=pisir();d=a.sum(2)>1e-6
     if gu and 'kazanc' in o_: a=4.*(1.-np.exp(-a*o_['kazanc']/4.))      # göz içeriye alışır: gündüz odası karanlık görünmez, güneş lekesi yumuşak doyar

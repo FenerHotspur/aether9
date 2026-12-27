@@ -62,11 +62,16 @@ void AA9Sky::BeginPlay()
 	UE_LOG(LogA9Hava, Display, TEXT("[A9] HAVA kuruldu: %s"), *Report());
 }
 
+void AA9Sky::Turn()
+{
+	if (Hour >= 24.0) { Hour -= 24.0; static const int32 Len[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 }; const int32 L = Len[Month - 1] + (Month == 2 && Year % 4 == 0 ? 1 : 0); if (++Day > L) { Day = 1; if (++Month > 12) { Month = 1; ++Year; } } }
+}
+
 void AA9Sky::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	Hour += FMath::Min(Dt, 0.25f) * Rate / 3600.0;
-	if (Hour >= 24.0) { Hour -= 24.0; static const int32 Len[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 }; const int32 L = Len[Month - 1] + (Month == 2 && Year % 4 == 0 ? 1 : 0); if (++Day > L) { Day = 1; if (++Month > 12) { Month = 1; ++Year; } } }
+	Turn();
 	Drift += Air * FMath::Min(Dt, 0.25f) * 3.0;      // bulut gerçek rüzgârın üç katıyla sürüklenir: saat on iki kat hızlıdır, göz dörtte birini görür
 	Apply(false);
 	if (const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0)) { Dome->SetWorldLocation(C->GetCameraLocation()); }

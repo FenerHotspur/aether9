@@ -2,6 +2,7 @@
 
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
+#include "Florida/A9Walker.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
@@ -219,6 +220,15 @@ void AA9House::Use(int32 i, const APawn* Who)
 		M.bOn = !M.bOn; M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
 		Play(M.bOn ? TEXT("Tel_Kaldir") : TEXT("Tel_Koy"), At, 0.8f);
 		if (M.bOn) { Loop(i, TEXT("Tel_Ses"), 0.22f); } else { Hush(i, 0.02f); }
+	}
+	else if (K == TEXT("Koltuk") || K == TEXT("Yatak"))
+	{
+		// Yastık yeri gösterir; eksen yüzün döneceği yöndür. Oturanın gözü minderden 72 cm, uzananınki 16 cm yukarıdadır.
+		if (const AA9Walker* W = Cast<AA9Walker>(Who))
+		{
+			const bool bBed = K == TEXT("Yatak"); const FVector F = GetActorTransform().TransformVectorNoScale(P.Axis.GetSafeNormal2D());
+			const_cast<AA9Walker*>(W)->Rest(At + F * (bBed ? 0.0 : 30.0) + FVector(0.0, 0.0, bBed ? 16.0 : 72.0 - 10.0), static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X))), bBed);
+		}
 	}
 	else if (Turns(K) || Slides(K))
 	{
