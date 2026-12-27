@@ -1,11 +1,11 @@
-# ESKİ ŞEHİR, 2. adım (Unreal): /Game/Florida/EskiSehir/Harita/L_A9_EskiSehir. Binalar, araçlar ve ray oyundan ölçülen yerlerinde; zemin gerçek arazi, çarpışma modellerin kendi şekli.
+# ESKİ ŞEHİR, 2. adım (Unreal): /Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir. Binalar, araçlar ve ray oyundan ölçülen yerlerinde; zemin gerçek arazi, çarpışma modellerin kendi şekli.
 #   UnrealEditor.exe Aether9.uproject -ExecCmds="py C:/.../Tools/a9_es_kur.py"      Rapor: Saved/A9_ES_Kur.json      Önce: Tools/a9_es_hazir.py
 # KORUMA: yalnız /Game/Florida/EskiSehir (ve ortak kopyalar için /Game/Florida/Modeller) yazılır. Eski harita, Florida haritası, Ay ve Mars açılmaz, değişmez. /Game/Florida/Maps klasörüne ASLA kurulmaz: a9_fl_kur.py orayı boşaltır.
 import unreal,traceback
 _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
 exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_ES_Kur'));exec(_k[_k.index('def koy(yol'):_k.index('def kur2()')])
 import json as j_,re,math
-HAR='/Game/Florida/EskiSehir/Harita/L_A9_EskiSehir';KE=KF+'EskiSehir/';V=unreal.Vector
+HAR='/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir';KE=KF+'EskiSehir/';V=unreal.Vector
 L=j_.load(open(KE+'yerlesim.json'));ME=None
 # hangi katman hangi paketten (boy: dokunun kenarı, metre)
 ES=dict(Cim=('CityPark/Textures/Ground/T_Ground02',2.3),Kuru=('RuralAustralia',3.4),Toprak=('CityPark/Textures/Ground/T_Ground01',2.6),Kum=('Downtown_West',2.6),Yaprak=('CityPark/Textures/Ground/T_DryLeaves',1.6),Cakil=('CityPark/Textures/Ground/T_Ground05',1.4))

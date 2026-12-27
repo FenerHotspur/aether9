@@ -7,7 +7,7 @@ def deg(a,b,n=1):
     global _m
     if _m.count(a)<1: raise RuntimeError('a9_pcg_kur.py degismis: '+a[:60])
     _m=_m.replace(a,b,n)
-deg("'A9_PCG_Kur')","'A9_ES_Pcg')");deg("ASIL='-A9FLAsil' in unreal.SystemLibrary.get_command_line();HAR='/Game/Florida/Maps/L_A9_Florida' if ASIL else '/Game/Florida/Deneme/Harita/L_A9_FL_Pcg'","ASIL=True;HAR='/Game/Florida/EskiSehir/Harita/L_A9_EskiSehir'")
+deg("'A9_PCG_Kur')","'A9_ES_Pcg')");deg("ASIL='-A9FLAsil' in unreal.SystemLibrary.get_command_line();HAR='/Game/Florida/Maps/L_A9_Florida' if ASIL else '/Game/Florida/Deneme/Harita/L_A9_FL_Pcg'","ASIL=True;HAR='/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir'")
 deg("(('T_FL_Habitat',1024),('T_FL_Habitat2',4096))","(('T_ES_Bitki',4096),)");deg("iceri(KP+ad+'.png','Deneme/Pcg',ad)","iceri(KF+'EskiSehir/'+ad+'.png','EskiSehir/Zemin',ad)")
 deg("MER=(30850.,-49200.);YARI=100850.","MER=(30800.,-30800.);YARI=100800.")
 i=_m.index("TUR=dict(\n");j=_m.index("golge=False,egik=180.))",i)+len("golge=False,egik=180.))")
