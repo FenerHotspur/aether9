@@ -8,17 +8,25 @@ def ydoku(ad,boy,sar=True):
     eal.save_loaded_asset(t,False);return t
 ATL=dict(CarsiA='Carsi',CarsiB='Carsi',CarsiC='Carsi',Kafe='Kose',Tugla='Kose',Sinema='Kose',Kose='Kose',Bakkal='Bina',Lokanta='Bina',Tamir='Bina',Benzin='Bina',DukA='Bina',DukB='Bina',Motel='Motel',MotelTabela='Motel',Kilise='Kamu',Okul='Kamu',Klinik='Kamu',Itfaiye='Kamu',EvA='Evler',EvB='Evler',EvC='Evler',EvD='Evler')
 KPT={k:ydoku('T_ES_%s_KP'%k,4096) for k in sorted(set(ATL.values()))};INCE=ydoku('T_ES_Ince',1024)
-def yuzey(ad):
-    isik=ESK+'Textures/T_KB_%s_Isik'%ad;pis=eal.does_asset_exist(isik)
-    if not os.path.exists(KY+'T_ES_%s_Kir.png'%ad): R['hata'].append('kir pismedi '+ad);return None
-    m=MatF('M_ES_'+ad,'EskiSehir/Yuzey',two_sided=True,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS');nw=m.n('PixelNormalWS');lp=m.n('LocalPosition');u1=m.n('TextureCoordinate',coordinate_index=1)
-    s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_'+ATL[ad]));kp=m.n('TextureSample',texture=KPT[ATL[ad]],sampler_type=LINC);kr=m.n('TextureSample',texture=ydoku('T_ES_%s_Kir'%ad,1024,False),sampler_type=LINC);mel.connect_material_expressions(u1,'',kr,'UVs')
-    if pis: l2=m.n('TextureSample',texture=eal.load_asset(isik),sampler_type=LINC);mel.connect_material_expressions(u1,'',l2,'UVs');L2=(l2,'RGBA')
-    else: L2=m.h('return float4(.78,.60,0.,1.);',unreal.CustomMaterialOutputType.CMOT_FLOAT4)
+# üssün binaları: ışık köşe renginde pişmiş durur (R gök, G yer, B yakın köşe; a9_dv_isik.py), ikinci UV yoktur; dış köşenin yeri bilinmez, o yüzden köşe soyulması yoktur (R 0). Garaj'da köşe rengi de yok: sabit ışık.
+DVA=('Hangar','Kontrol','Kasaba','Mahalle','Uzak','Agir','Garaj')
+def yuzey(ad,us=False):
+    isik=ESK+'Textures/T_KB_%s_Isik'%ad;pis=not us and eal.does_asset_exist(isik)
+    if not us and not os.path.exists(KY+'T_ES_%s_Kir.png'%ad): R['hata'].append('kir pismedi '+ad);return None
+    m=MatF('M_ES_'+('DV_' if us else '')+ad,'EskiSehir/Yuzey',two_sided=True,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS');nw=m.n('PixelNormalWS');lp=m.n('LocalPosition');f4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
+    if us:
+        s0=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_DV_'+ad));kp=m.n('TextureSample',texture=ydoku('T_ES_DV%s_KP'%ad,2048,False),sampler_type=LINC);s=m.h('return float4(%s,k0.a);'%('saturate(lerp(dot(s0.rgb,float3(.3,.59,.11)).xxx,s0.rgb,1.55)*.66)' if ad=='Mahalle' else 's0.rgb*.95'),f4,s0=(s0,'RGBA'),k0=(kp,'RGBA'))
+        if ad=='Garaj': kr=m.h('return float4(0.,1.,.8,1.);',f4);L2=m.h('return float4(.72+.20*vn.z,.62-.20*vn.z,0.,1.);',f4,vn=vn)
+        else: vc=m.n('VertexColor');kr=m.h('return float4(0.,v.b*v.b,smoothstep(.35,.70,v.r),1.);',f4,v=(vc,'RGB'));L2=m.h('return float4(v.rg,0.,1.);',f4,v=(vc,'RGB'))
+        S_=s;KR=kr
+    else:
+        u1=m.n('TextureCoordinate',coordinate_index=1);s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_'+ATL[ad]));kp=m.n('TextureSample',texture=KPT[ATL[ad]],sampler_type=LINC);kr=m.n('TextureSample',texture=ydoku('T_ES_%s_Kir'%ad,1024,False),sampler_type=LINC);mel.connect_material_expressions(u1,'',kr,'UVs');S_=(s,'RGBA');KR=(kr,'RGBA')
+        if pis: l2=m.n('TextureSample',texture=eal.load_asset(isik),sampler_type=LINC);mel.connect_material_expressions(u1,'',l2,'UVs');L2=(l2,'RGBA')
+        else: L2=m.h('return float4(.78,.60,0.,1.);',f4)
     D_=[]
     for b in(1.9,.47):
         u=m.h('float3 n=abs(vn);return (n.z>.7?wp.xy:n.x>n.y?float2(wp.y,-wp.z):float2(wp.x,-wp.z))/%.1f;'%(b*100.),YF2,wp=wp,vn=vn);x=m.n('TextureSample',texture=INCE,sampler_type=LINC,sampler_source=unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS);mel.connect_material_expressions(u,'',x,'UVs');D_.append((x,'RGBA'))
-    G_=dict(s=(s,'RGBA'),kp=(kp,'RGBA'),kr=(kr,'RGBA'),d1=D_[0],d2=D_[1])
+    G_=dict(s=S_,kp=(kp,'RGBA'),kr=KR,d1=D_[0],d2=D_[1])
     # maskeler: x çıplak sac/tuğla  y pas  z kir  w ıslak akıntı
     mk=m.h('''float cm=step(s.a,.20);float me=step(.20,s.a)*step(s.a,.77);float dik=1.-smoothstep(.45,.75,abs(vn.z));
 float ks=kr.r*1.25+(d2.b-.5)*.9+(d1.b-.5)*.5;float so=smoothstep(.42,.60,ks)*step(.03,kr.r);so=max(so,me*smoothstep(.90,.96,d1.b*.75+d2.b*.25)*.9);
@@ -36,10 +44,13 @@ c0=lerp(c0,c0*float3(.40,.36,.30)+float3(.030,.024,.016),mk.z*.72);return lerp(c
     m.cik(met,'MP_METALLIC');m.cik(pu,'MP_ROUGHNESS');m.cik(m.h('return step(s.a,.20)>.5?.5:lerp(.32,.12,mk.z);',YF,mk=mk,**G_),'MP_SPECULAR')
     isikla(m,c,wp,cam,nw,yan='''float cm=step(s.a,.20);float2 pi_=l2.rg*l2.rg;am=float3(ga.x,ga.y,ga.z)*pi_.r*(1.05+.35*(dot(nw,vn)-1.)+.18*nw.z)+float3(za.x,za.y,za.z)*pi_.g*1.25*(1.-.3*nw.z);am*=lerp(.30,1.,kr.g);
 float3 V=normalize(v_);float3 r3=reflect(V,nw);float F=lerp(.04,.60,met)+(1.-lerp(.04,.60,met))*pow(1.-saturate(dot(-V,nw)),5.);float pz=saturate(1.-pu*1.15);float3 r4=normalize(float3(r3.xy,max(r3.z,.02)));float3 gk=lt.SampleLevel(sm,H.uv(r4),0.);gk=lerp(float3(za.x,za.y,za.z)*.5,gk,smoothstep(-.10,.06,r3.z));
-yan_=gk*F*pz*pz*lerp(.25,1.,kr.g)*sqrt(saturate(pi_.r*1.2))*lerp(float3(1.,1.,1.),c,met*.8);yan_+=c*float3(3.2,2.2,1.15)*cm*smoothstep(.25,.75,ev.z);am*=1.-met*.75;''',s=(s,'RGBA'),l2=L2,kr=(kr,'RGBA'),vn=vn,met=met,pu=pu);m.bit();eal.save_loaded_asset(m.m,False);return m.m
+yan_=gk*F*pz*pz*lerp(.25,1.,kr.g)*sqrt(saturate(pi_.r*1.2))*lerp(float3(1.,1.,1.),c,met*.8);yan_+=c*float3(3.2,2.2,1.15)*cm*smoothstep(.25,.75,ev.z);am*=1.-met*.75;''',s=S_,l2=L2,kr=KR,vn=vn,met=met,pu=pu);m.bit();eal.save_loaded_asset(m.m,False);return m.m
 @adim('Bina yüzeyleri')
 def _():
     for ad in ATL:
         try: ESM['M_KB_'+ad]=yuzey(ad)
         except Exception: R['hata'].append('yuzey %s %s'%(ad,traceback.format_exc()[-700:]))
+    for ad in DVA:
+        try: ESM['M_DV_'+ad]=yuzey(ad,True)
+        except Exception: R['hata'].append('yuzey DV %s %s'%(ad,traceback.format_exc()[-700:]))
     R['yuzey']=sorted(k for k,v in ESM.items() if v)
