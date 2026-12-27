@@ -201,7 +201,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			{
 				UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, i == 0 ? TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge") : TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 				UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
-				if (C) { C->SetMaterial(0, i == 1 ? LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Deney.M_TN_Deney")) : Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
+				if (C) { C->SetMaterial(0, Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
 			}
 			if (!Under[i].IsValid()) { continue; }
 			Under[i]->SetVisibility(bIn);
@@ -210,13 +210,6 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			const FVector At = i == 0 ? FVector(Box.GetCenter().X, 0.0, 0.0) : FVector(Tyre[i - 1].X * 100.0, Tyre[i - 1].Y * 100.0, 0.0);
 			const FVector L = Tunnel->GetComponentTransform().InverseTransformPosition(Hull->GetComponentTransform().TransformPosition(At));
 			Under[i]->SetRelativeLocation(FVector(L.X, L.Y, (A9Base::GroundUp(Truck.X, Truck.Y) + (i == 0 ? 0.012 : 0.016)) * 100.0));
-			static float Tell = 0.f; Tell += i == 0 ? Dt : 0.f;
-			if (Tell > 5.f && i < 3)
-			{
-				if (i == 2) { Tell = 0.f; }
-				const UStaticMeshComponent* U = Under[i].Get();
-				UE_LOG(LogA9Paint, Display, TEXT("[A9] KAMYON GOLGE %d: gorunur %d kurulu %d son cizim %.1f sn once, yer %s, yukari %s, olcek %s, kutu %s, malzeme %s, kamera %s"), i, U->IsVisible(), U->IsRenderStateCreated(), GetWorld()->GetTimeSeconds() - U->GetLastRenderTime(), *U->GetComponentLocation().ToString(), *U->GetUpVector().ToString(), *U->GetComponentScale().ToString(), *U->Bounds.BoxExtent.ToString(), *GetNameSafe(U->GetMaterial(0)), *Camera->GetComponentLocation().ToString());
-			}
 			Under[i]->SetWorldRotation(Hull->GetComponentQuat());
 			Under[i]->SetWorldScale3D(i == 0 ? FVector(Box.GetSize().X * 0.0135, Box.GetSize().Y * 0.0165, 1.0) : FVector(1.15, 0.80, 1.0));
 		}

@@ -446,7 +446,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	{
 		if (!S.Shade[s]) { continue; }
 		const double High = S.Foot[s].Z;
-		S.Shade[s]->SetRelativeTransform(FTransform(FRotator(0.0, S.Yaw, 0.0), FVector(S.Foot[s].X + Fwd.X * 7.0, S.Foot[s].Y + Fwd.Y * 7.0, Floor(S.Foot[s]) + 0.9 + 0.1 * s), FVector(0.50 + High * 0.012, 0.30 + High * 0.012, 1.0)));
+		S.Shade[s]->SetRelativeTransform(FTransform(FRotator(0.0, S.Yaw, 0.0), FVector(S.Foot[s].X + Fwd.X * 7.0, S.Foot[s].Y + Fwd.Y * 7.0, Floor(S.Foot[s]) + 0.9 + 0.1 * s), FVector(0.60 + High * 0.012, 0.40 + High * 0.012, 1.0)));
 	}
 	S.bFirst = false;
 }
