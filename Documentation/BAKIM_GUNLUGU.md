@@ -1,0 +1,8 @@
+# Bakım günlüğü
+Sahibin yönergesi (27 Aralık 2026 04:37, "FULL AUTONOMOUS MAINTENANCE"): denetle, hatayı bul, düzelt, ölç, oyunda doğrula, küçük adımlarla ilerle; 47-60 FPS (RX 560X 4 GB); "Never replace working systems unnecessarily."; "Never claim something is fixed without testing it."; yıkıcı ya da geri dönülmez iş için yedek al ve onay iste.
+Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
+
+| saat | konu | durum | kanıt |
+|---|---|---|---|
+| 04:34 | Future City: palmiyeler; Date Palm paketi çizgi film gibi durdu, çıkarıldı | DÜZELDİ | ge_palmiye, ort. 103,8 FPS |
+| 04:44 | Helikopterin çatı haritası (A9_Engel.bin) yürüme haritasının altında ezilmişti (27 Aralık 03:14'ten beri); eski dosya geçmişten geri alındı, yürüme haritası A9_Kati.bin oldu | KODLANDI | log: "catilar bilinmiyor" |

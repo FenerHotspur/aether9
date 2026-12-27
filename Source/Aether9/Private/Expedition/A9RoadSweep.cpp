@@ -47,6 +47,7 @@ namespace
 
 	void SweepRoads(const TArray<FString>& Args, UWorld* World)
 	{
+		if (Args.Num() && Args[0] == TEXT("eris")) { SweepReach(); return; }
 		const bool bWrite = Args.Num() && Args[0] == TEXT("yaz");
 		TArray<uint8> Bits;
 		if (bWrite) { Bits.SetNumZeroed((A9Base::SolidW * A9Base::SolidH + 7) / 8); }
@@ -124,7 +125,7 @@ namespace
 		{
 			int32 Full = 0;
 			for (const uint8 B : Bits) { Full += FMath::CountBits(static_cast<uint64>(B)); }
-			const FString File = FPaths::ProjectSavedDir() / TEXT("A9_Engel.bin");
+			const FString File = FPaths::ProjectSavedDir() / TEXT("A9_Kati.bin");
 			const bool bDone = FFileHelper::SaveArrayToFile(Bits, *File);
 			UE_LOG(LogA9Sweep, Display, TEXT("[A9] KATI HARITA %s: %d dolu kare"), bDone ? TEXT("yazıldı") : TEXT("YAZILAMADI"), Full);
 		}
@@ -140,6 +141,29 @@ namespace
 		UE_LOG(LogA9Sweep, Display, TEXT("[A9] YOL TARAMASI: kesik %d, hayalet %d, duvar %d | %d model, okunamayan %d, %.1f sn"), Cut.Num(), Ghost.Num(), Walls, Meshes, Blind, FPlatformTime::Seconds() - Start);
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs GSweepCmd(TEXT("a9.YolTara"), TEXT("Yolu kesen, içinden geçilen ve görünmez duvar olan yerleri listeler; yaz: katı yer haritasını Saved/A9_Engel.bin olarak üretir."), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&SweepRoads));
+	/** Erişim: 3 numaralı kapının önünden yürüyerek gidilebilen her yer. Kare başına bir bayt: 0 kapalı, 1 açık ama ulaşılamayan, 2 ulaşılan. Saved/A9_Erisim.bin */
+	void SweepReach()
+	{
+		constexpr double Step = 0.25, X0 = -215.0, Y0 = -110.0;
+		constexpr int32 W = 1580, H = 10360;
+		const double Start = FPlatformTime::Seconds();
+		TArray<uint8> Cell; Cell.SetNumZeroed(W * H);
+		int32 Free = 0;
+		for (int32 J = 0; J < H; ++J) { for (int32 I = 0; I < W; ++I) { if (A9Base::WalkOpen(X0 + I * Step, Y0 + J * Step)) { Cell[J * W + I] = 1; ++Free; } } }
+		TArray<int32> Queue;
+		const int32 Seed = FMath::RoundToInt32((60.0 - Y0) / Step) * W + FMath::RoundToInt32((47.25 - X0) / Step);
+		if (!Cell[Seed]) { UE_LOG(LogA9Sweep, Error, TEXT("[A9] ERISIM: başlangıç kapalı")); return; }
+		Cell[Seed] = 2; Queue.Add(Seed);
+		for (int32 At = 0; At < Queue.Num(); ++At)
+		{
+			const int32 K = Queue[At], I = K % W, J = K / W;
+			const int32 Next[4] = { I > 0 ? K - 1 : -1, I < W - 1 ? K + 1 : -1, J > 0 ? K - W : -1, J < H - 1 ? K + W : -1 };
+			for (const int32 N : Next) { if (N >= 0 && Cell[N] == 1) { Cell[N] = 2; Queue.Add(N); } }
+		}
+		const bool bDone = FFileHelper::SaveArrayToFile(Cell, *(FPaths::ProjectSavedDir() / TEXT("A9_Erisim.bin")));
+		UE_LOG(LogA9Sweep, Display, TEXT("[A9] ERISIM %s: açık %d, ulaşılan %d, ulaşılamayan %d kare, %.1f sn"), bDone ? TEXT("yazıldı") : TEXT("YAZILAMADI"), Free, Queue.Num(), Free - Queue.Num(), FPlatformTime::Seconds() - Start);
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GSweepCmd(TEXT("a9.YolTara"), TEXT("Yolu kesen, içinden geçilen ve görünmez duvar olan yerleri listeler; yaz: katı yer haritasını Saved/A9_Kati.bin olarak üretir; eris: yürüyerek ulaşılamayan yerleri çıkarır."), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&SweepRoads));
 }
 #endif

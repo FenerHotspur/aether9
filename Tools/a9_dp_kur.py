@@ -49,8 +49,9 @@ def _():
             k=q.material_interface.get_name() if q.material_interface else str(q.material_slot_name);k=k.replace('M_DP_','');m=eal.load_asset(G+'Materials/M_DP_'+k);kul.append(k)
             if m: x.set_material(i,m)
             else: R['hata'].append('malzeme yok %s / %s'%(ad,k))
-        if sms.get_lod_count(x)<2 and x.get_num_triangles(0)>600:
-            try: sms.set_lods(x,unreal.EditorScriptingMeshReductionOptions(False,[unreal.EditorScriptingMeshReductionSettings(1.,1.),unreal.EditorScriptingMeshReductionSettings(.5,.35),unreal.EditorScriptingMeshReductionSettings(.2,.12)]))
+        buyuk=ad in('SM_DP_Hindistan','SM_DP_Degirmen')      # Nanite kapalı: 121.545 ve 61.928 üçgenlik ağaçlar hafifletilir
+        if (buyuk and x.get_num_triangles(0)>45000) or (sms.get_lod_count(x)<2 and x.get_num_triangles(0)>600):
+            try: sms.set_lods(x,unreal.EditorScriptingMeshReductionOptions(False,[unreal.EditorScriptingMeshReductionSettings(.22 if ad=='SM_DP_Hindistan' else .35,1.),unreal.EditorScriptingMeshReductionSettings(.10,.35),unreal.EditorScriptingMeshReductionSettings(.04,.12)] if buyuk else [unreal.EditorScriptingMeshReductionSettings(1.,1.),unreal.EditorScriptingMeshReductionSettings(.5,.35),unreal.EditorScriptingMeshReductionSettings(.2,.12)]))
             except Exception as e: R['hata'].append('LOD %s %s'%(ad,str(e)[:90]))
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();f=lambda v:[round(v.x),round(v.y),round(v.z)];R['mesh'].append([ad,x.get_num_triangles(0),sms.get_lod_count(x),kul,f(b.min),f(b.max)])
 R['bitti']=True;kaydet()

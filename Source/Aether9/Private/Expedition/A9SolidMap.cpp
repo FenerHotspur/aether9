@@ -1,6 +1,6 @@
 // A9SolidMap.cpp : modellerin gerçek yüzeyinden çıkarılmış katı yer haritası (27 Aralık 2026).
 // El ile yazılan engel dikdörtgenleri bankları, çitleri, bahçe eşyasını kaçırıyordu; yol taraması 47 modelin içinden geçildiğini gösterdi.
-// Harita a9.YolTara yaz ile üretilir (A9RoadSweep.cpp), Content/Data/A9_Engel.bin olarak pakete girer: 0,2 m'lik kareler, kare başına bir bit.
+// Harita a9.YolTara yaz ile üretilir (A9RoadSweep.cpp), Content/Data/A9_Kati.bin olarak pakete girer: 0,2 m'lik kareler, kare başına bir bit.
 
 #include "CoreMinimal.h"
 #include "Expedition/A9ExpeditionController.h"
@@ -19,7 +19,7 @@ namespace
 	void ReadSolid()
 	{
 		bSolidRead = true;
-		const FString File = FPaths::ProjectContentDir() / TEXT("Data/A9_Engel.bin");
+		const FString File = FPaths::ProjectContentDir() / TEXT("Data/A9_Kati.bin");
 		const int32 Need = (A9Base::SolidW * A9Base::SolidH + 7) / 8;
 		if (!FFileHelper::LoadFileToArray(SolidBits, *File, FILEREAD_Silent)) { UE_LOG(LogA9Solid, Error, TEXT("[A9] EKSIK DOSYA: %s"), *File); }
 		else if (SolidBits.Num() != Need) { UE_LOG(LogA9Solid, Error, TEXT("[A9] katı yer haritası bozuk: %d bayt, beklenen %d"), SolidBits.Num(), Need); SolidBits.Reset(); }

@@ -218,7 +218,7 @@ void AA9ExpeditionController::BuildHome()
 			if (!FutHas(P, L)) { continue; }
 			// Parselden parsele boyu ve dönüşü değişir: aynı ağaç sıraya dizilmiş görünmez.
 			const double Mix = FMath::Frac(FMath::Sin(i * 12.9898 + P.X * 4.1) * 43758.5453);
-			FTransform T = HomePlace(FutMid + L.Side * (FutFront + P.Y), FutFirst + L.Row * FutStep - L.Side * P.X, -90.0 * L.Side + P.Yaw + (P.Trunk > 0.2 && P.Trunk < 0.7 ? 360.0 * Mix : 0.0), P.Y < -8.2 ? 0.13 : 0.12);
+			FTransform T = HomePlace(FutMid + L.Side * (FutFront + P.Y), FutFirst + L.Row * FutStep - L.Side * P.X, -90.0 * L.Side + P.Yaw + (P.Trunk > 0.2 && P.Trunk < 0.7 ? 360.0 * Mix : 0.0), (P.Y < -8.2 ? 0.13 : 0.12) + (FCString::Strstr(P.Mesh, TEXT("Kurek")) ? 0.62 : 0.0));      // küreğin ekseni sapının ortasındadır: ağzı toprağa saplı durur
 			T.SetScale3D(FVector(P.Size * (P.Trunk > 0.2 && P.Trunk < 0.7 ? 0.88 + 0.26 * Mix : 1.0)));
 			At.Add(T);
 		}
