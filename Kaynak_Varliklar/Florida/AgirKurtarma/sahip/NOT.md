@@ -22,3 +22,15 @@ Oyundaki fark, açıkça: gerçek taşımayı CH-47A yaptı; oyunda sahibin iste
 - 13-14: el telsizi iki yönlü araç telsizi olarak yapılır. Üç noktalı emniyet kemeri tokası (12, kırmızı düğme) döneme uymaz: bel kemeri olur.
 - 17-18: resmin başlığı iki ayrı dönemi karıştırıyor olabilir ("Airstream" ile "Clark"). Hangi aracın hangi yıl kullanıldığı kaynaktan doğrulanmadan ad konmaz.
 - 15-16: yükü gören, arkaya bakan üçüncü koltuk resimlerde yok; gerçek helikopterde vardı (kaynak: S-64 sayfaları) ve 6. sahnenin yeri orasıdır. Resim istenecek.
+
+## Helikopterin mekaniği (28 Aralık 01:11, 19-21)
+- 19 kuyruk, pilon, kuyruk rotoru, ana ve burun dikmesi. 20 vinç tamburu, kanca, taşıma çerçevesi, ARKAYA BAKAN VİNÇ OPERATÖRÜ YERİ (panel 4; ek resim istemeye gerek kalmadı). 21 iki türbin, dişli kutusu, altı palalı rotor göbeği, swashplate, egzoz.
+- "UNITED STATES" yazısı ve kuyruktaki mühür kendi kurgusal işaretimizle değişir; kancadaki bozuk yazı düzgün "SWL" değeri olur.
+- 20'deki roket gövdesi yük olarak alınmaz: taşıma sınırı ve gerçek uçuş kaydı koni adaptöre uyar (yukarıdaki yükler).
+- Ana dikmede çift teker çizilmiş; tek ve çift tekerli türlerin hangisi olduğu yapımdan önce kaynaktan doğrulanacak.
+
+## Araçlar arası ortak parça (sahibin izni, 28 Aralık 01:11)
+"Araçlar arası modifiye yapabilirsin, işi hızlandırmak için." ve "Zaten hazır olan kokpite giydir bazılarını."
+- Çekici ve kurtarıcının kabini, hazır Motor Pool 08 kabininin üstüne giydirilir: gösterge, düğme, pedal, kol, koltuk, kapı donanımı, ses ve sürüş kodu ortak; ölçü, renk, pano dizilişi ve iz her aracın kendinindir.
+- Helikopter kokpiti, oyunda hazır olan Huey kokpitinin üstüne giydirilir. Huey'in kendisi değişmez, kopyası kullanılır.
+- Ay modülü kokpitine dokunulmaz (korunan dünya). MAY'dan parça alınmaz, MAY değişmez.
