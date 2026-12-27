@@ -6262,3 +6262,13 @@ Start the mission	Start missionen
 Go there	Tag dertil
 Put the map away	Læg kortet væk
 Map	Kort
+Load the gun: cream	Fyld pistolen: creme
+Load the gun: pale yellow	Fyld pistolen: lysegul
+Load the gun: grey	Fyld pistolen: grå
+Load the gun: sea green	Fyld pistolen: søgrøn
+Load the gun: sky blue	Fyld pistolen: himmelblå
+Load the gun: brick red	Fyld pistolen: teglrød
+Put it back	Læg det tilbage
+Take the sanding block	Tag slibeklodsen
+Hold: sand the paint off	Hold: slib malingen af
+Hold: spray	Hold: sprøjt

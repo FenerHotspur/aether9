@@ -93,3 +93,13 @@ float A9FlightLog::GetStat(const FString& Name)
 	const float* V = Save ? Save->Stats.Find(Name) : nullptr;
 	return V ? *V : -1.f;
 }
+
+TArray<uint8> A9FlightLog::GetPaint() { const UA9FlightLogSave* Save = CareerLog(); return Save ? Save->MayPaint : TArray<uint8>(); }
+
+void A9FlightLog::SetPaint(const TArray<uint8>& Data)
+{
+	UA9FlightLogSave* Save = CareerLog();
+	if (!Save) { return; }
+	Save->MayPaint = Data;
+	A9Save::Touch(EA9SaveCat::Career);
+}

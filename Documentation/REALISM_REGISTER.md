@@ -305,3 +305,15 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: the player's key presses are measured and decoded; dot and dash are separated by the player's own speed. The answer follows 2.56 s of travel plus 1.1 s of thinking (chosen).
 - Simplifications: constant Earth-Moon distance. A telephone operator tapping on a mission line is fiction; no such record is claimed.
 - Tests: decoder outside the game, 24,000 messages: all read up to 20 percent timing error, about two in three at 30 percent. In the game: not yet tested.
+
+## MAY, tank truck (2026-12-27)
+- Reference: linear water waves in a rectangular tank, first mode w2 = g pi/L tanh(pi h/L). Newton cooling. Air brakes of the period: about 120 psi, spring brake below about 60 psi.
+- Model: compartments of 2.2 m between baffles, liquid 0.75 m deep, about 0.55 Hz, damping ratio 0.055 (chosen). The wave pushes the truck and is heard from the same oscillator. Exhaust metal warms with engine load (time constant 70 s) and cools in 165 s; every contraction tick is drawn with a rate proportional to the cooling rate.
+- Simplifications: one mode, no lateral slosh, tank always half full, one temperature for the whole exhaust.
+- Tests: see Documentation/MAY.md.
+
+## A voice from the Moon, 1968 (2026-12-27)
+- Reference: Project Diana (1946) for the radio path to the Moon; Vanguard 1 for solar powered transmitters; positions of Sun and Moon for 8 November 1968 computed with an ephemeris.
+- Model: 1 W at 108 MHz, 15 dBi farm antenna, 10 Hz filter: path loss 184.8 dB, received -139.8 dBm, noise about -158 dBm. Audible only as very slow keying, only while the Moon is up and the transmitter is in sunlight.
+- FICTION: the transmitter, its flight in 1958 and everyone involved. No such mission existed.
+- Tests: see Documentation/SON_YAYIN.md.

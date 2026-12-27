@@ -41,6 +41,8 @@ public:
 	UPROPERTY() TArray<FString> Qualifications;
 	/** Kalıcı istatistikler: sayaçlar ve rekorlar. Eski kayıtlarda boştur. */
 	UPROPERTY() TMap<FString, float> Stats;
+	/** MAY'ın boyası, sıkıştırılmış (A9ExpeditionPaint.cpp). Boşsa araç babadan kaldığı gibidir. */
+	UPROPERTY() TArray<uint8> MayPaint;
 	/** Personel dosyası: ad, belgeler, tulum (A9Career). */
 	UPROPERTY() FA9CareerFile File;
 };
@@ -62,4 +64,6 @@ namespace A9FlightLog
 	AETHER9_API void SetRecord(const FString& Name, float Value, bool bLower);
 	/** Yoksa -1. */
 	AETHER9_API float GetStat(const FString& Name);
+	AETHER9_API TArray<uint8> GetPaint();
+	AETHER9_API void SetPaint(const TArray<uint8>& Data);
 }

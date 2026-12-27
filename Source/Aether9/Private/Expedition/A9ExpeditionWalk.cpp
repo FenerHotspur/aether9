@@ -560,6 +560,37 @@ void AA9ExpeditionController::TickCooling(float Dt)
 	}
 }
 
+/**
+ * Tankın içindeki sıvı. Serbest yüzeyin ilk kipi: w² = g·pi/L · tanh(pi·h/L). Dalgakıran perdeler tankı 2,2 m'lik bölmelere ayırır, sıvı 0,75 m derindir.
+ * Ses de aynı salınımdan çıkar: dalga büyüdükçe duyulur, araç durduktan sonra kendi kendine söner.
+ */
+void AA9ExpeditionController::TickMay(float Dt)
+{
+	static const double W2 = 9.81 * UE_DOUBLE_PI / 2.2 * FMath::Tanh(UE_DOUBLE_PI * 0.75 / 2.2);
+	const bool bIn = bDriving && RideNow == May;
+	if (!bIn) { MayAcc = 0.0; }
+	for (float Left = FMath::Min(Dt, 0.1f); Left > 0.f; Left -= 0.01f)
+	{
+		const double H = FMath::Min(Left, 0.01f);
+		MaySloshV += (-W2 * MaySlosh - 2.0 * 0.055 * FMath::Sqrt(W2) * MaySloshV - W2 * 0.9 * MayAcc) * H;
+		MaySlosh += MaySloshV * H;
+	}
+	const double Swing = FMath::Sqrt(MaySlosh * MaySlosh + MaySloshV * MaySloshV / W2);
+	const FVector Me = bDriving ? VanAt : ToTunnel(WalkAt);
+	const double Far = bIn ? 0.0 : FVector::Dist2D(Me, RideAt[May]);
+	const float Near = !bWalk || WhichRoom() >= 0 ? 0.f : bIn ? 0.55f : static_cast<float>(1.0 / (1.0 + Far * Far / 30.0));
+	const float Want[2] = { static_cast<float>(FMath::Clamp((Swing - 0.25) / 2.2, 0.0, 1.0)) * Near, bIn && bMayPump && DriveRpm > 350.0 ? 0.42f : 0.f };
+	static const TCHAR* const Name[2] = { TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Calkanti"), TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Dolum") };
+	for (int32 i = 0; i < 2; ++i)
+	{
+		if (Want[i] > 0.01f && !MayLoop[i]) { MayLoop[i] = AddLoop(Name[i]); }
+		if (!MayLoop[i]) { continue; }
+		MayLoop[i]->SetVolumeMultiplier(FMath::Max(Want[i], 0.001f));
+		if (i == 1) { MayLoop[i]->SetPitchMultiplier(static_cast<float>(FMath::Clamp(DriveRpm / 750.0, 0.7, 2.0))); }
+		if (Want[i] <= 0.f && Swing < 0.05 && !bIn) { MayLoop[i]->Stop(); MayLoop[i]->DestroyComponent(); MayLoop[i] = nullptr; }
+	}
+}
+
 /** Marştan sonra motor bir an yükselir, sonra rölantiye oturur; marş kaydındaki eğrinin aynısı. */
 double AA9ExpeditionController::MotorIdle(float Since) const
 {
@@ -698,6 +729,12 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const double Before = DriveV;
 	DriveV += Acc * Dt;
 	DriveV = FMath::Sign(DriveV) * FMath::Max(FMath::Abs(DriveV) - Resist * Dt, 0.0);
+	if (RideNow == May)
+	{
+		// Yarı dolu tank: dalganın itişi yalnız fren tutmuyorsa aracı oynatır; durmuş aracı el freni tutar.
+		if (!bHand && FMath::Abs(DriveV) > 0.15) { DriveV += MaySlosh * 0.22 * Dt; }
+		MayAcc = Dt > 0.f ? FMath::Clamp((DriveV - Before) / Dt, -8.0, 8.0) : 0.0;
+	}
 	if (DriveGear < 0) { DriveV = FMath::Max(DriveV, -4.0); }
 	// Direksiyon: en çok 32 derece; hızlandıkça lastiğin tuttuğu kadar.
 	const double Lock = FMath::Min(FMath::DegreesToRadians(R.Lock), FMath::Atan(Base * R.Grip / FMath::Max(V * V, 0.5)));
@@ -1199,6 +1236,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	for (TObjectPtr<UStaticMeshComponent>& Wheel : TractorWheel) { if (Wheel) { Wheel->DestroyComponent(); Wheel = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& Ride : RideMesh) { if (Ride) { Ride->DestroyComponent(); Ride = nullptr; } }
 	Van = nullptr;
+	ClosePaint();
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }
 	WalkAt = FVector(-9.2, -19.6, Deck);
@@ -1415,7 +1453,7 @@ void AA9ExpeditionController::EndWalk()
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
 	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); if (IsIndoors()) { PassIndoor(-1); } Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
-	if (Command == TEXT("metal")) { if (B > 0.f) { MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)] = B; CoolTicks = 0; } return FString::Printf(TEXT("METAL arac %d: %.0f C ustu, tik %d"), FMath::RoundToInt32(A), MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)], CoolTicks); }
+	if (Command == TEXT("metal")) { if (B > 0.f) { MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)] = B; CoolTicks = 0; } return FString::Printf(TEXT("METAL arac %d: %.0f C ustu, tik %d, dalga %.2f"), FMath::RoundToInt32(A), MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)], CoolTicks, MaySlosh); }
 	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else if (K == 23) { PutWalker(FVector(47.25 - C, 2318.5 + B, 0.0)); } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
 	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
@@ -1434,6 +1472,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("binis")) { BoardTrain(A > 0.f); if (B != 0.0) { WalkYaw = static_cast<float>(B); } return RailText(0.f); }
 	else if (Command == TEXT("tren")) { return RailText(A); }
 	else if (Command == TEXT("hat")) { PutOnRail(A, B, false); return RailText(0.f); }
+	else if (Command == TEXT("boya")) { if (B > 0.f) { PaintTest(FMath::RoundToInt32(A), B); } return PaintText(); }
 	else if (Command == TEXT("kaynak")) { if (A > 0.f) { UseWeld(); } return WeldText(); }
 	else if (Command == TEXT("zincir")) { if (A > 0.f) { ChainTest = A; } return ChainText(); }
 	else if (Command == TEXT("sandik")) { return CargoText(); }
@@ -1538,7 +1577,9 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	TickCargo(Dt);
 	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickWeld(Dt);
+	TickPaint(Dt);
 	TickCooling(Dt);
+	TickMay(Dt);
 	TickOpening(Dt);
 	TickYard(Dt, LiftSide < -1 && !IsMenuUp() && NearYard() == 1 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
@@ -1797,6 +1838,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (const FString Own = OpenUse(); !Own.IsEmpty()) { Use = Own; }
+			else if (const FString Can = PaintUse(); !Can.IsEmpty()) { Use = Can; }
 			else if (NearWeld() >= 0) { Use = WeldHint(); }
 			else if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : RideDoor(At) == Tug ? TEXT("Drive the tow tug") : RideDoor(At) == Fork ? TEXT("Drive the forklift") : RideDoor(At) == May ? TEXT("Drive MAY") : TEXT("Drive İsmænd"); }
@@ -1842,6 +1884,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (Hit({ EKeys::G, EKeys::Gamepad_DPad_Up }) && LiftSide < -1) { bOnDuty = !bOnDuty; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.6f); }
 	}
 	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !PaintUse().IsEmpty() && UsePaint()) { bPaintHeld = PaintAim() >= 0; return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearWeld() >= 0) { UseWeld(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }

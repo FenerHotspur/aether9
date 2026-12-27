@@ -6262,3 +6262,13 @@ Start the mission	Görevi başlat
 Go there	Oraya git
 Put the map away	Haritayı kaldır
 Map	Harita
+Load the gun: cream	Tabancayı doldur: krem
+Load the gun: pale yellow	Tabancayı doldur: soluk sarı
+Load the gun: grey	Tabancayı doldur: gri
+Load the gun: sea green	Tabancayı doldur: deniz yeşili
+Load the gun: sky blue	Tabancayı doldur: gök mavisi
+Load the gun: brick red	Tabancayı doldur: tuğla kırmızısı
+Put it back	Yerine koy
+Take the sanding block	Zımpara takozunu al
+Hold: sand the paint off	Basılı tut: boyayı zımparala
+Hold: spray	Basılı tut: püskürt

@@ -141,7 +141,7 @@ FString AA9ExpeditionController::OpenUse() const
 	{
 		if (WhichRoom() != 6) { return FString(); }
 		if (Op.Step == EOpen::Phone && Op.Beat == 0 && FVector2D::Distance(H, Phone) < 1.6) { return TEXT("Answer the telephone"); }
-		if (!Op.bFence && NearSet() >= 0 && FVector2D::Distance(H, FVector2D(4.35, -4.97)) < 2.0) { return TEXT("Hit the radio"); }
+		if (!Op.bFence && FVector2D::Distance(H, FVector2D(4.35, -4.97)) < 2.1) { return TEXT("Hit the radio"); }
 		if (!Op.bCoffee && FVector2D::Distance(H, Stove) < 1.5) { return TEXT("Pour the coffee"); }
 	}
 	if (Op.Step == EOpen::Dish && Op.Beat >= 1 && Op.Beat < 4 && FVector2D::Distance(FVector2D(Me.X, Me.Y), Dish) < 7.4) { return TEXT("Hold: turn the dish"); }

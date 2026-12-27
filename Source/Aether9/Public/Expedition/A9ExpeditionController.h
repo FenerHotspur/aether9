@@ -595,6 +595,22 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldSoft;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldHard;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldSpit;
+	/** MAY'ın garajında boya (A9ExpeditionPaint.cpp). */
+	int32 PaintAim() const;
+	FString PaintUse() const;
+	bool UsePaint();
+	FString PaintText() const;
+	void PaintTest(int32 Tool, float Seconds);
+	void DressMay();
+	void TickPaint(float Dt);
+	void ClosePaint();
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> PaintPart;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> PaintSkin;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> PaintMap;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PaintHiss;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PaintRub;
+	float PaintHold = 0.f, PaintLook = 0.f, PaintRun = 0.f;
+	bool bPaintHeld = false;
 	/** Thomas'ın odasındaki daktilo (A9ExpeditionTypewriter.cpp). */
 	bool NearTypewriter() const;
 	void SitToType();
@@ -717,6 +733,10 @@ private:
 	int32 CoolTicks = 0;
 	float OpenFocus = 0.f;
 	bool bMayPump = false;
+	/** MAY'ın tankındaki sıvı: serbest yüzeyin ilk kipi, sönümlü salınım (m/s²). Fren yapınca dalga öne vurur, araç durduktan sonra da bir süre iter. */
+	void TickMay(float Dt);
+	double MaySlosh = 0.0, MaySloshV = 0.0, MayAcc = 0.0;
+	UPROPERTY() TObjectPtr<UAudioComponent> MayLoop[2];
 	void TickOpening(float Dt);
 	FString OpenUse() const;
 	bool UseOpen();

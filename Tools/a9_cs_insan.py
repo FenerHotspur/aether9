@@ -28,20 +28,28 @@ for a in sorted(ar.get_assets_by_path('/Game/CitySampleCrowd',recursive=True),ke
     try:
         if c=='SkeletalMesh':
             if '/OverWeight/' in p or '/UnderWeight/' in p or any(k in n for k in YOK): continue
-            m=unreal.load_asset(p);o=unreal.FbxExportOption();o.collision=False;o.level_of_detail=True
+            m=unreal.load_asset(p)
+            if os.path.exists(S+n+'.fbx'): R['mesh'].append([p,'var',[]]);[mat(q.material_interface) for q in m.materials];continue
+            ILK=[(str(q.material_slot_name),q.material_interface) for q in m.materials]
+            if 'Face' in n:      # yüzün malzemesi dışa aktarımı düşürüyor: yalnız bellekte düz malzeme takılır, varlık kaydedilmez
+                D_=unreal.load_asset('/Engine/EngineMaterials/DefaultMaterial');Q=[]
+                for q in m.materials: mat(q.material_interface);q.material_interface=D_;Q.append(q)
+                m.set_editor_property('materials',Q)
+            o=unreal.FbxExportOption();o.collision=False;o.level_of_detail=True
             for k in('export_morph_targets','export_source_mesh','vertex_color'):
                 try: o.set_editor_property(k,k=='vertex_color')
                 except Exception: pass
-            ok=cik(m,S+n+'.fbx',unreal.SkeletalMeshExporterFBX(),o);M=[str(s.material_slot_name)+'='+(s.material_interface.get_name() if s.material_interface else '-') for s in m.materials]
+            ok=cik(m,S+n+'.fbx',unreal.SkeletalMeshExporterFBX(),o);M=[a_+'='+(b_.get_name() if b_ else '-') for a_,b_ in ILK]
             for s in m.materials: mat(s.material_interface)
             R['mesh'].append([p,ok,M]);yaz()
         elif c=='StaticMesh' and('CardsMesh' in n and n[-1] in '0123' or '/Helmets/' in p):
             m=unreal.load_asset(p);o=unreal.FbxExportOption();o.collision=False;o.level_of_detail=False;f=S+p.split('/')[5]+'_'+n
+            if os.path.exists(f+'.fbx'): R['mesh'].append([p,'var',[s.material_interface.get_name() if s.material_interface else '-' for s in m.static_materials]]);[mat(s.material_interface) for s in m.static_materials];continue
             ok=cik(m,f+'.fbx',unreal.StaticMeshExporterFBX(),o);M=[s.material_interface.get_name() if s.material_interface else '-' for s in m.static_materials]
             for s in m.static_materials: mat(s.material_interface)
             R['mesh'].append([p,ok,M])
         elif c.startswith('MaterialInstance') and any('/%s/Materials/'%k in p for k in('NormalWeight','m_001','m_002','m_003','m_004','m_005','m_006','f_001','f_002','f_003','f_004','f_005','f_006')): mat(unreal.load_asset(p))
-        elif c=='Texture2D' and '/Shared/Textures/Atlases/' in p: T.add(p)
+        elif c=='Texture2D' and('/Shared/Textures/Atlases/' in p or n=='MH_head_occlusion_map' or('/Shared/Textures/Hair/' in p and('baked' in n or 'Attribute' in n or 'Coverage' in n or 'Opacity' in n))): T.add(p)
     except Exception: R['hata'].append([n,traceback.format_exc()[-300:]])
 yaz()
 for q in sorted(T):
