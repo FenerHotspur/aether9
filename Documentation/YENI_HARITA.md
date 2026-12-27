@@ -56,3 +56,10 @@ Fab ve Marketplace araştırması: her aday için ad, yapımcı, bağlantı, ön
 ## 14:25, Ay ve Mars KORUMALIDIR (salt okunur)
 "DO NOT MODIFY, REBUILD, REPLACE, MIGRATE, OVERWRITE OR DELETE THEM." Arazi, ışık, malzeme, Blueprint, C++, çarpışma, varlık, ayar değişmez; klasörleri taşınmaz ve adlandırılmaz; Florida sınaması için kullanılmaz; bağımlılık kırılmaz. "Before any operation that could affect these protected maps, stop and request my explicit approval." İleride Florida, Ay ve Mars aynı oyunda ayrı dünyalar olacak ve görev, uzay aracı, yolculuk sistemleriyle bağlanacak.
 **Uygulama:** Florida kurucusu yalnız `/Game/Florida` altına yazar; eski haritayı açmaz; kaydetme yalnız Florida paketleriyle sınırlıdır; her kurulumdan önce ve sonra Florida dışındaki bütün Content dosyalarının sha256 özeti karşılaştırılır.
+
+## 27 Aralık 2026 14:42, Florida raporu (birincil coğrafya ve tarih kaynağı)
+Sahibin verdiği "Florida Topographic & Historical World-Building Blueprint (1960–1978)", 12 sayfa. "Do not invent terrain, roads, rivers, coastlines or geographical features. Preserve real-world geographical proportions and elevation wherever possible." "Do not start building immediately. First present the geographical structure, world dimensions, landscape strategy, data requirements and production stages."
+Yol haritası: https://claude.ai/artifact/MvAHzdpTUzxcHe9PhKv89C
+- `arazi.r16` ÜRETİLMİŞ bir deneme arazisidir, gerçek yer değildir: yalnız yürüyüş, araç, ışık ve World Partition denemesinde kullanılır; 2. aşamada ölçülmüş veriyle değişir.
+- Bekleyen kararlar: yer (A gerçek Cape arazisi + kurgusal yerleşim, önerilen; B gerçek 39A çevresi; C gerçek kıyı kasabası) ve USGS/NOAA verisinin indirilmesi. İkisi gelmeden 2. aşama başlamaz.
+- Raporda düzeltilenler: mekik pisti 1974 yapım, 1976 açılış; VAB son kiriş 1965, iç yapı 1966; iki rampa da Temmuz 1975'ten sonra mekiğe uyarlandı. 39A üstü deniz seviyesinden 48 ft.
