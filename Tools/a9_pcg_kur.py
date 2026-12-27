@@ -66,6 +66,7 @@ def zemin_etiketle():      # 2 km'lik ölçülmüş arazi seçilir; 10 km'lik ç
         if isinstance(a,unreal.LandscapeProxy):
             asil=a.get_actor_scale3d().x<300.;n[0 if asil else 1]+=1;t=[x for x in a.get_editor_property('tags') if str(x)!='A9ZeminAsil'];a.set_editor_property('tags',t+['A9ZeminAsil'] if asil else t)
     R['arazi_etiket']=n
+    if not n[0]: raise RuntimeError('haritada arazi yok: a9_fl_kur.py yarim kalmis')
 def cizge(ad,T):
     c=Cizge('PCG_FL_'+ad);seed=1969+list(TUR).index(ad)
     ar=c.n(unreal.PCGGetLandscapeSettings,actor_selector=secici('A9ZeminAsil'));sn=c.n(unreal.PCGSurfaceSamplerSettings,points_per_squared_meter=T['ppm'],point_extents=V(T['ex'],T['ex'],50.),looseness=1.,unbounded=False,seed=seed);c.bag(ar,sn)      # 1) ölçülmüş arazinin üstüne aday noktalar

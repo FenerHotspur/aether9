@@ -61,16 +61,15 @@ float AA9PlantField::FitTrunk(UStaticMesh* Mesh, float Height)
 #if WITH_EDITOR
 	if (!Mesh || !Mesh->GetRenderData() || Mesh->GetRenderData()->LODResources.Num() == 0) { return 0.f; }
 	const FPositionVertexBuffer& P = Mesh->GetRenderData()->LODResources[0].VertexBuffers.PositionVertexBuffer;
-	// gövde: yerden 40-170 cm arasındaki köşelerden kök eksenine en yakın olanlar
+	// gövde: yerden 5-260 cm arasındaki köşelerden kök eksenine en yakın olanlar
 	TArray<float> D;
 	for (uint32 i = 0; i < P.GetNumVertices(); ++i)
 	{
 		const FVector3f V = P.VertexPosition(i);
-		if (V.Z > 40.f && V.Z < 170.f) { D.Add(FVector2f(V.X, V.Y).Size()); }
+		if (V.Z > 5.f && V.Z < 260.f) { D.Add(FVector2f(V.X, V.Y).Size()); }
 	}
-	if (D.Num() < 6) { return 0.f; }
 	D.Sort();
-	const float Radius = FMath::Clamp(D[D.Num() / 2], 6.f, 60.f);
+	const float Radius = D.Num() < 6 ? 16.f : FMath::Clamp(D[D.Num() / 3], 8.f, 45.f);
 	Mesh->Modify();
 	Mesh->CreateBodySetup();
 	UBodySetup* B = Mesh->GetBodySetup();
