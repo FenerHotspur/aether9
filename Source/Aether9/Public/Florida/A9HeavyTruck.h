@@ -47,5 +47,7 @@ private:
 	bool bPump = true, bHeater = false, bPanel = false, bWasHand = true, bFastIdle = false;
 	float Aux = 1.f, Own[4] = { -135.f, -60.f, -60.f, -60.f }, Held = 0.f, Oil = 32.f;
 	int32 AuxWas = 0;
+	/** Kabinin sarsıntısı: koltuğun yerindeki hız ve ivme (m/s, m/s2). */
+	FVector WasV = FVector::ZeroVector, WasA = FVector::ZeroVector; float Shake = 0.f, Quiet = 0.f;
 	UPROPERTY() TObjectPtr<UBoxComponent> CabBox;
 };

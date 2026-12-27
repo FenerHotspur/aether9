@@ -1,5 +1,6 @@
 // A9HeavyTruck.cpp : altı silindirli dizel, ana ve yardımcı kol, havalı fren, su soğutması.
 #include "Florida/A9HeavyTruck.h"
+#include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/PointLightComponent.h"
@@ -141,6 +142,10 @@ void AA9HeavyTruck::Cabin(float Dt)
 void AA9HeavyTruck::Sound(float Dt)
 {
 	Super::Sound(Dt);
+	// Kabin, sarsıntının değişimiyle zangırdar: çukur, sert fren, vites tekmesi. Rastgele çalmaz.
+	const FVector Now = Body->GetPhysicsLinearVelocityAtPoint(Eye->GetComponentLocation()) * 0.01, A = (Now - WasV) / FMath::Max(Dt, 0.004f); const float Jerk = static_cast<float>((A - WasA).Size()); WasV = Now; WasA = FMath::Lerp(WasA, A, 0.35);
+	Shake = FMath::Max(Shake - Dt * 14.f, Jerk); Quiet -= Dt;
+	if (Shake > 3.2f && Quiet <= 0.f && Since > 1.5f) { Quiet = FMath::FRandRange(0.09f, 0.22f); Say(TEXT("Zangir"), FMath::Clamp((Shake - 2.6f) * 0.045f, 0.04f, 0.45f), 1.f, FVector(-100, FMath::FRandRange(-70.f, 70.f), FMath::FRandRange(150.f, 215.f))); Shake *= 0.4f; }
 	if (UAudioComponent* C = Keep(TEXT("Zil"), FVector(-108, -40, 180))) { C->SetVolumeMultiplier(bKey && Air < 60.0 ? 0.30f : 0.001f); }      // düşük hava zili
 	if (UAudioComponent* C = Keep(TEXT("Isitici"), FVector(-105, 20, 150))) { C->SetVolumeMultiplier(bKey && bHeater ? 0.22f : 0.001f); }
 	const float Rpm = static_cast<float>(SeenRpm.load());

@@ -29,3 +29,5 @@ x=bp(x/x.std(),190,6000,1)*ac+.10*bp(r.standard_normal(n),1200,7000,1)*ac;yz("Ha
 L=1.;t=np.arange(SR)/SR;x=np.sign(np.sin(2*np.pi*410*t))*.5+np.sin(2*np.pi*820*t+.4)+.6*np.sin(2*np.pi*2050*t);x=bp(np.tile(x,3),350,5200,1)[SR:2*SR]*(1+.25*np.sin(2*np.pi*41*t));dz('Zil',x/x.std(),.16)
 L=3.;t=np.arange(int(L*SR))/SR;x=dongu(L,lambda q:(q/(q+110))/(1+(q/950)**2)**.7+.5*np.exp(-((q-240)/12)**2));dz('Isitici',x*(1+.05*np.sin(2*np.pi*4*t)),.14)
 x=dongu(L,lambda q:(q/(q+90))/(1+(q/600)**2)**.7+1.6*np.exp(-((q-150)/5)**2)+.8*np.exp(-((q-300)/8)**2));dz('FanHava',x*(1+.18*np.sin(2*np.pi*25*t)),.15)
+for CE in range(3):      # kabin tıkırtısı: gevşek vida, cam, kapı dili; tek sarsıntıya tek kısa öbek
+    r=np.random.default_rng(41+CE);n_=int(r.integers(4,8));z=kat_(.42,*[(max(0.,r.normal(.03+.035*k,.012)),r.uniform(.25,1.)*.8**k,kip(.05,[f,f*2.37,f*3.9],.0045)) for k,f in enumerate(r.uniform(1100,2600,n_))],(.0,.35,lp_(W('light_00%d'%(CE+1))[:7000],1500)));yz('Zangir'+('' if CE==0 else '_%d'%(CE+1)),oda(z,.06,.15),.7)

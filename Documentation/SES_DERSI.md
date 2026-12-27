@@ -23,3 +23,14 @@ Kamyonetin kapısı geğirme gibi duyuluyordu (02:15). Gıcırtı 46-70 Hz vuru�
 - Ses kanalı sayısı ve önbellek ayarı bütün oyunu, Ay ve Mars'ı da etkiler: korunan alan, onaysız değişmez.
 - Belgedeki alarm frekansları (750/2000 Hz, 3 kHz): kokpit onaylıdır, dokunulmaz; ileride kaynaktan doğrulanıp sorulur.
 - Belgenin işlemcisi (3550H) bizim dizüstü (2500U) değildir; bütçeleri ölçmeden kullanma.
+
+## İkinci ders (sahip, 28 Aralık 02:38): "Aether9 Master Audio Curriculum & AAA Benchmark Research"
+Tamamı okundu; içindeki 75 bağlantı tek tek okunmadı, gerektikçe bakılır. Uygulanacak düşünceler:
+11. **Sarsıntı sesi hızlanmanın değişiminden doğar** (Flight Simulator): pano, zincir, yük ve cam tıkırtısı gövdenin sarsıntısıyla çalar, rastgele çalmaz. İlk yer: ağır çekici.
+12. **Her ses çıktığı yerin tam üstündedir** (The Last of Us II): pervane, pompa, eviren ayrı ayrı noktalar.
+13. **Temiz kayıt saklanır, dönemin bozulması sonradan eklenir** (Alien: Isolation).
+14. **Konuşma sırasında yalnız orta bant kısılır** (300-3000 Hz; Cyberpunk); motorun alt sesi kalır.
+15. **Nefes geç düzelir** (Dead Space Remake): çaba düşünce 15-20 saniyede iner.
+16. **Havadan gelen ses ile gövdeden gelen ses ayrı yollardır** (Star Citizen): basınç düşünce birincisi söner, ikincisi kalır.
+17. **Dinleme odası**: bütün seslerin yan yana denendiği boş bir harita (yapılacak).
+Yeniden giriş, plazma sessizliği, S-band kaybı, F-1 ateşleme sırası ve alarm sayıları: Ay ve kapsül işine dönülünce NASA kaynağından doğrulanır ve sahibe sorulur (korunan dünya).
