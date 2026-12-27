@@ -17,13 +17,13 @@ class MatF(Mat):      # Florida'nın kendi parametreleri: h(..., mp=('ga','iy'))
         if k not in HKIS: return super().mpc(k)
         if k not in s.c: e=s.n('CollectionParameter',collection=MPF);e.set_editor_property('parameter_name',HKIS[k]);s.c[k]=e
         return s.c[k]
-    def h(s,code,out=M3,mp=(),**inp):
+    def h(oz_,code,out=M3,mp=(),**inp):
         import re
         W=dict(lt=RTG,nt=BT.get('Bulut'),n3=BT.get('Bulut3'),yt=BT.get('Yildiz'));mp=tuple(mp)+tuple(k for k in HKIS if re.search(r'\b%s\.[xyzw]'%k,code) and k not in mp and k not in inp)
         for k,t in W.items():
             if re.search(r'\b%s\.SampleLevel'%k,code) and k not in inp:
-                if 'T_'+k not in s.c: s.c['T_'+k]=s.n('TextureObject',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if k=='yt' else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
-                inp[k]=s.c['T_'+k]
+                if 'T_'+k not in oz_.c: oz_.c['T_'+k]=oz_.n('TextureObject',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if k=='yt' else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+                inp[k]=oz_.c['T_'+k]
         code=re.sub(r'(\w+\.SampleLevel\(sm,)','\\1',code);code=re.sub(r'(\b(?:lt|nt|n3|yt)\.SampleLevel\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))','\\1.rgb',code).replace('.rgb.x','.x').replace('.rgb.y','.y').replace('.rgb.z','.z')
         # struct içindeki işlevler dışarıdaki dokuyu göremez: dokular işleve makroyla değil, üye olarak verilir
         for ad,uy in(('BU',('nt','n3')),):
