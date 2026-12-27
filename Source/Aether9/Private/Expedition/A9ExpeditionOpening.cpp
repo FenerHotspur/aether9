@@ -24,7 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Open, Log, All);
 
 namespace
 {
-	TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.Acilis"), 1, TEXT("Yeni oyunun açılışı (Son Yayın, 8 Kasım 1968): 0 kapalı, 1 açık."));
+	TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.Acilis"), 1, TEXT("Yeni oyunun açılışı (Son Yayın, 8 Kasım 1968): 0 kapalı, 1 bir kez, 2 her seferinde (sınama)."));
 	const TCHAR* const OpenDone = TEXT("LastTransmission");
 	const FVector2D Dish(92.0, -62.0);                      // izleme çanağı (A9ExpeditionScene.cpp CanakTaban)
 	const FVector2D DishHolm(97.6, -59.6);
@@ -50,6 +50,7 @@ void AA9ExpeditionController::OpenStep(EOpen Next)
 		// Karanlık, saat 06.20. Önce ses: aşağıdaki radyodan gelen uğultu.
 		Fade(1.f, 1.f, 0.1f);
 		MapFirst = -1.f;
+		if (IsMapOpen()) { OpenMap(false); }
 		bMorning = false; HomeFor = 0.f;
 		Op.Hour = 0.60f;
 		Op.MoonAz = 283.7; Op.MoonAlt = 40.6; Op.MoonRoll = 75.0;
@@ -352,5 +353,5 @@ void AA9ExpeditionController::TickOpening(float Dt)
 }
 
 /** Yeni oyunda açılış oynanmadıysa başlar. */
-static bool WantsOpening() { return CVarOpening.GetValueOnGameThread() > 0 && A9FlightLog::GetStat(OpenDone) < 1.f; }
+static bool WantsOpening() { const int32 On = CVarOpening.GetValueOnGameThread(); return On > 1 || (On > 0 && A9FlightLog::GetStat(OpenDone) < 1.f); }
 bool AA9ExpeditionController::TryOpening() { if (!WantsOpening()) { return false; } OpenStep(EOpen::Wake); return true; }
