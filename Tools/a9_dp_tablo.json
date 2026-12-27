@@ -1,0 +1,253 @@
+{
+"SM_DP_Cicek1": [
+"/Game/Downtown_West/Assets/foliage/flowers/SM_flowers_flowers_b",
+{
+"MI_Foliage_flowers_4": [
+"/Game/Downtown_West/Assets/foliage/flowers/flowers_textures/T_flowers_albedo",
+"/Game/Downtown_West/Assets/foliage/flowers/flowers_textures/T_flowers_opacity"
+]
+}
+],
+"SM_DP_Cicek2": [
+"/Game/Downtown_West/Assets/foliage/flowers/SM_flowers_flower_a",
+{
+"MI_Foliage_flowers_2": [
+"/Game/Downtown_West/Assets/foliage/flowers/flowers_textures/T_flowers_albedo",
+"/Game/Downtown_West/Assets/foliage/flowers/flowers_textures/T_flowers_opacity"
+]
+}
+],
+"SM_DP_Yaprak": [
+"/Game/Downtown_West/Assets/foliage/leaves_piles/SM_leafpiles_ground_leaves_pile_a",
+{
+"MI_Foliage_Shrub_Leaves_Pile_A": [
+"/Game/Downtown_West/Assets/foliage/leaves_piles/Textures/T_leaves_albedo",
+"/Game/Downtown_West/Assets/foliage/leaves_piles/Textures/T_leaves_opacity"
+],
+"MI_Foliage_Shrub_Leaves_Pile_AB": [
+"/Game/Downtown_West/Assets/foliage/leaves_piles/Textures/T_leavesplane_ab_albedo",
+"/Game/Downtown_West/Assets/foliage/leaves_piles/Textures/T_leavesplane_ab_opacity"
+]
+}
+],
+"SM_DP_Musluk": [
+"/Game/Downtown_West/Assets/props/prop_fire_hydrant/SM_fire_hydrant",
+{
+"MI_Fire_Hydrant": [
+"/Game/Downtown_West/Assets/props/prop_fire_hydrant/Textures/T_fire_hydrant_albedo",
+""
+]
+}
+],
+"SM_DP_Hindistan": [
+"/Game/DZ_Assets/DZ_Trees/Meshes/Coconut_Tree/SM_Coconut_Tree_1",
+{
+"MI_Coconut": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Other/T_Coconut_Diffuse",
+""
+],
+"MI_Coconut_Branch": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1b_Diffuse",
+""
+],
+"MI_Coconut_Branch_Yellow": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1b_Diffuse",
+""
+],
+"MI_Coconut_Cut": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Cut_Palm_Frond_Diffuse",
+""
+],
+"MI_Coconut_Leaves": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Leaves_Needles/T_Leaves_Diffuse",
+""
+],
+"MI_Coconut_Leaves_Trunk": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Leaves_Needles/T_Trunk_Leaves_Diffuse",
+""
+],
+"MI_Coconut_Leaves_Yellow": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Leaves_Needles/T_Leaves_Yellow_Diffuse",
+""
+],
+"MI_Coconut_Stalk": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Other/T_Palm_Stalk_Diffuse",
+""
+],
+"MI_Coconut_Trunk": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Bark_17_diffuse",
+""
+]
+}
+],
+"SM_DP_Degirmen": [
+"/Game/DZ_Assets/DZ_Trees/Meshes/Windmill_Palm/SM_Windmill_Palm_1",
+{
+"MI_Windmill_Palm_Branch": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1_Diffuse",
+""
+],
+"MI_Windmill_Palm_Branch_2": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1b_Diffuse",
+""
+],
+"MI_Windmill_Palm_Branch_Dry": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Dry_Palm_Frond_Diffuse",
+""
+],
+"MI_Windmill_Palm_Branch_Edge": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1_Diffuse",
+""
+],
+"MI_Windmill_Palm_Branch_Edge_Dry": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Branch_1_Diffuse",
+""
+],
+"MI_Windmill_Palm_Cut": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Cut_Palm_Frond_Diffuse",
+""
+],
+"MI_Windmill_Palm_Leaves": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Leaves_Needles/T_Leaves_Diffuse",
+""
+],
+"MI_Windmill_Palm_Leaves_2": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Leaves_Needles/T_Leaves_Diffuse",
+""
+],
+"MI_Windmill_Palm_Stalk": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Other/T_Palm_Stalk_Diffuse",
+""
+],
+"MI_Windmill_Palm_Trunk": [
+"/Game/DZ_Assets/DZ_Trees/Textures/Barks/T_Palm_Bark_11_Diffuse",
+""
+]
+}
+],
+"SM_DP_Saksi": [
+"/Game/EF_Grounds/Meshes/CeramicPot_b",
+{
+"WM_Ceramic_a_mat": [
+"/Game/EF_Grounds/Common/Materials/Ceramic/Ceramic_a_C",
+""
+]
+}
+],
+"SM_DP_Havuz": [
+"/Game/EF_Grounds/Meshes/KiddiePool_a",
+{
+"KiddiePool_a_Mat": [
+"/Game/EF_Grounds/Textures/KiddiePool_a_c",
+""
+]
+}
+],
+"SM_DP_Bicme": [
+"/Game/EF_Grounds/Meshes/LawnMower_a",
+{
+"LawnMower_a_mat": [
+"/Game/EF_Grounds/Textures/Lawnmower_a_C",
+""
+]
+}
+],
+"SM_DP_Toprak": [
+"/Game/EF_Grounds/Meshes/PottingSoilSackPile_a",
+{
+"PottingSoilSack_a_Mat": [
+"/Game/EF_Grounds/Textures/PottingSoilSack_a_c",
+""
+]
+}
+],
+"SM_DP_Direk": [
+"/Game/EF_Grounds/Meshes/Powerpole",
+{
+"MetalRusted_a_Mat": [
+"/Game/EF_Grounds/Common/Materials/Metal/MetalRusted_a_c",
+""
+],
+"WM_WoodRough_d_Mat": [
+"/Game/EF_Grounds/Common/Materials/Wood/WoodRough_d_c",
+""
+]
+}
+],
+"SM_DP_Kurek": [
+"/Game/EF_Grounds/Meshes/Shovel_a",
+{
+"MetalRusted_a_Mat": [
+"/Game/EF_Grounds/Common/Materials/Metal/MetalRusted_a_c",
+""
+],
+"WM_ShelfWood_a_mat": [
+"/Game/EF_Grounds/Common/Materials/Wood/ShelfWood_a_c",
+""
+]
+}
+],
+"SM_DP_Tas1": [
+"/Game/EF_Grounds/Meshes/SteppingStone_a",
+{
+"SteppingStone_a_Mat": [
+"/Game/EF_Grounds/Textures/SteppingStone_a_c",
+""
+]
+}
+],
+"SM_DP_Tas2": [
+"/Game/EF_Grounds/Meshes/SteppingStone_b",
+{
+"SteppingStone_a_Mat": [
+"/Game/EF_Grounds/Textures/SteppingStone_a_c",
+""
+]
+}
+],
+"SM_DP_Tropik1": [
+"/Game/PN_tropicalGroundPlants/Meshes/tropicalPlant_01_03",
+{
+"MI_tropicalPlant_01_03": [
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_01_A",
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_01_AORO"
+]
+}
+],
+"SM_DP_Tropik2": [
+"/Game/PN_tropicalGroundPlants/Meshes/tropicalPlant_02_02",
+{
+"MI_tropicalPlant_02_02": [
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_02_A",
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_02_AORO"
+]
+}
+],
+"SM_DP_Tropik3": [
+"/Game/PN_tropicalGroundPlants/Meshes/tropicalPlant_03_04",
+{
+"MI_tropicalPlant_03_04": [
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_03_A",
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_03_AORO"
+]
+}
+],
+"SM_DP_Tropik4": [
+"/Game/PN_tropicalGroundPlants/Meshes/tropicalPlant_04_04",
+{
+"MI_tropicalPlant_04_04": [
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_04_A",
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_04_AORO"
+]
+}
+],
+"SM_DP_Tropik5": [
+"/Game/PN_tropicalGroundPlants/Meshes/tropicalPlant_05_04",
+{
+"MI_tropicalPlant_05_04": [
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_04_A",
+"/Game/PN_tropicalGroundPlants/Textures/MasterTextures/Plant_04_AORO"
+]
+}
+]
+}

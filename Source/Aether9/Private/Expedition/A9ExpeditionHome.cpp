@@ -44,17 +44,25 @@ namespace
 	const FFutLot FutLots[] = {      // boya: sıvanın doğrusal rengine çarpan (tereyağı, pembe, beyaz, gök, şeftali); 1 = evin kendi deniz yeşili
 		{ 1.0, 0, true, { 1.f, 1.f, 1.f } }, { 1.0, 1, true, { 4.2f, 1.28f, 0.74f } }, { 1.0, 2, false, { 1.f, 1.f, 1.f } }, { 1.0, 3, true, { 4.1f, 0.80f, 0.86f } }, { 1.0, 4, false, { 1.f, 1.f, 1.f } },
 		{ -1.0, 0, true, { 4.3f, 1.42f, 1.50f } }, { -1.0, 1, false, { 1.f, 1.f, 1.f } }, { -1.0, 2, true, { 1.65f, 0.92f, 1.62f } }, { -1.0, 3, true, { 4.3f, 1.00f, 0.66f } }, { -1.0, 4, false, { 1.f, 1.f, 1.f } } };
-	/** City Park bitkileri ve eşyası (Tools/a9_cp_kur.py), parselin ekseninde. Lot -1: her parsel; 100 yalnız boş parseller; 200 yalnız evler. Trunk: gövdenin yarıçapı, 0 = içinden geçilir. */
+	/** City Park bitkileri ve eşyası (Tools/a9_cp_kur.py), parselin ekseninde. Lot -1: her parsel; 0-9 yalnız o parsel; 100 yalnız boş parseller; 200 yalnız evler. Trunk: gövdenin yarıçapı, 0 = içinden geçilir. */
 	struct FFutPlant { const TCHAR* Mesh; int32 Lot; double X, Y, Yaw, Size, Trunk; };
 	const FFutPlant FutPlants[] = {
 		{ TEXT("Flora/Trees/SM_Elm10"), 200, -4.6, -8.78, 20.0, 0.82, 0.26 }, { TEXT("Flora/Trees/SM_Maple10"), 100, -4.6, -8.78, 140.0, 0.66, 0.24 }, { TEXT("Flora/Trees/SM_Elm12"), 200, -3.0, 16.5, 80.0, 0.80, 0.34 },
 		{ TEXT("Flora/Trees/SM_WeepingWillow01"), 100, 2.0, 7.0, 40.0, 0.72, 0.36 }, { TEXT("Flora/Trees/SM_Elm09"), 100, -8.0, 14.0, 10.0, 0.95, 0.26 }, { TEXT("Flora/Trees/SM_Maple11"), 200, 10.2, 13.5, 200.0, 0.72, 0.28 },
 		{ TEXT("Flora/Bushs/SM_Bush2_02"), 200, -6.3, -0.95, 0.0, 0.62, 0.45 }, { TEXT("Flora/Bushs/SM_Bush2_02"), 200, -5.0, -0.95, 130.0, 0.56, 0.45 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 200, -7.7, 1.6, 30.0, 0.80, 0.50 },
 		{ TEXT("Flora/Bushs/SM_Bush5_01"), 100, -6.0, 2.0, 15.0, 0.80, 0.70 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 100, 6.6, 1.2, 75.0, 0.95, 0.60 }, { TEXT("Flora/Bushs/SM_Bush1_03"), 100, 8.0, 3.0, 5.0, 0.70, 0.60 },
-		{ TEXT("SM_FB_Hurma1"), 200, 9.9, -3.0, 0.0, 1.30, 0.30 }, { TEXT("SM_FB_Hurma3"), 200, -9.6, 3.0, 90.0, 1.15, 0.28 }, { TEXT("SM_FB_Hurma2"), 100, 9.0, -3.4, 40.0, 1.40, 0.30 }, { TEXT("SM_FB_Hurma3"), 100, 10.6, -1.2, 160.0, 1.05, 0.28 },
 		{ TEXT("SM_FB_Yelpaze1"), 200, 3.95, -1.05, 0.0, 0.70, 0.30 }, { TEXT("SM_FB_Yelpaze2"), 200, -8.2, -0.6, 70.0, 0.80, 0.40 }, { TEXT("SM_FB_Yelpaze1"), 100, 8.0, -4.4, 20.0, 0.85, 0.40 }, { TEXT("SM_FB_Aleks1"), 200, -3.95, -1.05, 10.0, 0.95, 0.20 }, { TEXT("SM_FB_Aleks1"), 100, 9.8, -4.6, 200.0, 1.10, 0.25 },
-		{ TEXT("Props/SM_Bench01_1"), 100, -1.2, -5.6, 0.0, 1.0, 0.75 }, { TEXT("Props/SM_LampPost01"), -1, 10.4, -8.95, 0.0, 1.0, 0.14 } };
-	bool FutHas(const FFutPlant& P, const FFutLot& L) { return P.Lot == -1 || (P.Lot == 100 && !L.bHouse) || (P.Lot == 200 && L.bHouse); }
+		{ TEXT("SM_DP_Tropik1"), 200, -6.90, -1.00, 0.0, 0.62, 0.00 }, { TEXT("SM_DP_Tropik2"), 200, -9.00, 1.20, 40.0, 0.70, 0.00 }, { TEXT("SM_DP_Tropik3"), 200, -5.70, -1.55, 80.0, 0.75, 0.00 }, { TEXT("SM_DP_Tropik5"), 200, -4.70, -1.45, 20.0, 0.80, 0.00 },
+		{ TEXT("SM_DP_Tropik4"), 200, -6.40, -1.90, 140.0, 0.90, 0.00 }, { TEXT("SM_DP_Tropik4"), 200, 3.90, -1.70, 10.0, 0.80, 0.00 }, { TEXT("SM_DP_Cicek1"), 200, -5.20, -2.05, 0.0, 1.00, 0.00 }, { TEXT("SM_DP_Cicek2"), 200, -5.90, -2.25, 60.0, 1.00, 0.00 },
+		{ TEXT("SM_DP_Cicek1"), 200, -6.90, -2.10, 110.0, 0.95, 0.00 }, { TEXT("SM_DP_Tropik1"), 100, 7.40, 2.40, 15.0, 0.85, 0.00 }, { TEXT("SM_DP_Tropik2"), 100, 5.60, 2.00, 100.0, 0.80, 0.00 }, { TEXT("SM_DP_Tropik3"), 100, -5.00, 1.20, 50.0, 1.00, 0.00 },
+		{ TEXT("SM_DP_Tropik5"), 100, -6.90, 1.30, 0.0, 1.00, 0.00 }, { TEXT("SM_DP_Cicek2"), 100, -4.40, 0.60, 0.0, 1.00, 0.00 }, { TEXT("SM_DP_Hindistan"), 100, 4.60, -4.90, 30.0, 0.62, 0.22 }, { TEXT("SM_DP_Hindistan"), 200, -9.20, 10.50, 200.0, 0.70, 0.22 },
+		{ TEXT("SM_DP_Degirmen"), 200, -10.40, -3.90, 70.0, 0.36, 0.18 }, { TEXT("SM_DP_Degirmen"), 100, -9.80, -2.60, 10.0, 0.42, 0.18 }, { TEXT("SM_DP_Yaprak"), -1, -4.40, -5.20, 8.0, 0.80, 0.00 }, { TEXT("SM_DP_Tas1"), 100, -0.20, -4.70, 20.0, 0.62, 0.00 },
+		{ TEXT("SM_DP_Tas2"), 100, 0.30, -3.80, 100.0, 0.62, 0.00 }, { TEXT("SM_DP_Tas1"), 100, 0.50, -2.90, 200.0, 0.62, 0.00 }, { TEXT("SM_DP_Tas2"), 100, 1.00, -2.00, 320.0, 0.62, 0.00 }, { TEXT("SM_DP_Tas1"), 100, 1.10, -1.10, 60.0, 0.62, 0.00 },
+		{ TEXT("SM_DP_Musluk"), 1, 8.60, -8.75, 0.0, 0.82, 0.19 }, { TEXT("SM_DP_Musluk"), 7, 8.60, -8.75, 0.0, 0.82, 0.19 }, { TEXT("SM_DP_Havuz"), 1, -3.40, -4.30, 0.0, 0.80, 0.80 }, { TEXT("SM_DP_Bicme"), 0, -2.70, -4.40, 35.0, 0.95, 0.45 },
+		{ TEXT("SM_DP_Toprak"), 3, -7.90, -2.90, 20.0, 0.80, 0.50 }, { TEXT("SM_DP_Kurek"), 3, -6.40, -2.90, 0.0, 0.90, 0.00 }, { TEXT("SM_DP_Saksi"), 3, -6.90, -3.30, 0.0, 1.00, 0.00 }, { TEXT("SM_DP_Saksi"), 3, -7.20, -3.60, 0.0, 0.80, 0.00 },
+		{ TEXT("SM_DP_Saksi"), 5, 3.40, -1.30, 0.0, 1.10, 0.00 }, { TEXT("SM_DP_Saksi"), 8, -0.75, -1.20, 0.0, 1.10, 0.00 },
+		{ TEXT("Props/SM_Bench01_1"), 100, -1.2, -5.6, 0.0, 1.0, 0.75 }, { TEXT("SM_DP_Direk"), -1, 10.4, -8.75, 90.0, 0.95, 0.16 }, { TEXT("SM_DP_Degirmen"), 200, 9.9, -3.0, 0.0, 0.34, 0.16 }, { TEXT("SM_DP_Degirmen"), 100, 9.0, 1.4, 40.0, 0.44, 0.18 } };
+	bool FutHas(const FFutPlant& P, const FFutLot& L) { return P.Lot == -1 || (P.Lot < 100 && &FutLots[FMath::Clamp(P.Lot, 0, 9)] == &L) || (P.Lot == 100 && !L.bHouse) || (P.Lot == 200 && L.bHouse); }
 	bool InFuture(const FVector2D& H) { return H.X > FutX0 && H.X < FutX1 && H.Y > 8.0 && H.Y < FutY1; }
 	/** Evin ekseninden parselin eksenine: x sokak boyunca, y ön duvardan geriye. */
 	FVector2D FutIn(const FFutLot& L, const FVector2D& H) { return FVector2D((FutFirst + L.Row * FutStep - H.Y) * L.Side, (H.X - FutMid) * L.Side - FutFront); }
@@ -201,7 +209,7 @@ void AA9ExpeditionController::BuildHome()
 		C->SetCastShadow(true);
 		C->bReceivesDecals = false;
 		C->SetLightingChannels(true, true, false);
-		C->SetCullDistances(0, FCString::Strstr(P.Mesh, TEXT("Trees")) || FCString::Strstr(P.Mesh, TEXT("Hurma")) ? 60000 : 12000);
+		C->SetCullDistances(0, FCString::Strstr(P.Mesh, TEXT("Trees")) || FCString::Strstr(P.Mesh, TEXT("Hindistan")) || FCString::Strstr(P.Mesh, TEXT("Degirmen")) || FCString::Strstr(P.Mesh, TEXT("Direk")) ? 60000 : 12000);
 		C->RegisterComponent();
 		TArray<FTransform> At;
 		for (int32 i = 0; i < UE_ARRAY_COUNT(FutLots); ++i)
