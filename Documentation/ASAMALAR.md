@@ -4,10 +4,10 @@
 | # | Aşama (sahibin sözleriyle) | Durum |
 |---|---|---|
 | 1 | Project Audit, Backup & Asset Inventory — Audit the existing project, preserve working systems, back up the old map and catalogue every existing UE Store/Fab asset. | **BİTTİ** 27.12.2026 (aşağıda) |
-| 2 | Real Florida Terrain & Geography — Build the playable 2 × 2 km landscape with authentic Florida terrain, soil, elevation, water and collision. | **SÜRÜYOR**: gerçek arazi oyuna kuruluyor |
-| 3 | Roads & Transportation Infrastructure — Complete connected roads, intersections, sidewalks, bridges, paths and parking areas. | bekliyor |
-| 4 | First Building: Player's Home — Finish the entire house, interior, exterior, furniture, lighting, doors, collision and functionality. Obtain my approval. | bekliyor |
-| 5 | Town & Urban Planning — Build the town systematically, one completely finished building at a time. Include residential, commercial and public areas. | bekliyor |
+| 2 | Real Florida Terrain & Geography — Build the playable 2 × 2 km landscape with authentic Florida terrain, soil, elevation, water and collision. | Kuruldu; paketli v44'te görüldü (27.12 19:25). Deniz ve tam tarama paketli sınaması v45'te |
+| 3 | Roads & Transportation Infrastructure — Complete connected roads, intersections, sidewalks, bridges, paths and parking areas. | asfalt, çizgi, dokuyu yumuşatan kenar kuruldu; kaldırım ve köprü yalnız kaynak gösterdiği yerde. Paketli sürüş v45'te |
+| 4 | First Building: Player's Home — Finish the entire house, interior, exterior, furniture, lighting, doors, collision and functionality. Obtain my approval. | ev, bahçe, ışık, kapı v44 paketinde çalıştı; son düzeltmeler (yatak örtüsü, minderler, temel kenarı) sınanıyor |
+| 5 | Town & Urban Planning — Build the town systematically, one completely finished building at a time. Include residential, commercial and public areas. | hazırlık: `KASABA_YERLESIM.md`; 1. bina Countdown Diner modellendi, oyunda görülmedi |
 | 6 | NASA Earth Base — Build historically authentic NASA facilities, launch complex, control buildings, hangars, service roads and fuel infrastructure. | bekliyor |
 | 7 | Vehicles & Ground Transportation — Implement and test cars, trucks, MAY fuel tankers, motorcycles and bicycles. | bekliyor (araç kodu yazıldı, denenmedi) |
 | 8 | Railway & Airport — Complete functional railway tracks, stations, trains, airport infrastructure, aircraft and ground operations. | bekliyor |
