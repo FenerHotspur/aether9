@@ -76,3 +76,7 @@ Gerçek kumandayla deneme; bir insanın baştan sona oynaması; Steam hesabı ve
 
 Müze yapılacak, ama en son (sahibin kararı, 2026-12-26 13:00). Hazır malzeme: `Paketler_2612/yuzey2/asil/03_terrazo.jpg` (zemin), müze zip paketi, `yuzey2/asil/02_ay_modulu.jpg`. O zamana kadar tarih günlük hayatın içinde durur (kütüphane, koridorlar, yemekhane).
 - 27 Aralık 01:43 salon (oyunda): zemin düzeldi, %1 düşük 100,8. Açık: lamba camlarında kara delik (açıya bağlı), sokak tarafında asfaltın deseni su gibi.
+
+## Fab'da kendi ücretsiz paketimiz (sahibin fikri, 27 Aralık 2026 03:33)
+Sıra: Future City bittikten sonra. İlk paket: 1961 evi "The Orbit" ve kaldırım seti; sonra "1960'lar uzay üssü". Yalnız sıfırdan bizim yaptığımız modeller; Fab, City Sample, MetaHuman ya da onlardan türeyen hiçbir şey girmez. "Generated with AI" etiketi işaretlenir. Hesap, sözleşme ve yayın sahibindir.
+Ek (03:34, "hepsini yükle"): araçlar tek pakette, "Port Halcyon Motor Pool, 1960s": kamyonet, motosiklet, bisiklet, sedan, steyşın, polis, minibüs, otobüs, traktör, vinç, vagon. Huey dışarıda (gerçek aracın kopyası sayılabilir). İsmænd pakete girmez, yalnız oyunda kalır (sahibin kararı, 03:35). Önce gerçek modele benzerlik ve amblem kontrolü, sonra teker ayrımı, adlandırma, vitrin resimleri.
