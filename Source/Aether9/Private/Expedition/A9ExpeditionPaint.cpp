@@ -40,7 +40,7 @@ namespace
 		int32 Tool = -1;                    // 0-5 renk, 6 zımpara, -1 boş el
 		float Wet = 0.f, Flow = 0.f, Push = 0.f, SinceUp = 0.f, SinceSave = 0.f;
 		bool bDirty = false, bUnsaved = false, bTried = false, bSpoiled = false;
-		int32 Runs = 0;
+		int32 Runs = 0, Poke = 0, Skins = 0;
 	} Pt;
 
 	bool LoadMap()
@@ -291,9 +291,12 @@ void AA9ExpeditionController::TickPaint(float Dt)
 		}
 		PaintMap->GetPlatformData()->Mips[0].BulkData.Unlock();
 		PaintMap->UpdateResource();
-		Pt.bDirty = false; Pt.SinceUp = 0.f;
+		Pt.bDirty = false; Pt.SinceUp = 0.f; Pt.Poke = 6;
 	}
-	for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin) { if (D) { D->SetScalarParameterValue(TEXT("Islak"), Pt.Wet / DrySec); } }
+	// Kaplamanın kart kaynağı yenilenince malzeme onu ancak bir değeri değişirse yeniden okur; yoksa araç bembeyaz görünür (27 Aralık'ta oyunda görüldü).
+	Pt.Poke = FMath::Max(Pt.Poke - 1, 0);
+	if (PaintSkin.Num() != Pt.Skins) { Pt.Skins = PaintSkin.Num(); Pt.Poke = 6; }
+	for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin) { if (D) { D->SetScalarParameterValue(TEXT("Islak"), Pt.Wet / DrySec + (Pt.Poke % 2) * 0.0005f); } }
 	Pt.SinceSave += Dt;
 	if (Pt.bUnsaved && Pt.SinceSave > 4.f) { Pt.SinceSave = 0.f; KeepPaint(); }
 
