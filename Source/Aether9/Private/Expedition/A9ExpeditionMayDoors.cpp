@@ -15,8 +15,8 @@ namespace
 	constexpr int32 MayRide = 8;
 	const TCHAR* const PartName[4] = { TEXT("SM_DV_MayKapi_L"), TEXT("SM_DV_MayKapi_R"), TEXT("SM_DV_MayKaput_L"), TEXT("SM_DV_MayKaput_R") };
 	/** 0 ve 1 kapı, 2 ve 3 kaput kapağı. Now: 0 kapalı, 1 açık. */
-	struct FLeaf { float Now = 0.f, Want = 0.f, Speed = 0.f; };
-	FLeaf Leaf[4];
+	struct FMayLeaf { float Now = 0.f, Want = 0.f, Speed = 0.f; };
+	FMayLeaf Leaf[4];
 	float EnterIn = -1.f, ShutIn = -1.f;
 	FVector InMay(const FVector& T) { return FRotator(0.0, A9Base::MayFacing(), 0.0).UnrotateVector(T - A9Base::MayAt()); }
 }
@@ -49,7 +49,7 @@ bool AA9ExpeditionController::UseMayHood()
 {
 	const int32 i = MayHoodAim();
 	if (i < 0) { return false; }
-	FLeaf& P = Leaf[i];
+	FMayLeaf& P = Leaf[i];
 	P.Want = P.Want > 0.5f ? 0.f : 1.f; P.Speed = 0.f;
 	if (P.Want > 0.5f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), 0.40f, 1.15f); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_KapiAc"), 0.35f, 1.25f); }
 	UE_LOG(LogA9MayDoors, Display, TEXT("[A9] MAY kaput %d -> %.0f"), i, P.Want);
@@ -85,7 +85,7 @@ void AA9ExpeditionController::TickMayDoors(float Dt)
 			MayPart.Add(C);
 		}
 	}
-	if (bDriving && RideNow == MayRide) { for (FLeaf& P : Leaf) { P = FLeaf(); } EnterIn = -1.f; ShutIn = -1.f; }
+	if (bDriving && RideNow == MayRide) { for (FMayLeaf& P : Leaf) { P = FMayLeaf(); } EnterIn = -1.f; ShutIn = -1.f; }
 	const bool bSeen = Hull->IsVisible();
 
 	if (EnterIn >= 0.f)
@@ -108,7 +108,7 @@ void AA9ExpeditionController::TickMayDoors(float Dt)
 
 	for (int32 i = 0; i < 4; ++i)
 	{
-		FLeaf& P = Leaf[i];
+		FMayLeaf& P = Leaf[i];
 		const bool bHood = i >= 2;
 		if (P.Want > P.Now)      // elle kaldırılır: hızlanır, sona doğru yavaşlar
 		{
