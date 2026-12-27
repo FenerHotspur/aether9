@@ -1,7 +1,7 @@
 # MOTOR POOL 08 KAMYONETİ, sıfırdan (sahibin isteği, 28 Aralık 2026 00:14-00:17). Ölçü: sahibin 360° resmi (09_dis_360.jpg), dingil arası 2,92 m kabul edilip 350 piksel/m'den okundu.
 # +X ön, +Y sol, metre, ön dingil x=0, yer z=0. Her saç gerçek bir levhadır: yüzeyi bir işlevden gelir, sınırı çokgendir, kenarı içe kıvrılır; kapı, kaput, arka kapak ayrı parçadır.
 # 1. AŞAMA: dış saç. Sıradaki: ızgara, tampon, cam, teker; sonra kabin, kapı içi, motor, alt takım.      python3 Tools/blender/a9_mp08.py [bak]
-import bpy,bmesh,math,sys,numpy as np
+import os;import bpy,bmesh,math,sys,numpy as np
 from mathutils import Vector as V
 from mathutils.geometry import delaunay_2d_cdt
 ya=lambda a,b,t:a+(b-a)*t
@@ -381,7 +381,7 @@ if __name__=='__main__':
         F+=[tuple(range(m)),tuple(n*m+q for q in range(m))];return bit(ad,P,F,mt,aci=60)
     ot=kavis([(-1.085,.625),(-1.075,.755),(-1.130,.805),(-1.40,.790),(-1.615,.755),(-1.620,.640)],[.03,.045,.05,.2,.03,.03],8);yastik('kt0',ot,'MP_Vinil',.735)
     sr=kavis([(-1.545,.750),(-1.475,.775),(-1.540,1.05),(-1.590,1.215),(-1.660,1.225),(-1.690,1.17),(-1.660,.76)],[.02,.04,.25,.04,.035,.03,.02],8);yastik('kt1',sr,'MP_Vinil',.735)
-    def pano(ad,c,f): levha(ad,c,f,'MP_Dokuma',e=.016,kiv=.004)
+    def pano(ad,c,f): levha(ad,c,f,'MP_Dokuma',e=.024,kiv=.004)
     fo=lambda x:egri([(-1.62,.757),(-1.50,.776),(-1.40,.789),(-1.25,.800),(-1.16,.806),(-1.12,.800)],x);fs=lambda z:egri([(.78,-1.477),(.88,-1.499),(1.0,-1.528),(1.10,-1.553),(1.19,-1.580)],z);di=lambda q,h:.0075*np.abs(np.sin(np.asarray(q)*math.pi/h))**.6
     for i_,ad in((1,'Sol'),(-1,'Sag')):
         pano('kp0'+ad,kavis([(-1.545,i_*.10),(-1.545,i_*.66),(-1.165,i_*.625),(-1.165,i_*.135)],.05),lambda x,y:np.c_[x,y,fo(x)+.0035+di(np.asarray(x)+1.6,.062)*.8]);pano('kp1'+ad,kavis([(i_*.13,.835),(i_*.655,.835),(i_*.640,1.160),(i_*.145,1.160)],.06),lambda y,z:np.c_[fs(z)+.0035+di(np.asarray(z)-.83,.055),y,z])
@@ -566,6 +566,71 @@ if __name__=='__main__':
     topla('Yikama_Suyu',su)
     for i_,ad in((1,'L'),(-1,'R')): boru('Kaput_Mentese_'+ad,[(-.56,i_*.735,.955),(-.42,i_*.735,1.02),(-.50,i_*.735,1.045)],.010,'MP_Sase',8)
     print('parça',len(PAR),'üçgen',sum(len(p.vertices)-2 for o in PAR.values() for p in o.data.polygons))
+    if 'cik' in sys.argv:      # Unreal'a: parçalar menteşesine göre gruplanır, köşe rengi pişer (R dış köşe, G köşe karanlığı, B üstü açıklık), veri A9_MP08.json
+        import json,time
+        from mathutils.bvhtree import BVHTree
+        from mathutils import Matrix as Mx
+        CK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','Kaynak_Varliklar','Florida','Kamyonet','fbx')+'/';os.makedirs(CK,exist_ok=True)
+        yan=lambda k:[k+'_L',k+'_R'];G={}      # ad -> (parçalar, menteşe, üst, tür)
+        for S,i_ in(('L',1),('R',-1)):
+            G['Kapi_'+S]=(['Kapi_','Kapi_Kenar_','Kapi_CamYuva_','Kapi_Fitil_','Cam_Fitil_','Kelebek_Cerceve_','Kapi_CerceveIc_','Kapi_Ic_','Kapi_Vida_','Kolcak_','KapiKolu_','Ayna_'],(-.700,i_*.945,0),'Govde')
+            for a,pv in(('YanCam_',(0,0,0)),('Kelebek_',(-1.05,i_*.77,1.4)),('Kapi_Ac_',(-1.300,i_*.835,1.010)),('Cam_Kolu_',(-.930,i_*.835,.930)),('Kilit_',(-1.590,i_*.790,1.172))): G[a+S]=([a],pv,'Kapi_'+S)
+            G['Silecek_'+S]=(['Silecek_'],None,'Govde');G['Guneslik_'+S]=(['Guneslik_'],(-.85,0,1.60),'Govde');G['On_Salincak_'+S]=(['On_Salincak_'],(0,i_*.30,.29),'Govde');G['Far_Cam_'+S]=(['Far_Cam_'],(0,0,0),'Govde');G['Stop_'+S]=(['Stop_'],(0,0,0),'Govde');G['Sinyal_'+S]=(['Sinyal_'],(0,0,0),'Govde');G['Geri_Cam_'+S]=(['Geri_Cam_'],(0,0,0),'Govde')
+            G={k:([q if q in PAR else q+S for q in v[0]],)+v[1:] for k,v in G.items()}
+        yer=lambda k:tuple(sum((V(c) for c in PAR[k].bound_box),V((0,0,0)))/8)
+        for S in 'LR': b_=[V(c) for c in PAR['Silecek_'+S].bound_box];G['Silecek_'+S]=(['Silecek_'+S],(-.505,(.395 if S=='L' else -.185),1.212),'Govde')
+        G.update(Kaput=(['Kaput'],(-.42,0,1.175),'Govde'),Arka_Kapak=(['Arka_Kapak','Arka_Kapak_Ic'],(-3.862,0,.612),'Govde'),Direksiyon=(['Direksiyon'],tuple(GOB),'Govde'),Sinyal_Kolu=(['Sinyal_Kolu'],tuple(GOB),'Govde'),Vites_Kolu=(['Vites_Kolu'],(vx,0,vz+.08),'Govde'),ElFreni=(['ElFreni'],(-1.130,-.138,vz+.02),'Govde'),Pedal_Debriyaj=(['Pedal_Debriyaj'],(-.700,.535,.930),'Govde'),Pedal_Fren=(['Pedal_Fren'],(-.700,.385,.930),'Govde'),Pedal_Gaz=(['Pedal_Gaz'],(-.915,.262,.515),'Govde'),Torpido=(['Torpido'],(-.868,-.48,.962),'Govde'),Anahtar=(['Anahtar'],(-.90,.160,1.000),'Govde'),Teker=(['Teker'],(0,0,0),''),Kampana=(['Kampana'],(0,0,0),''),Pervane=(['Pervane'],(.32,0,.745),'Govde'),Krank=(['Krank_Kasnak'],(.30,0,.520),'Govde'))
+        for k in('Hiz','Yakit','Amper','Isi','Yag'): y0,z0,r_=next((a,b_,c) for q,a,b_,c in SA if q==k);G['Ibre_'+k]=(['Ibre_'+k],(yer('Ibre_'+k)[0],y0,z0),'Govde')
+        for k in('Far','Silecek','Jikle','Isik'): G['Dugme_'+k]=(['Dugme_'+k],yer('Dugme_'+k),'Govde')
+        for k in('Ses','Ayar'): G['Radyo_'+k]=(['Radyo_'+k],yer('Radyo_'+k),'Govde')
+        ALT=['Sase','On_Travers','Arka_Dingil','Arka_Yay_L','Arka_Yay_R','Arka_Amortisor_L','Arka_Amortisor_R','On_Yay_L','On_Yay_R','On_Amortisor_L','On_Amortisor_R','Sanziman','Saft','Egzoz','Yedek_Teker','Fren_Borusu']
+        MTR=['Motor','Manifold','Karburator','Hava_Filtresi','Alternator','Kayis','Radyator','Hortum_Ust','Hortum_Alt','Termostat','Aku','Ates_Duvari_On','Yikama_Suyu','Ic_Camurluk_L','Ic_Camurluk_R','On_Sac']+yan('Kaput_Mentese')
+        KBN=['Doseme','Ates_Duvari','Yan_Ic_L','Yan_Ic_R','Arka_Ic','Tavan_Ic','Paspas_Sol','Paspas_Sag','Gogus','Gogus_Ust','Gosterge','Radyo','Kalorifer','Kalorifer_Kol0','Kalorifer_Kol1','Kalorifer_Kol2','Kulluk','Kontak','Kolon','Kolon_Kelepce','Vites_Isareti','Vites_Halka','Vites_Koruk','ElFreni_Taban','Koltuk','Koltuk_Kolu','Koltuk_Ray_L','Koltuk_Ray_R','Dikiz','Tavan_Lamba','Tavan_Lamba_Cam']+[k for k in PAR if k[:3]=='Sc_']
+        CM=['OnCam','ArkaCam'];al={q for v in G.values() for q in v[0]}|set(ALT+MTR+KBN+CM)
+        G.update(Alt=(ALT,(0,0,0),'Govde'),Motor=(MTR,(0,0,0),'Govde'),Kabin=(KBN,(0,0,0),'Govde'),Camlar=(CM,(0,0,0),'Govde'),Govde=([k for k in PAR if k not in al],(0,0,0),''))
+        print('govde',G['Govde'][0])
+        # ---- köşe rengi: bütün araç birbirini gölgeler
+        t0=time.time();W=[];F=[];ha=[k for k in PAR if not any(q in k for q in('Cam_L','Cam_R','OnCam','ArkaCam','Kelebek_L','Kelebek_R','Teker','Kampana','Sc_')) or 'Cerceve' in k or 'Fitil' in k]
+        for k in ha:
+            me=PAR[k].data;b0=len(W);W+=[v.co[:] for v in me.vertices];F+=[tuple(b0+i for i in p.vertices) for p in me.polygons]
+        for x in(0,-DB):
+            for y in(.80,-.80):
+                me=PAR['Kampana'].data;b0=len(W);W+=[(v.co.x*2.1+x,v.co.y+y,v.co.z*2.1+RT) for v in me.vertices];F+=[tuple(b0+i for i in p.vertices) for p in me.polygons]
+        b0=len(W);W+=[(-9,-9,0),(9,-9,0),(9,9,0),(-9,9,0)];F.append((b0,b0+1,b0+2,b0+3));bv=BVHTree.FromPolygons(W,F);rg=np.random.default_rng(3);YN=[]
+        for i in range(20): r_=math.sqrt((i+.5)/20);a=i*2.39996;YN.append((r_*math.cos(a),r_*math.sin(a),math.sqrt(1-r_*r_)))
+        def pis(o):
+            me=o.data;n=len(me.vertices);NV=[V((0,0,0)) for _ in range(n)]
+            for p in me.polygons:
+                for i in p.vertices: NV[i]+=p.normal*max(p.area,1e-9)
+            # dış köşe: aynı yerdeki noktaların yüz yönleri ne kadar ayrışıyor
+            H={}
+            for p in me.polygons:
+                for i in p.vertices: H.setdefault(tuple(round(c*2500) for c in me.vertices[i].co),[]).append((p.normal,p.center))
+            R_=np.zeros((n,3),np.float32);tek=o.name.startswith(('Teker','Kampana'))
+            for i,v in enumerate(me.vertices):
+                L=H[tuple(round(c*2500) for c in v.co)];m_=min((a[0].dot(b[0]) for a in L for b in L),default=1.);dis=sum((c-v.co).dot(q) for q,c in L)<=0;R_[i,0]=min(1,max(0,(.92-m_)*1.6)) if dis else 0
+                N=NV[i];N=N.normalized() if N.length>0 else V((0,0,1));
+                if tek: R_[i,1]=1;R_[i,2]=1;continue
+                t=N.orthogonal().normalized();u=N.cross(t);O=v.co+N*.004;vur=0.
+                for a,b,c in YN:
+                    h=bv.ray_cast(O,(t*a+u*b+N*c),.9)
+                    if h[0] is not None: vur+=1-(h[3]/.9)**.6
+                R_[i,1]=1-vur/len(YN);h=bv.ray_cast(v.co+V((0,0,.012))+N*.004,V((.05,.02,1)),3.);R_[i,2]=1. if h[0] is None else 0.
+            at=me.color_attributes.new('Renk','BYTE_COLOR','CORNER');li=np.empty(len(me.loops),int);me.loops.foreach_get('vertex_index',li);C_=np.ones((len(li),4),np.float32);C_[:,:3]=R_[li];at.data.foreach_set('color',C_.ravel());me.color_attributes.active_color=at
+        for k,o in PAR.items(): pis(o)
+        print('pisti',round(time.time()-t0,1),flush=True);J={}
+        for ad,(L,pv,ust) in G.items():
+            for o in bpy.context.selected_objects: o.select_set(False)
+            Q=[]
+            for k in L: q=PAR[k].copy();q.data=PAR[k].data.copy();q.data.transform(Mx.Translation(-V(pv)));q.data.transform(Mx.Scale(100,4));bpy.context.collection.objects.link(q);Q.append(q)
+            for q in Q: q.select_set(True)
+            bpy.context.view_layer.objects.active=Q[0]
+            if len(Q)>1: bpy.ops.object.join()
+            o=Q[0];o.name=o.data.name='SM_MP_'+ad;bpy.ops.export_scene.fbx(filepath=CK+'SM_MP_%s.fbx'%ad,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='OFF',bake_anim=False,path_mode='STRIP',colors_type='LINEAR',use_tspace=False)
+            J[ad]=dict(pv=[round(float(c)*100*(-1 if i==1 else 1),3) for i,c in enumerate(pv)],ust=ust,ucgen=sum(len(p.vertices)-2 for p in o.data.polygons),mal=[m.name for m in o.data.materials]);bpy.data.objects.remove(o)
+        J['_']=dict(egim=38.,goz=[-142.,-42.,141.],mal=sorted({m for v in J.values() for m in v['mal']}));json.dump(J,open(CK+'A9_MP08.json','w'),indent=0);print('ÇIKTI',len(J)-1,'parça',sum(v.get('ucgen',0) for v in J.values()),'üçgen',round(time.time()-t0,1),'sn')
+    if 'ad' in sys.argv:
+        for k,o in sorted(PAR.items()): b_=[V(c) for c in o.bound_box];print('AD',k,sum(len(p.vertices)-2 for p in o.data.polygons),'|'.join(sorted({m.name[3:] for m in o.data.materials})),'%.2f..%.2f %.2f..%.2f %.2f..%.2f'%(min(c.x for c in b_),max(c.x for c in b_),min(c.y for c in b_),max(c.y for c in b_),min(c.z for c in b_),max(c.z for c in b_)))
     if 'bak' in sys.argv:
         s=bpy.context.scene;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.42,.44,.46,1)
         for m in MB.values(): m.use_nodes=True;q=m.node_tree.nodes['Principled BSDF'];rn=dict(MP_Sase=((.050,.046,.042),.72,.3),MP_Dokum=((.085,.055,.042),.75,.4),MP_Alu=((.36,.36,.35),.45,.9),MP_Egzoz=((.20,.13,.095),.62,.7),MP_Motor=((.55,.075,.018),.42,0),MP_MotorKara=((.03,.028,.026),.45,.2),MP_Beyaz=((.6,.6,.56),.5,0),MP_Seramik=((.62,.60,.55),.3,0),MP_FiltreKara=((.012,.012,.013),.28,0),MP_RadPirinc=((.42,.29,.085),.38,.9),MP_SuCam=((.6,.7,.72),.05,0),MP_Su=((.10,.22,.26),.1,0),MP_Boya=((.16,.185,.135),.38,0),MP_Krom=((.62,.61,.59),.24,1),MP_Jant=((.62,.58,.48),.5,0),MP_Lastik=((.022,.022,.022),.85,0),MP_Pas=((.10,.06,.04),.7,.4),MP_Kara=((.01,.01,.01),.8,0),MP_Kaucuk=((.015,.015,.015),.7,0),MP_Turuncu=((.55,.12,.01),.15,0),MP_Kirmizi=((.35,.01,.01),.15,0),MP_Ayna=((.85,.85,.85),.12,1),MP_Paspas=((.02,.02,.02),.85,0),MP_Gosterge=((.012,.012,.012),.55,0),MP_Kadran=((.02,.02,.02),.6,0),MP_Ibre=((.6,.05,.02),.4,0),MP_Pirinc=((.45,.30,.10),.4,1),MP_Celik=((.45,.45,.45),.35,1),MP_Demir=((.05,.045,.04),.55,.6),MP_Bakalit=((.012,.012,.012),.30,0),MP_Vinil=((.040,.045,.045),.45,0),MP_Dokuma=((.10,.085,.07),.95,0),MP_Etiket=((.45,.43,.36),.5,0),MP_RadyoCam=((.05,.05,.04),.1,0),MP_Rozet=((.30,.015,.012),.3,0),MP_Mese=((.25,.17,.10),.8,0)).get(m.name,((.4,.5,.5),.03,0));q.inputs['Base Color'].default_value=(*rn[0],1);q.inputs['Roughness'].default_value=rn[1];q.inputs['Metallic'].default_value=rn[2];q.inputs['Alpha'].default_value=.16 if m.name in('MP_Cam','MP_FarCam','MP_GostergeCam','MP_SuCam') else 1.

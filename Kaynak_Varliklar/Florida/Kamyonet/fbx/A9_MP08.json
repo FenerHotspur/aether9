@@ -1,0 +1,810 @@
+{
+"Kapi_L": {
+"pv": [
+-70.0,
+-94.5,
+0.0
+],
+"ust": "Govde",
+"ucgen": 18410,
+"mal": [
+"MP_Boya",
+"MP_Kaucuk",
+"MP_Krom",
+"MP_Vinil",
+"MP_Ayna"
+]
+},
+"YanCam_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Kapi_L",
+"ucgen": 102,
+"mal": [
+"MP_Cam"
+]
+},
+"Kelebek_L": {
+"pv": [
+-105.0,
+-77.0,
+140.0
+],
+"ust": "Kapi_L",
+"ucgen": 52,
+"mal": [
+"MP_Cam"
+]
+},
+"Kapi_Ac_L": {
+"pv": [
+-130.0,
+-83.5,
+101.0
+],
+"ust": "Kapi_L",
+"ucgen": 156,
+"mal": [
+"MP_Krom"
+]
+},
+"Cam_Kolu_L": {
+"pv": [
+-93.0,
+-83.5,
+93.0
+],
+"ust": "Kapi_L",
+"ucgen": 268,
+"mal": [
+"MP_Krom",
+"MP_Bakalit"
+]
+},
+"Kilit_L": {
+"pv": [
+-159.0,
+-79.0,
+117.2
+],
+"ust": "Kapi_L",
+"ucgen": 84,
+"mal": [
+"MP_Krom"
+]
+},
+"Silecek_L": {
+"pv": [
+-50.5,
+-39.5,
+121.2
+],
+"ust": "Govde",
+"ucgen": 218,
+"mal": [
+"MP_Krom",
+"MP_Kaucuk"
+]
+},
+"Guneslik_L": {
+"pv": [
+-85.0,
+-0.0,
+160.0
+],
+"ust": "Govde",
+"ucgen": 188,
+"mal": [
+"MP_Boya"
+]
+},
+"On_Salincak_L": {
+"pv": [
+0.0,
+-30.0,
+29.0
+],
+"ust": "Govde",
+"ucgen": 728,
+"mal": [
+"MP_Demir",
+"MP_Pas"
+]
+},
+"Far_Cam_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 280,
+"mal": [
+"MP_FarCam"
+]
+},
+"Stop_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 1213,
+"mal": [
+"MP_Kirmizi"
+]
+},
+"Sinyal_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 108,
+"mal": [
+"MP_Turuncu"
+]
+},
+"Geri_Cam_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 72,
+"mal": [
+"MP_FarCam"
+]
+},
+"Kapi_R": {
+"pv": [
+-70.0,
+94.5,
+0.0
+],
+"ust": "Govde",
+"ucgen": 18410,
+"mal": [
+"MP_Boya",
+"MP_Kaucuk",
+"MP_Krom",
+"MP_Vinil",
+"MP_Ayna"
+]
+},
+"YanCam_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Kapi_R",
+"ucgen": 102,
+"mal": [
+"MP_Cam"
+]
+},
+"Kelebek_R": {
+"pv": [
+-105.0,
+77.0,
+140.0
+],
+"ust": "Kapi_R",
+"ucgen": 52,
+"mal": [
+"MP_Cam"
+]
+},
+"Kapi_Ac_R": {
+"pv": [
+-130.0,
+83.5,
+101.0
+],
+"ust": "Kapi_R",
+"ucgen": 156,
+"mal": [
+"MP_Krom"
+]
+},
+"Cam_Kolu_R": {
+"pv": [
+-93.0,
+83.5,
+93.0
+],
+"ust": "Kapi_R",
+"ucgen": 268,
+"mal": [
+"MP_Krom",
+"MP_Bakalit"
+]
+},
+"Kilit_R": {
+"pv": [
+-159.0,
+79.0,
+117.2
+],
+"ust": "Kapi_R",
+"ucgen": 84,
+"mal": [
+"MP_Krom"
+]
+},
+"Silecek_R": {
+"pv": [
+-50.5,
+18.5,
+121.2
+],
+"ust": "Govde",
+"ucgen": 218,
+"mal": [
+"MP_Krom",
+"MP_Kaucuk"
+]
+},
+"Guneslik_R": {
+"pv": [
+-85.0,
+-0.0,
+160.0
+],
+"ust": "Govde",
+"ucgen": 188,
+"mal": [
+"MP_Boya"
+]
+},
+"On_Salincak_R": {
+"pv": [
+0.0,
+30.0,
+29.0
+],
+"ust": "Govde",
+"ucgen": 728,
+"mal": [
+"MP_Demir",
+"MP_Pas"
+]
+},
+"Far_Cam_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 280,
+"mal": [
+"MP_FarCam"
+]
+},
+"Stop_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 1213,
+"mal": [
+"MP_Kirmizi"
+]
+},
+"Sinyal_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 108,
+"mal": [
+"MP_Turuncu"
+]
+},
+"Geri_Cam_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 72,
+"mal": [
+"MP_FarCam"
+]
+},
+"Kaput": {
+"pv": [
+-42.0,
+-0.0,
+117.5
+],
+"ust": "Govde",
+"ucgen": 4286,
+"mal": [
+"MP_Boya"
+]
+},
+"Arka_Kapak": {
+"pv": [
+-386.2,
+-0.0,
+61.2
+],
+"ust": "Govde",
+"ucgen": 6090,
+"mal": [
+"MP_Boya"
+]
+},
+"Direksiyon": {
+"pv": [
+-103.5,
+-42.0,
+103.0
+],
+"ust": "Govde",
+"ucgen": 3060,
+"mal": [
+"MP_Bakalit",
+"MP_Krom"
+]
+},
+"Sinyal_Kolu": {
+"pv": [
+-103.5,
+-42.0,
+103.0
+],
+"ust": "Govde",
+"ucgen": 76,
+"mal": [
+"MP_Krom"
+]
+},
+"Vites_Kolu": {
+"pv": [
+-103.5,
+-0.0,
+71.5
+],
+"ust": "Govde",
+"ucgen": 400,
+"mal": [
+"MP_Demir",
+"MP_Bakalit"
+]
+},
+"ElFreni": {
+"pv": [
+-113.0,
+13.8,
+65.5
+],
+"ust": "Govde",
+"ucgen": 130,
+"mal": [
+"MP_Demir",
+"MP_Bakalit",
+"MP_Krom"
+]
+},
+"Pedal_Debriyaj": {
+"pv": [
+-70.0,
+-53.5,
+93.0
+],
+"ust": "Govde",
+"ucgen": 660,
+"mal": [
+"MP_Demir",
+"MP_Celik",
+"MP_Kaucuk"
+]
+},
+"Pedal_Fren": {
+"pv": [
+-70.0,
+-38.5,
+93.0
+],
+"ust": "Govde",
+"ucgen": 660,
+"mal": [
+"MP_Demir",
+"MP_Celik",
+"MP_Kaucuk"
+]
+},
+"Pedal_Gaz": {
+"pv": [
+-91.5,
+-26.2,
+51.5
+],
+"ust": "Govde",
+"ucgen": 408,
+"mal": [
+"MP_Kaucuk"
+]
+},
+"Torpido": {
+"pv": [
+-86.8,
+48.0,
+96.2
+],
+"ust": "Govde",
+"ucgen": 710,
+"mal": [
+"MP_Boya",
+"MP_Krom",
+"MP_Etiket"
+]
+},
+"Anahtar": {
+"pv": [
+-90.0,
+-16.0,
+100.0
+],
+"ust": "Govde",
+"ucgen": 224,
+"mal": [
+"MP_Celik",
+"MP_Pirinc"
+]
+},
+"Teker": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 10892,
+"mal": [
+"MP_Lastik",
+"MP_Jant",
+"MP_Pas"
+]
+},
+"Kampana": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 468,
+"mal": [
+"MP_Dokum"
+]
+},
+"Pervane": {
+"pv": [
+32.0,
+-0.0,
+74.5
+],
+"ust": "Govde",
+"ucgen": 800,
+"mal": [
+"MP_Demir",
+"MP_Alu"
+]
+},
+"Krank": {
+"pv": [
+30.0,
+-0.0,
+52.0
+],
+"ust": "Govde",
+"ucgen": 512,
+"mal": [
+"MP_Demir"
+]
+},
+"Ibre_Hiz": {
+"pv": [
+-86.228,
+-42.5,
+105.2
+],
+"ust": "Govde",
+"ucgen": 12,
+"mal": [
+"MP_Ibre"
+]
+},
+"Ibre_Yakit": {
+"pv": [
+-86.032,
+-60.0,
+107.3
+],
+"ust": "Govde",
+"ucgen": 12,
+"mal": [
+"MP_Ibre"
+]
+},
+"Ibre_Amper": {
+"pv": [
+-86.032,
+-52.7,
+107.3
+],
+"ust": "Govde",
+"ucgen": 12,
+"mal": [
+"MP_Ibre"
+]
+},
+"Ibre_Isi": {
+"pv": [
+-86.032,
+-32.3,
+107.3
+],
+"ust": "Govde",
+"ucgen": 12,
+"mal": [
+"MP_Ibre"
+]
+},
+"Ibre_Yag": {
+"pv": [
+-86.032,
+-25.0,
+107.3
+],
+"ust": "Govde",
+"ucgen": 12,
+"mal": [
+"MP_Ibre"
+]
+},
+"Dugme_Far": {
+"pv": [
+-87.913,
+-61.0,
+98.5
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Dugme_Silecek": {
+"pv": [
+-87.913,
+-55.5,
+98.5
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Dugme_Jikle": {
+"pv": [
+-87.913,
+-27.5,
+98.5
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Dugme_Isik": {
+"pv": [
+-87.913,
+-23.2,
+98.5
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Radyo_Ses": {
+"pv": [
+-89.572,
+10.8,
+101.6
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Radyo_Ayar": {
+"pv": [
+-89.572,
+-9.8,
+101.6
+],
+"ust": "Govde",
+"ucgen": 240,
+"mal": [
+"MP_Krom"
+]
+},
+"Alt": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 28192,
+"mal": [
+"MP_Sase",
+"MP_Pas",
+"MP_Demir",
+"MP_Dokum",
+"MP_Kara",
+"MP_Alu",
+"MP_Egzoz",
+"MP_Lastik",
+"MP_Jant"
+]
+},
+"Motor": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 22168,
+"mal": [
+"MP_Motor",
+"MP_MotorKara",
+"MP_Pas",
+"MP_Kara",
+"MP_Seramik",
+"MP_Bakalit",
+"MP_Kaucuk",
+"MP_Beyaz",
+"MP_Dokum",
+"MP_Alu",
+"MP_Celik",
+"MP_Demir",
+"MP_FiltreKara",
+"MP_RadPirinc",
+"MP_Kirmizi",
+"MP_Boya",
+"MP_SuCam",
+"MP_Su",
+"MP_Sase"
+]
+},
+"Kabin": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 41241,
+"mal": [
+"MP_Boya",
+"MP_Paspas",
+"MP_Krom",
+"MP_Gosterge",
+"MP_Kadran",
+"MP_Kara",
+"MP_RadyoCam",
+"MP_Celik",
+"MP_Kaucuk",
+"MP_Vinil",
+"MP_Dokuma",
+"MP_Pas",
+"MP_Ayna",
+"MP_FarCam",
+"MP_GostergeCam"
+]
+},
+"Camlar": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 398,
+"mal": [
+"MP_Cam"
+]
+},
+"Govde": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 50969,
+"mal": [
+"MP_Boya",
+"MP_Krom",
+"MP_Kara",
+"MP_Ayna",
+"MP_Kaucuk",
+"MP_Mese",
+"MP_Pas",
+"MP_Rozet"
+]
+},
+"_": {
+"egim": 38.0,
+"goz": [
+-142.0,
+-42.0,
+141.0
+],
+"mal": [
+"MP_Alu",
+"MP_Ayna",
+"MP_Bakalit",
+"MP_Beyaz",
+"MP_Boya",
+"MP_Cam",
+"MP_Celik",
+"MP_Demir",
+"MP_Dokum",
+"MP_Dokuma",
+"MP_Egzoz",
+"MP_Etiket",
+"MP_FarCam",
+"MP_FiltreKara",
+"MP_Gosterge",
+"MP_GostergeCam",
+"MP_Ibre",
+"MP_Jant",
+"MP_Kadran",
+"MP_Kara",
+"MP_Kaucuk",
+"MP_Kirmizi",
+"MP_Krom",
+"MP_Lastik",
+"MP_Mese",
+"MP_Motor",
+"MP_MotorKara",
+"MP_Pas",
+"MP_Paspas",
+"MP_Pirinc",
+"MP_RadPirinc",
+"MP_RadyoCam",
+"MP_Rozet",
+"MP_Sase",
+"MP_Seramik",
+"MP_Su",
+"MP_SuCam",
+"MP_Turuncu",
+"MP_Vinil"
+]
+}
+}

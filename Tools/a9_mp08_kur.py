@@ -1,0 +1,43 @@
+# MOTOR POOL 08, Unreal'a kurulum: /Game/Florida/Kamyonet (modeller, malzemeler, dokular) ve Content/Data/A9_MP08.json (menteşeler).   -ExecCmds="py C:/.../Tools/a9_mp08_kur.py"   Rapor: Saved/A9_MP08.json
+# Yalnız /Game/Florida/Kamyonet yazılır. Harita açılmaz. Eski kamyonet (SM_DV_Kamyonet) olduğu gibi kalır.
+import unreal,traceback
+_q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
+exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_MP08'))
+import json as j_,shutil
+exec(compile(open(P+'Tools/a9_arac_malzeme.py',encoding='utf-8').read(),'a9_arac_malzeme','exec'),globals())
+KT=KF+'Kamyonet/';KU='Kamyonet';MM={}
+@adim('Malzemeler')
+def _():
+    TC=unreal.TextureCompressionSettings
+    def dk(ad,sr,b):
+        t=iceri(KT+'doku/%s.png'%ad,KU+'/Doku',ad)
+        for k,v in dict(srgb=sr,compression_settings=TC.TC_BC7,max_texture_size=b,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t,False);return t
+    KAD,YZ=dk('T_MP_Kadran',True,2048),dk('T_MP_Yazi',False,2048);J=j_.load(open(KT+'fbx/A9_MP08.json'))
+    for n in J['_']['mal']:
+        a=n[3:]
+        if a in('Cam','FarCam','GostergeCam','SuCam','Kadran'): continue
+        try: MM[n]=arac_mal(a,KU+'/Malzeme',yazi=YZ if a=='Etiket' else None)
+        except Exception: R['hata'].append(a+' '+traceback.format_exc()[-500:])
+    for s in 'LR': MM['Kapi_'+s]=arac_mal('Boya_'+s,KU+'/Malzeme',yazi=YZ)
+    for a,k in(('Cam',dict(toz=.10)),('FarCam',dict(ton=(.8,.8,.76),dolu=.10,toz=.12)),('GostergeCam',dict(toz=.03,dolu=.0)),('SuCam',dict(ton=(.7,.8,.8),dolu=.10,toz=.10))): MM['MP_'+a]=arac_cam(a,KU+'/Malzeme',**k)
+    m=MatF('M_AR_Kadran',KU+'/Malzeme');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=KAD);yk=m.n('ScalarParameter',parameter_name='Yanik',default_value=0.,use_custom_primitive_data=True,primitive_data_index=1);c=m.h('return s.rgb;',s=(s,'RGBA'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.6),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');isikla(m,c,wp,cam,nw,yan='am*=lerp(.30,1.,vc.g);yan_+=c*float3(1.05,.95,.62)*yk1*.9;',vc=vc,yk1=yk);m.bit();eal.save_loaded_asset(m.m,False);MM['MP_Kadran']=m.m;R['mal']=len(MM)
+@adim('Modeller')
+def _():
+    J=j_.load(open(KT+'fbx/A9_MP08.json'));sm_=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['model']={}
+    for ad in J:
+        if ad=='_': continue
+        o=iceri(KT+'fbx/SM_MP_%s.fbx'%ad,KU,'SM_MP_'+ad)
+        if not o: R['hata'].append('model yok '+ad);continue
+        z=o.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z)
+        for i,q in enumerate(o.get_editor_property('static_materials')):
+            n=str(q.get_editor_property('material_slot_name'));x=MM.get(ad) if ad in('Kapi_L','Kapi_R') and n=='MP_Boya' else MM.get(n)
+            if x: o.set_material(i,x)
+            else: R['hata'].append('malzeme yok %s %s'%(ad,n))
+        L={'Govde':((1.,1.),(.45,.42),(.16,.17),(.05,.06)),'Kabin':((1.,1.),(.40,.30),(.10,.12)),'Motor':((1.,1.),(.35,.30),(.08,.12)),'Alt':((1.,1.),(.35,.30),(.08,.12)),'Teker':((1.,1.),(.40,.13),(.12,.055),(.03,.02))}.get(ad,((1.,1.),(.45,.14),(.15,.05)) if J[ad]['ucgen']>1500 else None)
+        if L:
+            try: sm_.set_lods(o,unreal.EditorScriptingMeshReductionOptions(False,[unreal.EditorScriptingMeshReductionSettings(*q) for q in L]))
+            except Exception as e: R['hata'].append('LOD %s %s'%(ad,str(e)[:90]))
+        sm_.remove_collisions(o);eal.save_loaded_asset(o,False);b=o.get_bounding_box();R['model'][ad]=[J[ad]['ucgen'],[sm_.get_number_verts(o,i) for i in range(sm_.get_lod_count(o))],[round(v,1) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]]
+    shutil.copyfile(KT+'fbx/A9_MP08.json',P+'Content/Data/A9_MP08.json')
+R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
