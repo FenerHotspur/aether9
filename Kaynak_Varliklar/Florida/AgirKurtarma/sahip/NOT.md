@@ -15,3 +15,10 @@ Kaynakla doğrulanacak: F-1, J-2, ara bölüm ve modüllerin kütlesi ve ölçü
 | Ay modülü bağlantı konisi (SLA), ağırlık ve biçim denemesi parçası | helikopter, askıda | yaklaşık 2,5 ton, 30 ft | freightwaves.com ve finescale.com: Tulsa'dan Cape Kennedy'ye CH-47A ile beş ayakta taşındı | gerçek olay; helikopter tipi FARKLI |
 | Vinç helikopteri S-64E / CH-54A | | askı yükü en çok 20.000 lb (9.070 kg), rotor 72 ft, toplam boy 88 ft 6 in | Federal Register E9-30794; sikorskyarchives.com | yayımlanmış ölçü |
 Oyundaki fark, açıkça: gerçek taşımayı CH-47A yaptı; oyunda sahibin istediği vinç helikopteri yapar. Yük sınırının çok altındadır. Görevin kendisi (arıza, kurtarma) kurgudur.
+
+## Kabinler (28 Aralık 01:09, 11-18; metin `Documentation/gorev_agir_kurtarma_kabin_istekleri.txt`)
+- 11/12 çekici: zeytin gri, siyah bakalit direksiyon, pirinç göbek, iki vites kolu (ana ve yardımcı), iki koltuk, tünel. 13/14 kurtarıcı: arduvaz gri, üç kollu direksiyon, vinç/PTO kolları, telsiz mikrofonu, tepe lambası anahtarı, tavanda telsiz; torpido kapağında "FIRST AID". 15/16 helikopter: zeytin yeşili, siyah panel, 4+1 bacaklı pilotaj, tepe paneli, kırmızı-kehribar gece ışığı. 17/18 ekip minibüsü: krem direksiyon, mavi gri koltuk, perçinli alüminyum.
+- Direksiyon göbeğindeki kurum amblemi, "NASA" yazıları, bozuk etiketler alınmaz. 12 ve 11'deki dijital görünümlü teyp/radyo ekranları ibreli skalaya çevrilir; 1960'larda dijital ekran yoktur.
+- 13-14: el telsizi iki yönlü araç telsizi olarak yapılır. Üç noktalı emniyet kemeri tokası (12, kırmızı düğme) döneme uymaz: bel kemeri olur.
+- 17-18: resmin başlığı iki ayrı dönemi karıştırıyor olabilir ("Airstream" ile "Clark"). Hangi aracın hangi yıl kullanıldığı kaynaktan doğrulanmadan ad konmaz.
+- 15-16: yükü gören, arkaya bakan üçüncü koltuk resimlerde yok; gerçek helikopterde vardı (kaynak: S-64 sayfaları) ve 6. sahnenin yeri orasıdır. Resim istenecek.

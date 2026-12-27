@@ -1,0 +1,29 @@
+Aynı Sheet A (ana yerleşim) → Sheet B (referans kilitli yakın çekim & gece) mantığıyla 4 aracın (kargo kamyonu, kurtarma kamyonu, helikopter ve Astrovan) tüm prompt listesi:
+1. 1960s NASA Heavy-Duty Cargo Transport Truck
+ * Sheet A (Cabin Overview):
+   > UE5 interior reference sheet (Sheet A): 1960s American heavy-duty NASA diesel cargo truck cab. Dark-bordered multi-panel layout: (1) driver POV over thin black bakelite wheel and olive-grey flat steel dash; (2) wide full cab (twin charcoal vinyl seats, floor tunnel, rubber mat, rear window); (3) straight-on dash elevation (speedometer, tach, air/oil/temp/volt analog dials, toggles, pull knobs, AM radio, heater levers); (4) left door panel; (5) right door panel; (6) passenger POV; (7) overhead view (seats, twin shifters, pedals). Authentic 1960s wear, dust, PBR lighting. Zero digital screens.
+   > 
+ * Sheet B (Close-Ups & Night — Sheet A referanslı):
+   > UE5 interior detail sheet (Sheet B) matching exact truck cab from Sheet A. 5-panel layout: (1) steering wheel, column, horn button, ignition key; (2) clutch/brake/gas pedals and twin manual/splitter shifters with torn rubber boots; (3) macro of round analog gauges, toggles, AM radio, screws; (4) charcoal vinyl seat stitching and left door handle/crank; (5) night-time cabin with warm amber-green backlit dials and dome light.
+   > 
+2. 1965 NASA Heavy-Duty Recovery Wrecker Truck
+ * Sheet A (Cabin Overview):
+   > UE5 interior reference sheet (Sheet A): rugged 1960s NASA recovery wrecker truck cab. Multi-panel layout: (1) driver POV over 3-spoke steel/bakelite wheel and slate-grey metal dash; (2) wide full cab (vinyl seats, floor PTO/winch levers, coiled CB handset, amber beacon switch); (3) straight-on dash (analog gauges, labeled metal plates, heavy toggles, heater box); (4) left door panel; (5) right door panel; (6) passenger POV; (7) overhead cockpit view. Heavy mud dust, grease, chipped paint, PBR lighting.
+   > 
+ * Sheet B (Close-Ups & Night — Sheet A referanslı):
+   > UE5 interior detail sheet (Sheet B) matching exact recovery truck from Sheet A. 5-panel layout: (1) "NASA" horn cap wheel, column, ignition; (2) mud-dusted pedals plus floor PTO/winch levers with rubber boots; (3) macro of analog gauges, brass plates, heavy toggles, CB mic; (4) torn vinyl seat stitching and right door with "NASA RECOVERY" stencil; (5) night dashboard with warm incandescent backlighting and glowing amber beacon switch.
+   > 
+3. NASA S-64 / CH-54 Heavy-Lift Cargo Helicopter
+ * Sheet A (Cockpit Overview):
+   > UE5 cockpit reference sheet (Sheet A): 1960s NASA S-64/CH-54 heavy-lift cargo helicopter. Multi-panel layout: (1) pilot POV through curved aluminum-framed canopy over matte-black analog console; (2) wide full cockpit (olive canvas/vinyl pilot & co-pilot seats with harnesses, dual cyclic sticks, collective levers, rudder pedals, center avionics pedestal); (3) straight-on main panel (altimeter, airspeed, artificial horizon, compass, rotor/turbine RPM & torque dials, warning lamps); (4) left panel/door; (5) right panel/door; (6) co-pilot POV; (7) overhead circuit-breaker & turbine-start panel. Chipped olive-drab paint, dust, zero digital displays.
+   > 
+ * Sheet B (Close-Ups & Night — Sheet A referanslı):
+   > UE5 cockpit detail sheet (Sheet B) matching exact S-64/CH-54 cockpit from Sheet A. 5-panel layout: (1) cyclic stick grip buttons, rubber boot, and collective lever; (2) aluminum anti-torque rudder pedals, hydraulic linkages, riveted floor; (3) macro of altimeter, airspeed, torque/RPM dials, guarded red switches, circuit breakers, annunciator lamps; (4) pilot seat canvas upholstery, harness buckles, side avionics box; (5) night cockpit with warm red-amber backlit aviation instruments and dim overhead map lights.
+   > 
+4. NASA Apollo Ground Crew Transfer Van (Astrovan)
+ * Sheet A (Cabin Overview):
+   > UE5 interior reference sheet (Sheet A): 1960s NASA Apollo ground crew transfer van (Airstream/Clark Astrovan). Multi-panel layout: (1) driver POV over cream thin-rim wheel and beige-grey steel dash; (2) wide full cabin aisle (riveted aluminum curved walls, overhead racks, faded blue-grey vinyl transit seats, panoramic tinted windows); (3) straight-on dash (analog dials, radio, toggles, vents); (4) left wall & driver door; (5) right wall & entry door; (6) passenger POV; (7) overhead view of driver station, mat, pedals, shifter. Authentic 1960–1978 wear, PBR lighting.
+   > 
+ * Sheet B (Close-Ups & Night — Sheet A referanslı):
+   > UE5 interior detail sheet (Sheet B) matching exact Astrovan from Sheet A. 5-panel layout: (1) cream steering wheel, column, horn cap; (2) hanging rubber pedals and floor manual shifter with boot; (3) macro of analog gauges, toggle switches, radio dials, heater sliders, stamped glovebox plate; (4) blue-grey vinyl seat stitching, lap belts, riveted aluminum door handle/crank; (5) night-time cabin with warm incandescent gauge lighting and soft overhead dome lamps.
+   > 
