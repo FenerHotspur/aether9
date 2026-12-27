@@ -35,3 +35,9 @@ Kasabanın dışında, yol kenarında ayrı bir ev. Sıra: kaldırım ve bahçe,
 ## FUTURE CITY (sahibin kararı, 27 Aralık 01:43)
 "Şehrin dışında Future City adında bir banliyö olsun, orada bütün ASSETLERİ test et, UE de ki."
 Oyunda gerçek bir yer: 1960'ların yarım kalmış örnek mahallesi, boş arsalar, örnek evler, iyimser tabela. Her arsa bir paketin deneme yeri; Deney Evi ilk evidir. Kabul edilmeyen parça sökülür. Beyaz haritada yuvası olacak.
+
+## İnsanlar (City Sample Crowds, 27 Aralık 07:15)
+Kaynak: Epic Games, "City Sample Crowds", ücretsiz, yalnız Unreal Engine içinde kullanılır; dosyaları ve türevleri GitHub'a konmaz. Araç: `Tools/a9_cs_insan.py` (dışa alma), `Tools/a9_cs_kisi.py` (kurma).
+Alınan: 11 yüz, gömlek, balıkçı yaka, ceket, yelek, kravat, etek, kumaş pantolon, oxford, loafer, babet; saç kartları. Renk ve desenler 1960'lar için yeniden boyandı.
+Alınmayan (1969'da yok): kapüşonlu, kot ceket, spor ayakkabı, sırt çantası, kulaklık, telefon.
+Bedenler: 70-77 Future City, 78 Aksel Holm. Kişi başı 42-55 bin üçgen, tek LOD: ekranda en çok 8 kişi.

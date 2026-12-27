@@ -40,4 +40,11 @@ Kaçıran kaybetmez: her sahne kendiliğinden de ilerler. Ekranda tuş yazısı 
 Serbest dolaşma her bölümden sonra açıktır; görev haritadan seçilir.
 
 ## Durum
-Yazıldı. Oyunda hiçbir sahne henüz denenmedi.
+27 Aralık, geliştirme oyununda (paket değil) görülenler. Sahneler tek tek açılarak denendi; baştan sona, yeni oyundan, gerçek tuşla **henüz oynanmadı**.
+| Sahne | Durum |
+|---|---|
+| Mutfak | kahve gerçek E ile içildi; radyoya vurma kodda düzeldi, yeniden denenecek |
+| Telefon | gerçek E ile açıldı |
+| Arşiv | Holm ve Ruth görüldü; Holm'un kendi yüzü (beden 78) eklendi, denenmedi |
+| İzleme istasyonu | E basılı tutularak çanak döndü, sinyal 1,00, ses çaldı |
+| Lobi, yol, verandada bekleyiş | denenmedi |
