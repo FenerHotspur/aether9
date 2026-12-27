@@ -369,6 +369,7 @@ namespace
 		for (UClass* C : All)
 		{
 			if (C->HasAnyClassFlags(CLASS_Abstract) || !C->GetOutermost()->GetName().Equals(TEXT("/Script/Aether9"))) { continue; }
+			if (C == UA9MenuSubsystem::StaticClass()) { continue; }      // duraklatma menüsü ve haritalar arası geçiş burada da gerekir (br1: menü kurulmayınca hiçbir yere gidilmiyordu)
 			C->ClassFlags |= CLASS_Abstract; Hushed.Add(C);
 		}
 		UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: %d uzay sistemi bu haritada kurulmuyor"), Hushed.Num());
@@ -389,6 +390,7 @@ void AA9FloridaMode::BeginPlay()
 	Super::BeginPlay();
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->SetInputMode(FInputModeGameOnly()); PC->SetShowMouseCursor(false); }      // ana menüden gelindiğinde tuşlar menüde kalıyordu
 	Sky = AA9Sky::Get(GetWorld()); if (!Sky) { Sky = GetWorld()->SpawnActor<AA9Sky>(); }      // tek gök, tek saat, tek hava
 	// Sınama koşusu her zaman haritanın ilk hâliyle başlar; kaydı yalnız a9.Fl kaydet / yukle dener.
 	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
