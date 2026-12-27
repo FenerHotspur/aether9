@@ -67,8 +67,8 @@ def kur2():
     while y>-1236.: koy(YO,47.25,y,.0,ad='Yol_%03d'%n);y-=24.;n+=1
     R['yol']=n
     ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(4300.,-20000.,150.),unreal.Rotator(0.,0.,-90.));ps.set_actor_label('Baslangic')
-    for r,x,y,yaw in((3,50.5,-206.,-90.),(0,50.5,-222.,-90.),(8,50.8,-240.,-90.)):
-        a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,150.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_actor_label('Arac_%d'%r)
+    for r,x,y,yaw in((3,50.5,-206.,-90.),(0,43.6,-176.,-90.),(8,43.6,-160.,-90.)):
+        a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,150.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
 def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):

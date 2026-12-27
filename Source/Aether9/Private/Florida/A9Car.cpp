@@ -33,6 +33,9 @@ AA9Car::AA9Car()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	bAsyncPhysicsTickEnabled = true;
+#if WITH_EDITORONLY_DATA
+	bIsSpatiallyLoaded = false;      // haritanın parçaları uzaklaşınca bellekten çıkar; sürülen araç doğduğu parçayla birlikte silinmesin
+#endif
 	Body = CreateDefaultSubobject<UBoxComponent>(TEXT("Govde")); RootComponent = Body;
 	Body->SetMobility(EComponentMobility::Movable);
 	Body->SetCollisionProfileName(TEXT("Vehicle"));

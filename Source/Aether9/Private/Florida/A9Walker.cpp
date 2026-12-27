@@ -313,6 +313,7 @@ void AA9FloridaMode::BeginPlay()
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
 	// Gök: eski dünyanın öğle kubbesi (M_EV_Gok), oyuncuyla gider.
+	SetActorHiddenInGame(false);      // oyun kipi motorun kuralıyla gizli bir aktördür; gök onun parçası olduğu için onunla birlikte gizleniyordu
 	Sky = NewObject<UStaticMeshComponent>(this, TEXT("Gok"));
 	Sky->SetMobility(EComponentMobility::Movable);
 	Sky->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
