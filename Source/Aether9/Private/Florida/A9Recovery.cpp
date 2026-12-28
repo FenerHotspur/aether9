@@ -33,7 +33,7 @@ namespace A9Haul
 	const FVector2D CraneAt(-600.0, -1306.0), LoadAt(0.0, -1299.4), BedAt(0.0, -1312.5);      // x sahada ölçülür: yük ve dorsenin tablası vincin dönme ekseniyle aynı hizada, 6,5 m yarıçapta
 	const double YardYaw = 180.0;
 	/** Yol: rıhtım, batı yolu, geçit yolu (SR), A1A, üs yolu, kapı, beton saha. */
-	const FVector2D Way[] = { { -620, -1312.5 }, { -676, -1310 }, { -704, -1294 }, { -728, -1282 }, { -848, -1279 }, { -865, -1262 }, { -865, -948 }, { -848, -930 }, { -700, -929 }, { -400, -931 }, { 60, -935 }, { 108, -932 }, { 140, -912 }, { 155, -880 }, { 158, -850 }, { 146, -770 }, { 160, -749.5 }, { 500, -745 }, { 780, -740.5 }, { 799, -752 }, { 796, -778 }, { 776, -804 }, { 745, -806 } };
+	const FVector2D Way[] = { { -620, -1312.5 }, { -676, -1310 }, { -704, -1294 }, { -728, -1282 }, { -848, -1279 }, { -865, -1262 }, { -865, -948 }, { -848, -930 }, { -700, -929 }, { -400, -931 }, { 60, -935 }, { 108, -932 }, { 140, -912 }, { 155, -880 }, { 158, -850 }, { 146, -770 }, { 160, -749.5 }, { 500, -745 }, { 740, -741.5 }, { 776, -739 }, { 784, -738.6 }, { 790, -740.4 }, { 795, -744 }, { 798.6, -749 }, { 800.2, -755 }, { 800.5, -762 }, { 800.5, -786 }, { 799.5, -792 }, { 796, -798 }, { 790.5, -802.8 }, { 784, -805.3 }, { 777, -806 }, { 715, -806 } };      // son dönüş rampanın kapısından geçer: tırın süpürdüğü alan kapının modeliyle ölçüldü, en dar yerde 1,1 m kalır
 	const FVector2D Drop(745.0, -806.0);
 	constexpr double Boil = 107.0;
 	/** Zincirin dorsedeki kancası, dorse ekseninde cm; öteki ucu yükün gerçek kulağıdır (AA9Cargo::Lug): 0-1 arka, 2-3 ön. */
@@ -445,13 +445,13 @@ void UA9Recovery::Hands(double Wheel, double Pedal, double Brake)
 }
 bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 {
-	const FVector Loc = Car->GetActorLocation(); const FVector2D At = FVector2D(Loc) * 0.01, Nose = FVector2D(Car->GetActorForwardVector()).GetSafeNormal(); const double V = FMath::Abs(Car->Pace()), S = Along(Loc), Left = To - S;
-	const double Look = 9.0 + 0.8 * V; double Yaw = 0.0; const FVector G = Point(FMath::Min(S + Look, To + 12.0), &Yaw) * 0.01; const double R = FMath::DegreesToRadians(Yaw); const FVector2D Aim = FVector2D(G) + FVector2D(-FMath::Sin(R), FMath::Cos(R)) * Side;
+	const FVector Loc = Car->GetActorLocation(); const FVector2D At = FVector2D(Loc) * 0.01, Nose = FVector2D(Car->GetActorForwardVector()).GetSafeNormal(); const double V = Car->Pace(), S = Along(Loc), Left = To - S;
+	const double Look = 9.0 + 0.8 * FMath::Max(V, 0.0); double Yaw = 0.0; const FVector G = Point(FMath::Min(S + Look, To + 12.0), &Yaw) * 0.01; const double R = FMath::DegreesToRadians(Yaw); const FVector2D Aim = FVector2D(G) + FVector2D(-FMath::Sin(R), FMath::Cos(R)) * Side;
 	double Want = Kmh / 3.6; for (int32 k = 1; k < 9; ++k) { double Y0 = 0.0, Y1 = 0.0; const double D = k * 8.0; Point(S + D - 6.0, &Y0); Point(S + D + 6.0, &Y1); const double Bend = FMath::Abs(FMath::DegreesToRadians(FMath::FindDeltaAngleDegrees(Y0, Y1))) / 12.0; Want = FMath::Min(Want, FMath::Sqrt(1.1 / FMath::Max(Bend, 1e-4) + 2.0 * 0.9 * D)); }
 	Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.9 * FMath::Max(Left, 0.0)));
 	const FVector2D T = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); const bool bStop = Left < 0.6;
-	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
-	return bStop && V < 0.3;
+	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 && V > 1.2 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
+	return bStop && FMath::Abs(V) < 0.3;
 }
 /** Sınama oyuncusu. Vinç kolları konsoldaki aynı komutlarla, yol kumandayla, eller Help ile yapılır. Tek kestirme: dorseye geri yanaşmanın başında ikinci çekici 11 m öne, düz konulur; kayda yazılır. */
 void UA9Recovery::Play(float Dt)
@@ -497,7 +497,7 @@ void UA9Recovery::Play(float Dt)
 		if (Me != Two) { Sit(Two); AutoIn = 0.f; return; } if (AutoIn > 3.f) { const FVector2D N = FVector2D(Two->GetActorForwardVector()).GetSafeNormal(), B = FVector2D(Bed->Skin->GetForwardVector()).GetSafeNormal(), Of = FVector2D(Two->GetActorLocation() - Bed->Skin->GetComponentLocation()) * 0.01; const double Yaw = FMath::Atan2(B.X * N.Y - B.Y * N.X, FVector2D::DotProduct(B, N)), Side = B.X * Of.Y - B.Y * Of.X; Hands(FMath::Clamp(3.0 * Yaw + 0.5 * Side, -1.0, 1.0), 0.0, FMath::Abs(Two->Pace()) < 0.6 ? 0.42 : 0.10); } return;
 	case EA9Haul::Home:
 	{
-		if (Sub >= 2) { Hands(0.0, 0.0, 0.0); return; } const double Past = Along(Two->GetActorLocation()) - Along(One->GetActorLocation()); if (Drive(Two, Along(FVector(A9Haul::Drop * 100.0, 0.0)) + 6.0, Past < 22.0 ? -1.7 : 0.0, FMath::Min(AutoKmh, 55.0)) && AutoSub == 0) { Two->Work(TEXT("ElFreni")); Next(); } return;
+		if (Sub >= 2) { Hands(0.0, 0.0, 0.0); return; } const double Past = Along(Two->GetActorLocation()) - Along(One->GetActorLocation()); if (Drive(Two, Along(FVector(A9Haul::Drop * 100.0, 0.0)) + 7.8, Past < 22.0 ? -1.7 : 0.0, FMath::Min(AutoKmh, 55.0)) && AutoSub == 0) { Two->Work(TEXT("ElFreni")); Next(); } return;
 	}
 	default: return;
 	}
@@ -523,7 +523,7 @@ void UA9Recovery::Jump(int32 To)
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
 	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S == EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
 	const FVector Ileri = S >= EA9Haul::Hitch ? X * 2900.0 + Y * 420.0 : FVector::ZeroVector;
-	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : Bir + X * 1350.0)); const FVector Geri = X * (S == EA9Haul::Hitch ? 0.0 : -110.0); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse + Geri)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk + Geri)); Resume(*K);
+	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : S == EA9Haul::Home ? Bir : Bir + X * 1350.0)); const FVector Geri = X * (S == EA9Haul::Hitch ? 0.0 : -110.0); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse + Geri)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk + Geri)); Resume(*K);
 }
 
 /** Sınama eli. Dünyadaki işi oyuncunun kullandığı aynı işlevlerle yapar; adımı kendisi geçirmez. */

@@ -78,7 +78,14 @@ def kur():
     diz(yl('SM_ED_SuKulesi'),mt('SM_ED_SuKulesi'),[T(YR['su'][0],YR['su'][1],zem(*YR['su']),0.)])
     diz(yl('SM_ED_Tanker'),mt('SM_ED_Tanker'),[T(800.,-1000.,zem(800,-1000),60.)]);diz(yl('SM_AV_Minibus'),mt('SM_AV_Minibus'),[T(962.,-868.,13.,8.)])
     ISIK=[(-84,-34),(-34,-84),(34,-84),(84,-34),(84,34),(34,84),(-34,84),(-84,42)];diz(yl('SM_US_Isik'),mt('SM_US_Isik'),[T(CX+x,CY+y,13.,math.degrees(math.atan2(-y,-x))) for x,y in ISIK])
-    diz(yl('SM_US_Kapi'),mt('SM_US_Kapi'),[T(YR['kapi'][0],YR['kapi'][1],zem(*YR['kapi']),-90.)])
+    # kapı: yeni haritanın kendi modeli (a9_rp_kapi.py). Asıl modelin beton engelleri burada anayolu kapatıyordu (28 Aralık 15:49, tır takıldı)
+    o0=eal.load_asset(kati(yl('SM_US_Kapi')));AM={str(q.get_editor_property('imported_material_slot_name')).split('.')[0]:m for q,m in zip(o0.get_editor_property('static_materials'),mt('SM_US_Kapi') or [q.get_editor_property('material_interface') for q in o0.get_editor_property('static_materials')])}
+    o=iceri(KR+'SM_RP_Kapi.fbx',KRM,'SM_RP_Kapi');z_=o.get_editor_property('nanite_settings');z_.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z_);KM=[]
+    for i,q in enumerate(o.get_editor_property('static_materials')):
+        n=str(q.get_editor_property('imported_material_slot_name')).split('.')[0];m=AM.get(n) or kopya('/Game/Aether9/EarthSide/Materials/M_'+n);KM.append(m);o.set_material(i,m)
+        if not m: R['hata'].append('malzeme yok '+n)
+    R['kapi']=[sorted(AM),len(KM)];o.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False)
+    diz(G+KRM+'/SM_RP_Kapi',KM,[T(YR['kapi'][0],YR['kapi'][1],zem(*YR['kapi']),-90.)])
     # çit: 12 m'lik parçalar; araç kapısında ve paletli yolunda açık
     C=[tuple(p) for p in YR['cit']];C.append(C[0]);F=[]
     for a,b in zip(C,C[1:]):
