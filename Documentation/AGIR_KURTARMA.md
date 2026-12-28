@@ -60,3 +60,17 @@ Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında k�
 4. Montaj salonunda aynı motor durur. Takar; laboratuvarda contaya, kaçağa ve elektriğe bakar. Evi'nin defterinde dünkü sayı yazılıdır.
 5. Parça rokete takılı kalır; serbest dolaşma başlar.
 Yer Ay roketinin montaj salonu ve laboratuvarıdır; 1969'da uzay mekiği yoktur.
+
+## Sahibin değerlendirme raporu (28 Aralık 18:39, 10 sayfa) ve Ada'nın kararı
+Durum: hepsi NOT STARTED; görev baştan sona çalışınca sırayla yapılır.
+1. Motor YEDEKTİR: rampadaki rokete takılmaz, montaj salonunda bir sonraki kademeye bağlanır (gerçekte de kalkıştan iki gün önce motor takılmazdı).
+2. İlk 30 saniye: kabinde kurgusal geri sayım havası; yükte el yazısı uyarı etiketi.
+3. Dört zincirden biri paslı: daha çok çekiş, başka ses.
+4. Geyikten önce kuşlar havalanır.
+5. Sert frende yükün oynaması aynada görülür.
+6. Walt'ın masası: gazete, aile fotoğrafı, yarım tamir; sahne en çok 90 sn.
+7. Koni inerken pervane kumu kaldırır, halka yarı kapanır.
+8. Kaydedicinin kâğıdında her darbe ayrı iz: vinç, yol, fren (gerçek ölçümler dizisi).
+9. Ertesi sabah: Eddie'nin işareti, Evi'nin sayısı; ikinci göreve kanca (Evi'nin "Hayır"ı, EVI_ALIA 2. perde).
+10. 5-10 yeni oyuncuyla ipucusuz deneme (sahip bulur).
+Alınmayan: gerçek Apollo 11 yayını; "Impact-O-Graph" adı (kaynak bugünkü ürün sayfası, 1969 modeli doğrulanmadı); gerçek roket numarası. Oyundaki kütleler zaten doğruydu: motor 8.400 kg, araba 2.500 kg.
