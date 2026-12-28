@@ -834,7 +834,7 @@ void UA9Recovery::Next_(float Dt)
 			if (const double D = FVector::Dist2D(P, Pillow); D < Best) { Best = D; Foot = Down.ImpactPoint; }
 		} }
 		if (Best > 1.0e8) { if (In < 25.f) { return; } UE_LOG(LogA9Haul, Error, TEXT("[A9] GOREV ertesi sabah: yatagin yaninda bos yer yok (%d nokta)"), Tried); Foot = Pillow + F * 150.0; }
-		Stand(Foot * 0.01, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), -8.0); AA9Walker* W = Person(true); if (!W) { return; }
+		Stand(Foot, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), -8.0); AA9Walker* W = Person(true); if (!W) { return; }
 		W->Wake(Pillow + FVector(0, 0, 16.0), static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X))), 24.f);
 		Card(TEXT("You"), TEXT("YOUR HOUSE, PORT HALCYON    15 JULY 1969"), TEXT("Six people moved an engine for you yesterday. You slept well.")); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV ertesi sabah: uyandi, ayak yeri yastiktan %.0f cm"), Best); bSlept = true; Sub = 3; In = 0.f; return;
 	}
