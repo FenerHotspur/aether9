@@ -7,6 +7,7 @@ def ot_kur():
     # yeni adla gelir: var olan modelin üstüne yeniden alınan fbx köşe rengini atıyordu ve otlar bembeyaz kalıyordu (28 Aralık 07:10, oyunda görüldü)
     y=sert('FlYulaf',None,puruz=.80,boy=100.,salla=12.,kod=kod%.35,yan='am*=lerp(.42,1.,smoothstep(0.,26.,lp.z));am+=ga.xyz*.30;')
     for i in range(4): model_d('SM_FL_Yulaf%d'%i,KF+'Pcg/SM_FL_Yulaf%d.fbx'%i,y,((1.,1.),(.45,.16),(.20,.07)),fbx=True,zorla=True)
+    egrelti_kur()
     c=sert('FlCim',None,puruz=.80,boy=60.,salla=6.,kod=kod%.60,yan='am*=lerp(.60,1.,smoothstep(0.,4.,lp.z));am+=ga.xyz*.35;')
     G_={}
     for k,f in(('SM_FL_Cim','SM_ES_Cimen'),('SM_FL_KirOt','SM_ES_UzunOt')): G_[k]=model_d(k,KF+'EskiSehir/'+f+'.fbx',c,((1.,1.),(.45,.10)),fbx=True,zorla=True)
