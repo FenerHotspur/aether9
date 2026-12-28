@@ -1,6 +1,7 @@
 // A9Walker.cpp : bkz. A9Walker.h. Yürüyüş motorun karakter hareketidir (kapsül, basamak, eğim, zıplama); girdiler Enhanced Input ile okunur, klavye ve kumanda aynı eylemleri kullanır.
 
 #include "Florida/A9Walker.h"
+#include "Misc/CoreDelegates.h"
 #include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
 #include "Florida/A9Recovery.h"
@@ -619,9 +620,20 @@ void AA9FloridaMode::Settle(float Dt)
 /** Yeni oyun Ağır Kurtarma ile açılır (sahip, 28 Aralık 00:59). Görev baştan sona sınanana kadar kapalı durur. */
 static TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.AcilisGorevi"), 0, TEXT("1: yeni oyun Agir Kurtarma goreviyle baslar"));
 
+/** Takılma defteri (HIZ_KITABI.md): oyun sırasında eşzamanlı yüklenen her paket ve uzun kare adıyla yazılır. Yalnız okur, hiçbir şeyi değiştirmez. */
+static TArray<FString> GLateLoads; static FDelegateHandle GLateHandle;
+static void WatchHitches(const UWorld* W)
+{
+	if (!GLateHandle.IsValid()) { GLateHandle = FCoreDelegates::OnSyncLoadPackage.AddLambda([](const FString& Pkg) { if (IsInGameThread() && GLateLoads.Num() < 64) { GLateLoads.Add(Pkg); } }); }
+	static double Last = 0.0; const double Now = FPlatformTime::Seconds(), Ms = (Now - Last) * 1000.0; const bool bRun = Last > 0.0 && W && W->GetTimeSeconds() > 12.f; Last = Now;
+	if (bRun && (GLateLoads.Num() > 0 || (Ms > 80.0 && Ms < 20000.0))) { UE_LOG(LogA9Florida, Display, TEXT("[A9] TAKILMA kare %.0f ms, saniye %.1f, gec yuklenen %d: %s"), Ms, W->GetTimeSeconds(), GLateLoads.Num(), *FString::Join(GLateLoads, TEXT(" ")).Left(600)); }
+	GLateLoads.Reset();
+}
+
 void AA9FloridaMode::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	WatchHitches(GetWorld());
 	if (bFirst && Phase == 0 && GetWorld()->GetTimeSeconds() > 0.3f) { bFirst = false; if (UA9Recovery* Haul = CVarOpening.GetValueOnGameThread() > 0 ? UA9Recovery::Get(this) : nullptr) { Haul->Begin(); } }
 	if (!bShown)      // harita açılırken siyahtan gelinir
 	{

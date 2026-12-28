@@ -6,10 +6,10 @@ from mathutils.bvhtree import BVHTree
 def duzelt(ob,n=48,yaz=True):
     me=ob.data;bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();T=BVHTree.FromBMesh(bm);r=np.random.default_rng(7);D=r.normal(size=(n,3));D/=np.linalg.norm(D,axis=1)[:,None]
     gor=set();cev=0;alan=0.;N=[0,0]
-    def acik(p,nn):                                                            # bu yandan 3 cm'den uzakta bir yüzeye çarpan ışınların payı
+    def acik(p,nn):                                                            # bu yandan 3 cm'den uzakta bir yüzeye çarpan ışınların payı; üstüne konmuş, aynı yana bakan resim ya da kapak da açık sayılır (BAY 3 ölçerinin üstü ters dönmüştü, 28 Aralık)
         k=0
         for d in D:
-            d=Vector(d);d=d if d.dot(nn)>0 else -d;h=T.ray_cast(p+nn*.002,d,60.);k+=1 if h[0] is not None and h[3]>.03 else 0
+            d=Vector(d);d=d if d.dot(nn)>0 else -d;h=T.ray_cast(p+nn*.002,d,60.);k+=1 if h[0] is not None and (h[3]>.03 or h[1].dot(nn)>.96) else 0
         return k/n
     for f0 in bm.faces:
         if f0.index in gor: continue

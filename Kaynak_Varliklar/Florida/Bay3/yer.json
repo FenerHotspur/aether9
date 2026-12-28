@@ -39,7 +39,7 @@
    ],
    "kabart": 0.7,
    "mat": 0.35,
-   "asin": "vk.rgb*=1.;"
+   "asin": "va=.80*pow(saturate(va/.87),1.35);vk.rgb=pow(saturate(vk.rgb),1.12);"
   }
  }
 }
