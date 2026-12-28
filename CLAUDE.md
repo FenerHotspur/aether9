@@ -223,3 +223,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## The paper boy opens the game (owner, 2026-12-29 01:46)
 "Bisiklette başlasın, oyun, gazete dağıtalım, sonra motor ile limana gidelim." Heavy Recovery opens on the paper boy's bicycle at dawn (3 minutes at most); the last paper hits Earl's door and Earl wakes from that sound. Earl rides his motorcycle to the harbor; the finished bicycle morning is kept behind a switch. Design: `Documentation/AGIR_KURTARMA.md`, last section.
+
+## Eddie keeps getting better (owner, 2026-12-29 02:57)
+"Eddie'yi fırsat buldukça geliştir. Daha çok yolu var onun." Standing work in spare moments, like the favourite vehicles: face, hair, hands, clothes, walk, breath, looks, speech. One thing at a time, seen in the game, compared with his picture (`Kaynak_Varliklar/Florida/Insanlar/sahip/11_tamirci_eddie.jpg`). What Eddie learns is given to Connie, Evi and Calvin. State: `Documentation/INSAN_KITABI.md`. He is finished only when the owner says so.
