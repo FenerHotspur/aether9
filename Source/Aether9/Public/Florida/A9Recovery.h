@@ -97,7 +97,7 @@ private:
 	/** 4b: meteorolog Dot balonla rüzgârı ölçer. */ void Wind_(float Dt); void Sky_(float Dt);
 	UPROPERTY() TObjectPtr<class AA9WindStation> Post; UPROPERTY() TArray<TObjectPtr<AA9Handy>> Knob; void Cone_(float Dt); void Lift_();
 	/** 7. sahne: BAY 3. Oyuncu ölçü teknisyeni Evi Alia'dır; yolun izini kaydediciden ve fişlerden okur, iki fişten birini damgalar. */ void Bay_(float Dt); void Finish(); void Count(double Value); int32 Told = 0; double Mute = 0.0;
-	UPROPERTY() TObjectPtr<class AA9SkyCrane> Bird; UPROPERTY() TObjectPtr<AA9Cargo> Shell; UPROPERTY() TObjectPtr<class ACameraActor> Gaze; float Still = 0.f, SwayMost = 0.f, ConeOff = 0.f, ConeHit = 0.f;
+	UPROPERTY() TObjectPtr<class AA9SkyCrane> Bird; UPROPERTY() TObjectPtr<AA9Cargo> Shell; UPROPERTY() TObjectPtr<class ACameraActor> Gaze; FVector2D Trim = FVector2D::ZeroVector; float Still = 0.f, SwayMost = 0.f, ConeOff = 0.f, ConeHit = 0.f;
 	void Office(float Dt, class AA9Garage* Bay); float OutFor = 0.f, Quiet3 = 0.f;
 	void Say(const TCHAR* Id, const FVector* From = nullptr);
 	bool Talking() const;

@@ -704,7 +704,7 @@ void UA9Recovery::Lift_()
 	const FVector From = A9Haul::Cradle + FVector(-1350.0, 260.0, 95.0); FActorSpawnParameters Q; Q.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Bird = GetWorld()->SpawnActor<AA9SkyCrane>(From * 100.0, FRotator(0.0, -11.0, 0.0), Q); if (!Bird) { return; } Bird->Launch(From, -11.0, 34.0, 9.0);
 	const FTransform T(FRotator::ZeroRotator, (From - FVector(0, 0, 22.0)) * 100.0); Shell = GetWorld()->SpawnActorDeferred<AA9Cargo>(AA9Cargo::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); Shell->Cone(); Shell->FinishSpawning(T);
-	Bird->Hold(Shell, 9.0); Bird->Fly(A9Haul::Cradle + FVector(-170.0, 30.0, 48.0), 36.0); SwayMost = ConeOff = ConeHit = Still = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV helikopter yolda, 1,4 km"));
+	Bird->Hold(Shell, 9.0); Bird->Fly(A9Haul::Cradle + FVector(-170.0, 30.0, 48.0), 36.0); SwayMost = ConeOff = ConeHit = Still = 0.f; Trim = FVector2D::ZeroVector; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV helikopter yolda, 1,4 km"));
 }
 
 void UA9Recovery::Sky_(float Dt)
@@ -743,7 +743,7 @@ void UA9Recovery::Cone_(float Dt)
 	if (Sub == 0) { if (Talking() || Line.Num()) { return; } if (UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->Chair(1); } Say(TEXT("NoraAldi")); Card(TEXT("Nora"), TEXT("CRANE ONE, AFT SEAT, OVER THE YELLOW RING"), TEXT("You have the rope. Set the cone in the ring, then let go.")); Shell->Knock = 0.0; Sub = 1; In = 0.f; HintIn = 0.f; return; }
 	const FVector Foot = Shell->GetActorLocation() * 0.01 - FVector(0, 0, Shell->Mid * 0.01); const double Off = FVector::Dist2D(Foot, A9Haul::Cradle); 
 	// Beşiğin eğik kılavuzları koninin eteğini ortaya kaydırır: son bir metrede yakalar. Kaymanın hızı sürtünmeyle sınırlıdır (basitleştirme).
-	if (Sub == 1 && Off > 0.12 && Off < 1.6 && Foot.Z < A9Haul::Cradle.Z + 1.3) { const FVector2D Way_ = (FVector2D(A9Haul::Cradle) - FVector2D(Foot)).GetSafeNormal(); const FVector V = Shell->Box->GetPhysicsLinearVelocity() * 0.01; const FVector2D Want = Way_ * FMath::Min(0.9 * Off, 0.5); Shell->Box->AddForce(FVector(FMath::Clamp((Want.X - V.X) * 5.0, -2.5, 2.5), FMath::Clamp((Want.Y - V.Y) * 5.0, -2.5, 2.5), 0.0) * 100.0, NAME_None, true); }
+	if (Sub == 1 && Off > 0.12 && Off < 1.6 && Foot.Z < A9Haul::Cradle.Z + 1.3) { const FVector2D Way_ = (FVector2D(A9Haul::Cradle) - FVector2D(Foot)).GetSafeNormal(); Bird->Guide(Way_ * FMath::Min(0.9 * Off, 0.5), Dt); }
 	const bool bIn = Bird->Rested() && Off < 0.75 && Foot.Z > A9Haul::Cradle.Z + 0.3;
 	if (Sub == 1) { Hint(Dt, 45.f, TEXT("NoraIpucu")); if (bIn) { Say(TEXT("NoraOturdu")); Sub = 2; In = 0.f; } else if (Bird->Rested() && Off > 0.75 && Bird->RopeTons() < 1.0 && !Talking() && (Still += Dt) > 2.f) { Still = -30.f; Say(TEXT("NoraKacti")); } }
 	if (Sub == 2 && !Bird->Load_() && Bird->Rested())
@@ -930,7 +930,7 @@ void UA9Recovery::Play(float Dt)
 		if (Sub != 3 || !Bird) { return; } Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 22.0, 0.0); return;
 	case EA9Haul::Cone:
 	{
-		if (!Bird || !Shell || Sub == 0) { return; } if (Sub == 1) { Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 6.0, 0.0); if (Bird->Rested() && AutoIn > 30.f && FVector::Dist2D(Shell->GetActorLocation() * 0.01, A9Haul::Cradle) > 0.75) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV koni iskaladi %.2f m, yeniden"), FVector::Dist2D(Shell->GetActorLocation() * 0.01, A9Haul::Cradle)); Bird->Reel(12.0); AutoIn = -10.f; } else if (AutoIn > 8.f && Bird->Sway() < 0.35) { Bird->Reel(30.0 + 2.6 - 0.87 - Shell->Ring * 0.01 - A9Haul::Seat + 0.5 + 0.12 * FMath::Max(0.0, AutoIn - 22.0)); } }
+		if (!Bird || !Shell || Sub == 0) { return; } if (Sub == 1) { const FVector2D Miss = FVector2D(A9Haul::Cradle) - FVector2D(Shell->GetActorLocation() * 0.01); if (!Bird->Rested() && AutoIn > 3.f) { Trim += Miss * 0.12 * Dt; Trim = Trim.GetClampedToMaxSize(4.0); } Bird->Fly(A9Haul::Cradle + FVector(Trim.X, Trim.Y, 30.0), 6.0, 0.0); if (Bird->Rested() && AutoIn > 30.f && FVector::Dist2D(Shell->GetActorLocation() * 0.01, A9Haul::Cradle) > 0.75) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV koni iskaladi %.2f m, yeniden"), FVector::Dist2D(Shell->GetActorLocation() * 0.01, A9Haul::Cradle)); Bird->Reel(12.0); AutoIn = -10.f; } else if (AutoIn > 8.f && Bird->Sway() < 0.35) { Bird->Reel(30.0 + 2.6 - 0.87 - Shell->Ring * 0.01 - A9Haul::Seat + 0.5 + 0.12 * FMath::Max(0.0, AutoIn - 22.0)); } }
 		if (Sub == 2 && In > 3.f) { Bird->Free(); Bird->Drop(); } return;
 	}
 	case EA9Haul::Bay:

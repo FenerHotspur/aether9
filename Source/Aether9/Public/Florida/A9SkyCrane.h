@@ -36,6 +36,8 @@ public:
 	void Reel(double To) { ReelTo = To; }
 	AA9Cargo* Load_() const { return Held.Get(); }
 	bool Rested() const { return bRested; }
+	/** Yere yakın kılavuz: yükün yatay hızını istenene yaklaştırır, en çok 2,5 m/s2. */
+	void Guide(const FVector2D& Want, float Dt) { const FVector2D D = (Want - FVector2D(V)) * FMath::Min(5.0 * Dt, 1.0); const FVector2D C = D.GetClampedToMaxSize(2.5 * Dt); V.X += C.X; V.Y += C.Y; }
 	FVector Where() const { return FVector(S.X, -S.Y, S.Z); }
 	FVector Speed() const { return FVector(S.U, -S.V, S.W); }
 	/** Kancanın yatay salınımı, m. */
