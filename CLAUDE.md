@@ -157,3 +157,6 @@ Read in full; what is used, what is not and why: living world, people and animal
 
 ## The 27 tasks (owner, 2026-12-28 16:23)
 "DURMA O ZAMAN NONSTOP FULL OTONOM ÇALIŞ." Text: `Documentation/gorev_27_is_2026-12-28.txt`; live checklist: `Documentation/YIRMIYEDI_IS.md`, updated after every test. Strict order, no questions, inspect, implement, test, fix, optimize, document, next. Owner approval is never marked by Ada. Mission text: the game's own mission style (`EA9Moment::Started`), not letters in the world (16:15).
+
+## Four flawless people, the rest from them (owner, 2026-12-28 16:40)
+"Connie, Evi, Eddie mantıklı şekilde diğer NPC'lere kendi karakteristik özelliklerine göre hızlıca modifiye edilecek; siyahî Gospel sanatçımızı da Connie ve Evi seviyesinde yapmanı istiyorum." The four pass the same test. Everyone else is made from them quickly, each with their own face proportions, skin, hair, eyes, age, height, posture, walk, voice and clothes; nobody is a twin.

@@ -46,3 +46,5 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 | 24 | Dört siren videosu gelince ses birleştirme; haber 3-6 | sahibini bekliyor |
 | 25 | DX11/DX12, iki geçişli takılma sınaması, ayna maliyeti, .pdb arşivi | NOT STARTED |
 | 22 | Minibüs giydirme (03:40), arabaların ortak malzemesi | NOT STARTED |
+| 15 | **Dört kusursuz insan:** Connie, Eddie, Evi Alia ve siyahi gospel sanatçısı (sahip 16:40: "Connie ve Evi seviyesinde"); dördü aynı sınavdan geçer | IN PROGRESS |
+| 17 | **Ötekiler bu dördünden türer** (sahip 16:40): beden, malzeme ve hareket ortak; yüz oranları, ten, saç, göz, yaş, boy, duruş, yürüyüş, ses ve giysi herkesin kendi karakterinden gelir; kimse ikiz değildir | NOT STARTED |
