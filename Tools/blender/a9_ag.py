@@ -30,6 +30,7 @@ if __name__=='__main__':
     # üst su hortumu ve gevşek kelepçesi
     L=[boru('k0',kavis([(-.13,0,-.03),(0,0,0),(.12,0,.05)],[0,.09,0],8),.029,'MP_Kaucuk',18),don('k1',[(-.008,.0292),(-.008,.0312),(.008,.0312),(.008,.0292)],'CK_Celik',22,'x',(.0,0,.0)),kutu('k2',(-.010,-.010,.030),(.010,.016,.044),'CK_Celik',.002),don('k3',[(.014,0),(.014,.006),(.026,.006),(.027,.0)],'MP_Pas',6,'y',(0,.004,.037),duz=True)];birles('Kelepce',L)
     bit('Buhar',[(0,-.5,-.5),(0,.5,-.5),(0,.5,.5),(0,-.5,.5)],[(0,1,2,3)],'AK_Buhar',duz=True)
+    bit('Damla',[(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0)],[(0,1,2,3)],'AK_Damla',duz=True)      # sızan suyun ıslak izi, 1 m
     beton('SahaR',64.,23.,'AK_BetonR');beton('SahaT',62.,33.,'AK_BetonT')
     print({k:sum(len(p.vertices)-2 for p in o.data.polygons) for k,o in PAR.items()})
     if 'cik' in sys.argv:
@@ -42,7 +43,7 @@ if __name__=='__main__':
     if 'bak' in sys.argv:
         REN=dict(CK_Celik=((.115,.10,.085),.6,.4),AK_GergiBoya=((.42,.06,.03),.45,0),MP_Pas=((.10,.06,.04),.7,.4),CK_Mese=((.17,.12,.075),.8,0),CK_Halat=((.25,.2,.13),.9,0),MP_Kaucuk=((.015,.015,.015),.7,0))
         s=bpy.context.scene;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.6,.64,.7,1)
-        for ad,o in PAR.items(): o.hide_render=ad in('Buhar','SahaR','SahaT')
+        for ad,o in PAR.items(): o.hide_render=ad in('Buhar','Damla','SahaR','SahaT')
         PAR['Gergi'].location=(0,.0,.12);PAR['Takoz'].location=(0,.5,0);PAR['Kelepce'].location=(.05,-.35,.08);PAR['Bakla'].hide_render=True
         for i in range(24):
             q=PAR['Bakla'].copy();q.hide_render=False;s.collection.objects.link(q);sg=-1 if i%2 else 1;q.location=((.19+.046*(i//2))*sg,0,.12);q.rotation_euler=(math.pi/2*((i//2)%2),0,0)

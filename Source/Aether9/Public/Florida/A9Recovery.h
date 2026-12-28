@@ -127,6 +127,10 @@ private:
 	UPROPERTY() TObjectPtr<AA9TieDown> TowLine;
 	/** Çekme zinciri kuvvettir, mafsal değil: mafsal bağlandığı anda ikinci çekiciyi havaya fırlatıyordu (28 Aralık 15:28, sahip gördü). */
 	void Haul_(float Dt);
+	/** Belirti: radyatörden sızan su. Dururken altında birikir, giderken yolda aralıklı iz bırakır; aralık gerçek sızıntı hızından gelir. */
+	void Drip(float Dt);
+	UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Drops;
+	TArray<FVector4> Spot4; TArray<FVector> SpotN; float DropIn = 0.f, DropDraw = 0.f; int32 DropAt = 0;
 	FVector TowA = FVector::ZeroVector, TowB = FVector::ZeroVector; double TowLong = 0.0, TowWas = 0.0, TowN = 0.0; bool bTow = false;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Puff;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;

@@ -65,6 +65,18 @@
 "AK_Buhar"
 ]
 },
+"Damla": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 2,
+"mal": [
+"AK_Damla"
+]
+},
 "SahaR": {
 "pv": [
 0.0,
@@ -94,6 +106,7 @@
 "AK_BetonR",
 "AK_BetonT",
 "AK_Buhar",
+"AK_Damla",
 "AK_GergiBoya",
 "CK_Celik",
 "CK_Halat",

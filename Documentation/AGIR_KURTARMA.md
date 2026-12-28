@@ -42,3 +42,9 @@ Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında k�
 | 15:28 | Çekme zinciri (mafsal) | KALDI: ikinci çekici fırladı ve yan yattı. Mafsal kaldırıldı, yerine yalnız çeken kuvvet |
 | 15:37 | Çekme zinciri (kuvvet, iş 99) | zincir sağlam (22 kN), ama açılan pim kendi kendine yeniden kilitlendi; düzeltildi, denenecek |
 `a9.Agir adim 2..9` görevi doğrudan o bölümden başlatır. 4b-9. sahneler henüz yapılmadı.
+
+### Kalan cilalar (görev bir kez baştan sona geçince)
+- Kapıdan teslim betonuna giden servis yolunun toprağı (bugün tır çimden geçiyor).
+- Kabin içi gündüz fazla karanlık. İkinci çekicinin eli ve direksiyonu tam sınanmadı.
+- Su izi (`Drip`, `SM_AK_Damla`) yazıldı, oyunda denenmedi.
+- Rampa kapısının kolu: bekçi gelince o kaldıracak (levha 21).

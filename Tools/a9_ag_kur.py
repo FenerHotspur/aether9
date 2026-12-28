@@ -9,7 +9,7 @@ KU='AgirKurtarma';KG=KF+'AgirKurtarma/gorev/';JG=j_.load(open(KG+'A9_AG.json'));
 @adim('Görevin malzemeleri')
 def _():
     for n in JG['_']['mal']:
-        if n in('AK_BetonR','AK_BetonT','AK_Buhar'): continue
+        if n in('AK_BetonR','AK_BetonT','AK_Buhar','AK_Damla'): continue
         a={'CK_':'Ck','MP_':'','AK_':'Ag'}[n[:3]]+n[3:].replace('GergiBoya','Gergi');y_=G+KU+'/Malzeme/M_AK_'+a;GM[n]=eal.load_asset(y_) if eal.does_asset_exist(y_) else arac_mal(a,KU+'/Malzeme',on='M_AK_')
     B=GUR+'float g1=q.b(float3(p*.05,3.)),g2=q.b(float3(p*.34,7.)),g3=q.b(float3(p*2.3,11.));float uz=smoothstep(10.,120.,length(wp-cam)*.01);float2 h=frac(p/6.1)-.5;float2 i=floor(p/6.1);float d=min(.5-abs(h.x),.5-abs(h.y))*6.1;float rn=frac(sin(dot(i,float2(127.1,311.7)))*43758.5);'
     # eski beton: yansıtma 0,20-0,30 (ISIK_KITABI.md); derz, su lekesi, tekerin izi, yağın damladığı yer, boya
@@ -29,6 +29,10 @@ float iz=smoothstep(.36,.12,abs(abs(p.y)-1.02));c=lerp(c,float3(.080,.075,.066),
     m=MatF('M_AK_Buhar',KU+'/Malzeme',blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);uv=m.n('TextureCoordinate');pg=lambda ad,i,v:m.n('ScalarParameter',parameter_name=ad,default_value=v,use_custom_primitive_data=True,primitive_data_index=i);op,to=pg('Dolu',1,0.),pg('Tohum',2,0.);tm=m.n('Time');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
     m.cik(m.h('return (float3(ga.x,ga.y,ga.z)*.95+ir.xyz*max(iy.z,0.)*.55)*float3(.90,.92,.94)*17000.;',tm=tm),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+'float2 c=uv-.5;float r=length(c)*2.;float3 a=float3(uv*2.6+to*7.3,tm*.35+to*3.1);float n=q.b(a)*.65+q.b(a*2.7+3.1)*.35;float e=smoothstep(1.,.12,r+(.5-n)*.95);return saturate(e*(.35+.95*n)*op*.60)*smoothstep(25.,120.,length(wp-cam));',AF1,uv=uv,op=op,to=to,tm=tm,wp=wp,cam=cam),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False);GM['AK_Buhar']=m.m
+    # ıslak iz: zemini karartır, alçak açıdan göğü yansıtır; kenarı düzensizdir, büyüklük örnekten gelir
+    m=MatF('M_AK_Damla',KU+'/Malzeme',blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,used_with_instanced_static_meshes=True);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+    m.cik(m.h('float3 e=normalize(cam-wp);float f=.02+.98*pow(1.-saturate(e.z),5.);return float3(ga.x,ga.y,ga.z)*f*.9*17000.;',wp=wp,cam=cam),'MP_EMISSIVE_COLOR')
+    m.cik(m.h(GUR+'float2 c=uv-.5;float r=length(c)*2.;float3 a=float3(wp.xy*.045,1.7);float n=q.b(a)*.6+q.b(a*2.9+4.)*.4;float e=smoothstep(.92,.70,r+(.5-n)*.75);return e*.62*smoothstep(9000.,5000.,length(wp-cam));',AF1,uv=uv,wp=wp,cam=cam),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False);GM['AK_Damla']=m.m
 @adim('Araçların canlı aynası')
 def _():
     m=MatF('M_AR_AynaCanli','Kamyonet/Malzeme',blend_mode=unreal.BlendMode.BLEND_MASKED,shading_model=unreal.MaterialShadingModel.MSM_UNLIT);uv=m.n('TextureCoordinate');g_=m.n('TextureObjectParameter',parameter_name='Goruntu',texture=INCE_,sampler_type=ALIN);t=m.n('TextureSample',texture=INCE_,sampler_type=ALIN);yv=m.n('ScalarParameter',parameter_name='Yuvarlak',default_value=0.)

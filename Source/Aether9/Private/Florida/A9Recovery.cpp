@@ -186,7 +186,7 @@ void UA9Recovery::End()
 	for (AActor* A : TArray<AActor*>{ Crane, Load, Bed, One, Two, Hose, TowEye, TowLine }) { if (IsValid(A)) { A->Destroy(); } }
 	for (AA9TieDown* A : Chain) { if (IsValid(A)) { A->Destroy(); } } for (AA9Handy* A : Wedge) { if (IsValid(A)) { A->Destroy(); } }
 	for (UStaticMeshComponent* C : Puff) { if (IsValid(C)) { C->DestroyComponent(); } }
-	bTow = false; if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
+	bTow = false; if (Drops) { Drops->ClearInstances(); } Spot4.Reset(); SpotN.Reset(); DropAt = 0; if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
 	Crane = nullptr; Load = nullptr; Bed = nullptr; One = Two = nullptr; Hose = TowEye = nullptr; TowLine = nullptr; Voice = Hiss = nullptr; Chain.Reset(); Wedge.Reset(); Puff.Reset(); PuffAge.Reset(); Line.Reset(); Step = Waking = EA9Haul::Off; CutIn = -1.f;
 }
 void UA9Recovery::Go(EA9Haul To)
@@ -298,11 +298,42 @@ void UA9Recovery::Steam_(float Dt)
 	}
 }
 
+void UA9Recovery::Drip(float Dt)
+{
+	if (!One || Step >= EA9Haul::Hitch) { return; }
+	UWorld* W = GetWorld(); const double Now = W->GetTimeSeconds(), Leak = Step < EA9Haul::Road ? 0.4 : FMath::Max(One->Leak, 0.4); const bool bDry = One->WaterC() > 112.0;
+	if (Step < EA9Haul::Road) { One->Leak = Leak; }
+	if (!Drops)
+	{
+		AActor* A = W->SpawnActor<AActor>(); Drops = NewObject<UInstancedStaticMeshComponent>(A); Drops->SetMobility(EComponentMobility::Movable); A->SetRootComponent(Drops); Drops->SetStaticMesh(A9Haul::Mesh(TEXT("SM_AK_Damla"))); Drops->SetCollisionEnabled(ECollisionEnabled::NoCollision); Drops->SetCastShadow(false); Drops->RegisterComponent();
+	}
+	if ((DropIn -= Dt) <= 0.f && !bDry)
+	{
+		DropIn = static_cast<float>(FMath::FRandRange(0.8, 1.2) * 1.1 / Leak); const FVector P = One->Skin->GetComponentTransform().TransformPosition(FVector(34.0 + FMath::FRandRange(-5.0, 5.0), 26.0 + FMath::FRandRange(-5.0, 5.0), 60.0));
+		FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Damla), true); for (const AActor* A : TArray<const AActor*>{ Crane, Load, Bed, One, Two }) { if (A) { Q.AddIgnoredActor(A); } }
+		if (W->LineTraceSingleByChannel(H, P, P - FVector(0, 0, 260.0), ECC_Visibility, Q))
+		{
+			// Yakındaki ize düşen damla onu büyütür: duran aracın altında gölcük olur (yarıçap, suyun hacminin kareköküyle artar).
+			int32 Near = -1; for (int32 i = 0; i < Spot4.Num(); ++i) { if (FVector::DistSquared2D(FVector(Spot4[i]), H.ImpactPoint) < 900.0) { Near = i; break; } }
+			if (Near >= 0) { double& R = Spot4[Near].W; R = R - FMath::Fmod(R, 1000.0) + FMath::Min(FMath::Sqrt(FMath::Square(FMath::Fmod(R, 1000.0)) + 26.0), 62.0); }
+			else { const FVector4 S(H.ImpactPoint.X, H.ImpactPoint.Y, H.ImpactPoint.Z + 0.8, FMath::FloorToDouble(Now) * 1000.0 + FMath::FRandRange(7.0, 12.0)); if (Spot4.Num() < 220) { Spot4.Add(S); SpotN.Add(H.ImpactNormal); } else { DropAt = (DropAt + 1) % 220; Spot4[DropAt] = S; SpotN[DropAt] = H.ImpactNormal; } }
+			DropDraw = 0.f;
+		}
+	}
+	if ((DropDraw -= Dt) > 0.f) { return; }
+	DropDraw = 2.f; Drops->ClearInstances();
+	for (int32 i = 0; i < Spot4.Num(); ++i)      // temmuz güneşinde ince iz dört dakikada kurur, gölcük kalır
+	{
+		const double R = FMath::Fmod(Spot4[i].W, 1000.0), Old = Now - FMath::FloorToDouble(Spot4[i].W / 1000.0), Left = 1.0 - FMath::Clamp(Old / (R > 25.0 ? 1500.0 : 240.0), 0.0, 1.0); if (Left < 0.05) { continue; }
+		Drops->AddInstance(FTransform(FQuat::FindBetweenNormals(FVector::UpVector, SpotN[i]) * FQuat(FVector::UpVector, i * 1.7), FVector(Spot4[i]), FVector(R * 0.02 * FMath::Sqrt(Left), R * 0.02 * FMath::Sqrt(Left), 1.0)), true);
+	}
+}
+
 void UA9Recovery::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Step == EA9Haul::Off) { return; }
-	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt);
+	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt);
 	// Konuşma sırası: sözler üst üste binmez. Kesme aynı cümlenin ortasında olur (ELDEN_ELE.md).
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
 	{
