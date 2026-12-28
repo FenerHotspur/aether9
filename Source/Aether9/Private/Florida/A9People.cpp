@@ -54,6 +54,7 @@ void UA9People::Tick(float Dt)
 		if (!AA9CrewBody::Has(EddieIs)) { bNone = true; UE_LOG(LogA9People, Error, TEXT("[A9] EKSIK MODEL: SK_A9_%02d (Eddie)"), EddieIs); return; }
 		Eddie = GetWorld()->SpawnActor<AA9CrewBody>(); if (!Eddie || !Eddie->Init(EddieIs)) { bNone = true; if (Eddie) { Eddie->Destroy(); Eddie = nullptr; } UE_LOG(LogA9People, Error, TEXT("[A9] INSAN Eddie kurulamadi")); return; }
 		Eddie->SetPower(1.f);
+		TInlineComponentArray<UPrimitiveComponent*> Parts(Eddie); for (UPrimitiveComponent* C : Parts) { C->SetCastShadow(true); C->bCastDynamicShadow = true; C->MarkRenderStateDirty(); }      // güneşte duruyor: gölgesi vardır
 		if (UStaticMesh* S = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Insan/SM_ED_Bez.SM_ED_Bez"), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
 			Rag = NewObject<UStaticMeshComponent>(Eddie); Rag->SetMobility(EComponentMobility::Movable); Rag->SetStaticMesh(S); Rag->SetCollisionEnabled(ECollisionEnabled::NoCollision); Rag->SetUsingAbsoluteLocation(true); Rag->SetUsingAbsoluteRotation(true); Rag->SetUsingAbsoluteScale(true); Rag->SetupAttachment(Eddie->GetRootComponent()); Rag->RegisterComponent();

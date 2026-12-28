@@ -12,6 +12,7 @@ class U(Bos):
     class CustomMaterialOutputType: CMOT_FLOAT1,CMOT_FLOAT2,CMOT_FLOAT3,CMOT_FLOAT4=1,2,3,4
 class Dug:
     def __init__(s,b): s.b=b
+YASAKLI='gy ay iy ir gr ga za kat bl bl2 yz ev'.split()      # MatF bu adları gökten bağlar: yerel değişken olamaz (28 Aralık: 'bl' zemini derletmedi)
 KOD=[]
 class MatF:
     def __init__(s,*a,**k): s.m=Bos()
@@ -21,15 +22,19 @@ class MatF:
     def bit(s): pass
 b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
 exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
-def isikla(*a,**k): pass      # ortak ışık kodu Florida'da zaten derleniyor
-b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1);import ast
+sys.path.insert(0,'Tools');import a9_fl_gokhlsl as GH
+def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):      # malzemenin eklediği satırlar ortak ışığın içinde derlenir; gök dokusu ve hava sayıları taklittir
+    if not yan and not carp: return
+    k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+yan_*T+pus*(1.-T))*17000.;'%carp
+    KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
+b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',MA={});import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
-    if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=')): exec(t,b)
-    if isinstance(d,ast.FunctionDef) and d.name in('es_doku','cizgi_kal'): exec(t,b)
+    if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=')): exec(t,b)
+    if isinstance(d,ast.FunctionDef) and d.name in('es_doku','cizgi_kal','tex','dk','ortak','son'): exec(t,b)
     if isinstance(d,ast.FunctionDef) and any(ad in (ast.get_source_segment(kay,q) or '') for q in d.decorator_list): exec(t+'\n_()',b)
-YASAKLI='gy ay iy ir gr ga za kat bl bl2 yz ev'.split()      # MatF bu adları gökten bağlar: yerel değişken olamaz (28 Aralık: 'bl' zemini derletmedi)
 for k_,(kod_,_,g_) in enumerate(KOD):
+    if kod_.startswith('struct LT_'): continue
     for q_ in re.findall(r'\bfloat[234]?\s+([^;(]*?)[;=]',kod_):
         for w_ in re.findall(r'[a-z0-9_]+',q_):
             if w_ in YASAKLI and re.search(r'\b%s\b'%w_ if w_=='bl' else r'\b%s\.[xyzw]'%w_,kod_): print(k_,'YASAK AD',w_)

@@ -10,3 +10,10 @@ Mekanik: altın siperlik iner ve ışık kararır, boyun halkası kilitlenir, el
 Resimden alınmayacaklar: saatin kadranındaki ve çerçevesindeki bozuk rakamlar (doğru dizilim yeniden çizilir, marka yazısı olmaz); boyun kilidindeki yıldız vida.
 Kaynaktan bakılacaklar: hangi bileğin mavi, hangisinin kırmızı olduğu; boyun halkasının gerçek kilidi; siperliğin yan kolu.
 Durum: resimler geldi, hiçbiri modellenmedi.
+
+# Ay çizmesi, telsiz başlığı, göğüs kumandası (sahip, 2026-12-29 02:29)
+Yer: aynı giyinme odası. Bu üçüyle giysinin dış parçaları tamamlandı: çizme, eldiven, miğfer, başlık, göğüs kumandası, sırt çantası, acil oksijen.
+Mekanik: çizmenin iki kayışı çekilir ve oturur; başlık takılınca telsiz sesi açılır, mikrofon kolu ağza çevrilir, fişi dönerek kilitlenir; göğüs kumandasında üç şalter (pompa, fan, telsiz) ve döner düğme çalışır, pencere yeşilken her şey yolundadır.
+Resimden alınmayacaklar: göğüs kumandasında üstte ve önde aynı üç şalterin iki kez çizilmesi.
+Kaynaktan bakılacaklar: göğüs kumandasının gerçek yüzü (şalterlerin yeri, oksijen göstergesi, uyarı pencereleri); başlığın orta şeridinin rengi.
+Durum: resimler geldi, hiçbiri modellenmedi.
