@@ -57,7 +57,8 @@ L=[('Tabak',MSX+.34,MSY-.20,76.1,0,20,0),('Catal',MSX+.34,MSY-.045,76.1,0,4,0),(
    ('Top',-1.36,OY-.20,89.2,20,40,10),('Cekic',MSX+.80,MSY+.05,49.0,0,-60,90),('Odun',1.71,-1.18,.3,0,82,0),('Odun',1.62,-1.36,.3,0,60,0)]
 os.makedirs('/home/claude/aether9/Content/Data/Florida',exist_ok=True);J=[]
 for ad,x,y,z,p_,yw,ro in L: J.append(['SM_CV_E_'+ad,round(x*100,1),round(-y*100,1),round(z+(1.7 if ad=='Cekic' else YK[ad])+.15,2),p_,yw,ro])
-json.dump(J,open('/home/claude/aether9/Content/Data/Florida/esya_ciftlik.json','w'));[print(*o) for o in OUT];print(len(J),'esya')
+J.append(['SM_CV_E_Mektup',-14.0,-84.0,76.45,0,84,0]);json.dump(J,open('/home/claude/aether9/Content/Data/Florida/esya_ciftlik.json','w'))      # postalanmamış mektup (Tools/a9_pk_kutu.py)
+[print(*o) for o in OUT];print(len(J),'esya')
 # öteki odalar: [model, x, y (oda ekseni m), aranacak yüzeyin üstü z, dönüş]. Yüksekliği oyun ölçer: ışınla ilk yüzeye konur (A9Loose::Lay)
 ODALAR=dict(BA=[('Anahtar',-9.2,5.02,1.1,70),('Cekic',-9.2,6.30,1.1,95),('Yagdan',-9.68,6.42,1.1,20),('Kupa',-9.2,8.42,1.1,130),('Kilit',-9.15,9.92,1.1,30),('Kilit',-9.32,10.08,1.1,160),('Anahtar',-9.25,10.24,1.1,85),('Kupa',-10.28,-10.42,1.0,40),('Top',-9.75,7.35,1.1,0)],
   HG=[('Anahtar',3.35,5.10,1.2,15),('Anahtar',3.72,5.02,1.2,-20),('Cekic',5.05,5.10,1.2,8),('Yagdan',3.52,5.42,1.2,0),('Kilit',4.10,5.06,1.2,50)],LH=[])

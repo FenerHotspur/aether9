@@ -107,7 +107,7 @@ def posta():
     n9=9;P=[(-.085,0.)]+[(.085*-math.cos(a),.13+.085*math.sin(a)) for a in np.linspace(0,math.pi,n9)]+[(.085,0.)]
     for (x0_,z0),(x1_,z1) in zip(P,P[1:]): q([(x1_,-.24,z1),(x1_,.24,z1),(x0_,.24,z0),(x0_,-.24,z0)][::-1],[bol('celik',*t) for t in T4])
     q([(x,-.24,z) for x,z in P][::-1],[bol('celik',.5+x*4,.5-z*2) for x,z in P][::-1]);q([(x,.24,z) for x,z in P],[bol('celik',.5+x*4,.5-z*2) for x,z in P]);ku((.092,.10,.22),(.010,.018,.20),'kirmizi');ku((.092,.075,.30),(.010,.07,.05),'kirmizi')
-yer(posta,MXB,MYB,zm+1.055,0.)
+# kutunun kendisi artık çalışan bir eşyadır (A9Mailbox, Tools/a9_pk_kutu.py); burada yalnız direği ve tablası kalır
 # elektrik ve telefon direği: evin yanında, yolda; aralarında iki tel
 DR=[(-8.,-118.),(-8.,-62.),(-7.,-8.)];TP=[]
 for x,y in DR:

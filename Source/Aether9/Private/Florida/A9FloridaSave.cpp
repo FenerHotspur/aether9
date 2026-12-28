@@ -3,6 +3,7 @@
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9Car.h"
 #include "Florida/A9Loose.h"
+#include "Florida/A9Mailbox.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Ready.h"
@@ -51,6 +52,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	for (TActorIterator<AA9Car> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	for (TActorIterator<AA9Loose> It(W); It; ++It) { if (It->Moved() && !It->IsHeld()) { Cars.Add(It->Key().ToString(), It->GetActorTransform()); } }
+	for (TActorIterator<AA9Mailbox> It(W); It; ++It) { Parts.Add(TEXT("Posta/") + It->Whose.ToString(), It->Pack()); }
 	if (const UA9Recovery* Haul = UA9Recovery::Get(W)) { Haul->Remember(*this); }
 	if (const UA9Ready* Ready = UA9Ready::Get(W)) { Ready->Remember(*this); }
 	return true;
@@ -69,6 +71,7 @@ void UA9FloridaSave::Write(UWorld* W)
 	}
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { if (const FTransform* T = Cars.Find(Key(It->Born))) { It->Put(*T); } }
 	for (TActorIterator<AA9Loose> It(W); It; ++It) { if (const FTransform* T = Cars.Find(It->Key().ToString())) { It->Place(*T); } }
+	for (TActorIterator<AA9Mailbox> It(W); It; ++It) { if (const int32* V = Parts.Find(TEXT("Posta/") + It->Whose.ToString())) { It->Unpack(*V); } }
 }
 
 UA9FloridaSave* UA9FloridaSave::Load()

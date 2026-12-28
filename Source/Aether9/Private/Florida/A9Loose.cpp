@@ -36,6 +36,7 @@ namespace
 		{ TEXT("SM_CV_E_Kupa"), 0.34f, TEXT("Sac"), 1.02f, 0.20f, 0.42f, 0.6f },
 		{ TEXT("SM_CV_E_Kilit"), 0.36f, TEXT("Agir"), 1.38f, 0.14f, 0.45f, 0.9f },
 		{ TEXT("SM_CV_E_Yagdan"), 0.31f, TEXT("Metal"), 1.22f, 0.16f, 0.40f, 0.5f },
+		{ TEXT("SM_CV_E_Mektup"), 0.012f, TEXT("Yumusak"), 1.60f, 0.02f, 0.60f, 2.5f },      // pullu zarf
 		{ TEXT("SM_CV_E_Odun"), 1.60f, TEXT("Odun"), 1.00f, 0.12f, 0.70f, 0.7f } };
 	double Grip(double Kg) { return 18.0 / (1.0 + 0.7 * FMath::Sqrt(FMath::Max(Kg, 0.0))); }      // ağır eşya eli yavaşlatır
 	const TCHAR* Under(const FHitResult& H, const AA9House* E, const FVector& At)
@@ -65,7 +66,7 @@ AA9Loose* AA9Loose::Put(AA9House* In, const FString& Folder, const TCHAR* Model,
 	const FTransform T = FTransform(Turn, Local) * In->GetActorTransform();
 	AA9Loose* L = In->GetWorld()->SpawnActor<AA9Loose>(T.GetLocation(), T.Rotator()); if (!L) { return nullptr; }
 	L->Kind = K; L->Home = In; L->Born = T; L->Mesh->SetStaticMesh(M); L->Name_ = FName(*FString::Printf(TEXT("Esya/%s_%d_%d"), Model + 8, FMath::RoundToInt32(Local.X), FMath::RoundToInt32(Local.Y)));
-	In->Dress(L->Mesh); L->Mesh->OnComponentHit.AddDynamic(L, &AA9Loose::OnHit);
+	In->Dress(L->Mesh, FCString::Strcmp(Model, TEXT("SM_CV_E_Mektup")) == 0); L->Mesh->OnComponentHit.AddDynamic(L, &AA9Loose::OnHit);
 	UPhysicalMaterial* P = NewObject<UPhysicalMaterial>(L); P->Friction = K->Rub; P->Restitution = K->Bounce; L->Mesh->SetPhysMaterialOverride(P);
 	if (UStaticMesh* Flat = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"))) { L->Shade->SetStaticMesh(Flat); }
 	if (UMaterialInterface* S = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Kasaba/M_FL_EsyaGolge.M_FL_EsyaGolge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { L->Shade->SetMaterial(0, S); } else { L->Shade->SetVisibility(false); }
