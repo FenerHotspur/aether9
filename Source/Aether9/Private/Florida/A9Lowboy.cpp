@@ -80,9 +80,7 @@ void AA9Lowboy::BeginPlay()
 void AA9Lowboy::Weigh()
 {
 	const FVector Own(-560.0, 0.0, 88.0); const double All = Dry + LoadKg; const FVector Want = (Own * Dry + LoadAt * LoadKg) / All;
-	const FVector A = Body->GetUnscaledBoxExtent(), B = Neck->GetUnscaledBoxExtent(); const double V1 = A.X * A.Y * A.Z, V2 = B.X * B.Y * B.Z;
-	Body->SetMassOverrideInKg(NAME_None, static_cast<float>(All), true);
-	Body->SetCenterOfMass(Skin->GetRelativeLocation() + Want - Neck->GetRelativeLocation() * (V2 / (V1 + V2)));
+	TrueMass(All, Want);
 	WantMass.store(All);
 	Body->WakeRigidBody();
 }

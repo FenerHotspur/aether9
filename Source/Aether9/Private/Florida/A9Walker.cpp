@@ -2,6 +2,7 @@
 
 #include "Florida/A9Walker.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9RoadLink.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -380,6 +381,7 @@ namespace
 		for (UClass* C : All)
 		{
 			if (C->HasAnyClassFlags(CLASS_Abstract) || !C->GetOutermost()->GetName().Equals(TEXT("/Script/Aether9"))) { continue; }
+			if (C == UA9Ears::StaticClass() || C == UA9RoadLink::StaticClass()) { continue; }      // Florida'nın kendi sistemleri (28 Aralık: kulak burada elendiği için ilk ses turunda hiç doğmamıştı)
 			if (C == UA9MenuSubsystem::StaticClass()) { continue; }      // duraklatma menüsü ve haritalar arası geçiş burada da gerekir (br1: menü kurulmayınca hiçbir yere gidilmiyordu)
 			C->ClassFlags |= CLASS_Abstract; Hushed.Add(C);
 		}

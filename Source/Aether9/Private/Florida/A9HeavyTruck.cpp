@@ -53,9 +53,7 @@ void AA9HeavyTruck::BeginPlay()
 	const FVector Half(136, 112, 74), Mid(-55, 0, 194);
 	CabBox->SetBoxExtent(Half, false); CabBox->SetupAttachment(Body); CabBox->SetRelativeLocation(Skin->GetRelativeLocation() + Mid); CabBox->SetHiddenInGame(true); CabBox->RegisterComponent();
 	CabBox->SetMassOverrideInKg(NAME_None, 1.f, true); CabBox->WeldTo(Body);
-	const FVector Low = Body->GetUnscaledBoxExtent(); const double V1 = Low.X * Low.Y * Low.Z, V2 = Half.X * Half.Y * Half.Z;
-	const FVector Now = CabBox->GetRelativeLocation() * (V2 / (V1 + V2)), Want = Skin->GetRelativeLocation() + FVector(-R.Base * Kit.ComBack, 0.0, Kit.ComUp) * 100.0;
-	Body->SetMassOverrideInKg(NAME_None, static_cast<float>(R.Mass), true); Body->SetCenterOfMass(Want - Now);
+	TrueMass(R.Mass, FVector(-R.Base * Kit.ComBack, 0.0, Kit.ComUp) * 100.0);
 
 	auto Hand = [this](const TCHAR* N, float Size, const FVector& Off = FVector::ZeroVector) { if (const FVector* V = Pivot.Find(N)) { Kit.Grips.Add({ N, *V + Off, true, Size }); } };
 	for (const auto& It : Pivot) { const FString N = It.Key.ToString(); if (N.StartsWith(TEXT("Dugme_")) || N.StartsWith(TEXT("Salter_"))) { Kit.Grips.Add({ N, It.Value, true, 2.9f }); Move.FindOrAdd(It.Key).Rate = 9.f; } }

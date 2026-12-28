@@ -208,6 +208,14 @@ void AA9Car::Arrive(AA9Walker* Who, const FVector& Ground, const FRotator& Face,
 	Since = 2.f; Body->WakeAllRigidBodies(); Body->SetPhysicsLinearVelocity(Face.Vector() * Pace * 100.0); Rolling();
 }
 
+void AA9Car::TrueMass(double Kg, const FVector& Com)
+{
+	Body->SetMassOverrideInKg(NAME_None, static_cast<float>(Kg), true); Body->SetCenterOfMass(FVector::ZeroVector);
+	const double More = Body->GetMass() - Kg; if (FMath::Abs(More) > 1.0) { Body->SetMassOverrideInKg(NAME_None, static_cast<float>(FMath::Max(Kg - More, 1.0)), true); }
+	const FTransform T = Body->GetComponentTransform(); const FVector Is = T.InverseTransformPosition(Body->GetCenterOfMass()), To = Skin->GetRelativeLocation() + Com;
+	Body->SetCenterOfMass(To - Is);
+}
+
 /** İnilecek yer gerçek boşluktur: sürücü kapısı, öteki kapı, arka, ön; kapsül sığmıyorsa inilmez. */
 bool AA9Car::Leave()
 {

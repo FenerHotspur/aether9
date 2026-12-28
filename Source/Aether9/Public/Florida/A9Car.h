@@ -128,6 +128,8 @@ protected:
 	double Cut = 0.0;
 	// Gövdenin altındaki koyuluk: göğün ve lambaların giremediği yer. Bu olmadan gece araç havada duruyor gibi görünüyordu (28 Aralık, mp4).
 	void Under(const FGround* G);
+	/** Kaynaklı yardımcı kutular ağırlığı ve merkezi kaydırır: fiziğin kendi ölçüsü okunur, fark geri verilir. Com model ekseninde, cm. */
+	void TrueMass(double Kg, const FVector& Com);
 	bool bRolling = false;
 	virtual void Rolling() {}
 	float Walls(float Dt); float NearWall = 0.f;
