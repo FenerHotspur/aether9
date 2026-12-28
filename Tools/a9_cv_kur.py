@@ -43,7 +43,7 @@ float2 d=(wp.xy-ey.xy)*.01;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x);
     yeni="wp9=m.n('WorldPosition');vg9=m.n('VertexNormalWS');vq=lambda ad,v=(0.,0.,0.,0.):m.n('VectorParameter',parameter_name=ad,default_value=unreal.LinearColor(*v));ey9,en9=vq('EvYer'),vq('EvYon',(1.,0.,0.,0.));q9=m.h('float3 n=normalize(v);return float3(n.x*en.x+n.y*en.y,n.x*en.y-n.y*en.x,n.z);',unreal.CustomMaterialOutputType.CMOT_FLOAT3,v=vg9,en=en9);L=m.h(%r,unreal.CustomMaterialOutputType.CMOT_FLOAT4,t=m.n('TextureObject',texture=D2['YansiGun'],sampler_type=LIN),y=m.n('TextureObject',texture=D2['YansiLamba'],sampler_type=LIN),q=q9,wp=wp9,ey=ey9,en=en9);"%Y_
     b_=(b_[:i]+yeni+b_[j:]).replace('def ic_mal2(','def ic_mal_el(');exec('if 1:\n'+b_,globals())
     D2={k:unreal.load_asset(G+FY+'/T_CV_'+k) for k in('Esya','Kabart','Isik','YansiGun','YansiLamba')};assert all(D2.values()),D2
-    ME=ic_mal_el('M_CV_El',FY,D2,'l0','float bz=0.;float fr=0.;',Y['kutu'],Y['yer'],Y.get('asin',''),Y.get('kabart',1.),Y.get('mat',0.))
+    ME=ic_mal_el('M_CV_El',FY,D2,Y.get('la','l0'),'float bz=0.;float fr=0.;',Y['kutu'],Y['yer'],Y.get('asin',''),Y.get('kabart',1.),Y.get('mat',0.))
     ES=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);SH=unreal.ScriptCollisionShapeType
     for ad,sk in(('Top',SH.SPHERE),('Domates',SH.SPHERE),('Tabak',SH.NDOP26),('Catal',SH.BOX),('Konserve',SH.NDOP26),('Tuzluk',SH.NDOP26),('Cekic',None),('Odun',SH.NDOP26)):
         x=model(KSO+'SM_CV_E_%s.fbx'%ad,'SM_CV_E_'+ad,FY,ME,False);ES.remove_collisions(x)

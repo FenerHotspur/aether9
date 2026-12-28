@@ -100,6 +100,7 @@ if YN:      # her saatin ışığı: R göğün payı (açık ufukta 1), G ve B 
                     ds='dis' in o9
                     if ds!=(ad9=='dis'): continue
                     if nor.dot(d)>0: nor=-nor
+                    if not ds and not sc.ray_cast(dg,loc+nor*.06,Vector((0,0,1)))[0]: continue      # üstünde tavan yoksa ışın odaya girmemiştir: duvarın dış yüzüne konan ışık içeride leke yapıyordu (Earl'ün banyosu, 28 Aralık)
                     if ds: al=.42
                     else:
                         me9=o9.data;pl=me9.polygons[ix];uu=me9.uv_layers['UV0'].data;c=np.mean([uu[l].uv[:] for l in pl.loop_indices],0);X9,Y9=int(c[0]%1*(w9_-1)),int(c[1]%1*(h9_-1));q9=px[max(0,Y9-6):Y9+7,max(0,X9-6):X9+7,:3].mean((0,1));al=float((q9**2.2).dot([.33,.34,.33])) if I9.colorspace_settings.name=='sRGB' else float(q9.mean())
