@@ -2,16 +2,19 @@
 #include "Florida/A9Bay.h"
 
 #include "Components/AudioComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Sky.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Bay, Log, All);
+static TAutoConsoleVariable<float> GBayLight(TEXT("a9.BayIsik"), 1.5e6f, TEXT("BAY 3 motorunun üstündeki iki tavan lambası (kandela)"));
 
 namespace A9Bay
 {
@@ -84,7 +87,16 @@ void AA9Bay::Receive(double Crane, double Road)
 		for (const TCHAR* N : { TEXT("SM_F1_Araba"), TEXT("SM_F1_Motor"), TEXT("SM_F1_Agiz_Kapak") })
 		{
 			UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/AgirKurtarma/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Bay, Error, TEXT("[A9] BAY model yok: %s"), N); continue; }
-			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(M); C->SetRelativeLocationAndRotation(FVector(0.0, -60.0, 0.0), FRotator(0.0, 90.0, 0.0)); C->SetCollisionProfileName(TEXT("BlockAll")); C->RegisterComponent(); Engine.Add(C);
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(M); C->SetRelativeLocationAndRotation(FVector(0.0, -60.0, 0.0), FRotator(0.0, 90.0, 0.0)); C->SetCollisionProfileName(TEXT("BlockAll")); C->SetLightingChannels(true, true, false); C->RegisterComponent(); Engine.Add(C);
+		}
+	}
+	if (High.Num() == 0)      // yalnız motoru görür (ışık kanalı 1): pişmiş salon ikinci kez aydınlanmaz
+	{
+		for (const double X : { 620.0, -620.0 })
+		{
+			const FVector At(X, 260.0, 900.0); USpotLightComponent* L = NewObject<USpotLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Body);
+			L->SetRelativeLocationAndRotation(At, (FVector(0.0, -60.0, 190.0) - At).Rotation()); L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetLightColor(FLinearColor(1.f, 0.93f, 0.82f));
+			L->SetOuterConeAngle(38.f); L->SetInnerConeAngle(20.f); L->SetAttenuationRadius(1700.f); L->SetSourceRadius(45.f); L->SetLightingChannels(false, true, false); L->SetCastShadows(X > 0.0); L->MaxDrawDistance = 4500.f; L->MaxDistanceFadeRange = 600.f; L->RegisterComponent(); High.Add(L);
 		}
 	}
 	for (UStaticMeshComponent* C : Trace) { if (C) { C->DestroyComponent(); } } Trace.Reset();
@@ -142,6 +154,7 @@ void AA9Bay::Write()
 void AA9Bay::Tick(float Dt)
 {
 	Super::Tick(Dt); Dt = FMath::Min(Dt, 0.05f); const FTransform T = GetActorTransform();
+	if (High.Num()) { const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float N = Sky ? Sky->Night() : 0.f, P = GBayLight.GetValueOnGameThread() * FMath::Lerp(1.f, 0.28f, N); for (USpotLightComponent* L : High) { if (L && !FMath::IsNearlyEqual(L->Intensity, P, P * 0.01f)) { L->SetIntensity(P); } } }      // gece pozlaması 1,9 EV açıktır
 	// Kapı: iki kanat birlikte, ağır başlar, tamponda durur.
 	if (FMath::Abs(DoorTo - DoorAt) > 1e-4f)
 	{

@@ -74,3 +74,7 @@ Durum: hepsi NOT STARTED; görev baştan sona çalışınca sırayla yapılır.
 9. Ertesi sabah: Eddie'nin işareti, Evi'nin sayısı; ikinci göreve kanca (Evi'nin "Hayır"ı, EVI_ALIA 2. perde).
 10. 5-10 yeni oyuncuyla ipucusuz deneme (sahip bulur).
 Alınmayan: gerçek Apollo 11 yayını; "Impact-O-Graph" adı (kaynak bugünkü ürün sayfası, 1969 modeli doğrulanmadı); gerçek roket numarası. Oyundaki kütleler zaten doğruydu: motor 8.400 kg, araba 2.500 kg.
+
+## 28 Aralık 18:49: vinççinin sabahı için resimler
+Sahip "Eksikleri promtla Asset vereyim sana" dedi. On istem gönderildi: evin dışı, yatak odası, mutfak, kulübe ve kümes, tulumba ve aletler, tavuklar, bostan, posta kutusu ve yol kenarı, limandaki işbaşı kulübesi, hayalî aile fotoğrafı. Resimler beklenmez; gelince yüzeye giydirilir.
+

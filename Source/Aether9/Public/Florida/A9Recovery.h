@@ -97,7 +97,7 @@ private:
 	bool Talking() const;
 	void Hint(float Dt, float After, const TCHAR* Id);
 	AA9Walker* Person(bool bOut);
-	void Stand(const FVector& M, double Yaw);
+	void Stand(const FVector& M, double Yaw, double Pitch = -6.0);
 	void Sit(AA9Car* Car);
 	double Ground(double X, double Y, const AActor* Skip = nullptr) const;
 	double Along(const FVector& P, double* Off = nullptr) const;

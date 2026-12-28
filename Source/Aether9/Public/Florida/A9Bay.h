@@ -55,6 +55,7 @@ private:
 	double Peak = 0.0, Loose[3] = { 0.0, 0.0, 0.0 }, Rec = 0.0, RecV = 0.0, Ohm = 0.0, OhmV = 0.0, Lead = 0.0, Bridge = 0.0, BridgeV = 0.0, Spin = 0.0, SpinV = 0.0;
 	bool bRead = false, bMended = false;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Engine;
+	UPROPERTY() TArray<TObjectPtr<class USpotLightComponent>> High;      // motoru aydınlatan iki tavan lambası; salonun kendi ışığı pişmiştir, motor ise sonradan girer
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Ink;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Trace;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Rail;

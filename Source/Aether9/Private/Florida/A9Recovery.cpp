@@ -166,11 +166,11 @@ AA9Walker* UA9Recovery::Person(bool bOut)
 	if (AA9Car* C = Cast<AA9Car>(PC->GetPawn()); C && bOut) { if (!C->Leave()) { return nullptr; } }
 	return Cast<AA9Walker>(PC->GetPawn());
 }
-void UA9Recovery::Stand(const FVector& M, double Yaw)
+void UA9Recovery::Stand(const FVector& M, double Yaw, double Pitch)
 {
 	AA9Walker* W = Person(true); if (!W) { return; }
 	W->SetActorLocation(M + FVector(0, 0, 95.0), false, nullptr, ETeleportType::TeleportPhysics); W->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->SetControlRotation(FRotator(-6.0, Yaw, 0.0)); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->SetControlRotation(FRotator(Pitch, Yaw, 0.0)); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
 }
 void UA9Recovery::Sit(AA9Car* Car)
 {
@@ -684,7 +684,7 @@ void UA9Recovery::Bay_(float Dt)
 	if (Sub == 0)
 	{
 		if (Talking() || Line.Num() || In < 1.f) { return; } if (Bird && UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->HandOver(); } AA9Walker* W = Person(true); if (!W) { return; }
-		B->Receive(Knock, Bump); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("BAY 3, RECEIVING AND INSPECTION"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
+		B->Receive(Knock, Bump); Stand(B->Stand(), B->Facing(), -27.0); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("BAY 3, RECEIVING AND INSPECTION"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
 	}
 	if (Sub == 1)
 	{
@@ -833,7 +833,7 @@ void UA9Recovery::Play(float Dt)
 	case EA9Haul::Bay:
 	{
 		AA9Bay* B = AA9Bay::Get(GetWorld()); if (!B || Sub == 0) { return; } bool bDid = false; auto Press = [B, Me, &bDid](const TCHAR* N) { B->Use(B->Find(N), Me); bDid = true; };
-		if (Sub == 1 && AutoSub == 0 && In > 9.f) { Press(TEXT("Kaydedici")); } if (Sub == 2 && In > 6.f && AutoIn > 5.f && !Talking()) { for (int32 k = 0; k < 3; ++k) { if (B->Reading(k) == 2 ? (Told & 8) != 0 : B->Reading(k) == 0) { Press(*FString::Printf(TEXT("Kf%d"), k)); break; } } } if (Sub == 3 && In > 9.f && AutoSub < 90 && !Talking()) { Stand(B->Desk(), B->GetActorRotation().Yaw + 90.0); Press(TEXT("FisBeyaz")); }
+		if (Sub == 1 && AutoSub == 0 && In > 9.f) { Press(TEXT("Kaydedici")); } if (Sub == 2 && In > 6.f && AutoIn > 5.f && !Talking()) { for (int32 k = 0; k < 3; ++k) { if (B->Reading(k) == 2 ? (Told & 8) != 0 : B->Reading(k) == 0) { Press(*FString::Printf(TEXT("Kf%d"), k)); break; } } } if (Sub == 3 && In > 9.f && AutoSub < 90 && !Talking()) { Stand(B->Desk(), B->GetActorRotation().Yaw + 90.0, -34.0); Press(TEXT("FisBeyaz")); }
 		if (bDid) { Next(); } return;
 	}
 	case EA9Haul::Home:
