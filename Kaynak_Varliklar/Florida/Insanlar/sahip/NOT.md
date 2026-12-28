@@ -33,3 +33,5 @@ Kurum amblemleri ve bayrak kopyalardan silindi (depo herkese açık). Karttaki �
 28 Aralık 14:42: **19_kasaba_polisi** (devriye arabasının sahibi) · **20_ussun_eri** (kurtarma helikopterinin yer ekibi; rütbe ve birlik işareti yok) · **21_kapi_gorevlisi** (teslim yerinin kapısı; Ruth'un formunu o imzalatır). Kılıftaki silah oyuncuya karşı bir mekanik değildir: çekilmez. İtfaiyeci istemi geldi, resmi bekleniyor: rampanın kurtarma ekibi.
 
 28 Aralık 14:47: **22_huey_pilotu** (kurtarma helikopterinin pilotu; 18 ona yardımcı ya da vinç helikopterinin pilotu) · **23_hemsire** (üs hekiminin yanındaki sağlıkçı; çantada kızılhaç yok) · **24_itfaiyeci** (rampanın kurtarma ekibi). Yazlık elbiseli kasabalı kadın istemi geldi, resmi bekleniyor.
+
+28 Aralık 14:52: **25_kalkis_turisti** (kalkış izlemeye gelen; dürbünü gerçekten yakınlaştırır) · **26_us_sekreteri** (montaj binasının yazıhanesi) · **27_bakkal_tezgahtari** (Ortega's Grocery) · **28_kasabali_kadin**. Dört istem geldi, resimleri bekleniyor: A9-HUM-031 tarım işçisi, 032 narenciye çiftçisi, 033 paketleme evi çalışanı, 034 kantin garsonu (üssün kantini; lokantanın garsonu Connie'dir).
