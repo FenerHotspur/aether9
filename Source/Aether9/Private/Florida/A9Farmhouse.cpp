@@ -17,10 +17,13 @@
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9Flock.h"
+#include "Florida/A9Paper.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Sky.h"
+#include "Florida/A9Walker.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Farm, Log, All);
@@ -89,7 +92,17 @@ void AA9Farmhouse::BeginPlay()
 			for (int32 k = 0; k < 12; ++k) { const FVector L(-1000.0 - 80.0 * k, 1610.0 - 170.0 * r, 0.0); const FVector W = GetActorTransform().TransformPosition(L); FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(A); if (GetWorld()->LineTraceSingleByChannel(Hit, W + FVector(0, 0, 200), W - FVector(0, 0, 300), ECC_Visibility, Q)) { Wet->AddInstance(FTransform(FQuat::FindBetweenNormals(FVector::UpVector, Hit.ImpactNormal) * FQuat(FVector::UpVector, k * 1.3), Hit.ImpactPoint + Hit.ImpactNormal * 0.8, FVector(0.95, 0.55, 1.0)), true); } }
 		});
 	}
-	Yard(A9Farm::Paper, FVector(35.0), [this](AA9Handy* A) { Hear(TEXT("CvKagit"), A->GetActorLocation(), 0.8f); Mark(Read, TEXT("gazete okundu")); });
+	// Yol ağzındaki gazete borusu: kır evine gazete kapıya değil boruya bırakılır. Çekilen gazete gerçekten okunur (Tools/a9_gz_sayfa.py, 14 Temmuz sayısı).
+	Yard(A9Farm::Paper, FVector(35.0), [this](AA9Handy* A)
+	{
+		AA9Walker* W = Cast<AA9Walker>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!W) { return; }
+		if (!News)
+		{
+			UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Gazete/M_GZ_14.M_GZ_14"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Farm, Error, TEXT("[A9] EKSIK MALZEME: M_GZ_14")); return; }
+			const FTransform At((W->GetActorLocation() - A->GetActorLocation()).GetSafeNormal2D().Rotation(), A->GetActorLocation(), FVector(0.004, 0.29, 0.414)); News = GetWorld()->SpawnActorDeferred<AA9Paper>(AA9Paper::StaticClass(), At); if (!News) { return; } News->Size = FVector2D(29.0, 41.4); News->Face = M; News->bTube = true; News->FinishSpawning(At);
+		}
+		News->Use(W); Hear(TEXT("CvKagit"), A->GetActorLocation(), 0.8f); Mark(Read, TEXT("gazete okundu"));
+	});
 	Flock = GetWorld()->SpawnActor<AA9Flock>(AA9Flock::StaticClass(), GetActorTransform());
 	// Elde tutulan eşyalar (Tools/a9_cv_el.py yazar): her birinin yeri ve sebebi YERLESIM_DEFTERI.csv'de.
 	{

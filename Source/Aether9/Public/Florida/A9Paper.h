@@ -21,6 +21,8 @@ public:
 	UPROPERTY(EditAnywhere) FVector2D Size = FVector2D(20.0, 28.0);
 	UPROPERTY(EditAnywhere) TObjectPtr<UMaterialInterface> Face;
 	UPROPERTY(EditAnywhere) bool bFixed = false;
+	/** Borudan çekilen gazete: okunmazken borunun içindedir, görünmez. */
+	bool bTube = false;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Sheet;
 private:
 	void Rustle(float Volume, float Pitch) const;

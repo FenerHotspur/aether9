@@ -59,6 +59,7 @@ private:
 	int32 PHammer = -1, PPot = -1, PCup = -1, PSpout = -1, Hand[4] = { -1, -1, -1, -1 }, Knob[4] = { -1, -1, -1, -1 };
 	UPROPERTY(Transient) TArray<TObjectPtr<AA9Handy>> Spots;
 	UPROPERTY(Transient) TObjectPtr<class AA9Flock> Flock;
+	UPROPERTY(Transient) TObjectPtr<class AA9Paper> News;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lever;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Gas;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Pot;

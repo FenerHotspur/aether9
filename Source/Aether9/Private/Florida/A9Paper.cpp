@@ -33,7 +33,7 @@ void AA9Paper::Rustle(float Volume, float Pitch) const
 void AA9Paper::Use(AA9Walker* Who)
 {
 	if (bFixed || !Who) { return; }
-	const bool bTake = !Reader.IsValid(); Reader = bTake ? Who : nullptr; SetActorTickEnabled(true);
+	const bool bTake = !Reader.IsValid(); if (bTake) { SetActorHiddenInGame(false); } Reader = bTake ? Who : nullptr; SetActorTickEnabled(true);
 	Sheet->SetCollisionEnabled(bTake ? ECollisionEnabled::QueryOnly : ECollisionEnabled::QueryAndPhysics); Sheet->SetCastShadow(!bTake); Rustle(bTake ? 0.7f : 0.5f, FMath::FRandRange(0.95f, 1.06f));
 }
 
@@ -53,5 +53,5 @@ void AA9Paper::Tick(float Dt)
 	}
 	const float K = FMath::SmoothStep(0.f, 1.f, Held);
 	if (Eye) { SetActorLocationAndRotation(FMath::Lerp(Nail.GetLocation(), To.GetLocation(), K), FQuat::Slerp(Nail.GetRotation(), To.GetRotation(), K)); }
-	else { SetActorLocationAndRotation(FMath::Lerp(GetActorLocation(), Nail.GetLocation(), 1.f - K), FQuat::Slerp(GetActorQuat(), Nail.GetRotation(), 1.f - K)); if (Held <= 0.f) { SetActorTransform(Nail); SetActorTickEnabled(false); } }
+	else { SetActorLocationAndRotation(FMath::Lerp(GetActorLocation(), Nail.GetLocation(), 1.f - K), FQuat::Slerp(GetActorQuat(), Nail.GetRotation(), 1.f - K)); if (Held <= 0.f) { SetActorTransform(Nail); SetActorTickEnabled(false); if (bTube) { SetActorHiddenInGame(true); Sheet->SetCollisionEnabled(ECollisionEnabled::NoCollision); } } }
 }
