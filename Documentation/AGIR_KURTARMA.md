@@ -51,3 +51,12 @@ Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında k�
 
 ## Walt'ın garajı (sahip, 28 Aralık 2026 16:45 ve 16:46)
 "İkinci kamyon garajdan başlasa daha mantıklı değil mi?" ve "Garajda ofisinde otururken telefon gelsin ve işi kabul etsin. Geçişi iyi yap." Sıra: buhar tıslaması -> aynı tıslama ocaktaki kahvede -> Eddie'nin cümlesinin sonu masa telsizinden -> telefon çalar -> ahize (E / X) = iş kabul -> yürü -> kepenk açılır -> kamyonla çık. Yer: batı yolu, rıhtımla geçit yolu arası (yolun 490. metresi, zemin 2,7 m düz); arızaya 720 m, aynı yön. Bina: sahibin Tamirhane resimleri.
+
+## Teslimden sonra: kendi evinde uyanış (sahibin sorusu 28 Aralık 17:48: "Bütün teslimatlar bitince, ana karakterin evinde uyanıp laboratuvarına mı gidiyorduk?")
+Önceden yazılı değildi; Ada bu sırayı benimsedi ve sahibine yazdı. Sahibi başka türlü derse değişir. Durum: TASARIM.
+1. Evi fişi damgalar, deftere sayıyı yazar, ekran kararır.
+2. Ertesi sabah oyuncu kendi evinde uyanır: ilk kez kendisidir, o ana kadar hep başkalarıydı.
+3. Telefon çalar, üsse çağrılır. Motosikletle ya da kamyonetle kendi gider (ışınlanma yok).
+4. Montaj salonunda aynı motor durur. Takar; laboratuvarda contaya, kaçağa ve elektriğe bakar. Evi'nin defterinde dünkü sayı yazılıdır.
+5. Parça rokete takılı kalır; serbest dolaşma başlar.
+Yer Ay roketinin montaj salonu ve laboratuvarıdır; 1969'da uzay mekiği yoktur.
