@@ -65,6 +65,9 @@ float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,
     # su: gövdesinin rengi gelen ışığa bağlı, yüzü göğün haritasını yansıtır, güneşin ve Ay'ın yolu parlar
     m.cik(m.h(GH.YUZ.replace('nw.z','1.')+dal+'''float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);r.z=abs(r.z)+.01;r=normalize(r);float3 gk=lt.SampleLevel(sm,H.uv(r),0.);float3 gun=ir.xyz*max(iy.z,0.);
 float3 su=lerp(float3(.075,.215,.215),float3(.040,.125,.165),smoothstep(0.,40000.,wp.x-100000.))*(am+gun*.55);float rl=saturate(dot(r,normalize(iy.xyz)));float pa=pow(rl,420.)*9.+pow(rl,46.)*.16;return ((su*(1.-fr)+gk*fr+pa*ir.xyz*.75)*T+pus*(1.-T))*17000.;''',wp=wp,cam=cam,t=tm),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
+def cizgi_kal(m,wp,cam,t1):
+    # Boya çizgisi 10 cm'dir; 60 m'de bir pikselden ince kalır, asfaltın 6 mm üstünde durduğu için uzakta kaybolup yaklaşınca belirir. İki çare, ikisi de köşe noktasında: en az 1,3 piksel genişlik; ve göze doğru, bakış çizgisi üstünde küçük bir öne alma (ekrandaki yeri değişmez).
+    m.cik(m.h("""float3 v=cam-wp;float d=max(length(v),1.);float px=d*2.*View.ClipToView[0][0]*View.ViewSizeAndInvSize.z;float ge=clamp(px*.65-5.1,0.,22.);float2 yo=y;yo/=max(length(yo),.001);return float3(yo*ge,0.)+v/d*min(d*.004,60.)+float3(0.,0.,.4);""",wp=wp,cam=cam,y=t1),'MP_WORLD_POSITION_OFFSET')
 @adim('Yol malzemeleri')
 def _():
     global MY
@@ -88,6 +91,7 @@ def _():
             no=m.h('return normalize(float3((%s)*.8*saturate(1.-length(wp-cam)/4000.),1.));'%('kn.xy' if n1 else 'kn.xy*2.-1.'),wp=wp,cam=cam,kn=kn);ro=m.n('Constant',r=.93)
         else:
             c=m.h(ort+"""return lerp(float3(.62,.61,.56),a1.rgb*1.3+.05,smoothstep(.52,.78,g3*.6+g2*.4))*(.85+.2*g2);""",wp=wp,k0=t0,k1=t1,a1=a1);ma=m.h(ort+'return smoothstep(.80,.60,g3*.7+g1*.3)>.35?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1);no=m.h('return float3(0.,0.,1.);');ro=m.n('Constant',r=.75)
+        if ad=='Cizgi': cizgi_kal(m,wp,cam,t1)
         m.cik(no,'MP_NORMAL');m.cik(ma,'MP_OPACITY_MASK');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR')
         isikla(m,c,wp,cam,nw);m.bit();MY[ad]=m.m
 @adim('Yollar')

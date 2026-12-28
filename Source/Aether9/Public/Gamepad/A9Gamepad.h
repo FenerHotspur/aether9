@@ -35,6 +35,8 @@ namespace A9Gamepad
 	/** Dairesel ölü bölge, dış sınır, tepki eğrisi. */
 	AETHER9_API FVector2f Shape(const FVector2f& Raw, const FA9StickTune& T);
 	AETHER9_API float ShapeTrigger(float Raw, float Start, float End);
+	/** Sınama: sol çubuğun oyuna bu değeri (-1..1) vermesi için itilmesi gereken yer. */
+	AETHER9_API float Unshape(float Want);
 	/** Titreşimi kumandaya yollar (0-1). Ayar kapalıysa hiçbir şey yapmaz. */
 	AETHER9_API void Kick(const UObject* Context, float Strength, float Seconds, bool bHeavy = true);
 
@@ -88,7 +90,8 @@ public:
 	float CalibrationLeft() const;
 	/** Kumanda koptu: oyunu durdurur, menüyü açar. */
 	void PadLost();
-	void SonyKick(float Strength, float Seconds, bool bHeavy);
+	/** Bir vuruşu karıştırıcıya ekler. */
+	void Knock(float Strength, float Seconds, bool bHeavy);
 	FString Report() const;
 	/** Test: Sony raporunu gerçek aygıttan gelmiş gibi aynı yoldan verir. */
 	bool TestSony(const uint8* Report, int32 Bytes, uint16 Product);
@@ -96,16 +99,21 @@ public:
 	/** Başka bir motorun sürekli titreşimi (fırlatma, yörünge ateşlemesi); her kare yenilenir. */
 	float RcsQuiet = 10.f;
 	bool bWasRcs = false;
-	void SetHum(float Level) { Hum = FMath::Max(Hum, Level); HumFor = 0.2f; }
+	void SetHum(float Level) { HumWant = HumFor > 0.09f ? FMath::Max(HumWant, Level) : Level; HumFor = 0.1f; }
 	int32 NumKicks = 0, NumLost = 0;
 	float LastKick = 0.f;
 
 private:
 	void Feel(float Dt);
+	/** Bütün vuruşlar ve sürekli titreşim tek yerde toplanır; kumandaya yalnız sonuç gider. */
+	void Mix(float Dt);
+	struct FKnock { float Strength, Left, Long; bool bHeavy; };
+	TArray<FKnock> Knocks;
+	float HumWant = 0.f, SentHeavy = 0.f, SentLight = 0.f, SentFor = 0.f, TraceIn = 0.f;
 	TSharedPtr<class FA9PadProcessor> Processor;
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	float Hum = 0.f, HumFor = 0.f;
-	float Rescan = 0.f, NextRumble = 0.f, WasThrust = 0.f, WasSink = 0.f;
+	float Rescan = 0.f, WasThrust = 0.f, WasSink = 0.f;
 	bool bWasLanded = true, bWasAlarm = false;
 	FDelegateHandle LostHandle, FrameHandle;
 };

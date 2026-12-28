@@ -93,6 +93,11 @@ namespace A9Gamepad
 		return R;
 	}
 
+	float Unshape(float Want)
+	{
+		const FA9StickTune T = TuneFor(0); const float W = FMath::Clamp(FMath::Abs(Want), 0.f, 1.f), Top = FMath::Max(1.f - T.Outer, T.Inner + 0.05f);
+		return W < 0.004f ? 0.f : FMath::Sign(Want) * (T.Inner + (Top - T.Inner) * FMath::Pow(W, 1.f / FMath::Max(T.Power, 0.2f)));
+	}
 	float ShapeTrigger(float Raw, float Start, float End) { return FMath::Clamp((Raw - Start) / FMath::Max(End - Start, 0.05f), 0.f, 1.f); }
 
 	float LookSignX() { return CVarInvertX.GetValueOnAnyThread() != 0 ? -1.f : 1.f; }
@@ -192,9 +197,8 @@ namespace A9Gamepad
 		const UWorld* W = Context ? Context->GetWorld() : nullptr;
 		APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
 		if (!PC || S < 0.01f || !GPad) { return; }
-		PC->PlayDynamicForceFeedback(S, Seconds, bHeavy, true, bHeavy, true);
 		if (CVarTrace.GetValueOnGameThread()) { UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM %.2f %.2f sn %s"), S, Seconds, *GetNameSafe(Context)); }
-		if (UA9GamepadSubsystem* G = W->GetGameInstance() ? W->GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { ++G->NumKicks; G->LastKick = S; G->SonyKick(S, Seconds, bHeavy); }
+		if (UA9GamepadSubsystem* G = W->GetGameInstance() ? W->GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { ++G->NumKicks; G->LastKick = S; G->Knock(S, Seconds, bHeavy); }
 	}
 
 	void SetHum(const UObject* Context, float Level)
@@ -296,7 +300,6 @@ public:
 	FA9SonyPad Sony;
 	FA9SonyState SonyNow;
 	bool bSony = false;
-	float SonyHeavy = 0.f, SonyLight = 0.f, SonyFor = 0.f;
 	int32 NumEvents = 0;
 
 	virtual const TCHAR* GetDebugName() const override { return TEXT("A9Gamepad"); }
@@ -373,8 +376,6 @@ public:
 	void PumpSony(FSlateApplication& App, float Dt)
 	{
 		if (!Sony.IsOpen()) { if (SonyNow.Buttons) { Send(App, FA9SonyState()); } return; }
-		SonyFor -= Dt;
-		if (SonyFor <= 0.f && SonyHeavy + SonyLight > 0.f) { SonyHeavy = SonyLight = 0.f; Sony.Rumble(0.f, 0.f); }
 		FA9SonyState N = SonyNow;
 		if (Sony.Poll(N)) { Send(App, N); }
 	}
@@ -491,11 +492,41 @@ void UA9GamepadSubsystem::PadLost()
 	Menu->ShowMenu(true);
 }
 
-void UA9GamepadSubsystem::SonyKick(float Strength, float Seconds, bool bHeavy)
+void UA9GamepadSubsystem::Knock(float Strength, float Seconds, bool bHeavy)
 {
-	if (!Processor || !Processor->Sony.IsOpen()) { return; }
-	Processor->SonyHeavy = bHeavy ? Strength : 0.f; Processor->SonyLight = Strength; Processor->SonyFor = Seconds;
-	Processor->Sony.Rumble(Processor->SonyHeavy, Processor->SonyLight);
+	if (Knocks.Num() > 11) { Knocks.RemoveAt(0); }
+	Knocks.Add({ Strength, FMath::Max(Seconds, 0.03f), FMath::Max(Seconds, 0.03f), bHeavy });
+}
+
+void UA9GamepadSubsystem::Mix(float Dt)
+{
+	// Eskiden her vuruş kumandaya kendisi yazıyordu: yenisi eskisini kesiyor, sürekli titreşim saniyede sekiz ayrı vuruşa bölünüyor ve en yüksek değerinde takılı kalıyordu (sahip, 28 Aralık 22:10).
+	UWorld* W = GetWorld(); const UA9MenuSubsystem* Menu = W && W->IsGameWorld() ? W->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+	const bool bOff = !W || !W->IsGameWorld() || W->IsPaused() || !GPad || (Menu && Menu->IsMenuOpen());
+	HumFor -= Dt; if (HumFor <= 0.f || bOff) { HumWant = 0.f; }
+	Hum = FMath::FInterpTo(Hum, HumWant, Dt, HumWant > Hum ? 14.f : 9.f); if (Hum < 0.02f && HumWant <= 0.f) { Hum = 0.f; }
+	const float Scale = FMath::Clamp(Pct(CVarRumble), 0.f, 1.5f);
+	float Heavy = Scale * 0.42f * FMath::Max(Hum - 0.22f, 0.f), Light = Hum > 0.03f ? Scale * (0.03f + 0.34f * Hum) : 0.f;
+	for (int32 i = Knocks.Num() - 1; i >= 0; --i)
+	{
+		FKnock& K = Knocks[i]; const float E = K.Strength * FMath::Min(1.f, 1.6f * K.Left / K.Long);      // vuruş birden gelir, sonunda söner
+		if (K.bHeavy) { Heavy = FMath::Max(Heavy, E); Light = FMath::Max(Light, 0.45f * E); } else { Light = FMath::Max(Light, E); }
+		K.Left -= Dt; if (K.Left <= 0.f) { Knocks.RemoveAt(i); }
+	}
+	if (bOff) { Knocks.Reset(); Heavy = Light = 0.f; }
+	Heavy = Heavy < 0.03f ? 0.f : FMath::Min(Heavy, 1.f); Light = Light < 0.03f ? 0.f : FMath::Min(Light, 1.f);
+	SentFor += Dt;
+	const bool bStop = Heavy + Light <= 0.f && SentHeavy + SentLight > 0.f;
+	if (Processor && Processor->Sony.IsOpen())
+	{
+		if (bStop || FMath::Abs(Heavy - SentHeavy) > 0.012f || FMath::Abs(Light - SentLight) > 0.012f || (SentFor > 1.f && Heavy + Light > 0.f)) { if (Processor->Sony.Rumble(Heavy, Light)) { SentHeavy = Heavy; SentLight = Light; SentFor = 0.f; } }
+		return;
+	}
+	SentHeavy = Heavy; SentLight = Light;
+	APlayerController* PC = !bOff && W ? W->GetFirstPlayerController() : nullptr; if (!PC) { return; }
+	const float Hold = Dt * 1.5f + 0.01f;      // bir sonraki kareye kadar; üst üste gelenlerin en güçlüsü duyulur
+	if (Heavy > 0.f) { PC->PlayDynamicForceFeedback(Heavy, Hold, true, false, true, false); }
+	if (Light > 0.f) { PC->PlayDynamicForceFeedback(Light, Hold, false, true, false, true); }
 }
 
 bool UA9GamepadSubsystem::TestSony(const uint8* Report, int32 Bytes, uint16 Product)
@@ -518,7 +549,8 @@ void UA9GamepadSubsystem::Tick(float)
 		if (!bWas && Processor->Sony.IsOpen()) { GPad = true; }
 		if (bWas && !Processor->Sony.IsOpen()) { PadLost(); }
 	}
-	Feel(Dt);
+	Feel(Dt); Mix(Dt);
+	if (CVarTrace.GetValueOnGameThread() && (TraceIn -= Dt) <= 0.f) { TraceIn = 0.25f; UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM cikis agir %.2f hafif %.2f surekli %.2f vurus %d"), SentHeavy, SentLight, Hum, Knocks.Num()); }
 }
 
 void UA9GamepadSubsystem::Feel(float Dt)
@@ -530,19 +562,11 @@ void UA9GamepadSubsystem::Feel(float Dt)
 	if (!Craft.IsValid()) { const APlayerController* PC = W->GetFirstPlayerController(); Craft = PC && PC->GetPawn() ? ASpacecraftActor::FindOwningSpacecraft(PC->GetPawn()) : nullptr; bWasLanded = !Craft.IsValid() || Craft->HasLanded(); bWasAlarm = false; }
 	const ASpacecraftActor* C = Craft.Get();
 	const USpacecraftFlightComponent* F = C ? C->FindComponentByClass<USpacecraftFlightComponent>() : nullptr;
-	NextRumble -= Dt;
-	HumFor -= Dt;
-	if (HumFor > 0.f && Hum > 0.02f && NextRumble <= 0.f) { NextRumble = 0.12f; A9Gamepad::Kick(this, 0.06f + 0.24f * Hum, 0.16f); }
-	if (HumFor <= 0.f) { Hum = 0.f; }
 	if (!F) { return; }
 	// Ana motor: ateşlemede bir vuruş, sonra itkiyle büyüyen hafif titreşim.
 	const float Thrust = F->GetActualThrottle();
-	if (Thrust > 0.02f && WasThrust <= 0.02f) { A9Gamepad::Kick(this, 0.6f, 0.35f); NextRumble = 0.35f; }
-	else if (NextRumble <= 0.f)
-	{
-		NextRumble = 0.12f;
-		if (Thrust > 0.02f) { A9Gamepad::Kick(this, 0.06f + 0.16f * Thrust, 0.16f); }
-	}
+	if (Thrust > 0.02f && WasThrust <= 0.02f) { A9Gamepad::Kick(this, 0.6f, 0.35f); }
+	if (Thrust > 0.02f) { SetHum(0.10f + 0.45f * Thrust); }
 	// Küçük iticiler: her ateşlemede tek kısa vuruş. Basılı tutulurken sürekli titremez (sahibin isteği, 25 Aralık 2026).
 	const float Rcs = F->GetRCSActivity();
 	RcsQuiet += Dt;

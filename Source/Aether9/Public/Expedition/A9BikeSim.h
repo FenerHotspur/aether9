@@ -66,7 +66,7 @@ namespace A9Bike
 		bool bCoast = false, bReady = false;
 		int Kind = 0;
 	};
-	struct FInput { double Pedal = 0, Turn = 0, Brake = 0; bool bSprint = false; };
+	struct FInput { double Pedal = 0, Turn = 0, Brake = 0; bool bSprint = false; double Help = 0.0; };      // Help: sürücünün ustalığı (0-1): gövdesi sakin durur, pedal bisikleti daha az sallar, dalgınlık azalır; kuvvetler aynıdır
 
 	/** Ground(X, Y, Kind) -> yükseklik (m). bBlocked: önünde duvar var. */
 	template <typename FGround> void Step(FState& S, const FInput& In, double Dt, FGround&& Ground)
@@ -111,7 +111,7 @@ namespace A9Bike
 			K = Clamp(0.85 * Err / V, -Top, Top);
 		}
 		const double LeanAsk = std::atan(V * V * K / G);
-		S.Want += Clamp(LeanAsk - S.Want, -1.15 * Dt, 1.15 * Dt);
+		const double Quick = 1.15 + 0.55 * Clamp(In.Help, 0.0, 1.0); S.Want += Clamp(LeanAsk - S.Want, -Quick * Dt, Quick * Dt);
 		const double Wave = 3.1, Damp = 0.80, Gain = Base * Height / (V * V);
 		S.Drift += (-S.Drift / 0.45) * Dt + 1.55 * std::sqrt(Dt) * (Hash(static_cast<int>(S.Clock * 997.0), 17) - 0.5);
 		const double Aim = std::atan(Base * G * std::tan(S.Want) / (V * V)) + Gain * ((G / Height + Wave * Wave) * (S.Lean - S.Want) + 2.0 * Damp * Wave * S.LeanRate);
@@ -120,7 +120,7 @@ namespace A9Bike
 		S.SteerRate += (RateAsk - S.SteerRate) * (1.0 - std::exp(-Dt / 0.030));
 		S.Steer += S.SteerRate * Dt;
 		const double Rough = (S.Kind == Gravel ? 0.55 : S.Kind == Sand ? 0.95 : S.Kind == Grass ? 0.45 : 0.12);
-		const double Upset = 0.34 * S.Effort * Fade * std::sin(S.Crank) * 1.6 * (0.25 + 0.75 * Smooth(1.0, 3.0, S.V)) + 0.34 * S.Drift + Rough * Noise(S.X * 1.7 + 40.0, S.Y * 1.7) * Smooth(0.5, 3.0, S.V);
+		const double Upset = (1.0 - 0.75 * Clamp(In.Help, 0.0, 1.0)) * (0.34 * S.Effort * Fade * std::sin(S.Crank) * 1.6 * (0.25 + 0.75 * Smooth(1.0, 3.0, S.V)) + 0.34 * S.Drift + Rough * Noise(S.X * 1.7 + 40.0, S.Y * 1.7) * Smooth(0.5, 3.0, S.V));
 		const double Acc = G / Height * std::sin(S.Lean) - (S.V * S.V / (Base * Height) * std::tan(S.Steer) + ComBack * S.V / (Base * Height) * S.SteerRate) * std::cos(S.Lean) + Upset;
 		const double Feet = -26.0 * (S.Lean - 0.05 * (1.0 - Smooth(0.0, 0.5, S.V))) - 8.5 * S.LeanRate;                      // yere basan ayak: sola hafif yaslı
 		S.LeanRate += (Acc * Free + Feet * (1.0 - Free)) * Dt; S.Lean += S.LeanRate * Dt;

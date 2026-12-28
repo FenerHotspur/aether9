@@ -1,6 +1,7 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Ready.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Core/Aether9CVars.h"
 #include "Florida/A9Bay.h"
 #include "Language/A9Language.h"
@@ -323,7 +324,7 @@ bool UA9Recovery::Ride(float Dt)
 	const FVector2D T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, A9Dawn::Way[RideAt]), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
 	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f, vurus %d"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V, Bike->Knocks); }
 	const bool bLast = RideAt == N - 1; double Want = FMath::Abs(Turn) > 0.35 ? 2.6 : 6.2; if (bLast) { Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.6 * FMath::Max(Left - 1.5, 0.0))); } else if (Left < 14.0) { Want = FMath::Min(Want, 3.4); }
-	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 0.9, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
+	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 0.9, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0, true); return bStop && V < 0.5;
 }
 
 void UA9Recovery::End()
@@ -870,11 +871,11 @@ double UA9Recovery::Back(double& Far, double& Off, double& Lean) const
 	return FMath::Clamp(FMath::RadiansToDegrees(Steer) / 34.0, -1.0, 1.0);
 }
 
-void UA9Recovery::Hands(double Wheel, double Pedal, double Brake)
+void UA9Recovery::Hands(double Wheel, double Pedal, double Brake, bool bTrue)
 {
 	if (!FSlateApplication::IsInitialized()) { return; }
 	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
-	Send(EKeys::Gamepad_LeftX, FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Pedal); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);
+	Send(EKeys::Gamepad_LeftX, bTrue ? A9Gamepad::Unshape(static_cast<float>(Wheel)) : FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Pedal); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);
 	bAutoHand = Wheel != 0.0 || Pedal != 0.0 || Brake != 0.0;
 }
 bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)

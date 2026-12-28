@@ -101,6 +101,7 @@ namespace A9Moto
 		// Sürücünün eli: patinajda gazı toplar.
 		const double Spin = (S.B.Omega * WheelR - S.U) / (std::fabs(S.U) > 2.5 ? std::fabs(S.U) : 2.5);
 		double Gas = S.bRun ? Clamp(In.Gas, 0.0, 1.0) * (1.0 - In.Help * Smooth(0.10, 0.45, Spin)) : 0.0;
+		Gas *= 1.0 - 0.8 * Smooth(0.86, 1.0, In.Help) * Smooth(0.10, 0.30, std::fabs(S.Lean) - std::fabs(S.Want));      // beklenenden çok yatınca gazı toplar
 		if (S.Cut > 0.0) { Gas *= 0.12; }
 		const double Box = Ratio[S.Gear], We = S.Rpm * Pi / 30.0, Wg = S.B.Omega * Box;
 		// Debriyaj: kalkışta kayar, devir yolun devrine yetişince kilitlenir.
@@ -126,7 +127,7 @@ namespace A9Moto
 		// Sürücünün parmağı: kilitlenen tekerleğin frenini gevşetir.
 		auto Ease = [&](double Slip) { return 1.0 - 0.85 * In.Help * Smooth(0.10, 0.32, -Slip); };
 		const double Upright = 1.0 - 0.80 * In.Help * Smooth(0.10, 0.42, std::fabs(S.Lean));      // yatıkken ön freni yumuşatır: usta sürücü önce doğrulur
-		const double StopF = BrakeF * Clamp(In.BrakeF, 0.0, 1.0) * Ease(S.F.Slip) * Upright, StopB = BrakeR * Clamp(In.BrakeR, 0.0, 1.0) * Ease(S.B.Slip);
+		const double StopF = BrakeF * Clamp(In.BrakeF, 0.0, 1.0) * Ease(S.F.Slip) * Upright, StopB = BrakeR * Clamp(In.BrakeR, 0.0, 1.0) * Ease(S.B.Slip) * (1.0 - 0.75 * Smooth(0.86, 1.0, In.Help) * Smooth(0.10, 0.42, std::fabs(S.Lean)));
 		auto Roll = [&](FWheel& Q, const FTyre& T, double Along, double Cross, double Drv, double Stop, double I, double Camber)
 		{
 			const double Ref = std::fabs(Along) > 1.6 ? std::fabs(Along) : 1.6;
@@ -163,13 +164,13 @@ namespace A9Moto
 		S.HeaveV += Lift * Dt; S.Heave += S.HeaveV * Dt; S.PitchV += Nose * Dt; S.Pitch += S.PitchV * Dt;
 
 		// ---- sürücü: istenen yatma, ters gidon
-		const double Hold2 = S.F.Mu < S.B.Mu ? S.F.Mu : S.B.Mu, Grip = Hold2 * (1.02 - 0.36 * In.Help);
+		const double Hold2 = S.F.Mu < S.B.Mu ? S.F.Mu : S.B.Mu, Care = Smooth(0.86, 1.0, In.Help), Spent = Clamp(In.BrakeF > In.BrakeR ? In.BrakeF : In.BrakeR, 0.0, 1.0), Grip = Hold2 * (1.02 - 0.36 * In.Help) * (1.0 - Care * (0.10 + 0.45 * Spent));      // Care: en kolay düzeyde sürücü frende ve sınırda daha az yatar; lastik ve yol aynıdır
 		const double Top = std::atan(Clamp(Grip, 0.12, 0.90)) < 0.62 ? std::atan(Clamp(Grip, 0.12, 0.90)) : 0.62;
 		const double KMax = std::tan(0.62) / Base, Uk = Speed > 2.0 ? Speed : 2.0;                            // yavaşta gidonun sonu dönüşü sınırlar
 		double Ask = 0.0;
 		if (std::fabs(In.Turn) > 0.03) { const double T = In.Turn; Ask = T * (Top < std::atan(Uk * Uk * KMax / G) ? Top : std::atan(Uk * Uk * KMax / G)); S.Course = S.Yaw + 0.35 * S.R; }
 		else { const double Err = std::remainder(S.Course - S.Yaw, 2.0 * Pi); Ask = std::atan(Clamp(0.9 * Err - 0.25 * S.R, -0.35, 0.35) * Uk / G); }      // gidon bırakılınca yolu tutar
-		const double Quick = 1.35; S.Want += Clamp(Ask - S.Want, -Quick * Dt, Quick * Dt);
+		const double Quick = 1.35 + 0.45 * Care; S.Want += Clamp(Ask - S.Want, -Quick * Dt, Quick * Dt);
 		const double Inert = Height + RollK * RollK / Height;                                              // sarkaç boyu
 		const double Wn = 3.6, Zeta = 0.85, Cosl = std::cos(S.Lean);
 		const double Need = (G * std::sin(S.Lean) + Inert * (Wn * Wn * (S.Lean - S.Want) + 2.0 * Zeta * Wn * S.LeanRate)) / (Cosl > 0.4 ? Cosl : 0.4);      // bunu sağlayan yan ivme
@@ -187,7 +188,7 @@ namespace A9Moto
 		const double Roll2 = (G * LoadMul * std::sin(S.Lean) - Ay * Cosl) / Inert;
 		// Denge payı: sürücünün gövdesi, dizleri ve modelde olmayan jiroskop ile iz etkisi. Lastik kaydıkça tükenir: kayan motosiklet yatar.
 		const double Used = std::fabs(S.F.Fy) + std::fabs(S.B.Fy), Room = 1.0 - Smooth(0.90, 1.02, Used / (Hold2 * (S.F.Load + S.B.Load) + 1.0)) * (1.0 - 0.5 * In.Help);
-		const double Body = Clamp(-7.0 * (S.Lean - S.Want) - 1.9 * S.LeanRate, -1.0, 1.0) * (2.2 + 4.8 * In.Help) * Room;
+		const double Body = Clamp(-7.0 * (S.Lean - S.Want) - 1.9 * S.LeanRate, -1.0, 1.0) * (2.2 + 4.8 * In.Help + 5.0 * Care) * (Room + (1.0 - Room) * 0.7 * Care);
 		const double Feet = -40.0 * (S.Lean - 0.03) - 12.0 * S.LeanRate;                                     // ayaklar yerde
 		S.bHeld = Go < 0.5;
 		S.LeanRate += ((Roll2 + Body) * Go + Feet * (1.0 - Go)) * Dt; S.Lean += S.LeanRate * Dt;

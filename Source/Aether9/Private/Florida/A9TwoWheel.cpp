@@ -298,7 +298,7 @@ void AA9TwoWheel::SetupPlayerInputComponent(UInputComponent* Input)
 		Neg(Keys->MapKey(D, EKeys::S)); Neg(Keys->MapKey(D, EKeys::Down)); Neg(Keys->MapKey(D, EKeys::Gamepad_LeftTriggerAxis));
 		UInputAction* T = Make(TEXT("Gidon"), EInputActionValueType::Axis1D);
 		Keys->MapKey(T, EKeys::D); Keys->MapKey(T, EKeys::Right); Neg(Keys->MapKey(T, EKeys::A)); Neg(Keys->MapKey(T, EKeys::Left));
-		{ UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.10f; Keys->MapKey(T, EKeys::Gamepad_LeftX).Modifiers.Add(Z); }
+		{ UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.02f; Keys->MapKey(T, EKeys::Gamepad_LeftX).Modifiers.Add(Z); }
 		UInputAction* H = Make(TEXT("ArkaFren"), EInputActionValueType::Boolean); Keys->MapKey(H, EKeys::SpaceBar); Keys->MapKey(H, EKeys::Gamepad_FaceButton_Right);
 		UInputAction* L = Make(TEXT("Bak"), EInputActionValueType::Axis2D); Keys->MapKey(L, EKeys::Mouse2D);
 		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
@@ -348,7 +348,9 @@ void AA9TwoWheel::Tick(float Dt)
 		return;
 	}
 	Since += Dt;
-	Wrist = FMath::FInterpConstantTo(Wrist, -Turn, Dt, FMath::Abs(Turn) > FMath::Abs(Wrist) ? 2.7f : 3.8f);      // tuş 0 ya da 1'dir; bilek arada gezer
+	// Tuş 0 ya da 1'dir, bilek arada gezer. Çubuk kendisi ölçülüdür: üstüne ikinci bir ölü bölge ve gecikme eklenmez (sahip, 28 Aralık 22:11).
+	const bool bPad = A9Gamepad::IsPadActive(); const float Ask = bPad ? -Turn : -Turn;
+	Wrist = FMath::FInterpConstantTo(Wrist, Ask, Dt, bPad ? 11.f : FMath::Abs(Turn) > FMath::Abs(Wrist) ? 3.4f : 5.5f);
 	const float Pace = static_cast<float>(FMath::Abs(bMotor ? M.U : B.V));
 	if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -65.f, 60.f); Stick = FVector2D::ZeroVector; }
 	else if (Pace > 3.f) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, bMotor ? -11.f : -10.f, Dt, 0.9f); }
@@ -363,7 +365,7 @@ void AA9TwoWheel::StepMoto(float Dt)
 	A9Moto::FInput In;
 	Gas = FMath::FInterpConstantTo(Gas, M.bRun ? Go : 0.f, Dt, Go > Gas ? 3.2f : 7.f);
 	Squeeze = FMath::FInterpConstantTo(Squeeze, Stop, Dt, Stop > Squeeze ? 4.5f : 9.f);
-	In.Gas = Gas; In.BrakeF = Squeeze; In.BrakeR = FMath::Max(0.8f * Squeeze, Rear); In.Turn = Wrist; In.Help = Aether9CVars::IsEasyMode() ? 0.85 : 0.45;
+	In.Gas = Gas; In.BrakeF = Squeeze; In.BrakeR = FMath::Max(0.8f * Squeeze, Rear); In.Turn = Wrist; In.Help = Aether9CVars::IsSimpleMode() ? 1.0 : Aether9CVars::IsEasyMode() ? 0.85 : 0.45;
 	const int32 Gear = M.Gear, N = FMath::Clamp(FMath::RoundToInt32(Dt * 960.f), 1, 96);
 	const double H = Dt / N;
 	auto Ground = [this](double X, double Y, int& K) { return Road(X, Y, K); };
@@ -412,7 +414,7 @@ void AA9TwoWheel::StepMoto(float Dt)
 	{
 		const float Hard = FMath::Clamp((Hit - 60.f) / 420.f, 0.f, 1.f);
 		Play(*FString::Printf(TEXT("SW_DV_Yay_%d"), FMath::RandRange(1, 3)), 0.18f + 0.75f * FMath::Sqrt(Hard), FMath::FRandRange(1.02f, 1.18f) - 0.15f * Hard);
-		A9Gamepad::Kick(this, 0.2f + 0.8f * Hard, 0.07f + 0.15f * Hard, Hard > 0.2f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.10f;
+		A9Gamepad::Kick(this, 0.12f + 0.80f * Hard, 0.06f + 0.14f * Hard, Hard > 0.2f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.10f;
 	}
 	Jolt = FMath::FInterpTo(Jolt, 0.f, Dt, 7.f);
 	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(M.Buzz) / 90.f + (M.bRun ? 0.045f + 0.10f * Gas : 0.f), 0.f, 0.6f));
@@ -454,7 +456,7 @@ void AA9TwoWheel::StepMoto(float Dt)
 void AA9TwoWheel::StepBike(float Dt)
 {
 	A9Bike::FInput In;
-	In.Pedal = Go; In.Brake = FMath::Max(Stop, Rear); In.Turn = Wrist; In.bSprint = bRun;
+	In.Pedal = Go; In.Brake = FMath::Max(Stop, Rear); In.Turn = Wrist; In.bSprint = bRun; In.Help = Aether9CVars::IsSimpleMode() ? 1.0 : Aether9CVars::IsEasyMode() ? 0.7 : 0.0;
 	const int32 N = FMath::Clamp(FMath::CeilToInt32(Dt * 240.f), 1, 24);
 	const double H = Dt / N;
 	auto Ground = [this](double X, double Y, int& K) { return Road(X, Y, K); };
@@ -478,7 +480,7 @@ void AA9TwoWheel::StepBike(float Dt)
 	{
 		const float Hard = FMath::Clamp((Hit - 12.f) / 130.f, 0.f, 1.f);
 		Play(Hard > 0.12f ? TEXT("SW_BK_Vur") : TEXT("SW_BK_Tas"), 0.20f + 0.75f * FMath::Sqrt(Hard), FMath::FRandRange(0.92f, 1.08f) * (1.1f - 0.25f * Hard));
-		A9Gamepad::Kick(this, 0.25f + 0.75f * Hard, 0.07f + 0.13f * Hard, Hard > 0.15f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f; ++Knocks;
+		A9Gamepad::Kick(this, 0.10f + 0.80f * Hard, 0.05f + 0.13f * Hard, Hard > 0.15f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f; ++Knocks;
 	}
 	Jolt = FMath::FInterpTo(Jolt, 0.f, Dt, 7.f);
 	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(B.Buzz) / 26.f, 0.f, 0.55f));

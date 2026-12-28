@@ -4,6 +4,8 @@ C='/home/claude/aether9/Kaynak_Varliklar/Florida/';O=C+'Yol/';os.makedirs(O,exis
 GEN={a:dict(ana=7.3,cadde=6.7,sokak=5.5,toprak=3.6)[k]/2 for a,k,_ in json.load(open(C+'yollar.json'))['yollar']};q=np.load('/tmp/gt/yol_parca.npz',allow_pickle=True);H=250.;K={}
 for a_,yu,V,F,UV in zip(q['ad'],q['yuva'],q['V'],q['F'],q['UV']):
     yar=99. if a_.startswith('kose') else GEN[a_.rsplit('_cizgi' if '_cizgi' in a_ else '_',1)[0]];UV=np.c_[UV.astype(float),np.full(len(UV),yar),np.zeros(len(UV))]
+    if int(yu)==2:      # boya çizgisi: ikinci UV, dışa bakan yandır (Unreal eksenleri). Malzeme uzakta çizgiyi bir pikselden inceltmez; yoksa yürüdükçe belirir (sahip, 28 Aralık 22:10)
+        yo=np.repeat(V[1::2,:2].astype(float)-V[::2,:2],2,0);yo/=np.linalg.norm(yo,axis=1)[:,None];yo[::2]*=-1;UV[:,2]=yo[:,0];UV[:,3]=1-yo[:,1]
     V=V.astype(float).copy();V[:,0]-=700;V[:,1]-=1500;V[:,2]-=.29;F=F.astype(int);m=V[F].mean(1);h=np.floor(np.c_[(m[:,0]+700)/H,(m[:,1]+1500)/H]).astype(int)
     for c in {tuple(x) for x in h}:
         f=F[(h==c).all(1)];i,inv=np.unique(f,return_inverse=True);K.setdefault(c,[]).append((int(yu),V[i],inv.reshape(-1,3),UV[i].astype(float)))

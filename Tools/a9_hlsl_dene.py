@@ -22,11 +22,11 @@ class MatF:
 b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
 exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
 def isikla(*a,**k): pass      # ortak ışık kodu Florida'da zaten derleniyor
-b['isikla']=isikla;b.update(KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1);import ast
+b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1);import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
     if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=')): exec(t,b)
-    if isinstance(d,ast.FunctionDef) and d.name=='es_doku': exec(t,b)
+    if isinstance(d,ast.FunctionDef) and d.name in('es_doku','cizgi_kal'): exec(t,b)
     if isinstance(d,ast.FunctionDef) and any(ad in (ast.get_source_segment(kay,q) or '') for q in d.decorator_list): exec(t+'\n_()',b)
 YASAKLI='gy ay iy ir gr ga za kat bl bl2 yz ev'.split()      # MatF bu adları gökten bağlar: yerel değişken olamaz (28 Aralık: 'bl' zemini derletmedi)
 for k_,(kod_,_,g_) in enumerate(KOD):

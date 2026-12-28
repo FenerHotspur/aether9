@@ -126,12 +126,12 @@ bool FA9SonyPad::Poll(FA9SonyState& Out)
 	return bNew;
 }
 
-void FA9SonyPad::Rumble(float Heavy, float Light)
+bool FA9SonyPad::Rumble(float Heavy, float Light)
 {
-	if (!Device || !bUsb) { return; }   // Bluetooth raporu ek denetim kodu ister; desteklenmiyor
+	if (!Device || !bUsb) { return true; }   // Bluetooth raporu ek denetim kodu ister; desteklenmiyor
 	OVERLAPPED* O = static_cast<OVERLAPPED*>(WriteState);
 	DWORD Done = 0;
-	if (bWriting && !::GetOverlappedResult(static_cast<HANDLE>(Device), O, &Done, 0) && ::GetLastError() == ERROR_IO_INCOMPLETE) { return; }
+	if (bWriting && !::GetOverlappedResult(static_cast<HANDLE>(Device), O, &Done, 0) && ::GetLastError() == ERROR_IO_INCOMPLETE) { return false; }
 	FMemory::Memzero(Out48);
 	const uint8 H = static_cast<uint8>(FMath::Clamp(Heavy, 0.f, 1.f) * 255.f), L = static_cast<uint8>(FMath::Clamp(Light, 0.f, 1.f) * 255.f);
 	DWORD Size = 48;
@@ -139,6 +139,7 @@ void FA9SonyPad::Rumble(float Heavy, float Light)
 	else { Out48[0] = 0x05; Out48[1] = 0x01; Out48[4] = L; Out48[5] = H; Size = 32; }
 	::ResetEvent(O->hEvent);
 	bWriting = ::WriteFile(static_cast<HANDLE>(Device), Out48, Size, nullptr, O) || ::GetLastError() == ERROR_IO_PENDING;
+	return true;
 }
 
 void FA9SonyPad::Close()
@@ -150,6 +151,7 @@ void FA9SonyPad::Close()
 	DWORD Done = 0;
 	if (bPending) { ::GetOverlappedResult(static_cast<HANDLE>(Device), R, &Done, 1); }
 	if (bWriting) { ::GetOverlappedResult(static_cast<HANDLE>(Device), W, &Done, 1); }
+	bWriting = false; Rumble(0.f, 0.f); if (bWriting && !::GetOverlappedResultEx(static_cast<HANDLE>(Device), W, &Done, 60, 0)) { ::CancelIoEx(static_cast<HANDLE>(Device), nullptr); ::GetOverlappedResult(static_cast<HANDLE>(Device), W, &Done, 1); }      // kumanda titrerken bırakılmaz
 	::CloseHandle(static_cast<HANDLE>(Device));
 	::CloseHandle(R->hEvent); ::CloseHandle(W->hEvent);
 	delete R; delete W;
@@ -162,7 +164,7 @@ void FA9SonyPad::Close()
 bool FA9SonyPad::Scan() { return false; }
 bool FA9SonyPad::StartRead() { return false; }
 bool FA9SonyPad::Poll(FA9SonyState&) { return false; }
-void FA9SonyPad::Rumble(float, float) {}
+bool FA9SonyPad::Rumble(float, float) { return true; }
 void FA9SonyPad::Close() {}
 
 #endif

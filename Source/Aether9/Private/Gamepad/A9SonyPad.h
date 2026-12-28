@@ -13,7 +13,8 @@ public:
 	bool Scan();
 	/** Yeni rapor geldiyse durumu doldurur. */
 	bool Poll(FA9SonyState& Out);
-	void Rumble(float Heavy, float Light);
+	/** Yazıldıysa true. Önceki yazma sürüyorsa false: çağıran bir sonraki karede yeniden dener (dur komutu kaybolmaz). */
+	bool Rumble(float Heavy, float Light);
 	bool IsOpen() const { return Device != nullptr; }
 	bool IsUsb() const { return bUsb; }
 	uint16 GetProduct() const { return Product; }
