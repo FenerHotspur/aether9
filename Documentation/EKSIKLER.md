@@ -1,0 +1,31 @@
+# Eksikler: harita ve oynanış (sahip, 29 Aralık 2026 00:06: "tüm eksiklerimizi bul, tespit et")
+
+Ölçü: Half-Life: Alyx. Oyuncunun neyi en çok hissedeceğine göre sıralı. Kaynak: v45 paketi, son sınamalar, kod, `Tools/a9_bosluk.py`. Kapanan satır silinmez, durumu yazılır.
+
+## Oynanış
+| # | Eksik | Kanıt | Durum |
+|---|---|---|---|
+| O1 | İlk görev paketlenmiş oyunda baştan sona hiç oynanmadı; ikinci yarı (balon, helikopter, koni, BAY 3) tek koşuda hiç birleşmedi | YIRMIYEDI_IS 8, 10-12, 14 | açık |
+| O2 | Oyun sırasında eşzamanlı yükleme ve donma: 10 saniyede 14'e kadar geç yükleme, bir kez 1,1 sn donma | v45, ppk1 | adıyla yazan kayıt eklendi, ölçülecek |
+| O3 | Haritada insan yok: hiçbir iş arkadaşı bedeniyle görünmüyor | bütün kareler | Connie ve Eddie sahibin onayını bekler |
+| O4 | Teslimden sonra oyun durur: uyanış, telefon, montaj salonu ve laboratuvar yok | iş 13 | açık |
+| O5 | Yazılmış ama oyunda hiç denenmemiş mekanikler: tulumba, bostan, tavuklar, işbaşı kartı, eldiven, zil, elde tutulan eşya, yüzme derinliği, zemin etkisi | ESYA_MEKANIKLERI, HAREKET_KITABI | tek tek sınanacak |
+| O6 | Motosikletin sürülebildiği oyunda kanıtlanmadı | mt1 direğe çarptı | yeni sınama hazır |
+| O7 | Frenler (ısınma, gecikme) ve vincin titreşimi oyunda ölçülmedi | fr1 koşmadı; tc1'de kumanda takılı sayılmadı | sıradaki iş |
+| O8 | Görevin ortasında bırakıp gitme (açık dünya kuralı) sınanmadı | ad1 koşmadı | sıradaki iş |
+| O9 | Kolay düzeyde vincin salınımına yardım yok | OYUN_KITABI | açık |
+| O10 | Öteki araçların farı, stopu, sinyali yok | iş 22 | açık |
+
+## Harita
+| # | Eksik | Kanıt | Durum |
+|---|---|---|---|
+| H1 | **34,2 km yolun 31,0 km'sinde 120 m içinde hiçbir bina ya da iş yok.** Güney mahallesinin bütün sokakları evsiz | a9_bosluk.py | açık; önce ilk görevin yolu, sonra kasaba, birer birer |
+| H2 | İlk görevin yolunda (A1A kuzey) 910 m'lik boşluk | a9_bosluk.py | açık |
+| H3 | BAY 3: düz ışık, boş duvar | ba1 | sebep bulundu: zemin lekeleri ve duvar çizimleri ters döndüğü için hiç görünmüyordu; yeniden pişti, sınanacak |
+| H4 | Yol çizgisi yer yer siliniyor, desen yürüdükçe kayıyordu | cz1 | düzeltildi, v45'te |
+| H5 | Benzinci, tamirhane, motel, çarşı taslak | iş 20 | açık |
+| H6 | Uzaktaki binaların hafif kopyası (HLOD) yok | HIZ_KITABI | açık |
+| H7 | Gece kasabası, yağmurda ıslak zemin, sirende kasabalı | iş 18, 24 | açık |
+
+## Sıra
+O2, O5-O8 (sınama) ve H3 birlikte koşar. Sonra O1. Sonra H2: görev yolunun boş 910 metresi. Sonra O4. H1 kasabanın kendi işidir; bir bina bitmeden öteki başlamaz.
