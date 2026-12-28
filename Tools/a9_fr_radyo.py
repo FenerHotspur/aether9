@@ -14,6 +14,7 @@ def yaz(ad,x): x=x*min(1,.87/np.abs(x).max());wavfile.write(O+ad+'.wav',SR,np.in
 for ad,k in dict(Isik='Porch_Light',Duvar='Name_on_the_Wall',Tarla='Row_by_Row',Nehir='River_to_Stars',Yol='Causeway_Road',Gelgit='Low_Tide',Uzak='Far_Side',Sabah='Get_Up').items():
     f=next((q for q in('%s/SW_CM_%s_%s.wav'%(sys.argv[1],k,s) for s in('Sesli','Ezgili')) if os.path.exists(q)),None)
     if not f: continue
+    if os.path.exists(O+'SW_FR_%s.wav'%ad) and os.path.getmtime(O+'SW_FR_%s.wav'%ad)>os.path.getmtime(f): continue
     x,s=sf.read(f,always_2d=True);x=x.mean(1);g=gcd(SR,s);x=resample_poly(x,SR//g,s//g);son=np.where(np.abs(x)>1e-4)[0][-1];yaz('SW_FR_'+ad,am(x[:son+SR//4],-19))
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');SES=dict(Calvin=(K.get_voice_style('am_onyx')*.7+K.get_voice_style('am_fenrir')*.3,.84,1.05),Wes=(K.get_voice_style('am_liam')*.6+K.get_voice_style('am_eric')*.4,.90,1.0));no=0
