@@ -29,7 +29,7 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Head;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;
 	float Left = 0.f, Yaw = 0.f, Pace = 0.f;
-	double W = 0.0, LastHour = -1.0, Clock = 0.0;
+	double W = 0.0, LastHour = -1.0, Clock = 0.0; bool bScared = false;
 	/** Ses yolda gecikir: duyulan devir ve yön, uzaklık / 343 m/s öncekidir. */
 	struct FPast { float W = 0.f, Yaw = 0.f; };
 	static constexpr int32 Keep = 256;
