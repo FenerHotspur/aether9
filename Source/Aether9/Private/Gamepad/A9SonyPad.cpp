@@ -80,6 +80,7 @@ bool FA9SonyPad::Scan()
 		if (P != 0x05C4 && P != 0x09CC && P != 0x0CE6 && P != 0x0DF2) { continue; }
 		Product = P;
 		if (Device) { return true; }
+		static const bool bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit")); if (bTest) { return true; }      // sınama penceresinde sanal el sürer; masadaki gerçek kumanda ölçüme karışmaz (28 Aralık 22:07)
 		if (AnyXInput()) { return true; }   // sanal ya da gerçek Xbox kumandası var: yalnız düğme adları değişir
 		WCHAR Path[512] = {};
 		UINT Chars = 511;

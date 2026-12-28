@@ -255,6 +255,8 @@ void AA9Walker::Tick(float Dt)
 		}
 		else { const float K = FMath::SmoothStep(0.f, 1.f, RiseT); E = FMath::Lerp(RiseFrom, Up, static_cast<double>(K)); E.Z -= 7.0 * FMath::Sin(UE_DOUBLE_PI * K) * (1.0 - K); }
 		Eye->SetWorldLocation(E);
+		// Doğrulurken bakış da tavandan odaya iner; inmeyince ayakta tavana bakar kalıyordu (28 Aralık 22:07 karesi). Yalnız yukarı bakışı indirir, oyuncunun yönüne karışmaz.
+		if (APlayerController* PC = Cast<APlayerController>(GetController())) { FRotator C = PC->GetControlRotation(); C.Pitch = FRotator::NormalizeAxis(C.Pitch); if (C.Pitch > -3.0) { C.Pitch = FMath::FInterpTo(static_cast<float>(C.Pitch), -4.f, Dt, 3.2f); C.Roll = 0.0; PC->SetControlRotation(C); } }
 	}
 	if (Seat != 0)
 	{
