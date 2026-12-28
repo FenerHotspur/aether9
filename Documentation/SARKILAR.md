@@ -117,6 +117,6 @@ I bow my head for the workers' sake.  (row by row)
 | Şarkı | Kayıt | Durum |
 |---|---|---|
 | Row by Row | sahip Gemini ile yaptı, 2026-12-28 05:02 (160 sn) | yapay zekâ kaydı; sözlerin hepsi sırasıyla duyuluyor (Whisper ile dinlendi). AM radyosundan geçirildi (`Tools/a9_fr_radyo.py`), oyunda henüz denenmedi |
-| My Name Ain't on the Wall | sahip Gemini ile yaptı, 2026-12-28 (171 sn) | yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
+| My Name Ain't on the Wall | sahip Gemini ile yaptı, 2026-12-28 (171 sn) | **sahip onayladı (05:08: "Bu şarkı muhteşem")**; yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
 
 Yayından önce: yapay zekâ ile yapıldığı mağaza sayfasında yazılır ve Gemini'nin ticari kullanım şartı okunur.
