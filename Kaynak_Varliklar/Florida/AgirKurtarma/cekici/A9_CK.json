@@ -395,7 +395,7 @@
 136.0
 ],
 "ust": "Govde",
-"ucgen": 240,
+"ucgen": 1920,
 "mal": [
 "MP_Pas",
 "CK_Celik"
@@ -784,7 +784,7 @@
 0.0
 ],
 "ust": "Govde",
-"ucgen": 14295,
+"ucgen": 44881,
 "mal": [
 "CK_Boya",
 "CK_Motor",
@@ -792,11 +792,42 @@
 "MP_Pas",
 "CK_Pasli",
 "CK_Celik",
-"MP_Celik",
 "MP_Kaucuk",
 "MP_Kara",
-"MP_FiltreKara",
+"MP_Pirinc",
+"MP_Celik",
+"MP_Bakir",
 "MP_RadPirinc"
+]
+},
+"Yarik": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 1350,
+"mal": [
+"MP_Kara",
+"MP_Kaucuk",
+"CK_Halat"
+]
+},
+"Yag_Cubugu": {
+"pv": [
+11.4,
+-30.0,
+119.0
+],
+"ust": "Govde",
+"ucgen": 850,
+"mal": [
+"MP_Pas",
+"CK_Boya",
+"MP_Celik",
+"MP_Kara",
+"MP_FiltreKara"
 ]
 },
 "Kabin": {
@@ -908,6 +939,7 @@
 "CK_Vinil",
 "MP_Ayna",
 "MP_Bakalit",
+"MP_Bakir",
 "MP_Cam",
 "MP_Celik",
 "MP_Demir",
