@@ -1,0 +1,43 @@
+{
+ "RihtimKulubesi": {
+  "klasor": "RihtimKulubesi",
+  "doku": "T_FL_Lh",
+  "dis": [
+   "LhKulube",
+   "LhKapi"
+  ],
+  "ic": "LH",
+  "sinif": "A9DockHut",
+  "kapi": {
+   "model": "LhKapi",
+   "m": [
+    -1.35,
+    -1.6199999999999999,
+    0.0
+   ],
+   "aci": -96.0
+  },
+  "x": -566.5,
+  "y": -1303.0,
+  "z": 2.42,
+  "yaw": 90.0,
+  "cam": "LhCam",
+  "yansi": {
+   "kutu": [
+    -2.1,
+    -1.5,
+    0.0,
+    2.1,
+    1.5,
+    2.45
+   ],
+   "yer": [
+    0.1,
+    -0.1,
+    1.4
+   ],
+   "kabart": 0.8,
+   "mat": 0.35
+  }
+ }
+}

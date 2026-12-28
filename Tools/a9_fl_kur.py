@@ -170,7 +170,7 @@ struct YA{SamplerState q;Texture2D g;Texture2D l;float2 uv(float3 d){d=normalize
 float3 o(Texture2D t,float2 c,float m){float a=floor(m);float3 x=t.SampleLevel(q,c,a).rgb,y=t.SampleLevel(q,c,a+1.).rgb;x=lerp(x,y,m-a);return x*x*2.;}
 float3 e(float3 d,float m,float3 kg,float kl){float2 c=uv(d);return o(g,c,m)*kg+o(l,c,m)*kl;}};YA Y;Y.q=sm;Y.g=yg;Y.l=yl;
 float3 d=wp-ey;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x)*.01;float z=d.z*.01;float4 s=sb;"""+asin+"""
-float la="""+la_+""";float3 k3=vk.rgb*vk.rgb;k3=k3*k3*float3(.5,.06,.06);float3 l0_=ga.xyz*k3.r+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);float G=5.5*pow(max(dot(l0_,float3(.3,.59,.11)),1e-5),-.4);float3 lg=l0_*G;float D9=1.+.34*dot(lg,float3(.3,.59,.11));lg/=D9;G/=D9;
+float la="""+la_+""";float3 k3=vk.rgb*vk.rgb;k3=k3*k3*float3(.5,.06,.06);float3 l0_=ga.xyz*k3.r+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);float G=5.5*pow(max(dot(l0_,float3(.3,.59,.11)),1e-5),-.4);float3 lg=l0_*G;float hi9=max(max(lg.r,lg.g),max(lg.b,1e-5));lg=lerp(float3(1.,1.,1.)*dot(lg,float3(.3,.59,.11)),lg,lerp(1.,.52,smoothstep(.35,.85,1.-min(lg.r,min(lg.g,lg.b))/hi9)));float D9=1.+.34*dot(lg,float3(.3,.59,.11));lg/=D9;G/=D9;
 float Gy=min(G,5.5*pow(max(dot(ga.xyz,float3(.3,.59,.11))*.05,1e-5),-.4));      // yansıyan pencere, köşenin karanlığına göre değil odaya göre parlar
 float lk=lerp(.62,1.,ev.z)*la*1.30;float3 l=max(lg+va*va*va*va*4.*lk*float3(1.,.93,.80),.0035);
 """+ek_+"""l+=(bz+fr)*float3(1.,.93,.80)*.55;
