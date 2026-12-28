@@ -1,0 +1,61 @@
+// A9Bay.h : BAY 3, yük kabul ve muayene (Ağır Kurtarma 7. sahne). Kaydedici, ibreli direnç ölçer, üç fiş, iki kabul fişi, damga ve defter; köprü vinç ve döner halka.
+// Ölçülen her şey yolda olandan gelir: kaydedicinin ibresi görevin gördüğü en sert değişi, gevşek fiş o değişin sonucunu gösterir. Uydurulan sayı yoktur.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Florida/A9House.h"
+#include "A9Bay.generated.h"
+
+UCLASS()
+class AETHER9_API AA9Bay : public AA9House
+{
+	GENERATED_BODY()
+public:
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	virtual void Use(int32 Part, const APawn* Who) override;
+	virtual int32 RoomAt(const FVector& World) const override;
+	virtual float Openness(const FVector& World) const override;
+	virtual const TCHAR* FloorAt(const FVector& World) const override { return TEXT("Asfalt"); }
+	virtual FString Report() const override;
+
+	/** Motoru içeri alır ve yolun izini yazar: en sert değiş (m/sn). */
+	void Receive(double Knock);
+	/** Teknisyenin durduğu yer ve masanın önü (dünya, cm), bakış yönü. */
+	FVector Stand() const { return GetActorTransform().TransformPosition(FVector(385.0, -60.0, 0.0)); }
+	double Facing() const { return GetActorRotation().Yaw + 180.0; }
+	FVector Desk() const { return GetActorTransform().TransformPosition(FVector(-925.0, 985.0, 0.0)); }
+	bool Opened() const { return bRead; }
+	/** Bir fiş ölçülünce sayılır: sağlam 1, kopuk 2; ölçülmedi 0. */
+	int32 Reading(int32 k) const { return Seen[k]; }
+	int32 Sound() const { return (Seen[0] == 1) + (Seen[1] == 1) + (Seen[2] == 1); }
+	bool Broken() const { return Seen[0] == 2 || Seen[1] == 2 || Seen[2] == 2; }
+	bool Mended() const { return bMended; }
+	/** 0 karar yok, 1 beyaz, 2 pembe. */
+	int32 Verdict() const { return Slip; }
+	double Worst() const { return Peak; }
+	void Door(bool bOpen);
+	static AA9Bay* Get(const UWorld* World);
+
+protected:
+	virtual FString Ours() const override { return TEXT("SM_BA_"); }
+	virtual FVector PorchSpot() const override { return FVector(-1010.0, 1350.0, 236.0); }
+	virtual float PorchPower() const override { return 15000.f; }
+	virtual bool Keeps(FName Kind) const override;
+
+private:
+	void Hear(const TCHAR* Name, const FVector& At, float Level, float Pitch = 1.f, float Loud = 0.f) const;
+	UAudioComponent* Voice(const TCHAR* Name, USceneComponent* On, float Level);
+	void Turn(int32 Part, double Degrees);      // ibre: saat yönü artı
+	double Ohms(int32 k) const;
+	void Write();
+	int32 Leaf[2] = { -1, -1 }, Plug[3] = { -1, -1, -1 }, PLid = -1, PRec = -1, POhm = -1, PLead = -1, PBridge = -1, PTrolley = -1, PPend = -1, PRing = -1, PStamp = -1, PSlip[2] = { -1, -1 };
+	int32 Seen[3] = { 0, 0, 0 }, On = -1, Slip = 0, Wrote = 0, BridgeGo = 0, BridgeWas = 1;
+	float DoorAt = 0.f, DoorTo = 0.f, DoorV = 0.f, StampT = -1.f, WriteIn = -1.f, HoldT = 0.f;
+	double Peak = 0.0, Loose[3] = { 0.0, 0.0, 0.0 }, Rec = 0.0, RecV = 0.0, Ohm = 0.0, OhmV = 0.0, Lead = 0.0, Bridge = 0.0, BridgeV = 0.0, Spin = 0.0, SpinV = 0.0;
+	bool bRead = false, bMended = false;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Engine;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Ink;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Rail;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor;
+};

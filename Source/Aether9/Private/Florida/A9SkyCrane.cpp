@@ -110,7 +110,7 @@ AA9SkyCrane::FHands AA9SkyCrane::Read() const
 
 void AA9SkyCrane::Pilot(FHands& H) const
 {
-	const FVector D = Goal - Where(); const double Far = D.Size2D(), Cy = FMath::Cos(S.Yaw), Sy = FMath::Sin(S.Yaw), Dx = D.X, Dy = -D.Y; const double Brake = FMath::Min(GoalFast, FMath::Sqrt(2.0 * 0.55 * Far)), K = Far > 0.05 ? Brake / Far : 0.0;
+	const FVector D = Goal - Where(); const double Far = D.Size2D(), Cy = FMath::Cos(S.Yaw), Sy = FMath::Sin(S.Yaw), Dx = D.X, Dy = -D.Y; const double Brake = FMath::Min3(GoalFast, FMath::Sqrt(2.0 * 0.55 * Far), 0.28 * Far), K = Far > 0.05 ? Brake / Far : 0.0;
 	const double Fwd = (Dx * Cy + Dy * Sy) * K, Lft = (-Dx * Sy + Dy * Cy) * K; H.Fore = FMath::Clamp(Fwd / (Fwd > 0 ? 50.0 : 7.0), -1.0, 1.0); H.Side = FMath::Clamp(Lft / 9.0, -1.0, 1.0); H.Lift = FMath::Clamp(D.Z * 0.16, -0.75, 0.75);
 	const double WantYaw = Far > 40.0 ? FMath::Atan2(Dy, Dx) : GoalYaw > -900.0 ? -FMath::DegreesToRadians(GoalYaw) : S.Yaw; H.Turn = FMath::Clamp(FMath::FindDeltaAngleRadians(S.Yaw, WantYaw) * 1.6, -0.6, 0.6); if (Far > 40.0) { H.Side *= 0.2; }
 }
@@ -202,7 +202,9 @@ void AA9SkyCrane::Tick(float Dt)
 	const bool bSleep = !Driver && !bAuto && S.Skids > 2 && S.Rotor < 0.02 && !Held.IsValid(); if (!bSleep) { Move(Dt, H); } Show(Dt); Dials(Dt);
 	if (Driver)
 	{
-		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -70.f, 60.f); Stick = FVector2D::ZeroVector; }
+		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -70.f, 60.f); Stick = FVector2D::ZeroVector; Idle = 0.f; } else { Idle += Dt; }
+		// Arka koltuk: yük sorumlusu yana eğilir, kolun yanından aşağı bakar; göz kendi haline bırakılınca yükü izler.
+		if (Place == 1 && Idle > 1.6f) { const FVector To = Skin->GetComponentTransform().InverseTransformPositionNoScale(P * 100.0) - FVector(502, -27, 222); const float Down = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(To.Z, FMath::Max(-To.X, 60.0)))), Turn = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(-To.Y, FMath::Max(-To.X, 60.0)))); LookPitch = FMath::FInterpTo(LookPitch, FMath::Clamp(Down + 9.f, -70.f, -20.f), Dt, 1.3f); LookYaw = FMath::FInterpTo(LookYaw, FMath::Clamp(Turn, -30.f, 30.f), Dt, 1.3f); }
 		const float J = static_cast<float>(S.Shake) * 0.05f, T = GetWorld()->GetTimeSeconds(); Eye->SetRelativeRotation(FRotator(LookPitch + J * FMath::Sin(T * 116.f), LookYaw + (Place ? 180.f : 0.f), J * FMath::Sin(T * 87.f))); if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
 	Sound(Dt);
@@ -218,7 +220,7 @@ void AA9SkyCrane::Enter(AA9Walker* Who)
 
 void AA9SkyCrane::Chair(int32 To)
 {
-	if (To == Place) { return; } Place = To & 1; const FVector At = Place ? FVector(512, 0, 216) : FVector(593, 50, 220); Eye->SetRelativeLocation(Skin->GetRelativeLocation() + At); LookYaw = 0.f; LookPitch = Place ? -34.f : -6.f;
+	if (To == Place) { return; } Place = To & 1; const FVector At = Place ? FVector(502, -27, 222) : FVector(593, 50, 220); Eye->SetRelativeLocation(Skin->GetRelativeLocation() + At); LookYaw = 0.f; LookPitch = Place ? -50.f : -6.f; Idle = 9.f;
 	if (const APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } UE_LOG(LogA9SkyCrane, Display, TEXT("[A9] GOKLIFT koltuk %s"), Place ? TEXT("yuk sorumlusu") : TEXT("pilot"));
 }
 

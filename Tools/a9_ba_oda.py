@@ -7,6 +7,29 @@ z1=z_[:i].replace("'Florida/Benzinci/').replace(","'Florida/Bay3/').replace(",1)
 z1=z1.replace("'STAND CLEAR OF LIFT'","'LOOK UP BEFORE YOU LIFT'").replace("'CASH IS BEST. GOATS CONSIDERED'","'CAPACITY 15 TONS. NOT 16.'").replace("'REST ROOM. ASK FOR KEY'","'RECEIVING INSPECTION'").replace("'Where is it, Ray?'","'It was here Tuesday'").replace("(11,8,'YOU ARE HERE')","(745,-845,'YOU ARE HERE')").replace("'CREDIT'","'RECEIVED'")
 z1=z1.replace("""(('J. Reed, 10 gal.','3.39'),('Pad crew bus','on the Pad'),('Lady with goat','goat paid'),('Preacher, tires','has faith'),('Ray (me)','no'))""","""(('Pump, 1','dent. ours'),('Pump, 1 again','no dent'),('Crate, empty','why'),('Engine, 1',''),('Cone, 1',''))""")
 exec(h_[h_.index('z1=z1.replace("cv2.imwrite(K+'):h_.index('exec(z1)\n')].replace('T_HG_','T_BA_'))
+z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'")
+def YER_():      # aşınmış sarı boya, garajın betonu üstünde: yazı (mermer karesi), tarama (tavan karesi), sandık tahtası (dama karesi)
+    b0,b1,bw,bh=Y['beton'];bt=A[b1:b1+bh,b0:b0+bw,:3].astype('f');kb=KB[b1:b1+bh,b0:b0+bw]
+    def bas(ad,x,y,w,h,ciz_,ol):
+        im=Image.new('L',(w,h),0);ciz_(ImageDraw.Draw(im));m=np.asarray(im).astype('f')/255*np.clip(.86-.9*np.clip(gr(h,w,9)+.6*gr(h,w,40)-.7,0,1),0,1);z=cv2.resize(bt[:int(h*ol)%bh or bh,:int(w*ol)%bw or bw],(w,h),interpolation=cv2.INTER_AREA);sr=np.float32((52,168,206));t=z*(1-m[...,None])+sr*(.55+.45*z.mean(2,keepdims=True)/max(z.mean(),1))*m[...,None];koy(ad,x,y,np.clip(t,0,255),205);KB[y:y+h,x:x+w]=cv2.resize(kb[:int(h*ol)%bh or bh,:int(w*ol)%bw or bw],(w,h),interpolation=cv2.INTER_AREA)
+    bas('bay3',1030,1290,1000,260,lambda d:d.text((500,130),'BAY 3   KEEP CLEAR',font=fo(118),fill=255,anchor='mm'),.6)
+    bas('tarama',2,1026,510,510,lambda d:[d.polygon([(a,510),(a+48,510),(a+558,0),(a+510,0)],fill=255) for a in range(-510,510,127)],.6)
+    w=1020;h=1020;yy,xx=np.mgrid[0:h,0:w].astype('f');k9=(yy/170).astype(int);t=np.float32((112,152,184))*(1+.10*np.sin(k9*7.3)+.10*gr(h,w,60)+.10*np.repeat(gr(h,24,3),w//24+1,1)[:h,:w])[...,None];t*=(1-.75*(np.abs(yy%170-1)<3))[...,None];im=Image.new('L',(w,h),0);d=ImageDraw.Draw(im);d.text((510,255),'PUMP, LEFT-HANDED',font=fo(92),fill=255,anchor='mm');d.text((510,425),'THIS SIDE UP',font=fo(110),fill=255,anchor='mm');d.text((510,595),'(THE OTHER SIDE ALSO)',font=fo(70),fill=255,anchor='mm');d.polygon([(120,520),(190,410),(260,520)],fill=255);d.rectangle((170,520,210,610),fill=255)
+    m=np.asarray(im).astype('f')/255*np.clip(1-.6*np.clip(gr(h,w,5)-.4,0,1),0,1);koy('sandik',2,2,np.clip(t*(1-.82*m[...,None]),0,255),190)
+    def kay(d):      # yuvarlak kayıt kâğıdı: ibre en sert değişte durur, 0-3 m/sn, 300 derece
+        d.ellipse([6,6,494,494],fill=(240,234,212),outline=(60,60,60),width=5);[d.ellipse([250-r,250-r,250+r,250+r],outline=(176,120,96),width=2) for r in(90,140,190)]
+        for k in range(31): a=math.radians(-150+10*k);r=175 if k%10 else 150;d.line([250+215*math.sin(a),250-215*math.cos(a),250+r*math.sin(a),250-r*math.cos(a)],fill=(50,50,50),width=3 if k%10 else 6)
+        for k in range(4): a=math.radians(-150+100*k);d.text((250+122*math.sin(a),250-122*math.cos(a)),str(k),font=fo(54),fill=(40,40,44),anchor='mm')
+        d.text((250,360),'WORST KNOCK',font=fo(30),fill=(150,42,34),anchor='mm');d.text((250,392),'M/SEC',font=fo(24),fill=(40,40,44),anchor='mm')
+    def olc_(d):      # direnç ölçer: sağda 0, solda sonsuz (gerçek ibreli aletin ters ölçeği), R/(R+10) ile yatar
+        d.rectangle([0,0,499,499],fill=(236,230,208));d.arc([40,90,460,510],200,340,fill=(40,40,44),width=5)
+        for R,t in((0,'0'),(2,'2'),(5,'5'),(10,'10'),(20,'20'),(50,'50'),(200,'200'),(1e9,'OPEN')): f=1-R/(R+10.);a=math.radians(-60+120*f);d.line([250+210*math.sin(a),300-210*math.cos(a),250+180*math.sin(a),300-180*math.cos(a)],fill=(40,40,44),width=5);d.text((250+150*math.sin(a),300-150*math.cos(a)),t,font=fo(26),fill=(150,42,34) if R>1e6 else (40,40,44),anchor='mm')
+        d.text((250,400),'OHMS',font=fo(48),fill=(40,40,44),anchor='mm');d.text((250,450),'ZERO IT FIRST',font=fo(24),fill=(150,42,34),anchor='mm')
+    koy('dkay',3074,606,ciz(500,500,(150,150,146),kay)*(1+.02*gr(500,500,30))[...,None],170);koy('dolc',3584,606,ciz(500,500,(236,230,208),olc_)*(1+.02*gr(500,500,30))[...,None],120)
+    def fis_(b,r,z9): return lambda d:(d.rectangle([10,10,330,470],outline=r,width=5),d.text((170,60),b,font=fo(50),fill=r,anchor='mm'),[d.line([34,130+44*k,306,130+44*k],fill=(120,120,124),width=2) for k in range(6)],d.text((170,400),z9,font=fo(26),fill=(50,50,54),anchor='mm'),d.text((170,438),'SIGN HERE',font=fo(24),fill=(50,50,54),anchor='mm'))
+    koy('fbeyaz',3074,1120,ciz(340,480,(240,238,228),fis_('ACCEPTED',(38,92,92),'IT CAN GO UP')),210);koy('fpembe',3424,1120,ciz(340,480,(232,172,168),fis_('HOLD',(150,42,34),'LOOK AGAIN')),210)
+    for k in range(10): koy('r%d'%k,1030+100*k,1026,ciz(100,150,(238,232,210),lambda d,k=k:d.text((50,78),str(k),font=fo(120,FC),fill=(70,70,80),anchor='mm')),210)
+    koy('rn',1030,1180,ciz(60,90,(238,232,210),lambda d:d.ellipse([24,64,36,76],fill=(70,70,80))),210)
 exec(z1)
 BX0,BX1,BY0,BY1,BZ=-12.,12.,-13.,13.,12.;KW=8.4;KHB=8.2;KP=(-10.6,-9.6);RZ=9.2;YC=[-13.+5.2*i for i in range(6)];CL=(9.9,11.5)
 dos('beton',BX0,BX1,BY0,BY1,0.,False,3.)
@@ -56,7 +79,9 @@ ku((0,BY0-.10,KHB+.14),(KW*2,.24,.24),'kursun',olc=1.6);ku((0,BY0-.12,.012),(KW+
 for x in KP: ku((x,BY0-.05,1.08),(.08,.18,2.16),'dograma',olc=1.)
 ku((sum(KP)/2,BY0-.05,2.16),(1.12,.18,.08),'dograma',olc=1.)
 # yer: sarı çizgiler, BAY 3 yazısı, iki ray oluğu, ızgaralı kanal
-def yzd(d): d.text((400,110),'BAY 3   KEEP CLEAR',font=fo(120),fill=(0,0,0),anchor='mm')
+for x,y in((0,-8.7),): res('bay3',(x,y,.0045),(1,0,0),(0,1,0),4.6,1.2)
+for s in(-1,1):
+    for k in range(3): res('tarama',(s*4.35,-10.7+2.1*k,.0045),(1,0,0),(0,1,0),2.05,2.05)
 for x in(-3.1,3.1): ku((x,-1.5,.003),(.12,18.,.004),'sari',pah=0.)
 for y in(-10.5,7.5): ku((0,y,.003),(6.3,.12,.004),'sari',pah=0.)
 for x in(-5.2,5.2): [ku((x+t,0,.004),(.035,25.8,.010),'ray',olc=2.) for t in(-.10,.10)];ku((x,0,.002),(.14,25.8,.004),'siyah',olc=2.)
@@ -94,7 +119,9 @@ res('y_wc',(BX0+.30+.0,-2.2,2.0),(0,1,0),(0,0,1),1.6,.32) if 0 else None
 # kabul masası: defter, iki fiş kutusu, damga, telefon, lamba; duvarda saat ve harita yok, takvim var
 MX,MY,MH=-9.6,-10.6,.78;ku((MX,MY,MH-.02),(1.7,.80,.05),'mese',olc=1.5);[ku((MX+s*.62,MY,.36),(.40,.70,.72),'gri',pah=.008,olc=1.) for s in(-1,1)]
 res('defter',(MX-.05,MY+.04,MH+.012),(1,0,0),(0,1,0),.40,.264);ku((MX-.05,MY+.04,MH+.008),(.44,.30,.012),'supurge')
-for k,(dx,c) in enumerate(((.42,'kagit'),(.62,'beyaz'))): ku((MX+dx,MY+.05,MH+.03),(.15,.21,.05),c,pah=.002);ku((MX+dx,MY+.05,MH+.057),(.145,.205,.002),c,pah=0.)
+for dx,c,ad,t_ in((.42,'kagit','FisBeyaz','fbeyaz'),(.62,'mercan','FisPembe','fpembe')): ku((MX+dx,MY+.05,MH+.028),(.15,.21,.046),c,pah=.002);par(ad,'Fis',(MX+dx,MY+.05,MH+.053),(0,0,1),0,lambda dx=dx,t_=t_:res(t_,(MX+dx,MY+.05,MH+.053),(1,0,0),(0,1,0),.146,.206))
+for k in range(10): par('R%d'%k,'Rakam',(0,0,0),(0,0,1),0,lambda k=k:res('r%d'%k,(0,0,0),(1,0,0),(0,1,0),.024,.036))
+par('Rn','Rakam',(0,0,0),(0,0,1),0,lambda:res('rn',(0,0,0),(1,0,0),(0,1,0),.0144,.0216))
 par('Damga','Damga',(MX+.52,MY-.24,MH+.05),(0,0,1),0,lambda:(tor((MX+.52,MY-.24,MH+.006),(0,0,1),[(0,0),(.001,.026),(.018,.026),(.022,.010),(.050,.010),(.060,.018),(.080,.020),(.092,.012),(.094,0)],'mese',16)));ku((MX+.36,MY-.25,MH+.012),(.12,.08,.018),'kirmizi')
 tor((MX-.62,MY+.22,MH),(0,0,1),[(0,.085),(.015,.085),(.02,.014),(.03,.012)],'siyah',18);boru([(MX-.62,MY+.22,MH+.02),(MX-.62,MY+.22,MH+.36),(MX-.36,MY+.10,MH+.44)],.009,'siyah',7);tor((MX-.33,MY+.09,MH+.45),(.3,-.1,-1),[(0,.02),(.02,.05),(.10,.10),(.1001,.092),(.03,.04,'isik'),(.06,0,'isik')],'turkuaz',18)
 ku((MX+.02,MY+.95,.46),(.42,.42,.05),'bez',pah=.02,olc=1.);[boru([(MX+.02+a*.17,MY+.95+b*.17,.44),(MX+.02+a*.20,MY+.95+b*.20,0)],.012,'krom',7) for a in(-1,1) for b in(-1,1)]
@@ -110,6 +137,86 @@ def hid():      # sarı hidrolik ünite (montaj_sahip/03, panel 3)
 yer(hid,-6.9,3.4,0.,.4)
 res('y_wc',(-9.0,BY0+.006,2.62),(-1,0,0),(0,0,1),2.0,.40);res('y_lift',(6.4,BY0+.006,2.1),(-1,0,0),(0,0,1),1.5,.30);res('y_sigara',(7.4,BY0+.006,1.6),(-1,0,0),(0,0,1),1.0,.20);res('takvim',(-7.6,BY0+.006,1.8),(-1,0,0),(0,0,1),.36,.516)
 [ku((x,y,.05),(.12,.30,.12),'mese',don(a)) for x,y,a in((2.6,-9.6,.1),(-2.5,-9.8,1.2),(3.6,8.2,.4))]
+# ---- dolu köşeler: her şeyin bu binada bir işi var
+def sandik(w,d,h,yuz=True):      # tahta sandık, köşe çıtalı, altı kızaklı
+    ku((0,0,h/2+.08),(w,d,h),'mese',olc=1.);[ku((s*w*.36,0,.04),(.10,d,.08),'mese',olc=1.) for s in(-1,1)];[ku((sx*(w/2+.008),sy*(d/2+.008),h/2+.08),(.09,.09,h),'mese',olc=1.) for sx in(-1,1) for sy in(-1,1)]
+    if yuz: q([(-w/2+.05,-d/2-.012,.10),(w/2-.05,-d/2-.012,.10),(w/2-.05,-d/2-.012,h+.06),(-w/2+.05,-d/2-.012,h+.06)],[bol('sandik',*t) for t in((0,1),(1,1),(1,0),(0,0))])
+def raf4(L=2.7,n=4,h=2.6):      # ağır yük rafı
+    [ku((sx*L/2,sy*.40,h/2),(.07,.05,h),'kursun',olc=1.) for sx in(-1,1) for sy in(-1,1)]
+    for k in range(n): z=.18+k*(h-.35)/(n-1);[ku((0,sy*.40,z),(L,.04,.10),'sari',olc=1.) for sy in(-1,1)];ku((0,0,z+.055),(L-.04,.84,.02),'galvaniz',olc=1.)
+R_=np.random.RandomState(3)
+for j,y in enumerate((-1.2,1.9)):      # sağ duvar: parça rafları; kutular, bobinler, contalar
+    yer(raf4,11.05,y,0.,-math.pi/2)
+    for k in range(4):
+        z=.255+k*.75;u=-1.15
+        while u<1.05:
+            w=R_.uniform(.28,.55);h=R_.uniform(.18,.46);a=R_.randint(5);cx,cy=11.05+R_.uniform(-.06,.06),y-u-w/2
+            if a<2: yer(lambda w=w,h=h:ku((0,0,h/2),(w-.05,.60,h),('kutu','mese')[a],olc=1.),cx,cy,z,-math.pi/2+R_.uniform(-.05,.05))
+            elif a==2: tor((cx,cy,z),(0,0,1),[(0,w*.42),(.02,w*.42),(.021,w*.22),(h*.8,w*.22),(h*.8+.001,w*.42),(h*.8+.02,w*.42),(h*.8+.021,0)],'mese',18);tor((cx,cy,z+.03),(0,0,1),[(0,w*.36),(h*.74,w*.36)],('siyah','kirmizi','mavi')[k%3],18)
+            elif a==3: ku((cx,cy,z+h*.4),(.50,w-.06,h*.8),('gri','kursun','mavi')[(k+j)%3],pah=.01,olc=1.)
+            else: [tor((cx,cy,z+.02+.05*t),(0,0,1),[(-.02,w*.30),(-.018,w*.40),(.018,w*.40),(.02,w*.30)],'lastik',20) for t in range(4)]
+            u+=w+.05
+yer(sandik,8.9,-8.9,0.,.10,None) if 0 else yer(lambda:sandik(1.5,1.0,1.05),9.6,-7.0,0.,.12);yer(lambda:sandik(.9,.7,.62,False),9.75,-7.02,1.14,-.10);yer(lambda:sandik(1.2,1.2,.9),9.7,5.0,0.,-.5)
+# açılmış sandık: kapağı yaslı, içi talaş; bugün gelen birinci parça
+def acik(): [ku((sx*.70,0,.45),(.03,1.0,.74),'mese',olc=1.) for sx in(-1,1)];[ku((0,sy*.50,.45),(1.4,.03,.74),'mese',olc=1.) for sy in(-1,1)];ku((0,0,.38),(1.36,.96,.50),'supurge',pah=.06,olc=1.);ku((0,0,.04),(1.4,1.0,.08),'mese',olc=1.);ku((.95,0,.52),(.04,1.0,1.10),'mese',don(0) if 0 else None,olc=1.)
+yer(acik,-8.9,-1.0,0.,.2)
+# iki iş masası ve üstündekiler; vinç kancası altında değil, kenarda
+def masa(L=2.4): ku((0,0,.86),(L,.80,.05),'mese',olc=1.5);[ku((sx*(L/2-.08),sy*.32,.42),(.07,.07,.84),'kursun',olc=1.) for sx in(-1,1) for sy in(-1,1)];ku((0,0,.24),(L-.1,.70,.03),'galvaniz',olc=1.)
+for x,y,a in((-9.4,5.9,math.pi/2),(-9.4,9.2,math.pi/2)): yer(masa,x,y,0.,a)
+def olcu(): ku((0,0,.17),(.42,.30,.34),'gri',pah=.012,olc=1.);[disk(np.array((-.10+.20*k,-.153,.22)),np.array((0,-1.,0)),.075,'kadran',22,(0,0,1)) for k in range(2)];[tor((-.13+.085*k,-.15,.075),(0,-1,0),[(0,.018),(.022,.016),(.023,0)],'siyah',12) for k in range(4)]
+def pompa(): tor((0,0,.05),(0,0,1),[(0,.17),(.03,.17),(.05,.11),(.16,.13),(.24,.13),(.28,.08),(.40,.06),(.41,0)],'celik',26);tor((.10,0,.21),(1,0,0),[(0,.05),(.12,.05),(.121,.085),(.14,.085),(.141,0)],'celik',18);boru([(-.10,0,.20),(-.24,0,.22),(-.28,0,.10)],.030,'kursun',10)
+yer(olcu,-9.55,5.3,.885,math.pi/2);yer(olcu,-9.55,6.0,.885,math.pi/2+.15);yer(pompa,-9.35,6.75,.885,.3);yer(pompa,-9.4,9.0,.885,1.2)
+for k in range(7): tor((-9.62+.0*k,9.55+.075*k,.885),(0,0,1),[(0,.024),(.10+.012*(k%3),.024),(.101,.0)],('celik','pirinc')[k%2],10)
+for k in range(5): ku((-9.35,8.15+.10*k,.30+.0),(.36,.07,.16+.03*(k%3)),('kirmizi','gri','kutu')[k%3],pah=.006)
+# dönen beşik: yükü yatırıp çevirerek muayene etmek için (resim 03, 2. parça)
+def halka():
+    U=np.linspace(0,2*math.pi,49)
+    for y in(-.85,.85): [boru([(r*math.cos(u),y+dy,2.05+r*math.sin(u)) for u in U],t,'mavi',7,False) for r,dy,t in((1.55,-.07,.035),(1.55,.07,.035),(1.28,-.07,.030),(1.28,.07,.030))];[ku((1.415*math.cos(u),y,2.05+1.415*math.sin(u)),(.26,.15,.05),'kursun',None) if 0 else boru([(1.28*math.cos(u),y,2.05+1.28*math.sin(u)),(1.55*math.cos(u),y,2.05+1.55*math.sin(u))],.045,'mavi',7) for u in U[:-1:2]]
+    [boru([(1.42*math.cos(u),-.85,2.05+1.42*math.sin(u)),(1.42*math.cos(u),.85,2.05+1.42*math.sin(u))],.055,'mavi',9) for u in np.linspace(0,2*math.pi,9)[:-1]+.39]
+def besik():
+    [ib((-1.75,y,.34),(1.75,y,.34),.24,.16,.016,'mavi') for y in(-1.0,1.0)];[ib((x,-1.1,.34),(x,1.1,.34),.24,.16,.016,'mavi') for x in(-1.6,1.6)]
+    for sx in(-1,1):
+        for y in(-.85,.85): tor((sx*.86,y-.08,.62),(0,1,0),[(0,0),(.001,.13),(.16,.13),(.161,0)],'lastik',20);[ku((sx*.86,y+t,.52),(.20,.03,.34),'mavi',olc=1.) for t in(-.11,.11)]
+        [tor((sx*1.6,y-.05,.13),(0,1,0),[(0,0),(.001,.13),(.10,.13),(.101,0)],'celik',18) for y in(-1.,1.)]
+par('Halka','Halka',(-3.9 if 0 else 4.0*0-0.,6.2*0,2.05),(0,1,0),360,lambda:None) if 0 else None
+yer(besik,-5.2,10.6,0.);par('Halka','Halka',(-5.2,10.6,2.05),(0,1,0),360,lambda:yer(halka,-5.2,10.6,0.))
+# askı takımları: duvarda zincir, kilit, sapan (resim 03, 4. parça)
+ku((-11.40,2.9,1.95),(.05,2.0,.14),'mese',olc=1.)
+for k in range(6):
+    y=2.05+.34*k;tor((-11.38,y,1.95),(1,0,0),[(0,.018),(.12,.016),(.13,.028),(.14,0)],'celik',10)
+    if k%2==0: [tor((-11.30,y,1.90-.075*j),((1,0,0) if j%2 else (0,1,0)),[(-.012,.030),(-.006,.044),(.006,.044),(.012,.030)],'kursun',10) for j in range(15)]
+    else: boru([(-11.29,y-.02,1.93),(-11.29,y-.12,1.5),(-11.29,y-.10,1.0),(-11.29,y,.86),(-11.29,y+.10,1.0),(-11.29,y+.12,1.5),(-11.29,y+.02,1.93)],.016,'celik',8)
+# elektrik duvarı: panolardan yukarı çıkan borular
+for y in(-9.2,-8.5,-7.75,-7.45,-6.65,-6.35,-5.6,-4.9): boru([(-11.45,y,2.2),(-11.45,y,9.0)],.022,'galvaniz',7)
+# hortum makarası, hortum yerde sebebiyle: hidrolik ünitenin yanında
+boru([(-6.9+.9,3.9,.02)]+[(-5.6+.42*math.cos(a)*(1+.02*a),3.9+.42*math.sin(a)*(1+.02*a),.022+.004*a) for a in np.linspace(0,15,70)],.016,'siyah',7)
+# seyyar merdiven ve temizlik köşesi
+def mrd2(): [boru([(sx*.24,0,0),(sx*.20,.55,2.3)],.025,'mese',7) for sx in(-1,1)];[boru([(sx*.24,1.15,0),(sx*.20,.60,2.3)],.022,'mese',7) for sx in(-1,1)];[ku((0,.24*k*.24+.05,.27*k+.25),(.46,.09,.025),'mese') for k in range(8)]
+yer(mrd2,8.0,6.4,0.,.7);tor((11.3,-10.2,0),(0,0,1),[(0,0),(.001,.17),(.34,.20),(.341,.185),(.03,.16),(.031,0)],'galvaniz',22);boru([(11.45,-10.5,.03),(11.62,-10.55,1.45)],.014,'mese',7);ku((11.45,-10.5,.06),(.30,.09,.12),'supurge')
+# ---- muayene arabası: motorun yanında, teknisyen +x tarafında durur ve motora bakar. Kaydedici, ibreli alet, kablo ucu kutusu
+AX,AY,AZ_=2.75,.6,.90
+ku((AX,AY,AZ_-.015),(.56,1.66,.03),'galvaniz',olc=1.);ku((AX,AY,.30),(.52,1.60,.03),'galvaniz',olc=1.);[boru([(AX+sx*.25,AY+sy*.80,.12),(AX+sx*.25,AY+sy*.80,AZ_)],.018,'turkuaz',8) for sx in(-1,1) for sy in(-1,1)];[tor((AX+sx*.25,AY+sy*.80-.02,.06),(0,1,0),[(0,0),(.001,.06),(.04,.06),(.041,0)],'lastik',14) for sx in(-1,1) for sy in(-1,1)];boru([(AX-.25,AY+.83,AZ_-.05),(AX-.25,AY+1.0,AZ_+.05),(AX+.25,AY+1.0,AZ_+.05),(AX+.25,AY+.83,AZ_-.05)],.014,'turkuaz',8)
+e_=np.array;up_=e_((.42,0,.907));dik=e_((-.907,0,.42))      # yüzler teknisyene 25 derece yatık
+def kasa(y,w,h,ad):      # yatık yüzlü alet kasası; yüz merkezi döner
+    P=[(AX+.20,AZ_),(AX+.20,AZ_+.05),(AX+.20-h*.907,AZ_+.05+h*.42),(AX+.20-h*.907,AZ_)];a,b=y-w/2,y+w/2;A_=[(x,a,z) for x,z in P];B_=[(x,b,z) for x,z in P];T=[bol(ad,*t) for t in((0,1),(1,1),(1,0),(0,0))]
+    for k in range(4): j=(k+1)%4;q([A_[k],B_[k],B_[j],A_[j]],T)
+    q(A_[::-1],T);q(B_,T);return e_((AX+.20-h*.907/2,y,AZ_+.05+h*.42/2))
+yz1=kasa(AY+.50,.36,.36,'gri');res('dkay',yz1+up_*.004,(0,1,0),dik,.30,.30);tor(yz1+up_*.004,up_,[(0,.012),(.012,.012),(.013,0)],'krom',12)
+par('KayIbre','Ibre',yz1+up_*.010,-up_,0,lambda:q([yz1+up_*.012+e_((0,sx,0))*.0025+dik*t for sx,t in((-1,-.02),(1,-.02),(.3,.125),(-.3,.125))],[bol('kirmizi',*t) for t in((0,1),(1,1),(1,0),(0,0))]))
+def kpk(): c=yz1+up_*.030;D=np.stack([dik,e_((0,1.,0)),up_],1);ku(c,(.37,.37,.03),'gri',D,pah=.006,olc=1.);ku(c-dik*.165+up_*.022,(.03,.08,.016),'krom',D)
+par('Kaydedici','Kaydedici',yz1+dik*.185+up_*.02,(0,1,0),-112,kpk)
+yz2=kasa(AY-.02,.34,.38,'siyah');res('dolc',yz2+dik*.045+up_*.004,(0,1,0),dik,.28,.28);[tor(yz2-dik*.145+e_((0,.07*k,0)),up_,[(0,.018),(.016,.016),(.017,0)],('kirmizi','beyaz','gri')[k+1],14) for k in(-1,0,1)]
+pm=yz2+dik*(.045-.028);par('OlcIbre','Ibre',pm+up_*.008,-up_,0,lambda:q([pm+up_*.010+e_((0,sx,0))*.002+dik*t for sx,t in((-1,-.01),(1,-.01),(.3,.125),(-.3,.125))],[bol('siyah',*t) for t in((0,1),(1,1),(1,0),(0,0))]));tor(pm+up_*.004,up_,[(0,.010),(.010,.010),(.011,0)],'siyah',12)
+def uc_():      # iki uç: kırmızı ve siyah; saplarında lastik, kabloları alete iner
+    for sy,c in((-1,'siyah'),(1,'kirmizi')): o=e_((AX+.24,AY-.02+sy*.035,AZ_+.02));tor(o,(-1,0,.15),[(0,.004),(.004,.008),(.10,.009),(.105,.012),(.112,.012),(.113,.002),(.150,.001),(.151,0)],c,10)
+par('Uclar','Uc',(AX+.24,AY-.02,AZ_+.02),(0,0,1),0,uc_)
+# kablo ucu kutusu: üç yuvarlak fiş; motorun demeti buraya gelir. Yolda gevşeyen fiş yarım santim dışarıda durur
+yz3=kasa(AY-.56,.44,.30,'turkuaz')
+for k in range(3):
+    c=yz3+e_((0,(k-1)*.13,0));tor(c,up_,[(0,.044),(.006,.044),(.007,.036),(.012,.036)],'krom',20);par('Kf%d'%k,'Uc3',c+up_*.012,up_,0,lambda c=c:(tor(c+up_*.012,up_,[(0,.030),(.004,.034),(.030,.034),(.034,.030),(.050,.022),(.051,0)],'celik',20),boru([c+up_*.055,c+up_*.10-dik*-.02,c+up_*.09+dik*.12,c+dik*.24+up_*.0],.012,'siyah',8)))
+boru([yz3+dik*.24,yz3+dik*.34-up_*.10,(AX-.62,AY-.50,.62),(AX-1.15,AY-.35,.80)],.030,'siyah',10)
+# vincin kumanda kutusu: köprüden sarkar, sağ duvar tarafında; tek düğme
+par('Kumanda','Kumanda',(8.9,CYK,1.42),(0,0,1),0,lambda:(ku((8.9,CYK,1.42),(.11,.10,.26),'sari',pah=.014,olc=1.),[tor((8.9,CYK-.05,1.48-.09*k),(0,-1,0),[(0,.022),(.014,.020),(.015,0)],('turkuaz','kirmizi')[k],14) for k in range(2)],boru([(8.9,CYK,1.55),(8.9,CYK,RZ+.3)],.012,'siyah',7)))
 def sal(ad,x,y,z,n,oda): n=np.array(n,float);t=np.array((-n[1],n[0],0));o=np.array((x,y,z));s_x=lambda a,b_2,c_2:tuple(np.abs(t)*a+np.abs(n)*b_2+np.array((0,0,c_2)));ku(o+n*.004,s_x(.11,.008,.16),'celik');par(ad,'Lamba',o+n*.010,-t,30,lambda:ku(o+n*.016,s_x(.014,.024,.030),'beyaz'),oda=oda)
 sal('LmbSalon',-9.1,BY0,1.35,(0,1,0),0)
 exec(s_[s_.index('# ================ çıktı'):].replace('SM_SO_','SM_BA_').replace('M_SO_','M_BA_').replace('/tmp/t/so_','/tmp/t/ba_').replace('/tmp/t/so.','/tmp/t/ba.'))
