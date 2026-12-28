@@ -2,7 +2,7 @@
 import sys,os,json,traceback,unreal
 KOP_=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());KOS_=sys.argv[1]
 try:
-    sys.argv=[KOP_+'Tools/'+KOS_];__file__=KOP_+'Tools/'+KOS_;exec(compile(open(__file__,encoding='utf-8').read(),KOS_,'exec'),globals())
+    sys.argv=[KOP_+'Tools/'+KOS_]+sys.argv[2:];__file__=KOP_+'Tools/'+KOS_;exec(compile(open(__file__,encoding='utf-8').read(),KOS_,'exec'),globals())
 except SystemExit: pass
 except BaseException:
     h=traceback.format_exc();unreal.log_error('[A9] BETIK DUSTU '+KOS_+'\n'+h)
