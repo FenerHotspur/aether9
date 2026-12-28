@@ -5,6 +5,11 @@
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInterface.h"
+#if WITH_EDITOR
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "LandscapeGrassType.h"
+#include "Materials/MaterialExpressionLandscapeGrassOutput.h"
+#endif
 #include "PhysicsEngine/BodySetup.h"
 #include "StaticMeshResources.h"
 
@@ -124,3 +129,46 @@ static FAutoConsoleCommandWithWorldAndArgs GA9FlBitki(TEXT("a9.FlBitki"), TEXT("
 		for (TActorIterator<AA9PlantField> It(World); It; ++It) { It->SetActorHiddenInGame(!bOn); It->SetActorEnableCollision(bOn); ++N; }
 		UE_LOG(LogTemp, Display, TEXT("[A9] FL BITKI %d katman %s"), N, bOn ? TEXT("acik") : TEXT("kapali"));
 	}));
+
+UObject* AA9PlantField::Sow(UMaterialExpression* Out, UMaterialExpression* Weight, const FString& Path, const TArray<UStaticMesh*>& Meshes, const TArray<float>& Per, float Reach, FVector2D Size)
+{
+#if WITH_EDITOR
+	UMaterialExpressionLandscapeGrassOutput* G = Cast<UMaterialExpressionLandscapeGrassOutput>(Out);
+	if (!G || !Weight || !Meshes.Num() || Per.Num() != Meshes.Num()) { return nullptr; }
+	const FString Name = FPackageName::GetShortName(Path);
+	ULandscapeGrassType* Kind = LoadObject<ULandscapeGrassType>(nullptr, *(Path + TEXT(".") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Kind)
+	{
+		UPackage* Pack = CreatePackage(*Path); Kind = NewObject<ULandscapeGrassType>(Pack, FName(*Name), RF_Public | RF_Standalone | RF_Transactional);
+		FAssetRegistryModule::AssetCreated(Kind);
+	}
+	Kind->Modify(); Kind->GrassVarieties.Reset(); Kind->bEnableDensityScaling = false;
+	for (int32 i = 0; i < Meshes.Num(); ++i)
+	{
+		if (!Meshes[i]) { continue; }
+		FGrassVariety& V = Kind->GrassVarieties.AddDefaulted_GetRef();
+		V.GrassMesh = Meshes[i]; V.GrassDensity.Default = Per[i] * 10.f;      // motorun ipucu "10 m2" der, hesabı 10 x 10 m iledir (LandscapeGrass.cpp)
+		V.bUseGrid = true; V.PlacementJitter = 1.f; V.StartCullDistance.Default = FMath::RoundToInt32(Reach * 0.72f); V.EndCullDistance.Default = FMath::RoundToInt32(Reach);
+		V.Scaling = EGrassScaling::Uniform; V.ScaleX = V.ScaleY = V.ScaleZ = FFloatInterval(static_cast<float>(Size.X), static_cast<float>(Size.Y));
+		V.RandomRotation = true; V.AlignToSurface = true; V.bUseLandscapeLightmap = false; V.bReceivesDecals = false; V.bCastDynamicShadow = false; V.bCastContactShadow = false;
+	}
+	Kind->PostEditChange(); Kind->MarkPackageDirty();
+	G->Modify();
+	G->GrassTypes.RemoveAll([Kind](const FGrassInput& I) { return I.GrassType == Kind || I.GrassType == nullptr; });
+	FGrassInput& In = G->GrassTypes.Add_GetRef(FGrassInput(FName(*Name))); In.GrassType = Kind; In.Input.Connect(0, Weight);
+	return Kind;
+#else
+	return nullptr;
+#endif
+}
+
+TArray<FVector> AA9PlantField::Points(UStaticMesh* Mesh, int32 Most)
+{
+	TArray<FVector> Out;
+#if WITH_EDITOR
+	if (!Mesh || !Mesh->GetRenderData() || Mesh->GetRenderData()->LODResources.Num() == 0) { return Out; }
+	const FPositionVertexBuffer& P = Mesh->GetRenderData()->LODResources[0].VertexBuffers.PositionVertexBuffer; const uint32 Step = FMath::Max<uint32>(1, P.GetNumVertices() / FMath::Max(1, Most));
+	for (uint32 i = 0; i < P.GetNumVertices(); i += Step) { Out.Add(FVector(P.VertexPosition(i))); }
+#endif
+	return Out;
+}

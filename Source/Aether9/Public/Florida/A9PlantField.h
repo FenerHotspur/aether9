@@ -6,6 +6,7 @@
 #include "GameFramework/Actor.h"
 #include "A9PlantField.generated.h"
 
+class UMaterialExpression;
 class UMaterialInterface;
 class UStaticMesh;
 
@@ -21,4 +22,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "A9") int32 Lay(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Mats, const TArray<FTransform>& At, bool bSolid, bool bShadow, int32 Cull);
 	/** Modelin gövdesine, kendi ölçüsünden kapsül çarpışma koyar (yalnız editör). Dönen: yarıçap, cm. */
 	UFUNCTION(BlueprintCallable, Category = "A9") static float FitTrunk(UStaticMesh* Mesh, float Height);
+	/** Arazinin kendi otu (yalnız editör): Weight düğümünün 0-1 değeri kadar sık, yalnız kameranın çevresinde büyür. Out: malzemedeki LandscapeGrassOutput. Per: 10 m2'ye düşen tutam. Dönen: ot türü (kaydedilecek varlık). */
+	UFUNCTION(BlueprintCallable, Category = "A9") static UObject* Sow(UMaterialExpression* Out, UMaterialExpression* Weight, const FString& Path, const TArray<UStaticMesh*>& Meshes, const TArray<float>& Per, float Reach, FVector2D Size);
+	/** Modelin köşeleri, cm (yalnız editör): ağacın dalı yola sarkıyor mu diye ölçmek için. */
+	UFUNCTION(BlueprintCallable, Category = "A9") static TArray<FVector> Points(UStaticMesh* Mesh, int32 Most);
 };

@@ -95,22 +95,24 @@ void UA9RoadLink::OnWorldBeginPlay(UWorld& W)
 /** İki yanda canlı meşe: dallar yolun üstünde kavuşur, haritanın kenarı görünmez. Yerler rastgele değil: iki sıra, 9-12 m aralık, gövde yoldan 3-5 m uzakta. */
 void UA9RoadLink::Trees()
 {
-	TArray<UStaticMesh*, TInlineAllocator<2>> Kind;
+	TArray<UStaticMesh*, TInlineAllocator<4>> Kind;      // ince gövdeli, açık yeşil ağaçlar (sahip, 28 Aralık 06:14: meşenin yaprağı yolun ortasına sarkıyordu)
 	for (TActorIterator<AA9PlantField> It(GetWorld()); It; ++It)
 	{
 		TInlineComponentArray<UInstancedStaticMeshComponent*> Parts(*It);
-		for (UInstancedStaticMeshComponent* C : Parts) { UStaticMesh* M = C->GetStaticMesh(); if (M && M->GetName().Contains(TEXT("Mese"))) { Kind.AddUnique(M); } }
+		for (UInstancedStaticMeshComponent* C : Parts) { UStaticMesh* M = C->GetStaticMesh(); if (M && (M->GetName().Contains(TEXT("Elm")) || M->GetName().Contains(TEXT("Maple"))) && Kind.Num() < 4) { Kind.AddUnique(M); } }
 	}
-	if (!Kind.Num()) { UE_LOG(LogA9Link, Warning, TEXT("[A9] YOL BAGI: mese modeli yok")); Oaks = -1; return; }
-	const int32 e = Here; const A9Link::FEnd E = A9Link::End(e, GetWorld()); FRandomStream Seed(1969); TArray<FTransform> At[2];
+	if (!Kind.Num()) { UE_LOG(LogA9Link, Warning, TEXT("[A9] YOL BAGI: agac modeli yok")); Oaks = -1; return; }
+	const int32 e = Here; const A9Link::FEnd E = A9Link::End(e, GetWorld()); FRandomStream Seed(1969); TArray<FTransform> At[4];
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Mese), false);
 	for (int32 s = 0; s < 2; ++s)
 	{
 		for (double B = 4.0 + 5.0 * s; B < A9Link::Grove; B += Seed.FRandRange(9.0, 12.0))
 		{
-			const FVector P = OnRoad(e, B, (s ? 1.0 : -1.0) * (E.Half + Seed.FRandRange(3.0, 5.0))); FHitResult H;
+			const int32 k = Seed.RandHelper(Kind.Num()); const FBox Box = Kind[k]->GetBoundingBox(); const double Tall = Seed.FRandRange(10.5, 14.0), Size = Tall * 100.0 / FMath::Max(100.0, Box.Max.Z);      // boy modelin kendi ölçüsünden
+			const double Crown = 0.01 * Size * FMath::Max(Box.GetExtent().X, Box.GetExtent().Y);
+			const FVector P = OnRoad(e, B, (s ? 1.0 : -1.0) * (E.Half + FMath::Clamp(Crown - 0.8, 4.5, 8.0) + Seed.FRandRange(0.0, 1.2))); FHitResult H;
 			if (!GetWorld()->LineTraceSingleByChannel(H, P + FVector(0, 0, 4000), P - FVector(0, 0, 4000), ECC_Visibility, Q) || H.GetComponent()->IsA<UStaticMeshComponent>()) { continue; }      // yalnız toprağa: direk, çit, yol üstüne ağaç dikilmez
-			At[Seed.RandHelper(Kind.Num())].Add(FTransform(FRotator(0.0, Seed.FRandRange(0.0, 360.0), 0.0), H.ImpactPoint - FVector(0, 0, 14), FVector(Seed.FRandRange(0.86, 1.06))));
+			At[k].Add(FTransform(FRotator(0.0, Seed.FRandRange(0.0, 360.0), 0.0), H.ImpactPoint - FVector(0, 0, 14), FVector(Size)));
 		}
 	}
 	AActor* Holder = GetWorld()->SpawnActor<AActor>();
@@ -119,7 +121,7 @@ void UA9RoadLink::Trees()
 		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(Holder);
 		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Kind[k]); C->SetCollisionProfileName(TEXT("BlockAll")); C->bReceivesDecals = false; C->SetCullDistances(30000, 34000); C->RegisterComponent(); C->AddInstances(At[k], false, true); Oaks += At[k].Num();
 	}
-	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d mese, %s"), Oaks, A9Link::Names[Here]);
+	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d agac, %s"), Oaks, A9Link::Names[Here]);
 }
 
 void UA9RoadLink::Go(APawn* P, int32 e)
