@@ -29,4 +29,13 @@ for f in D:
 AL={l.split('|')[0]:l.rstrip('\n').split('|') for l in open('Content/Data/Language/agir_sozler.txt',encoding='utf-8') if not l.startswith(';')}
 for a in re.findall(r"^\s*(\w+)=\('[^']+','",open('Tools/a9_ak_ses.py',encoding='utf-8').read(),re.M)+re.findall(r'Say\(TEXT\("(\w+)"\)\)',open('Source/Aether9/Private/Florida/A9Recovery.cpp',encoding='utf-8').read()):
     if len(AL.get(a,()))!=5 or not all(AL[a][2:]): K.append('ALTYAZI %s: üç dilde yazısı yok'%a)
+# 6 sahibin istedikleri unutulmaz (sahip, 29 Aralık 00:13): EKSIKLER.md'deki her satırın durumu yazılıdır; eski dünyada sürülen her araç o listede ya da yeni haritanın kodundadır
+E6=open('Documentation/EKSIKLER.md',encoding='utf-8').read();B6=E6.split('## İstendi ya da eskiden vardı')[-1] if '## İstendi ya da eskiden vardı' in E6 else ''
+S6=[[c.strip() for c in l.strip().strip('|').split('|')] for l in B6.split('\n') if l.startswith('|') and not l.startswith(('|---','| Ne '))]
+if len(S6)<15: K.append('EKSIKLER: "İstendi ya da eskiden vardı" tablosu yok ya da kısalmış (%d satır); biten satır silinmez, durumu değişir'%len(S6))
+for r in S6:
+    if len(r)!=4 or not all(r): K.append('EKSIKLER: durumu boş satır: %s'%(r[0] if r else '?'))
+AR6={'SM_DV_Ismaend':'İsmænd','SM_DV_Otobus':'Otobüs','SM_DV_Traktor':'Traktör','SM_DV_Tanker':'tanker','SM_DV_May':'MAY','SM_TN_Van':'inibüs'};W6=open('Source/Aether9/Private/Expedition/A9ExpeditionWalk.cpp',encoding='utf-8').read()
+for m in sorted(set(re.findall(r'\{ TEXT\("(SM_(?:DV|TN)_\w+)"\), TEXT\("Kabin',W6))):
+    if m not in ('SM_DV_Kamyonet',) and (m not in AR6 or AR6[m] not in B6): K.append('EKSIKLER: %s eski dünyada sürülüyor, listede yok'%m)
 print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)

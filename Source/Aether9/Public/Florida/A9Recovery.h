@@ -60,7 +60,7 @@ private:
 };
 
 UENUM()
-enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Wind, Sky, Cone, Bay, Done, Dawn };      // Dawn sona eklendi: eski kayıtların sayıları değişmez
+enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Wind, Sky, Cone, Bay, Done, Dawn, Next };      // Dawn sona eklendi: eski kayıtların sayıları değişmez
 
 UCLASS()
 class AETHER9_API UA9Recovery : public UA9FloridaSystem
@@ -115,6 +115,8 @@ private:
 	void Steam_(float Dt);
 	void Chains();
 	void Wake();
+	/** Ertesi sabah: o ana kadar hep başkalarıydı, şimdi kendisidir. Kendi yatağında uyanır, telefon çalar; Ruth onu BAY 3'teki panoya çağırır. Gitmek zorunda değildir (sahip, 28 Aralık 17:48). */
+	void Next_(float Dt); class AA9House* Own() const; bool bSlept = true; int32 Calls = 0;
 	/** Kayıttan okunan: hangi adım, cisimlerin yeri, sayılar. */
 	EA9Haul Waking = EA9Haul::Off; TMap<FString, FTransform> WasAt; TMap<FString, int32> WasIs;
 	void Play(float Dt);

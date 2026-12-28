@@ -119,7 +119,10 @@ S=dict(EarlSaat=('Earl','d',"I was up. ... I was only letting you finish."),
  WaltKendi1=('Walt','k',"Lunch, she says. ... Nobody ever calls Walt because the day went well."),
  WaltKendi2=('Walt','k',"Thirty one years I have been driving toward smoke. ... Nice morning for it."),
  WaltKendi3=('Walt','k',"Sleep well back there, big fella. Walt has got you."),
- Yol4=('Ruth','r',"All the way down this road, Walt. The gate is open. The coffee is almost still warm."))
+ Yol4=('Ruth','r',"All the way down this road, Walt. The gate is open. The coffee is almost still warm."),
+ # ertesi sabah, kendi evinin telefonu
+ SabahRuth=('Ruth','t',"Good morning. Ruth, from the gate. ... While you were asleep, six people moved a rocket engine. Everybody signed for it. ... Now it is yours."),
+ SabahPano=('Ruth','t',"There is a board on the wall in Bay Three, with your name on top. Most of the lamps are dark. Come and look, when you have had your coffee. ... It is not going anywhere without you."))
 import sys;YENI=[a for a in S if 'hepsi' in sys.argv or not os.path.exists(K0+'SW_AK_Soz_%s.wav'%a)]
 def soyle(kim,m):
     st,h=KIM[kim];o=[]

@@ -39,7 +39,7 @@ namespace A9ReadyRows
 		{ TEXT(""), TEXT("Countdown rehearsal"), { TEXT(""), TEXT(""), TEXT(""), TEXT("Needs the six above.") } } };
 	const double Lines[7] = { 46.11, 30.6, 14.98, -0.53, -16.15, -31.66, -47.17 }, Bulbs[3] = { -32.3, -19.65, -6.69 }, PaperX = 26.82, PaperUp = 4.04;      // Kaynak_Varliklar/Florida/Hazirlik/pano.json, cm
 	const FVector Cradle(69000.0, -77200.0, 233.0);      // koninin halkası (A9Recovery.cpp)
-	USoundBase* Sound(const TCHAR* N) { const FString P = FString(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_")) + N; USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("%s_%d"), *P, FMath::RandRange(1, 3)), nullptr, LOAD_NoWarn | LOAD_Quiet); return S ? S : LoadObject<USoundBase>(nullptr, *P, nullptr, LOAD_NoWarn | LOAD_Quiet); }
+	USoundBase* Sound(const TCHAR* N) { const FString P = FString(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_")) + N; USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("%s_%d"), *P, FMath::RandRange(1, 3)), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { S = LoadObject<USoundBase>(nullptr, *P, nullptr, LOAD_NoWarn | LOAD_Quiet); } return S ? S : LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")) + N), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 	void Hit(const UObject* C, const TCHAR* N, const FVector& At, float V, float P = 1.f) { UA9Ears* E = UA9Ears::Get(C); USoundBase* S = Sound(N); if (E && S) { E->Strike(S, At, V, P * FMath::FRandRange(0.97f, 1.03f)); } else if (!S) { UE_LOG(LogA9Ready, Error, TEXT("[A9] EKSIK SES: %s"), N); } }
 	int32 Day(const UObject* C) { const UWorld* W = C ? C->GetWorld() : nullptr; const AA9Sky* S = AA9Sky::Get(W); return S ? S->Year * 372 + S->Month * 31 + S->Day : 0; }
 }

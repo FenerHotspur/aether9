@@ -1,6 +1,7 @@
 // A9House.cpp : bkz. A9House.h. Parçalar yalnız hareket ederken işler; duran ev kare süresine yük olmaz.
 
 #include "Florida/A9House.h"
+#include "Florida/A9Ears.h"
 #include "Florida/A9Loose.h"
 #include "Florida/A9Ground.h"
 #include "Florida/A9Sky.h"
@@ -231,7 +232,7 @@ void AA9House::Use(int32 i, const APawn* Who)
 	{
 		M.bOn = !M.bOn; M.Want = M.bOn ? P.Amount : 0.f; M.bLive = true;
 		Play(M.bOn ? TEXT("Tel_Kaldir") : TEXT("Tel_Koy"), At, 0.8f);
-		if (M.bOn) { Loop(i, TEXT("Tel_Ses"), 0.22f); } else { Hush(i, 0.02f); }
+		if (M.bOn && bCalling) { bCalling = false; bTook = true; UE_LOG(LogA9House, Display, TEXT("[A9] EV telefon acildi, %d. calista"), CallBells); } else if (M.bOn) { Loop(i, TEXT("Tel_Ses"), 0.22f); } else { Hush(i, 0.02f); }
 	}
 	else if (K == TEXT("Plak")) { Disc(i); }
 	else if (K == TEXT("Koltuk") || K == TEXT("Yatak"))
@@ -250,6 +251,13 @@ void AA9House::Use(int32 i, const APawn* Who)
 		if (M.bOn) { Play(Open, At, 0.8f); } else if (Slides(K)) { Play(Shut, At, 0.8f); }
 	}
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV %s %s"), *P.Name.ToString(), M.bOn ? TEXT("acik") : TEXT("kapali"));
+}
+
+void AA9House::Call(bool bOn) { bCalling = bOn; CallIn = 0.f; CallBells = 0; if (bOn) { bTook = false; if (const int32 i = Find(TEXT("Telefon")); i != INDEX_NONE && Moves[i].bOn) { PutDown(); } } }
+void AA9House::PutDown()
+{
+	const int32 i = Find(TEXT("Telefon")); if (i == INDEX_NONE || !Moves[i].bOn) { return; }
+	Moves[i].bOn = false; Moves[i].Want = 0.f; Moves[i].bLive = true; Hush(i, 0.02f); Play(TEXT("Tel_Koy"), Comps[i]->Bounds.Origin, 0.8f);
 }
 
 bool AA9House::Keeps(FName K) const { return K != TEXT("Su") && K != TEXT("Sifon") && K != TEXT("Telefon") && K != TEXT("Plak") && K != TEXT("Koltuk") && K != TEXT("Yatak"); }
@@ -323,6 +331,11 @@ void AA9House::Tick(float Dt)
 		}
 		Pose(i);
 		if (P.Kind == TEXT("Kapi") || P.Kind == TEXT("Firin")) { bLampDirty = true; }
+	}
+	if (bCalling && (CallIn -= Dt) <= 0.f)
+	{
+		CallIn = 6.f; ++CallBells; const int32 i = Find(TEXT("Telefon")); USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_Telefon_%d"), FMath::RandRange(1, 3)), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (UA9Ears* E = UA9Ears::Get(this); E && S && i != INDEX_NONE) { E->Strike(S, Comps[i]->Bounds.Origin, 0.9f, 1.f, 0.2f); }
 	}
 	Lamps(Dt);
 	Air();

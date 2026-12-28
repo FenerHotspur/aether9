@@ -29,3 +29,25 @@
 
 ## Sıra
 O2, O5-O8 (sınama) ve H3 birlikte koşar. Sonra O1. Sonra H2: görev yolunun boş 910 metresi. Sonra O4. H1 kasabanın kendi işidir; bir bina bitmeden öteki başlamaz.
+
+## İstendi ya da eskiden vardı, yeni haritada yok (29 Aralık 00:13, sahip: "her şeyi ben mi sana hatırlatmak zorundayım?")
+Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dünyanın kodunun yeni harita koduyla karşılaştırılmasından çıktı. Yeni istek geldiğinde aynı gün buraya yazılır. Her binadan ve görevden önce okunur.
+
+| Ne | Eski dünyada | Yeni haritada | Durum |
+|---|---|---|---|
+| Postacı | yok | yalnız posta kutuları | YAZILIYOR: sabah turu, kutunun bayrağı, okunan mektup. Bedeni insanlar onaylanınca |
+| Gazeteci çocuk | yok (gazete var) | gazete okunuyor, getiren yok | YAZILIYOR: gün doğarken zil ve verandaya düşen gazete. Bedeni sonra |
+| İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | yalnız eski şehrin kopyasında | açık: park yeri, pencere, dolap, külah, sıra bekleyen müşteri, sıcak günde satış |
+| Otobüs ve durağı | sürülüyor | yok | açık |
+| Traktör ve römork | sürülüyor | yok | açık; Earl'ün tarlasına |
+| Polis arabası, minibüs, sedan, steyşın | var | geçen araç olarak kısmen | açık: park eden, evinden işine giden |
+| Yağmur ve kar | var | gök yalnız bulutlanıyor | açık: Florida yaz sağanağı, ıslak zemin |
+| Balık tutma, iskele | var | yok | açık |
+| Huey (deniz kurtarma) | uçuluyor | yalnız vinç helikopteri | açık |
+| Hangar, SILO-4, yemekhane, görev kontrol | var | yok | iş 21 |
+| Demiryolu, istasyon, havaalanı | kısmen | yok | iş 23 |
+| İtfaiye, ambulans | resim var | yok | açık |
+| MAY yakıt şirketi: garajlar, tankerler, gerçek teslimat | var | yok | açık; MAY için söz sahibindir |
+| Halcyon Park, çeşme, kafe, sinema, okul | park ve kabuklar | yalnız yollar | H1 |
+| Kasabalılar: Morty, Ömeriye, Sunny, Calvin, Noel Baba, kaslı adam | yazıldı | yok | iş 17; önce Connie ve Eddie |
+| Uzakta denize inen kapsül, gökten geçen uçaklar, uzak kalkış | bir kısmı | yok | açık |

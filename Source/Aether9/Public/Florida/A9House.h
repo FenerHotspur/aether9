@@ -55,6 +55,12 @@ public:
 	virtual const TCHAR* FloorAt(const FVector& World) const;
 	virtual FString Report() const;
 	int32 Find(FName Name) const;
+	/** Evin telefonu çalar (2 sn zil, 4 sn sus). Ahize kalkınca susar ve Took() doğru olur. */
+	void Call(bool bOn);
+	bool Took() const { return bTook; }
+	int32 Rings() const { return CallBells; }
+	/** Hat kapanınca: ahize yerine konur. */
+	void PutDown();
 	/** Kayıt: açık duran her şey "Yer/Parça" adıyla. */
 	void Remember(TMap<FString, int32>& Out) const;
 	/** Kayıttan geri: sessizce, hareketsiz. */
@@ -107,4 +113,5 @@ protected:
 	/** Müzik kutusu: seçilen plak, iğnenin inmesine ve plağın bitmesine kalan süre. */
 	int32 Record = -1;
 	float DropIn = 0.f, RecordLeft = 0.f;
+	bool bCalling = false, bTook = false; float CallIn = 0.f; int32 CallBells = 0;
 };

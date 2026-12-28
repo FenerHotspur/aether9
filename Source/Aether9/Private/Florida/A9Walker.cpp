@@ -627,7 +627,8 @@ static TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.AcilisGorevi"), 0, TEXT(
 void AA9FloridaMode::WarmSounds()
 {
 	FARFilter F; F.bRecursivePaths = true; F.ClassPaths.Add(USoundWave::StaticClass()->GetClassPathName()); for (const TCHAR* P : { TEXT("/Game/Florida") }) { F.PackagePaths.Add(P); }
-	TArray<FAssetData> Found; FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssets(F, Found);
+	IAssetRegistry& Reg = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get(); const bool bScan = Reg.IsLoadingAssets(); if (bScan) { Reg.ScanPathsSynchronous({ TEXT("/Game/Florida") }); }      // paketsiz oyunda liste açılışta daha bitmemiştir: boş dönüyordu ve hiçbir ses önceden yüklenmiyordu (29 Aralık)
+	TArray<FAssetData> Found; Reg.GetAssets(F, Found); UE_LOG(LogA9Florida, Display, TEXT("[A9] FL sesler: %d bulundu%s"), Found.Num(), bScan ? TEXT(", liste taranarak") : TEXT(""));
 	TArray<FSoftObjectPath> Paths; for (const FAssetData& A : Found) { Paths.Add(A.GetSoftObjectPath()); } if (!Paths.Num()) { return; }
 	const double From = FPlatformTime::Seconds(); const int32 Num = Paths.Num();
 	Warm = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(Paths), FStreamableDelegate::CreateLambda([From, Num]() { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL sesler hazir: %d, %.1f sn"), Num, FPlatformTime::Seconds() - From); }), FStreamableManager::AsyncLoadHighPriority, false, false, TEXT("A9FloridaSes"));

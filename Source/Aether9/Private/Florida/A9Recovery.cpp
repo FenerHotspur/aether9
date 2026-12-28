@@ -88,7 +88,7 @@ namespace A9Haul
 		UA9SubtitleSubsystem::Say(C, TEXT("gorev"), bAir ? A9Subs::EVoice::Radio : A9Subs::EVoice::Person, Name, X->Text[L].IsEmpty() ? X->Text[0] : X->Text[L], Long > 0.f ? Long : 1.2f + X->Text[L].Len() * 0.055f, Name);
 	}
 	void Hit(const UObject* C, const FString& N, const FVector& At, float V, float P = 1.f) { if (UA9Ears* E = UA9Ears::Get(C)) { if (USoundBase* S = Sound(N)) { E->Strike(S, At, V, P * FMath::FRandRange(0.97f, 1.03f)); } } }
-	const TCHAR* const Names[] = { TEXT("kapali"), TEXT("vinc"), TEXT("zincir"), TEXT("yol"), TEXT("buhar"), TEXT("telsiz"), TEXT("ikinci sofor"), TEXT("yolu ac"), TEXT("aktarma"), TEXT("teslim"), TEXT("ruzgar"), TEXT("goklift"), TEXT("koni"), TEXT("atolye"), TEXT("bitti"), TEXT("sabah") };
+	const TCHAR* const Names[] = { TEXT("kapali"), TEXT("vinc"), TEXT("zincir"), TEXT("yol"), TEXT("buhar"), TEXT("telsiz"), TEXT("ikinci sofor"), TEXT("yolu ac"), TEXT("aktarma"), TEXT("teslim"), TEXT("ruzgar"), TEXT("goklift"), TEXT("koni"), TEXT("atolye"), TEXT("bitti"), TEXT("sabah"), TEXT("ertesi sabah") };
 	/** Koninin beşiği (YERLESIM_DEFTERI.csv): beyaz çizginin batısında, ağaçların arasında açılmış kum daire. Beşiğin oturma yüzü 60 cm. */
 	const FVector Cradle(690.0, -772.0, 2.33); constexpr double Seat = 0.60;
 }
@@ -221,7 +221,7 @@ AA9Handy* UA9Recovery::Spot(AActor* On, const FVector& At, const FVector& Half, 
 
 void UA9Recovery::Start(EA9Haul First, double Hour)
 {
-	End(); Step = First; Sub = 0; In = 0.f; bSet = false; HintIn = 0.f; Knock = Farthest = Tight = Shaken = Bump = 0.0; Cool = 0.f; bSaved = false; bClamp = bPuddle = bLocked = bGloves = false; Rode = 0.f; RideAt = 0; Began = FPlatformTime::Seconds();
+	End(); Step = First; Sub = 0; In = 0.f; bSet = false; HintIn = 0.f; Knock = Farthest = Tight = Shaken = Bump = 0.0; Cool = 0.f; bSaved = false; bClamp = bPuddle = bLocked = bGloves = false; Rode = 0.f; RideAt = 0; bSlept = false; Calls = 0; Began = FPlatformTime::Seconds();
 	if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 14; S->Hour = Hour; S->Pass(0.0); }      // sabahın ilk işi: güneş yeni doğmuş
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV basladi: Agir Kurtarma, %s"), A9Haul::Names[static_cast<int32>(First)]);
 }
@@ -355,7 +355,7 @@ void UA9Recovery::Remember(UA9FloridaSave& B) const
 {
 	B.Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(Step)); if (Step == EA9Haul::Off) { return; }
 	auto N = [&B](const TCHAR* K, double V) { B.Parts.Add(FString(TEXT("Gorev/Agir/")) + K, FMath::RoundToInt32(V)); };
-	N(TEXT("Degis"), Knock * 100.0); N(TEXT("Zincir"), Tight * 10.0); N(TEXT("Sarsinti"), Shaken * 100.0); N(TEXT("Fren"), Bump * 100.0); N(TEXT("Kurtuldu"), bSaved); N(TEXT("Kelepce"), bClamp); N(TEXT("Yol"), Farthest);
+	N(TEXT("Degis"), Knock * 100.0); N(TEXT("Zincir"), Tight * 10.0); N(TEXT("Sarsinti"), Shaken * 100.0); N(TEXT("Fren"), Bump * 100.0); N(TEXT("Kurtuldu"), bSaved); N(TEXT("Kelepce"), bClamp); N(TEXT("Yol"), Farthest); N(TEXT("Uyudu"), bSlept);
 	if (One) { N(TEXT("Su"), One->WaterC()); }
 	if (Bed) { N(TEXT("Bagli"), Bed->Tractor() == One ? 1 : Bed->Tractor() == Two && Two ? 2 : 0); N(TEXT("Hortum"), Bed->Hosed()); N(TEXT("Ayak"), Bed->LegsDown()); }
 	for (int32 i = 0; i < Chain.Num(); ++i) { N(*FString::Printf(TEXT("Dis%d"), i), Chain[i]->Pull * 10.f); }
@@ -365,9 +365,10 @@ void UA9Recovery::Remember(UA9FloridaSave& B) const
 bool UA9Recovery::Resume(const UA9FloridaSave& B)
 {
 	const int32* S = B.Parts.Find(TEXT("Gorev/Agir")); if (!S || *S <= 0) { return false; }
+	if (*S == static_cast<int32>(EA9Haul::Next)) { End(); bSlept = false; Step = EA9Haul::Next; In = 0.f; Sub = 0; Calls = 0; return true; }      // sabah baştan: kendi yatağında uyanır
 	if (*S == static_cast<int32>(EA9Haul::Dawn)) { Begin(); return true; }      // sabah kısadır: baştan uyanır
 	const EA9Haul To = static_cast<EA9Haul>(FMath::Min(*S, static_cast<int32>(EA9Haul::Done))); End();
-	if (To == EA9Haul::Done) { Step = To; return true; }
+	if (To == EA9Haul::Done) { const int32* Z = B.Parts.Find(TEXT("Gorev/Agir/Uyudu")); bSlept = !Z || *Z > 0; Step = To; In = 0.f; return true; }      // eski kayıtta bu satır yoktur: oyuncu yerinden alınmaz
 	if (To == EA9Haul::Lift || !B.Cars.Contains(TEXT("Gorev/Bir")) || !B.Cars.Contains(TEXT("Gorev/Dorse")) || !B.Cars.Contains(TEXT("Gorev/Yuk"))) { BeginCrane(); return true; }
 	Line.Reset(); WasAt = B.Cars; WasIs = B.Parts; Waking = To == EA9Haul::Call ? EA9Haul::Steam : To == EA9Haul::Cone ? EA9Haul::Sky : To; Step = Waking; In = 0.f; Sub = 0; bSet = false; HintIn = 0.f; Cool = 0.f; Began = FPlatformTime::Seconds();
 	auto N = [this](const TCHAR* K) { const int32* V = WasIs.Find(FString(TEXT("Gorev/Agir/")) + K); return V ? *V : 0; };
@@ -574,7 +575,7 @@ void UA9Recovery::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Step == EA9Haul::Off) { return; }
-	In += Dt; if (AutoKmh > 0.0 && Step == EA9Haul::Done && In > 25.f) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sinamasi bitti, oyun kapaniyor")); AutoKmh = 0.0; FPlatformMisc::RequestExit(false); return; }
+	In += Dt; if (AutoKmh > 0.0 && Step == EA9Haul::Done && bSlept && In > 12.f) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sinamasi bitti, oyun kapaniyor")); AutoKmh = 0.0; FPlatformMisc::RequestExit(false); return; }
 	if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Alive(Dt); Score(Dt);
 	// Konuşma sırası: sözler üst üste binmez. Kesme aynı cümlenin ortasında olur (ELDEN_ELE.md).
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
@@ -602,6 +603,8 @@ void UA9Recovery::Tick(float Dt)
 		return;
 	}
 	if (Step == EA9Haul::Dawn) { Dawn_(Dt); return; }
+	if (Step == EA9Haul::Next) { Next_(Dt); return; }
+	if (Step == EA9Haul::Done && !bSlept && In > 14.f && !Talking() && !Line.Num()) { if (Own()) { Go(EA9Haul::Next); } else { bSlept = true; } return; }      // bitiş yazısı okunur, sonra göz kapanır
 	if (Step == EA9Haul::Tie)
 	{
 		if (Sub == 0)
@@ -802,6 +805,49 @@ void UA9Recovery::Finish()
 	UA9FloridaCard::Tell(this, EA9Moment::Complete, FString::Printf(TEXT("agirbitti%.0f"), Began), TEXT("Heavy Recovery"), TEXT("THE PAD    14 JULY 1969"), B && B->Verdict() ? TEXT("Delivered by six people who never met in one place.") : TEXT("Delivered by five people who never met in one place."), Rows); Go(EA9Haul::Done);
 }
 
+AA9House* UA9Recovery::Own() const { for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { if (It->Place == TEXT("Ev") && It->Find(TEXT("Uyku")) != INDEX_NONE) { return *It; } } return nullptr; }
+
+void UA9Recovery::Next_(float Dt)
+{
+	AA9House* H = Own(); APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!H || !PC) { bSlept = true; Go(EA9Haul::Done); return; }
+	const FA9Part& Bed_ = H->Parts[H->Find(TEXT("Uyku"))]; const FTransform T = H->GetActorTransform(); const FVector F = T.TransformVectorNoScale(Bed_.Axis.GetSafeNormal2D());
+	if (Sub == 0) { if (PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 2.6f, FLinearColor::Black, true, true); } Sub = 1; In = 0.f; return; }
+	if (Sub == 1)
+	{
+		if (In < 3.f) { return; } AA9Walker* W = Person(true); if (!W) { return; }
+		// Gece: işin araçları sahiplerine döner. Göz kapalıyken geçen tek zaman budur.
+		const bool bWas = bSlept; const int32 N = Calls; End(); Step = EA9Haul::Next; bSlept = bWas; Calls = N;
+		W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(T.TransformPosition(Bed_.At + FVector(0, 0, 160.0)), false, nullptr, ETeleportType::TeleportPhysics);
+		if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 15; S->Hour = 6.9; S->Pass(0.0); }
+		Sub = 2; In = 0.f; return;
+	}
+	if (Sub == 2)
+	{
+		// Yatağın yanındaki boş döşeme aranır; zemin yüklenmeden göz açılmaz.
+		if (In < 1.5f) { return; } FCollisionQueryParams Q(SCENE_QUERY_STAT(A9ErtesiSabah), true, PC->GetPawn()); FCollisionQueryParams Qc(SCENE_QUERY_STAT(A9ErtesiYer), false, PC->GetPawn());
+		const FVector Pillow = T.TransformPosition(Bed_.At); FVector Foot = FVector::ZeroVector; double Best = 1.0e9; int32 Tried = 0;
+		for (double X = -160.0; X <= 260.0; X += 12.0) { for (double Y = -190.0; Y <= 190.0; Y += 12.0)
+		{
+			const FVector P = T.TransformPosition(FVector(Bed_.At.X + X, Bed_.At.Y + Y, 95.0)); if (H->RoomAt(P) != 2) { continue; } FHitResult Down; ++Tried;
+			if (!GetWorld()->LineTraceSingleByChannel(Down, P + FVector(0, 0, 40.0), P - FVector(0, 0, 130.0), ECC_Visibility, Q) || FMath::Abs(T.InverseTransformPosition(Down.ImpactPoint).Z) > 14.0) { continue; }      // yatağın ya da komodinin üstü değil, döşeme
+			const FVector At = Down.ImpactPoint + FVector(0, 0, 92.0); if (GetWorld()->OverlapBlockingTestByChannel(At, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(34.f, 86.f), Qc)) { continue; }
+			if (const double D = FVector::Dist2D(P, Pillow); D < Best) { Best = D; Foot = Down.ImpactPoint; }
+		} }
+		if (Best > 1.0e8) { if (In < 25.f) { return; } UE_LOG(LogA9Haul, Error, TEXT("[A9] GOREV ertesi sabah: yatagin yaninda bos yer yok (%d nokta)"), Tried); Foot = Pillow + F * 150.0; }
+		Stand(Foot * 0.01, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), -8.0); AA9Walker* W = Person(true); if (!W) { return; }
+		W->Wake(Pillow + FVector(0, 0, 16.0), static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X))), 24.f);
+		Card(TEXT("You"), TEXT("YOUR HOUSE, PORT HALCYON    15 JULY 1969"), TEXT("Six people moved an engine for you yesterday. You slept well.")); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV ertesi sabah: uyandi, ayak yeri yastiktan %.0f cm"), Best); bSlept = true; Sub = 3; In = 0.f; return;
+	}
+	if (Sub == 3) { const AA9Walker* W = Person(false); if (In > (W && W->Resting() ? 30.f : 9.f)) { H->Call(true); ++Calls; Sub = 4; In = 0.f; } return; }      // telefon kalktıktan biraz sonra çalar; hâlâ yatıyorsa yarım dakika bekler
+	if (Sub == 4)
+	{
+		if (H->Took()) { Say(TEXT("SabahRuth")); Say(TEXT("SabahPano")); Sub = 5; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV ertesi sabah: telefon acildi")); return; }
+		if (H->Rings() > 12) { H->Call(false); if (Calls >= 3) { Go(EA9Haul::Done); return; } Sub = 6; In = 0.f; } return;      // açmayan oyuncunun peşine kimse düşmez
+	}
+	if (Sub == 5) { if (In > 2.f && !Talking() && !Line.Num()) { H->PutDown(); Go(EA9Haul::Done); } return; }
+	if (Sub == 6 && In > 150.f) { H->Call(true); ++Calls; Sub = 4; In = 0.f; }
+}
+
 /** Sayı, rakam rakam ve hep aynı hızla okunur: "Zero. Point. Three. Two." */
 void UA9Recovery::Count(double Value) { for (const TCHAR C : FString::Printf(TEXT("%.2f"), FMath::Clamp(Value, 0.0, 9.99))) { Say(C == TEXT('.') ? TEXT("EviNokta") : *FString::Printf(TEXT("EviSayi%c"), C)); } }
 
@@ -996,6 +1042,14 @@ void UA9Recovery::Play(float Dt)
 	{
 		if (Sub >= 2) { Hands(0.0, 0.0, 0.0); return; } const double Past = Along(Two->GetActorLocation()) - Along(One->GetActorLocation()); if (Drive(Two, Along(FVector(A9Haul::Drop * 100.0, 0.0)) + 7.8, Past < 22.0 ? -1.7 : 0.0, FMath::Min(AutoKmh, 55.0)) && AutoSub == 0) { Two->Work(TEXT("ElFreni")); Next(); } return;
 	}
+	case EA9Haul::Next:
+	{
+		// Ertesi sabah: yataktan kalkar, telefon çalınca ahizeyi kaldırır; kapatmak Ruth'a kalır.
+		AA9House* H = Own(); AA9Walker* Who = Person(false); if (!H || !Who) { return; }
+		if (Sub == 3 && Who->Resting() && AutoIn > 8.f) { Who->Rise(); AutoIn = 0.f; return; }
+		if (Sub == 4 && H->Rings() >= 2 && !H->Took()) { H->Use(H->Find(TEXT("Telefon")), Me); }
+		return;
+	}
 	default: return;
 	}
 }
@@ -1015,6 +1069,7 @@ void UA9Recovery::Haul_(float Dt)
 /** Sınama: araçları yolun buhar yerinde (1817 m) kurar ve o bölümün kaydından uyanır. */
 void UA9Recovery::Jump(int32 To)
 {
+	if (To == static_cast<int32>(EA9Haul::Next)) { UA9FloridaSave* M = NewObject<UA9FloridaSave>(); M->Parts.Add(TEXT("Gorev/Agir"), To); Resume(*M); return; }
 	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 13)); double Yaw = 0.0; const FVector P0 = Point(S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
 	const double Z = Ground(P0.X * 0.01, P0.Y * 0.01), Zg = Z < -9.0e5 ? 300.0 : Z; const FVector Bir = P0 + Y * 190.0 + FVector(0, 0, Zg + 105.0), Dorse = P0 + Y * 190.0 - X * 780.0 + FVector(0, 0, Zg + 85.0), Yuk = Dorse + X * (602.5 - 422.0) + FVector(0, 0, -83.0 + 303.6);
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
