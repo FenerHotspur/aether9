@@ -1,0 +1,178 @@
+AETHER9 — OPENING EXPANSION
+
+THE CRANE OPERATOR'S MORNING — 5–6 MINUTES OF PLAYABLE LIFE
+
+Expand the beginning of AĞIR KURTARMA.
+
+The first playable character is an ordinary 1969 American working-class/middle-class man who works as a crane operator at Cape Halcyon Harbor and maintains a small family farm.
+
+This must be a 5–6 minute fully playable opening sequence, not a short introductory cutscene.
+
+1. HIS HOME — EARLY MORNING
+
+The character wakes up in a modest, middle-class wooden American house in rural coastal Florida.
+
+Historical setting: July 14, 1969.
+
+The house must feel authentic:
+
+- Wooden exterior and porch.
+- Modest but comfortable interior.
+- Realistic bedroom and bathroom.
+- Period-correct furniture.
+- 1960s kitchen.
+- Family photographs.
+- Wall clock.
+- Newspaper.
+- Coffee equipment.
+- Work clothes.
+- Personal belongings.
+
+Warm Florida morning sunlight enters through the windows.
+
+Natural environmental audio: birds, insects, distant traffic, wind and wooden house creaks.
+
+The player gets up, walks around and prepares for work.
+
+Do not rush the player.
+
+2. SMALL FAMILY FARM
+
+The house is part of a modest smallholding.
+
+Create a believable small farm:
+
+- Vegetable garden.
+- Small wooden barn or storage shed.
+- Basic farming tools.
+- Water pump.
+- A few chickens.
+- Appropriate farm equipment.
+- Fruit trees and natural vegetation.
+- A modest dirt driveway.
+
+The character is a part-time farmer and full-time harbor crane operator.
+
+Allow a few optional, meaningful interactions:
+
+- Check the vegetable garden.
+- Feed the chickens.
+- Inspect the water pump.
+- Collect a newspaper.
+- Check the weather.
+
+These activities should take place naturally and must not become repetitive farming gameplay.
+
+The purpose is to establish the character's ordinary life.
+
+3. BICYCLE JOURNEY TO THE HARBOR
+
+The character chooses his bicycle and rides toward Cape Halcyon Harbor.
+
+This journey should occupy approximately 2–3 minutes depending on player movement.
+
+Create a historically accurate 1960s American bicycle.
+
+Implement:
+
+- Pedaling.
+- Steering.
+- Braking.
+- Bell.
+- Realistic bicycle physics.
+- Appropriate first-person camera behavior.
+- Road surface feedback.
+- Natural animation and sound.
+
+The route should contain:
+
+- Florida coastal vegetation.
+- Palm trees.
+- Wooden houses.
+- Small farms.
+- Roadside mailboxes.
+- Telephone poles.
+- Period vehicles.
+- Workers heading to their shifts.
+- Birds and insects.
+- Distant harbor cranes gradually becoming visible.
+
+The environment should transition naturally from rural residential life into the industrial harbor.
+
+No artificial fast travel.
+
+4. ARRIVING AT CAPE HALCYON HARBOR
+
+The player parks and locks the bicycle.
+
+The bicycle remains at that exact location in the persistent world.
+
+The player enters the harbor:
+
+- Workers arriving.
+- Industrial machinery operating.
+- Cargo ships.
+- Crane movements.
+- Seagulls.
+- Diesel engines.
+- Dock workers preparing their shifts.
+
+The player checks in and prepares for work.
+
+Allow natural environmental interaction rather than long dialogue.
+
+5. THE CRANE OPERATION
+
+The character enters the crane cabin.
+
+The original F-1 engine unloading sequence begins.
+
+The player must understand:
+
+- Crane controls.
+- Cable tension.
+- Load movement.
+- Weight and momentum.
+- Controlled lowering.
+- Communication with ground workers.
+
+The engine must be lowered onto the lowboy trailer carefully.
+
+The player's handling quality becomes part of the persistent transport history.
+
+6. CINEMATIC AND TECHNICAL REQUIREMENTS
+
+The sequence must feel like a real morning in Florida in 1969.
+
+Use:
+
+- Photorealistic environmental materials.
+- Natural sunlight.
+- Detailed interiors.
+- Realistic bicycle animation.
+- Ambient sound layers.
+- Authentic period props.
+- Subtle human interactions.
+- Environmental storytelling.
+
+Use the existing Aether9 interaction framework: E / X.
+
+Preserve the first-person immersive experience.
+
+Do not add excessive UI, quest markers or tutorial text.
+
+The entire sequence should be approximately 5–6 minutes at a natural playing pace, with optional interactions allowing additional exploration.
+
+IMPORTANT
+
+This is not filler.
+
+The player must understand that the crane operator has a home, responsibilities, personal history and a life outside work.
+
+Preserve the original mission's six-person interconnected structure and all subsequent events.
+
+Build this directly into the existing Unreal Engine 5 project.
+
+Inspect existing systems first, implement modularly, optimize for the RX 560X 4 GB target and test the complete sequence.
+
+Work autonomously. Do not ask questions.

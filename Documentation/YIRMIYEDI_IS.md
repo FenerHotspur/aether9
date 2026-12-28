@@ -50,6 +50,6 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 | 15 | **Dört kusursuz insan:** Connie, Eddie, Evi Alia ve siyahi gospel sanatçısı (sahip 16:40: "Connie ve Evi seviyesinde"); dördü aynı sınavdan geçer | IN PROGRESS |
 | 17 | **Ötekiler bu dördünden türer** (sahip 16:40): beden, malzeme ve hareket ortak; yüz oranları, ten, saç, göz, yaş, boy, duruş, yürüyüş, ses ve giysi herkesin kendi karakterinden gelir; kimse ikiz değildir | NOT STARTED |
 | 8 | **Her işin yeri ve saati** görev yazısında, oyunun kendi saatiyle; yazı kaybolur (sahip, 17:51) | IMPLEMENTED |
-| 8 | **Vinççinin sabahı:** bisiklet, kilit, işçi kulübesi, vince yürüyüş (sahip, 18:45) | NOT STARTED |
+| 8 | **Vinççinin sabahı, 5-6 dk:** ahşap evi, küçük çiftliği, bisiklet yolu, liman, kilit, işbaşı, vince tırmanış (sahip, 18:45 ve 18:48) | NOT STARTED |
 | 8 | **Gamepad ve kontrol denetimi** (sahip, 17:51): `KUMANDA_KONTROL.md` | IN PROGRESS |
 | 13 | **Teslimden sonra kendi evinde uyanış**, telefon, üsse yolculuk, montaj salonu ve laboratuvar (sahip, 17:48) | NOT STARTED |
