@@ -36,3 +36,19 @@ for i in range(52):      # kabarcık: yükselen kısa ton
     f0=r.uniform(620,1500);d=r.uniform(.012,.030);m=int(d*SR);u=np.arange(m)/SR;c=np.sin(2*np.pi*(f0*u+f0*5*u*u))*np.exp(-u/(d*.35))*(1-np.exp(-u/.0015));ix=(int(r.uniform(0,N))+np.arange(m))%N;x[ix]+=c*r.uniform(.8,2.2)
 for i in range(22): c=oku(ME('light',i%5),1.5,0,.05);ix=(int(r.uniform(0,N))+np.arange(len(c)))%N;x[ix]+=c*r.uniform(.5,1.5)
 dz('Demlik',x,.10)
+# BAY 3: damga, fişin oturması, ucun değmesi, kurşun kalem, köprü vincin motoru
+for c in range(3):
+    p=(1.,.95,1.05)[c];n=lambda ad:'%s_%d'%(ad,c+1)
+    yaz(n('Damga'),oda(kat(.45,(0,.8,lp(oku(OG('wood_misc_0%d.ogg'%(3,4,6)[c]),.8*p,0,.3),2600)),(.0,.9,alt(.12,96,62)),(.012,.35,oku(ME('light',c),.9*p)),(.10,.2,oku(ME('light',c+1),1.2*p))),.10,.16),.6)
+    yaz(n('FisOtur'),oda(kat(.4,(0,.6,oku(ME('light',c),1.3*p)),(.05,.9,lp(oku(ME('medium',c),1.1*p,0,.2),5000)),(.05,.3,alt(.07,170,120))),.10,.16),.5)
+    yaz(n('UcDeger'),kat(.12,(0,.6,bp(oku(ME('light',c+1),1.9*p,0,.06),900,8000))),.22)
+# kalem: üç rakam ve nokta; kâğıtta sürtünme bandı, her çizgide yükselip iner
+n=int(2.0*SR);x=np.zeros(n);g=np.random.default_rng(9)
+for a,m in((.02,.30),(.46,.05),(.86,.32),(1.28,.30)):
+    for j in range(1 if m<.1 else 2): d=m/(1 if m<.1 else 2)*.85;k=int(d*SR);u=np.linspace(0,1,k);b=bp(g.standard_normal(k),1400,7000)*np.sin(np.pi*u)**.6*(1+.4*np.interp(u,np.linspace(0,1,14),g.standard_normal(14)));i=int((a+j*m/2)*SR);x[i:i+k]+=b*.5
+    k=int(.03*SR);i=int(a*SR);x[i:i+k]+=lp(g.standard_normal(k),900)*np.exp(-np.linspace(0,6,k))*1.4
+yaz('Kalem',x,.20)
+# köprü vincin motoru: 60 Hz'in iki katı uğultu, dişli kutusu, rayda tekerlek
+x=.9*gur(L,lambda q:tepe(q,120,.10)+.5*tepe(q,240,.10)+.25*tepe(q,480,.12),21)+.55*gur(L,lambda q:tepe(q,310,.5)+.35*tepe(q,900,.4),22)*(1+.25*np.sin(2*np.pi*3.*t))
+for i in range(16): c=lp(oku(ME('medium',i%4),.55,0,.2),1500);ix=(int((i/4.+r.uniform(-.02,.02))*SR)%N+np.arange(len(c)))%N;x[ix]+=c*1.2
+dz('BayMotor',x,.12)

@@ -24,7 +24,7 @@ public:
 	/** Teknisyenin durduğu yer ve masanın önü (dünya, cm), bakış yönü. */
 	FVector Stand() const { return GetActorTransform().TransformPosition(FVector(385.0, -60.0, 0.0)); }
 	double Facing() const { return GetActorRotation().Yaw + 180.0; }
-	FVector Desk() const { return GetActorTransform().TransformPosition(FVector(-925.0, 985.0, 0.0)); }
+	FVector Desk() const { return GetActorTransform().TransformPosition(FVector(-893.0, 985.0, 0.0)); }
 	bool Opened() const { return bRead; }
 	/** Bir fiş ölçülünce sayılır: sağlam 1, kopuk 2; ölçülmedi 0. */
 	int32 Reading(int32 k) const { return Seen[k]; }

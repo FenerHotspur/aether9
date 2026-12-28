@@ -6330,3 +6330,11 @@ Delivered by five people who never met in one place.	Leveret af fem mennesker, d
 Dot	Dot
 HEAVY RECOVERY    WEATHER	TUNG BJÆRGNING    VEJRET
 Fill the balloon, let it go, and follow it through the glass.	Fyld ballonen, slip den, og følg den gennem glasset.
+Evi Alia	Evi Alia
+HEAVY RECOVERY    BAY 3	TUNG BJÆRGNING    HAL 3
+Open the box. Read what the road did to the engine.	Åbn kassen. Læs, hvad vejen gjorde ved motoren.
+Evi asked for one more day. She got it.	Evi bad om en dag mere. Den fik hun.
+One plug came out on the road. Evi pushed it home.	Et stik gik løs på vejen. Evi trykkede det på plads.
+Evi signed the white slip. She has read all three leads.	Evi skrev under på den hvide seddel. Hun har målt alle tre ledninger.
+Evi signed the white slip. She did not read all three leads.	Evi skrev under på den hvide seddel. Hun målte ikke alle tre ledninger.
+Delivered by six people who never met in one place.	Leveret af seks mennesker, der aldrig mødtes samme sted.

@@ -224,6 +224,13 @@ void AA9SkyCrane::Chair(int32 To)
 	if (const APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } UE_LOG(LogA9SkyCrane, Display, TEXT("[A9] GOKLIFT koltuk %s"), Place ? TEXT("yuk sorumlusu") : TEXT("pilot"));
 }
 
+AA9Walker* AA9SkyCrane::HandOver()
+{
+	APlayerController* PC = Cast<APlayerController>(GetController()); AA9Walker* W = Driver; if (!PC || !W) { return nullptr; }
+	Driver = nullptr; Place = 0; W->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform); W->SetActorHiddenInGame(false); W->SetActorEnableCollision(true); if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = 1.f; }
+	PC->Possess(W); UE_LOG(LogA9SkyCrane, Display, TEXT("[A9] GOKLIFT oyuncu ayrildi, ucus suruyor")); return W;
+}
+
 bool AA9SkyCrane::Hold(AA9Cargo* L, double Rope)
 {
 	if (!L || Held.IsValid()) { return false; }

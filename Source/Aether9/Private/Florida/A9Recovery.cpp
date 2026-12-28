@@ -1,5 +1,6 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
+#include "Florida/A9Bay.h"
 #include "Florida/A9Garage.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -58,7 +59,7 @@ namespace A9Haul
 		UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK SES: %s"), *N); return nullptr;
 	}
 	void Hit(const UObject* C, const FString& N, const FVector& At, float V, float P = 1.f) { if (UA9Ears* E = UA9Ears::Get(C)) { if (USoundBase* S = Sound(N)) { E->Strike(S, At, V, P * FMath::FRandRange(0.97f, 1.03f)); } } }
-	const TCHAR* const Names[] = { TEXT("kapali"), TEXT("vinc"), TEXT("zincir"), TEXT("yol"), TEXT("buhar"), TEXT("telsiz"), TEXT("ikinci sofor"), TEXT("yolu ac"), TEXT("aktarma"), TEXT("teslim"), TEXT("ruzgar"), TEXT("goklift"), TEXT("koni"), TEXT("bitti") };
+	const TCHAR* const Names[] = { TEXT("kapali"), TEXT("vinc"), TEXT("zincir"), TEXT("yol"), TEXT("buhar"), TEXT("telsiz"), TEXT("ikinci sofor"), TEXT("yolu ac"), TEXT("aktarma"), TEXT("teslim"), TEXT("ruzgar"), TEXT("goklift"), TEXT("koni"), TEXT("atolye"), TEXT("bitti") };
 	/** Koninin beşiği (YERLESIM_DEFTERI.csv): beyaz çizginin batısında, ağaçların arasında açılmış kum daire. Beşiğin oturma yüzü 60 cm. */
 	const FVector Cradle(690.0, -772.0, 2.33); constexpr double Seat = 0.60;
 }
@@ -151,7 +152,7 @@ FVector UA9Recovery::Point(double Want, double* Yaw) const
 bool UA9Recovery::Talking() const { return Voice && Voice->IsPlaying(); }
 void UA9Recovery::Say(const TCHAR* Id, const FVector* From)
 {
-	Line.Add(Id); if (Line.Num() > 3) { Line.RemoveAt(0); }
+	Line.Add(Id); if (Line.Num() > 5) { Line.RemoveAt(0); }
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV soz sirada: %s"), Id);
 }
 /** Oyuncu uzun süre işi bulamazsa telsizdeki insan bir kez hatırlatır; ekrana yazı çıkmaz. */
@@ -570,6 +571,7 @@ void UA9Recovery::Tick(float Dt)
 	if (Step == EA9Haul::Wind) { Wind_(Dt); return; }
 	if (Step == EA9Haul::Sky) { Sky_(Dt); return; }
 	if (Step == EA9Haul::Cone) { Cone_(Dt); return; }
+	if (Step == EA9Haul::Bay) { Bay_(Dt); return; }
 	if (Step == EA9Haul::Home)
 	{
 		const double D = FVector2D::Distance(FVector2D(Bed->GetActorLocation()) * 0.01, A9Haul::Drop); if (Sub == 0 && D < 150.0) { Say(TEXT("BeyazCizgi")); Sub = 1; }
@@ -646,10 +648,45 @@ void UA9Recovery::Cone_(float Dt)
 	}
 	if (Sub == 3 && In > 4.f && !Talking() && !Line.Num())
 	{
-		// Bitiş yazısı ölçülenden gelir: iki yükün inişi, en gevşek zincir, motorun hâli.
-		TArray<FString> Rows; Rows.Add(Knock < 0.35 ? TEXT("The engine was set down like an egg.") : TEXT("The engine felt the landing. It is in the book.")); Rows.Add(Tight >= 3.0 ? TEXT("Four chains held all the way.") : TEXT("One chain came loose on the road.")); Rows.Add(bSaved ? TEXT("Tractor Four stopped in time. She will drive again.") : TEXT("Tractor Four boiled dry. She needs a new engine.")); Rows.Add(ConeHit < 0.40f ? TEXT("The cone came down and nobody felt it.") : TEXT("The cone came down hard. The ring has a new shape."));
-		UA9FloridaCard::Tell(this, EA9Moment::Complete, FString::Printf(TEXT("agirbitti%.0f"), Began), TEXT("Heavy Recovery"), TEXT("THE PAD    14 JULY 1969"), TEXT("Delivered by five people who never met in one place."), Rows); Bird->Fly(Bird->Where() + FVector(-60.0, 0.0, 22.0), 8.0); Go(EA9Haul::Done);
+		Bird->Fly(Bird->Where() + FVector(-900.0, 60.0, 40.0), 24.0); if (AA9Bay::Get(GetWorld())) { Go(EA9Haul::Bay); } else { Finish(); }
 	}
+}
+
+/** Bitiş yazısı ölçülenden gelir: iki yükün inişi, en gevşek zincir, motorun hâli, teknisyenin fişi. */
+void UA9Recovery::Finish()
+{
+	TArray<FString> Rows; Rows.Add(Knock < 0.35 ? TEXT("The engine was set down like an egg.") : TEXT("The engine felt the landing. It is in the book.")); Rows.Add(Tight >= 3.0 ? TEXT("Four chains held all the way.") : TEXT("One chain came loose on the road.")); Rows.Add(bSaved ? TEXT("Tractor Four stopped in time. She will drive again.") : TEXT("Tractor Four boiled dry. She needs a new engine.")); Rows.Add(ConeHit < 0.40f ? TEXT("The cone came down and nobody felt it.") : TEXT("The cone came down hard. The ring has a new shape."));
+	const AA9Bay* B = AA9Bay::Get(GetWorld()); if (B && B->Verdict()) { Rows.Add(B->Verdict() == 2 ? TEXT("Evi asked for one more day. She got it.") : B->Mended() ? TEXT("One plug came out on the road. Evi pushed it home.") : B->Sound() == 3 ? TEXT("Evi signed the white slip. She has read all three leads.") : TEXT("Evi signed the white slip. She did not read all three leads.")); }
+	UA9FloridaCard::Tell(this, EA9Moment::Complete, FString::Printf(TEXT("agirbitti%.0f"), Began), TEXT("Heavy Recovery"), TEXT("THE PAD    14 JULY 1969"), B && B->Verdict() ? TEXT("Delivered by six people who never met in one place.") : TEXT("Delivered by five people who never met in one place."), Rows); Go(EA9Haul::Done);
+}
+
+/** Sayı, rakam rakam ve hep aynı hızla okunur: "Zero. Point. Three. Two." */
+void UA9Recovery::Count(double Value) { for (const TCHAR C : FString::Printf(TEXT("%.2f"), FMath::Clamp(Value, 0.0, 9.99))) { Say(C == TEXT('.') ? TEXT("EviNokta") : *FString::Printf(TEXT("EviSayi%c"), C)); } }
+
+void UA9Recovery::Bay_(float Dt)
+{
+	AA9Bay* B = AA9Bay::Get(GetWorld()); if (!B) { Finish(); return; }
+	if (Sub == 0)
+	{
+		if (Talking() || Line.Num() || In < 1.f) { return; } if (Bird && UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->HandOver(); } AA9Walker* W = Person(true); if (!W) { return; }
+		B->Receive(FMath::Max(Knock, Shaken)); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("HEAVY RECOVERY    BAY 3"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
+	}
+	if (Sub == 1)
+	{
+		Hint(Dt, 22.f, TEXT("EviKutu")); if (!B->Opened() || Talking()) { return; }
+		Count(B->Worst()); Say(B->Worst() < 0.35 ? TEXT("EviYumusak") : B->Worst() > 0.55 ? TEXT("EviSert") : TEXT("EviOrta")); Say(TEXT("EviUclar")); Sub = 2; In = 0.f; HintIn = 0.f; return;
+	}
+	if (Sub == 2)
+	{
+		// Sağlam devre bir sözcükle geçer. Açık devrede önce susar: ibre kalkmaz, dört saniye boyunca kimse konuşmaz.
+		if (B->Broken()) { if (Mute == 0.0) { Line.Reset(); } Mute += Dt; if (Mute > 4.0 && !(Told & 8)) { Told |= 8; Say(TEXT("EviAcik")); } HintIn = 0.f; return; }
+		const int32 N = B->Sound(); if (N > (Told & 7) && !Talking()) { Told = (Told & 8) | N; HintIn = 0.f; Say((Told & 8) && B->Mended() && N == 3 ? TEXT("EviGeri") : N == 1 ? TEXT("EviBir") : N == 2 ? TEXT("EviIki") : TEXT("EviUc")); }
+		if (N < 3) { Hint(Dt, 24.f, TEXT("EviIpucu")); } else if (!Talking() && !Line.Num() && In > 1.f) { Say(TEXT("EviFis")); Sub = 3; In = 0.f; HintIn = 0.f; }
+		if (B->Verdict()) { Sub = 3; } return;
+	}
+	if (Sub == 3) { if (!B->Verdict()) { Hint(Dt, 40.f, TEXT("EviFis")); return; } if (B->Verdict() == 1) { Say(TEXT("EviBeyaz")); } else { Say(TEXT("EviPembe")); } Sub = 4; In = 0.f; return; }
+	if (Sub == 4 && In > 6.5f && !Talking() && !Line.Num()) { Say(TEXT("EviSoru")); Sub = 5; In = 0.f; return; }      // kalem durduktan sonra; ona kimse cevap vermez
+	if (Sub == 5 && In > 6.f && !Talking() && !Line.Num()) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV %s"), *B->Report()); Finish(); }
 }
 
 /** Walt'ın ofisi: buharın tıslaması demliğe geçer, cümle masa telsizinde biter, telefon çalar. Ahizeyi kaldıran işi kabul etmiştir; sonra kendi ayağıyla kamyona yürür ve kapıdan çıkar. */
@@ -769,6 +806,12 @@ void UA9Recovery::Play(float Dt)
 		if (!Bird || !Shell || Sub == 0) { return; } if (Sub == 1) { Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 6.0, 0.0); if (AutoIn > 8.f && Bird->Sway() < 0.35) { Bird->Reel(30.0 + 2.6 - 0.87 - Shell->Ring * 0.01 - A9Haul::Seat + 0.5); } }
 		if (Sub == 2 && In > 3.f) { Bird->Free(); Bird->Drop(); } return;
 	}
+	case EA9Haul::Bay:
+	{
+		AA9Bay* B = AA9Bay::Get(GetWorld()); if (!B || Sub == 0) { return; } bool bDid = false; auto Press = [B, Me, &bDid](const TCHAR* N) { B->Use(B->Find(N), Me); bDid = true; };
+		if (Sub == 1 && AutoSub == 0 && In > 9.f) { Press(TEXT("Kaydedici")); } if (Sub == 2 && In > 6.f && AutoIn > 5.f && !Talking()) { for (int32 k = 0; k < 3; ++k) { if (B->Reading(k) == 2 ? (Told & 8) != 0 : B->Reading(k) == 0) { Press(*FString::Printf(TEXT("Kf%d"), k)); break; } } } if (Sub == 3 && In > 9.f && AutoSub < 90 && !Talking()) { Stand(B->Desk(), B->GetActorRotation().Yaw + 90.0); Press(TEXT("FisBeyaz")); }
+		if (bDid) { Next(); } return;
+	}
 	case EA9Haul::Home:
 	{
 		if (Sub >= 2) { Hands(0.0, 0.0, 0.0); return; } const double Past = Along(Two->GetActorLocation()) - Along(One->GetActorLocation()); if (Drive(Two, Along(FVector(A9Haul::Drop * 100.0, 0.0)) + 7.8, Past < 22.0 ? -1.7 : 0.0, FMath::Min(AutoKmh, 55.0)) && AutoSub == 0) { Two->Work(TEXT("ElFreni")); Next(); } return;
@@ -792,7 +835,7 @@ void UA9Recovery::Haul_(float Dt)
 /** Sınama: araçları yolun buhar yerinde (1817 m) kurar ve o bölümün kaydından uyanır. */
 void UA9Recovery::Jump(int32 To)
 {
-	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 11)); double Yaw = 0.0; const FVector P0 = Point(S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
+	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 13)); double Yaw = 0.0; const FVector P0 = Point(S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
 	const double Z = Ground(P0.X * 0.01, P0.Y * 0.01), Zg = Z < -9.0e5 ? 300.0 : Z; const FVector Bir = P0 + Y * 190.0 + FVector(0, 0, Zg + 105.0), Dorse = P0 + Y * 190.0 - X * 780.0 + FVector(0, 0, Zg + 85.0), Yuk = Dorse + X * (602.5 - 422.0) + FVector(0, 0, -83.0 + 303.6);
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
 	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), S == EA9Haul::Road ? 80 : 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S >= EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }

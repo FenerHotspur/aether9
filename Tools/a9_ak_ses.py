@@ -8,7 +8,7 @@ exec(BAS);O=K0;from scipy.io import wavfile
 def yaz(ad,x,tepe): x=np.asarray(x,float);x=x/np.abs(x).max()*tepe;wavfile.write(O+'SW_AK_%s.wav'%ad,SR,(x*32767).astype('int16'))
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');v=K.get_voice_style
-KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Dot=(v('af_sarah')*.35+v('bf_emma')*.65,.96),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97))
+KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Dot=(v('af_sarah')*.35+v('bf_emma')*.65,.96),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97),Evi=(v('af_aoede')*.55+v('bf_isabella')*.45,.90))
 # (kim, yol, söz): yol r telsiz, d yüz yüze; '|' kesme anı: iki yanı ayrı yoldan duyulur
 S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
  KancaIpucu=('Gus','r',"Bring the hook over the ring. Small moves. She swings slower than you think."),
@@ -64,6 +64,34 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  NoraOturdu=('Nora','h',"She is on the ring. Rope is slack. ... Let her go."),
  NoraYumusak=('Nora','h',"Did you feel that? ... No. That is how you know."),
  RuthSon=('Ruth','r',"Two pieces in one morning, and both of them still in one piece. ... Coffee is on me. Bring the form."),
+ # 7. sahne, BAY 3: Evi Alia (ses C, sahip 28 Aralık 16:05). Sayılar hep aynı hızla.
+ EviSayi0=('Evi','d',"Zero."),
+ EviSayi1=('Evi','d',"One."),
+ EviSayi2=('Evi','d',"Two."),
+ EviSayi3=('Evi','d',"Three."),
+ EviSayi4=('Evi','d',"Four."),
+ EviSayi5=('Evi','d',"Five."),
+ EviSayi6=('Evi','d',"Six."),
+ EviSayi7=('Evi','d',"Seven."),
+ EviSayi8=('Evi','d',"Eight."),
+ EviSayi9=('Evi','d',"Nine."),
+ EviNokta=('Evi','d',"Point."),
+ EviGiris=('Evi','d',"Good evening, big one. Everybody had an opinion about you today. ... I would like to hear yours."),
+ EviKutu=('Evi','d',"First the box. People have opinions. The box has a needle."),
+ EviYumusak=('Evi','d',"That is nothing. I have had worse from an elevator."),
+ EviOrta=('Evi','d',"A knock. A small one. ... I will write it down, so it stays small."),
+ EviSert=('Evi','d',"Hm. ... Somebody met a pothole. The pothole won."),
+ EviUclar=('Evi','d',"Now the leads. One, two, three. The needle should come up, near ten."),
+ EviIpucu=('Evi','d',"Touch the lead, and wait for the needle. It is shy. It is not wrong."),
+ EviBir=('Evi','d',"Good."),
+ EviIki=('Evi','d',"Good."),
+ EviUc=('Evi','d',"And good. ... Three out of three. I do not trust it, but I believe it."),
+ EviAcik=('Evi','d',"No. ... You came out on the road, and you did not tell anybody. Push it home. Then we ask again."),
+ EviGeri=('Evi','d',"There you are. ... We will not tell the others."),
+ EviFis=('Evi','d',"White slip, it goes up. Pink slip, it waits. I only sign what I have seen."),
+ EviBeyaz=('Evi','d',"Accepted."),
+ EviPembe=('Evi','d',"Hold. ... They will be angry for a day. I can live with a day."),
+ EviSoru=('Evi','d',"Did something happen on the road?"),
  # 28 Aralık 16:07, sahip: "radyo direktifleri, şoförün kendi kendine konuşması, birden bir geyiğin geçmesi". k: kabinde, kendi kendine.
  Yol1=('Ruth','r',"Halcyon Four, Ruth. Quay to the end, then left, and follow the water. If you are driving in the water, you have gone too far."),
  Yol2=('Ruth','r',"Left again now, Four, onto the causeway road. After that it is straight. Even you cannot get lost on straight."),

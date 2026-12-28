@@ -6330,3 +6330,11 @@ Delivered by five people who never met in one place.	Hiç aynı yerde buluşmam�
 Dot	Dot
 HEAVY RECOVERY    WEATHER	AĞIR KURTARMA    HAVA
 Fill the balloon, let it go, and follow it through the glass.	Balonu doldur, bırak, sonra mercekten izle.
+Evi Alia	Evi Alia
+HEAVY RECOVERY    BAY 3	AĞIR KURTARMA    BAY 3
+Open the box. Read what the road did to the engine.	Kutuyu aç. Yolun motora ne yaptığını oku.
+Evi asked for one more day. She got it.	Evi bir gün daha istedi. Aldı da.
+One plug came out on the road. Evi pushed it home.	Yolda bir fiş çıkmış. Evi yerine oturttu.
+Evi signed the white slip. She has read all three leads.	Evi beyaz fişi imzaladı. Üç ucu da ölçtü.
+Evi signed the white slip. She did not read all three leads.	Evi beyaz fişi imzaladı. Üç ucun hepsini ölçmedi.
+Delivered by six people who never met in one place.	Hiç aynı yerde buluşmamış altı insan teslim etti.

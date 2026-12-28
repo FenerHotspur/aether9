@@ -28,6 +28,8 @@ public:
 	bool Flying() const { return bAuto; }
 	/** 0 pilot, 1 arkaya bakan yük sorumlusu. */
 	void Chair(int32 To);
+	/** Görev el değiştirirken: oyuncu havadaki helikopteri bırakır, uçuş kendi kendine sürer. */
+	AA9Walker* HandOver();
 	int32 Chair() const { return Place; }
 	bool Hold(AA9Cargo* Load, double Cable);
 	bool Drop();
