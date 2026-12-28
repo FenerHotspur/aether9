@@ -64,6 +64,8 @@ private:
 	void OnLook(const FInputActionValue& V);
 	void OnStick(const FInputActionValue& V);
 	void OnLeave();
+	void OnBell();      // bisikletin zili: H / Y
+	float BellAt = 0.f;
 
 	UPROPERTY() TObjectPtr<AA9Walker> Driver;
 	UPROPERTY() TObjectPtr<UInputMappingContext> Keys;

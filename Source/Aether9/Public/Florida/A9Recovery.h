@@ -60,7 +60,7 @@ private:
 };
 
 UENUM()
-enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Wind, Sky, Cone, Bay, Done };
+enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Wind, Sky, Cone, Bay, Done, Dawn };      // Dawn sona eklendi: eski kayıtların sayıları değişmez
 
 UCLASS()
 class AETHER9_API UA9Recovery : public UA9FloridaSystem
@@ -72,6 +72,8 @@ public:
 	virtual TStatId GetStatId() const override;
 	/** Görevi baştan kurar; oyuncu vinççinin koltuğunda uyanır. */
 	void Begin();
+	/** Vinçten başlatır (Earl'ün sabahı olmadan): sınama ve eski kayıtlar. */
+	void BeginCrane();
 	void End();
 	/** Sınama: görevi doğrudan bir bölümden başlatır (5 telsiz öncesi, 6 ikinci şoför, 7 yolu aç, 8 aktarma). */
 	void Jump(int32 To);
@@ -87,6 +89,10 @@ public:
 	double AutoKmh = 0.0;
 private:
 	void Go(EA9Haul To);
+	/** 0. sahne: Earl'ün sabahı. Evinde uyanır, isterse işlerine bakar, bisikletle limana gider, bisikleti kilitler, eldivenini alır, vince çıkar. */
+	void Dawn_(float Dt); bool Site(); void Start(EA9Haul First, double Hour);
+	bool Ride(float Dt);      // sınama oyuncusu bisiklette
+	UPROPERTY() TObjectPtr<class AA9TwoWheel> Bike; bool bLocked = false, bGloves = false; float Rode = 0.f; int32 RideAt = 0;
 	/** 5. sahne: helikopter önce duyulur, bakış ona gider, oyuncu pilot olur. 6. sahne: arkaya bakan yük sorumlusu koniyi beşiğe indirir. */
 	/** 4b: meteorolog Dot balonla rüzgârı ölçer. */ void Wind_(float Dt); void Sky_(float Dt);
 	UPROPERTY() TObjectPtr<class AA9WindStation> Post; UPROPERTY() TArray<TObjectPtr<AA9Handy>> Knob; void Cone_(float Dt); void Lift_();

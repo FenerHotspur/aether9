@@ -208,10 +208,15 @@ void AA9SkyCrane::Tick(float Dt)
 	const bool bSleep = !Driver && !bAuto && S.Skids > 2 && S.Rotor < 0.02 && !Held.IsValid(); if (!bSleep) { Move(Dt, H); } Show(Dt); Dials(Dt);
 	if (Driver)
 	{
-		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -78.f, 60.f); Stick = FVector2D::ZeroVector; Idle = 0.f; } else { Idle += Dt; }
+		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -86.f, 60.f); Stick = FVector2D::ZeroVector; Idle = 0.f; } else { Idle += Dt; }
 		// Arka koltuk: yük sorumlusu yana eğilir, kolun yanından aşağı bakar; göz kendi haline bırakılınca yükü izler.
-		if (Place == 1 && Idle > 1.6f) { const FVector To = Skin->GetComponentTransform().InverseTransformPositionNoScale(P * 100.0) - FVector(502, -27, 222); const float Down = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(To.Z, FMath::Max(-To.X, 60.0)))), Yana = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(-To.Y, FMath::Max(-To.X, 60.0)))); LookPitch = FMath::FInterpTo(LookPitch, FMath::Clamp(Down + 7.f, -76.f, -20.f), Dt, 1.3f); LookYaw = FMath::FInterpTo(LookYaw, FMath::Clamp(Yana, -30.f, 30.f), Dt, 1.3f); }
-		if (Place == 1) { const float Lean_ = FMath::SmoothStep(-30.f, -56.f, LookPitch); Eye->SetRelativeLocation(Skin->GetRelativeLocation() + FMath::Lerp(FVector(502, -27, 222), FVector(480, -27, 182), static_cast<double>(Lean_))); }      // aşağı bakınca öne eğilir: pencerenin alt kenarı yükü örtmez
+		if (Place == 1 && Idle > 1.6f) { const FVector To = Skin->GetComponentTransform().InverseTransformPositionNoScale(P * 100.0) - FMath::Lerp(FVector(502, -27, 222), FVector(434, -27, 196), static_cast<double>(LeanNow)); const float Down = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(To.Z, FMath::Max(-To.X, 60.0)))), Yana = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(-To.Y, FMath::Max(-To.X, 60.0)))); LookPitch = FMath::FInterpTo(LookPitch, FMath::Clamp(Down - 4.f, -84.f, -20.f), Dt, 1.3f); LookYaw = FMath::FInterpTo(LookYaw, FMath::Clamp(Yana, -30.f, 30.f), Dt, 1.3f); }
+		if (Place == 1)      // aşağı bakınca başını arka camın çıkıntısına uzatır: arka duvar x 462'dedir, alt kenarı koniyi örtüyordu (sahip, 28 Aralık 19:19). Yük, halat ve halka birlikte görünür
+		{
+			LeanNow = FMath::FInterpTo(LeanNow, FMath::SmoothStep(-26.f, -46.f, LookPitch), Dt, 3.2f); const double LeanBy = LeanNow;
+			Eye->SetRelativeLocation(Skin->GetRelativeLocation() + FMath::Lerp(FVector(502, -27, 222), FVector(434, -27, 196), LeanBy) + FVector(0, 0, 10.0 * FMath::Sin(UE_DOUBLE_PI * LeanBy))); Eye->SetFieldOfView(FMath::Lerp(90.f, 68.f, LeanNow));
+		}
+		else if (LeanNow > 0.f) { LeanNow = 0.f; Eye->SetFieldOfView(90.f); }
 		const float J = static_cast<float>(S.Shake) * 0.05f, T = GetWorld()->GetTimeSeconds(); Eye->SetRelativeRotation(FRotator(LookPitch + J * FMath::Sin(T * 116.f), LookYaw + (Place ? 180.f : 0.f), J * FMath::Sin(T * 87.f))); if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
 	Sound(Dt);

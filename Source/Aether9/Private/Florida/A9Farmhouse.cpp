@@ -44,8 +44,8 @@ void AA9Farmhouse::BeginPlay()
 	PHammer = Find(TEXT("Tokmak")); PPot = Find(TEXT("Demlik")); PCup = Find(TEXT("Kupa")); PSpout = Find(TEXT("SuTulumba"));
 	const TCHAR* const H[4] = { TEXT("CalarSaat"), TEXT("CalarDakika"), TEXT("SaatAkrep"), TEXT("SaatYelkovan") }; for (int32 k = 0; k < 4; ++k) { Hand[k] = Find(H[k]); Knob[k] = Find(*FString::Printf(TEXT("Gaz%d"), k)); if (Comps.IsValidIndex(Hand[k])) { Comps[Hand[k]]->SetCollisionEnabled(ECollisionEnabled::NoCollision); } }
 	Lever = Thing(TEXT("SM_FL_CvTulumbaKol"), A9Farm::Pump + FVector(0.0, -12.0, 114.0)); Thing(TEXT("SM_FL_CvYemKova"), A9Farm::Feed + FVector(28.0, 10.0, 0.0));
-	Wet = NewObject<UInstancedStaticMeshComponent>(this); Wet->SetupAttachment(Body); Wet->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"))); Wet->SetCollisionEnabled(ECollisionEnabled::NoCollision); Wet->SetCastShadow(false); Wet->SetMobility(EComponentMobility::Movable);
-	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/AgirKurtarma/Malzeme/M_AK_Damla.M_AK_Damla"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Wet->SetMaterial(0, M); } Wet->RegisterComponent();
+	Wet = NewObject<UInstancedStaticMeshComponent>(this); Wet->SetupAttachment(Body); Wet->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/AgirKurtarma/SM_AK_Damla.SM_AK_Damla"))); Wet->SetCollisionEnabled(ECollisionEnabled::NoCollision); Wet->SetCastShadow(false); Wet->SetMobility(EComponentMobility::Movable);
+	Wet->RegisterComponent();
 
 	// Tulumba: ilk iki çekişte yalnız hava gelir (silindir dolar), üçüncüde su. Kova altı çekişte dolar.
 	Yard(A9Farm::Pump + FVector(0.0, -30.0, 90.0), FVector(28.0, 40.0, 45.0), [this](AA9Handy* A) { if (StrokeT >= 0.f) { return; } StrokeT = 0.f; ++Strokes; Hear(TEXT("CvPompa"), A->GetActorLocation(), 0.9f); if (Strokes == 3) { Mark(Pumped, TEXT("tulumba su verdi")); } });
@@ -66,6 +66,8 @@ void AA9Farmhouse::BeginPlay()
 }
 
 void AA9Farmhouse::EndPlay(const EEndPlayReason::Type Why) { for (AA9Handy* A : Spots) { if (IsValid(A)) { A->Destroy(); } } Spots.Reset(); Super::EndPlay(Why); }
+
+void AA9Farmhouse::Poke(int32 k) { if (Spots.IsValidIndex(k) && Spots[k]) { Spots[k]->Take(nullptr); } }
 
 void AA9Farmhouse::Mark(uint32 Bit, const TCHAR* What) { if (Done & Bit) { return; } Done |= Bit; UE_LOG(LogA9Farm, Display, TEXT("[A9] CIFTLIK %s"), What); }
 
@@ -155,6 +157,6 @@ FString AA9Farmhouse::Report() const { return FString::Printf(TEXT("CIFTLIK zil 
 static FAutoConsoleCommandWithWorldAndArgs GFarm(TEXT("a9.Ciftlik"), TEXT("Earl'ün evi: a9.Ciftlik cal | kullan <parca> | el <sira> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	AA9Farmhouse* B = AA9Farmhouse::Get(W); if (!B) { UE_LOG(LogA9Farm, Warning, TEXT("[A9] CIFTLIK haritada yok")); return; } const FString C = A.Num() ? A[0] : TEXT("durum");
-	if (C == TEXT("cal")) { B->Ring(true); } else if (C == TEXT("kullan") && A.Num() > 1) { B->Use(B->Find(*A[1]), UGameplayStatics::GetPlayerPawn(W, 0)); }
+	if (C == TEXT("cal")) { B->Ring(true); } else if (C == TEXT("el") && A.Num() > 1) { B->Poke(FCString::Atoi(*A[1])); } else if (C == TEXT("kullan") && A.Num() > 1) { B->Use(B->Find(*A[1]), UGameplayStatics::GetPlayerPawn(W, 0)); }
 	UE_LOG(LogA9Farm, Display, TEXT("[A9] %s"), *B->Report());
 }));

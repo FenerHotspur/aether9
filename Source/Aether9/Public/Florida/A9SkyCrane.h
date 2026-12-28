@@ -55,6 +55,7 @@ protected:
 	virtual float OpenCab() override { return 0.45f; }
 
 private:
+	float LeanNow = 0.f;      // yük sorumlusu cama ne kadar uzandı, 0-1
 	struct FHands { double Lift = 0.0, Fore = 0.0, Side = 0.0, Turn = 0.0, Winch = 0.0; };
 	FHands Read() const;
 	void Pilot(FHands& H) const;

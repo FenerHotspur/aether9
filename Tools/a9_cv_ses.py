@@ -34,7 +34,15 @@ for c in range(3):
     yaz(n('CvYem'),kat(L,(0,1.,x/np.abs(x).max()),(0,.12,gurultu(.4,800,4000)*zarf(.4,[(0,0),(.04,1),(.4,0)]))),.30)
     yaz(n('CvKilit'),kat(.7,(0,.6,oku(OG('keys_0%d.ogg'%(c+1)),1.05*p,0,.45)),(.40,.9,oku(ME('light',c),1.0*p)),(.40,.5,alt(.07,150,110)),(.43,.4,bp(oku(ME('medium',c),1.5*p,0,.12),500,7000))),.45)
     yaz(n('CvKagit'),kat(.9,(0,.9,oku('Kenney/bookFlip%d.ogg'%(c+1),.85*p)),(.1,.3,gurultu(.5,1200,7000)*zarf(.5,[(0,0),(.1,1),(.2,.2),(.32,.8),(.5,0)]))),.32)
-    yaz(n('CvTokmak'),oda(kat(.55,(0,.6,lp(oku(ME('light',c),.75*p),3000)),(.10,.55,lp(oku(ME('light',c+1),.8*p),3200)),(.03,.8,lp(oku(WO('medium',(0,1,4)[c]),.8*p,0,.18),1300)),(.03,.6,alt(.14,96,70))),.20,.26),.38)      # kilitli kapı: tokmak döner, dil oynamaz, kapı pervazına yaslanır
+    yaz(n('CvTokmak'),oda(kat(.55,(0,.6,lp(oku(ME('light',(0,1,0)[c]),.75*(1,.95,1.08)[c]),3000)),(.10,.55,lp(oku(ME('light',(1,2,1)[c]),.8*(1,.95,1.08)[c]),3200)),(.03,.8,lp(oku(WO('medium',(0,1,0)[c]),(.8,.76,.84)[c],0,.16),1300)),(.03,.6,alt(.14,96,70))),.20,.26),.38)      # kilitli kapı: tokmak döner, dil oynamaz, kapı pervazına yaslanır
     yaz(n('CvAtes'),oda(kat(.6,(0,.5,bp(oku(ME('light',c),1.4*p,0,.08),700,7000)),(.10,.9,gurultu(.40,140,1400)*zarf(.40,[(0,0),(.012,1),(.09,.35),(.40,0)])),(.10,.6,alt(.16,120,70))),.10,.16),.40)
+    # bisiklet zili: baş parmak kolu iter, iki pul çelik çanağa ardı ardına değer (gerçek kaydı yok; çanağın kendi titreşimlerinden kurulur: TAHMİN)
+    L=1.5;N=int(L*SR);t=np.arange(N)/SR;x=np.zeros(N)
+    for j,(at,gg) in enumerate(((.03,.8),(.095,.55),(.16,.95),(.225,.6),(.40,.45))):
+        u=np.maximum(t-at*p,0);on=(t>=at*p)
+        for f,a,d in ((2480,1.,.42),(2497,.7,.40),(4390,.45,.20),(6730,.25,.10),(9200,.12,.05)): x+=gg*on*a*np.sin(2*np.pi*f*p*u+j)*np.exp(-u/d)
+    v=np.zeros(N)
+    for at in (.0,.065,.13,.195,.37): q=bp(oku(ME('light',c),2.0,0,.04),1500,9000);i=int(at*p*SR);m=min(len(q),N-i);v[i:i+m]+=q[:m]*.25
+    yaz(n('CvZil'),x/np.abs(x).max()*.7+v,.36)
 L=4.;N=int(L*SR);x=gur(L,lambda q:tepe(np.maximum(q,1),2100,.9)+.5*tepe(np.maximum(q,1),420,.7),31)*(1+.10*gur(L,lambda q:(q<9)*1.,32));dz('CvGaz',x,.06)
 import glob,subprocess;print(subprocess.run(['python3',os.path.dirname(os.path.abspath(__file__))+'/a9_ses_olc.py',*sorted(glob.glob(O+'Cv*.wav'))],capture_output=True,text=True).stdout[-1500:])

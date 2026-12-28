@@ -298,6 +298,7 @@ void AA9TwoWheel::SetupPlayerInputComponent(UInputComponent* Input)
 		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
 		UInputAction* Out = Make(TEXT("In"), EInputActionValueType::Boolean); Keys->MapKey(Out, EKeys::E); Keys->MapKey(Out, EKeys::Gamepad_FaceButton_Left);
 		UInputAction* Fast = Make(TEXT("Hizlan"), EInputActionValueType::Boolean); Keys->MapKey(Fast, EKeys::LeftShift); Keys->MapKey(Fast, EKeys::Gamepad_LeftThumbstick);
+		UInputAction* Bell = Make(TEXT("Zil"), EInputActionValueType::Boolean); Keys->MapKey(Bell, EKeys::H); Keys->MapKey(Bell, EKeys::Gamepad_FaceButton_Top);
 	}
 	E->BindAction(Acts[0], ETriggerEvent::Triggered, this, &AA9TwoWheel::OnGo); E->BindAction(Acts[0], ETriggerEvent::Completed, this, &AA9TwoWheel::OnGoEnd);
 	E->BindAction(Acts[1], ETriggerEvent::Triggered, this, &AA9TwoWheel::OnTurn); E->BindAction(Acts[1], ETriggerEvent::Completed, this, &AA9TwoWheel::OnTurnEnd);
@@ -306,6 +307,7 @@ void AA9TwoWheel::SetupPlayerInputComponent(UInputComponent* Input)
 	E->BindAction(Acts[4], ETriggerEvent::Triggered, this, &AA9TwoWheel::OnStick);
 	E->BindAction(Acts[5], ETriggerEvent::Started, this, &AA9TwoWheel::OnLeave);
 	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9TwoWheel::OnRun); E->BindAction(Acts[6], ETriggerEvent::Completed, this, &AA9TwoWheel::OnRun);
+	E->BindAction(Acts[7], ETriggerEvent::Started, this, &AA9TwoWheel::OnBell);
 }
 
 void AA9TwoWheel::PawnClientRestart()
@@ -323,6 +325,11 @@ void AA9TwoWheel::OnRear(const FInputActionValue& V) { Rear = V.Get<bool>() ? 1.
 void AA9TwoWheel::OnRun(const FInputActionValue& V) { bRun = V.Get<bool>(); }
 void AA9TwoWheel::OnLook(const FInputActionValue& V) { const FVector2D D = V.Get<FVector2D>(); LookYaw = FMath::Clamp(LookYaw + static_cast<float>(D.X) * 1.4f, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(D.Y) * 1.4f, -65.f, 60.f); }
 void AA9TwoWheel::OnStick(const FInputActionValue& V) { Stick = V.Get<FVector2D>(); }
+void AA9TwoWheel::OnBell()
+{
+	const float Now = GetWorld()->GetTimeSeconds(); if (bMotor || Now < BellAt) { return; } BellAt = Now + 0.35f;
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_CvZil_%d"), FMath::RandRange(1, 3)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, S, Eye->GetComponentLocation() + GetActorForwardVector() * 55.0 - FVector(0, 0, 45.0), 0.8f, FMath::FRandRange(0.985f, 1.015f)); }
+}
 void AA9TwoWheel::OnLeave() { if (Since > 0.5f && Fall <= 0.f) { Leave(); } }
 
 void AA9TwoWheel::Tick(float Dt)

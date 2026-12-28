@@ -28,6 +28,8 @@ public:
 	/** Bir kez olan işler: görev bunlara bakarak Earl'e söz söyletir. */
 	enum : uint32 { Woke = 1, Dressed = 2, Coffee = 4, Lunch = 8, Pumped = 16, Fed = 32, Watered = 64, Read = 128, Knocked = 256, Booted = 512 };
 	uint32 Did() const { return Done; }
+	/** Sınama: bahçedeki k. işe dokunur (0 tulumba, 1 yem, 2-7 bostan sıraları, 8 gazete). */
+	void Poke(int32 k);
 	/** Yatağın kenarı ve bakış yönü; bisikletin arka basamağın yanındaki yeri (dünya, cm). */
 	FVector Bedside() const { return GetActorTransform().TransformPosition(FVector(-215.0, -205.0, 0.0)); }
 	double BedYaw() const { return GetActorRotation().Yaw + 180.0; }
