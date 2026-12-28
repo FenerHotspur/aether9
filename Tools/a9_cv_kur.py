@@ -1,0 +1,43 @@
+# EARL'ÜN ÇİFTLİĞİ (Unreal): vinççinin evi, kulübesi, kümesi, bostanı ve toprak yolu; a9_hg_kur.py ile aynı kurucu.   Rapor: Saved/A9_CV_Kur.json
+#   py Tools/a9_kos.py a9_cv_kur.py      Yer ve neden: Ciftlik/yer.json, YERLESIM_DEFTERI.csv
+import unreal,traceback
+_q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
+exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_CV_Kur'));exec(_k[_k.index('def koy(yol'):_k.index('def kur2()')])
+import json,math,glob
+HAR='/Game/Florida/UcKm/Harita/L_A9_Florida_3km';V=unreal.Vector;KSO=KF+'Ciftlik/';LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+exec('if 1:\n'+(_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_Esya'")]))
+BY_AYRI=json.load(open(KSO+'yer.json'))
+@adim('Çiftliğin modelleri')
+def _(): exec(compile(open(P+'Tools/a9_fl_bina.py',encoding='utf-8').read(),'a9_fl_bina','exec'),globals())
+@adim('Oyunun oynattığı parçalar')
+def _():
+    E9=unreal.load_asset(G+'Kasaba/Ciftlik/M_FL_CvBahce')
+    for d in('CvTulumbaKol','CvYemKova','CvTelKapi','CvKapiArka'): model(KSO+'SM_FL_%s.fbx'%d,'SM_FL_'+d,'Kasaba/Ciftlik',E9,False)
+    t=eal.load_asset('/Game/Florida/UcKm/Zemin/T_FL3_Zemin');O={k:t.get_editor_property(k) for k in('srgb','compression_settings','max_texture_size','address_x','address_y','mip_gen_settings','lod_group','filter')}
+    t=iceri(KF+'T_FL3_Zemin_Ciftlik.png','UcKm/Zemin','T_FL3_Zemin')
+    for k,v in O.items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t,False)
+@adim('Çiftliğin sesleri')
+def _():
+    for f in sorted(glob.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.wav')):
+        ad=os.path.basename(f)[:-4]
+        if any(k in ad for k in('_Cv','_Earl','Demlik','Kapak','Dugme')): w=iceri(f,'AgirKurtarma/Ses',ad);w.set_editor_property('looping',ad in('SW_AK_CvGaz','SW_AK_Demlik'));eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(ad)
+def kur():
+    if not le.load_level(HAR): R['hata'].append('harita acilmadi');return
+    n=0
+    for a in ea.get_all_level_actors():
+        if str(a.get_actor_label()).startswith('Ciftlik'): ea.destroy_actor(a);n+=1
+    R['eski']=n;kasaba_koy();say={}
+    for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
+        if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
+        for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+            for X0,X1,Y0,Y1 in((-58100.,-53700.,-82000.,-78300.),(-56450.,-56150.,-92800.,-82000.)):      # evin avlusu, kümes, bostan, kulübe, tulumba; toprak yol
+                L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
+                if L: a.modify();m.modify();m.remove_instances(L);say[a.get_actor_label()]=say.get(a.get_actor_label(),0)+len(L)
+    R['silinen_bitki']=say
+    for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages():
+        if '/Florida/' not in p.get_path_name(): R.setdefault('dokunulmayan',[]).append(p.get_name())
+    R['kayit']=bool(le.save_current_level());R['kayit2']=bool(unreal.EditorLoadingAndSavingUtils.save_packages([p for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages() if '/Florida/' in p.get_path_name()],True))
+try: kur()
+except Exception: R['hata'].append(traceback.format_exc()[-1800:])
+R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

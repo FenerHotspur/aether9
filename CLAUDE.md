@@ -174,3 +174,6 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## The people of the first mission live on (owner, 2026-12-28 19:09)
 "Bu ilk mission'daki her karakterin oyun içinde yaşamasını istiyorum otonom, mission bitince herkes hayatına devam etsin, çiftçilik, tamir etc., herkes AI otonom NPC olsunlar." After Heavy Recovery everybody goes on with their own life: home, work, daily hours, reactions to weather and to what the player did in the mission. Runs locally by rules, no online service. Plan and state: `Documentation/YASAYAN_INSANLAR.md`. Order: first the daily order and its traces (lights, moved vehicles, watered garden), bodies only after Connie and Eddie are approved.
+
+## Order: Earl first, then BAY 3 (owner, 2026-12-28 19:15 and 19:16)
+"BAY 3 her anlamda AAA next gen görünmeli, Half-Life: Alyx seviyesinde. Elinden gelenin en iyisini yap orada, içi ve dışını." and "Hayır, önce Earl bitir, sonra BAY 3." Found in the first game frames of BAY 3 and still to fix: flat light, no depth in the corners, hard repeating floor stains, empty walls, box-like props (yellow hydraulic cart), dark engine, sun baked from the wrong side (fixed in `a9_oda_pisir.py`, not rebaked). Pictures: `AgirKurtarma/montaj_sahip/03, 05, 06, 07, 09, 10`.
