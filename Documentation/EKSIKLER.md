@@ -58,5 +58,6 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Su kulesi | yok | yok | açık (Ada'nın önerisi): yön bulmak için uzaktan görünen işaret |
 | Görünmez duvarlar | vardı | `a9.Duvar` ile taranır | sürekli kural: her yeni binada denenir (sahip, 29 Aralık 00:28) |
 | Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 23 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
+| Sevdiği araçlar (sahip 29 Aralık 00:40: "fırsat buldukça mükemmelleştir") | var | var | sürekli iş: her boşlukta bir araç, bir parça |
 | Evin önündeki kamyonet (sahip 29 Aralık 00:38: "en son ürettiğimiz truck neden orada değil") | yeni model var | eski model duruyordu | düzeltildi, oyunda görülecek (`a9_mp_ev.py`; `a9_fl_kur.py` de artık yenisini koyar) |
 | Dondurma (3), okul (4) ve karakol (4) resimleri | yok | geldi, 29 Aralık 00:34-00:39 | `Florida/Ismaend/sahip`, `Florida/Okul/sahip`, `Florida/Karakol/sahip`; sırası gelince kullanılır |

@@ -211,3 +211,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## His requests are kept by Ada, not by him (owner, 2026-12-29 00:13)
 "Her şeyi ben mi sana hatırlatmak zorundayım?" Every new request is written the same day into the table in `Documentation/EKSIKLER.md`; a row is never deleted, only its state changes. `Tools/a9_standart.py` refuses a package while a row has no state.
+
+## His favourite vehicles get better all the time (owner, 2026-12-29 00:40)
+"Sevdiğim araçları oyun boyunca fırsat buldukça mükemmelleştir." Standing work for spare moments between jobs: Motor Pool 08, İsmænd, the motorcycle, the heavy tractors, the bicycle, the pickup's interior and MAY. One vehicle and one part at a time, seen and tested in the game. MAY's look, name and "finished" stay his alone. List and state: `Documentation/ARAC_KITABI.md`.
