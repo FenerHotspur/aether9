@@ -17,3 +17,11 @@ Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi 
 - Hepsi önce **Connie'nin bitmesini bekler** (sahip, 28 Aralık 00:36): aynı beden, malzeme ve hareket sistemi; saç, giysi, göz ve yüz farkı bu levhalardan.
 - İstemlerdeki düzeltmeler: 1968 temiz oda işçisinde nitril eldiven yoktur (dönem: lateks ya da vinil); "NASA" sözcüğü amblem çizdirdiği için "fictional Cape Halcyon space base, no agency insignia" yazılır.
 - Ay giysisi, LRV ve Lunokhod levhaları korunan dünyaya aittir: çizilebilir, oyuna sahibin açık onayıyla girer.
+
+## Üç levha daha (28 Aralık 14:27)
+| Dosya | Oyunda kim | Nerede |
+|---|---|---|
+| 11_tamirci_eddie | **Eddie** (öneri): çekiciyi süren ve onaran; belindeki anahtar hortum kelepçesini sıkar | Ağır Kurtarma |
+| 10_temiz_oda | modülün temiz odasındaki teknisyen | montaj |
+| 12_ucucu | uçucu, yer kıyafetiyle | üs; Ay'a gitmesi korunan dünyaya aittir |
+Kurum amblemleri ve bayrak kopyalardan silindi (depo herkese açık). Karttaki çubuk kod 1960'larda yoktur: yapılmaz. 14:27'de gelen kaynakçı istemi montaj binasının çelik işçisi içindir; resmi daha gelmedi.
