@@ -8,14 +8,14 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 2 | Dorsenin pimi | TESTED | ikinci çekicide kilitlendi (ak1, 16:46). Sınama oyuncusu geri yanaşmada kestirme kullanır: elle geri yanaşma denenmedi |
 | 3 | Görevin iki müziği | TESTED | ak1: yol, sıcak, son tema sırayla girdi |
 | 4 | Ruth'un yol tarifi, Eddie ve Walt | TESTED | ak1; garaj ve telefon sahnesi eklendi, o kısım denenmedi |
-| 5 | Geyik | IN PROGRESS | davranışı ve sert freni çalıştı; modeli ilk denemede görünmedi (malzeme hatası düzeltildi, 103. işte bakılacak) |
+| 5 | Geyik | IN PROGRESS | ak4 (17:40): ikisi de yola çıktı, kamyon durdu, Eddie konuştu; çekim 8 sn erken bitti, görüntüsü yok |
 | 6 | Görev yazıları (EN, DA, TR) | IMPLEMENTED | A9Moment "Started" stili; denenmedi |
 | 7 | Doğa sesleri, su izi, son tema | IMPLEMENTED | denenmedi |
 | 8 | Birinci yarı baştan sona | TESTED | ak1, 28 Aralık 16:49: vinçten teslime ilk kez tamamlandı (editör -game; paketli değil) |
 | 9 | Servis yolu, karanlık kabin, bariyer bekçisi | NOT STARTED |  |
-| 10 | Vinç helikopteri | IMPLEMENTED | model, kokpit, iki koltuk, uçuş, sarkan koni, ses, 5. ve 6. sahne; oyunda denenmedi |
-| 11 | Meteorologun balonu | NOT STARTED |  |
-| 12 | BAY 3 atölyesi | NOT STARTED |  |
+| 10 | Vinç helikopteri | IN PROGRESS | vh1 (17:38): oyunda uçtu, koni kancada; havada sallanma ve arka koltuk görüşü düzeltildi, ufuk ve pusula eklendi, yeniden denenecek |
+| 11 | Meteorologun balonu | IMPLEMENTED | denenmedi |
+| 12 | BAY 3 atölyesi | IMPLEMENTED | bina, muayene sahnesi ve sesler yazıldı; oyuncu Evi'dir; denenmedi |
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
 | 14 | Görevin tamamı pakette, oyunun açılışı | NOT STARTED | `a9.AcilisGorevi` 0 |
 | 15 | Connie ve Eddie | IN PROGRESS | sahibin onayını bekleyecek |
@@ -49,3 +49,6 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 | 22 | Minibüs giydirme (03:40), arabaların ortak malzemesi | NOT STARTED |
 | 15 | **Dört kusursuz insan:** Connie, Eddie, Evi Alia ve siyahi gospel sanatçısı (sahip 16:40: "Connie ve Evi seviyesinde"); dördü aynı sınavdan geçer | IN PROGRESS |
 | 17 | **Ötekiler bu dördünden türer** (sahip 16:40): beden, malzeme ve hareket ortak; yüz oranları, ten, saç, göz, yaş, boy, duruş, yürüyüş, ses ve giysi herkesin kendi karakterinden gelir; kimse ikiz değildir | NOT STARTED |
+| 8 | **Her işin yeri ve saati** görev yazısında, oyunun kendi saatiyle; yazı kaybolur (sahip, 17:51) | IMPLEMENTED |
+| 8 | **Gamepad ve kontrol denetimi** (sahip, 17:51): `KUMANDA_KONTROL.md` | IN PROGRESS |
+| 13 | **Teslimden sonra kendi evinde uyanış**, telefon, üsse yolculuk, montaj salonu ve laboratuvar (sahip, 17:48) | NOT STARTED |
