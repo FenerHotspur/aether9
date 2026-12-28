@@ -10,17 +10,19 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 | Her ses kendi başına, mekânı bilmeden çalıyordu | kuru, cılız, "8 bit" ses | tek dinleme sistemi `A9Ears` | düzeltildi |
 | Değişmemiş malzeme derlenmeden kaydediliyordu | binaların gölgesi simsiyah | `MatF.bit()` | geçti (es5) |
 | Yardımcı çarpışma kutuları kendi ağırlığını ekliyordu | çekici 925 kg fazla ağır | 1 kg | düzeltildi |
-| Eski şehrin HLOD katman dosyasında kayıp ayar | açılışta üç uyarı; uzak binalar | | açık |
+| HLOD kurucusu motorun yalnız editörde bulunan sınıfıdır; oyun kipinde yüklenmez | açılışta üç uyarı | değişiklik gerekmez; paketteki günlükte aranacak | v45'te bakılacak |
 | Karakter ilk karede uzun süre ilerliyor (8 adım sınırı) | açılışta bir uyarı | | açık |
 | Pozlama gece de gündüz değerine (14,2) kilitliydi | gece sokak kapkara, kabinden yol görünmüyor | gözün alışması tek yerde: `AA9Sky::Eye` | düzeltildi |
 | Test yerleştirmesi 15 m yukarıdan ışın atıyordu, elektrik teline konuyordu | römork devriliyordu | 3,5 m | düzeltildi |
 | Vinç ve motor tepenin 9 m altına yerleştirilmişti (zemin sıfır varsayıldı) | vinç haritadan düşüyordu | gerçek arazi yüksekliği okunuyor | düzeltildi |
-- **28.12 04:37 Şehirden meşe yoluna geçerken çöktü.** Sebep: önceden yüklenen haritaya "oyun dünyası" türü verilmişti; motor onu eski, silinmemiş dünya sandı. Düzeltme: harita uykuda (Inactive) yüklenir. Durum: my1 koşusunda sınanacak.
+- **28.12 04:37 Şehirden meşe yoluna geçerken çöktü.** Sebep: önceden yüklenen haritaya "oyun dünyası" türü verilmişti; motor onu eski, silinmemiş dünya sandı. Düzeltme: harita uykuda (Inactive) yüklenir. Durum: **geçti** (my3, iki geçiş).
 - **28.12 04:07 Vinç uçtu.** Sebep: PCG vincin durduğu yere meşe dikmişti. Düzeltme: yükleme sahası bitkiye kapalı. Durum: vn1 koşusunda sınanıyor.
 - **28.12 04:04 Dorse kalktı.** Sebep: kilit çenesi hızlı girişte pimi tutmuyordu. Durum: ds1 koşusunda sınanıyor.
 - **28.12 Ses turu garajın çatısında çekilmişti** ve görüntü kaydı oyunu 5 kareye düşürüyordu. İkisi de düzeltildi ve ölçüldü (04:21).
-- **28.12 07:10 Bembeyaz otlar.** Sebep: var olan modelin üstüne yeniden alınan fbx, köşe rengini atıyor. Düzeltme: modeller yeni adla gelir (`SM_FL_Yulaf0-3`).
-- **28.12 07:10 Rampanın betonu dama desenli.** Sebep: malzemede "örneklenmiş model" izni yoktu; editör anında açıyor ama kaydetmiyordu. Düzeltme: izin baştan verilir.
+- **28.12 07:10 Bembeyaz otlar.** Sebep: var olan modelin üstüne yeniden alınan fbx, köşe rengini atıyor. Düzeltme: modeller yeni adla gelir (`SM_FL_Yulaf0-3`). **geçti** (es8).
+- **28.12 07:10 Rampanın betonu dama desenli.** Sebep: malzemede "örneklenmiş model" izni yoktu; editör anında açıyor ama kaydetmiyordu. Düzeltme: izin baştan verilir. **geçti** (rp1).
 - **28.12 07:10 Kaktüse benzeyen püsküller.** Sebep: eski haritanın 'Ot' kartı. Düzeltme: kendi kır otumuz.
 - **28.12 06:15 Düşünce kendi kendine kayan karakter.** Sebep: sınama sürücüsü çubuğu basılı bırakıyordu (oyuncunun kumandası değil). Düzeltme: iner inmez bırakır.
 - **28.12 07:34 Menü:** Play Game'de iki dal (Continue, Choose a Mission); Dünya'dayken arkada Dünya. **geçti** (mn1, oyunun kendi görüntüsü).
+- **28.12 08:05 Haritalar arası geçiş 3,4 ve 7,3 sn takılıyor.** Günlük: sürenin çoğu paketlenmemiş oyuna özgü iki iş (dünya ızgarasının yeniden hesaplanması, zemin malzemesinin derlenmesi). Durum: gerçek süre v45 paketinde ölçülecek.
+- **28.12 13:00 Yolda radyo duyulmuyor.** Sebep: ilk ses kademesi 10 üzerinden 4 idi, motorun altında kaldı; ayar düğmesi istasyondaydı. Düzeltme: kademeler 6, 8, 10. Durum: rd2 koşusunda sınanacak.

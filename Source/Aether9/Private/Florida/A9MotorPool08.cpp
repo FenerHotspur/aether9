@@ -190,7 +190,7 @@ void AA9MotorPool08::Tune(int32 Way)
 			DialLamp = NewObject<UPointLightComponent>(this); DialLamp->SetMobility(EComponentMobility::Movable); DialLamp->SetupAttachment(Skin); DialLamp->SetRelativeLocation(FVector(-91.5, 0.5, 105.5)); DialLamp->SetIntensityUnits(ELightUnits::Candelas); DialLamp->SetIntensity(0.f); DialLamp->SetAttenuationRadius(24.f); DialLamp->SetLightColor(FLinearColor(1.f, .74f, .38f)); DialLamp->SetCastShadows(false); DialLamp->RegisterComponent();
 		}
 	}
-	Radio->SetVol(RadioStep == 1 ? 4 : RadioStep == 2 ? 6 : 9);
+	Radio->SetVol(RadioStep == 1 ? 6 : RadioStep == 2 ? 8 : 10);      // ilk kademe de yolda motorun üstünde duyulmalı (my3 filminde 4 duyulmadı)
 	if (Way && Radio->IsOn()) { Radio->Slide(); }
 	if (Radio->IsOn() != RadioOn()) { Radio->SetOn(RadioOn()); }
 	GRadioWas = RadioStep;

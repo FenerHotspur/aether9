@@ -1,7 +1,7 @@
 // A9Walker.cpp : bkz. A9Walker.h. Yürüyüş motorun karakter hareketidir (kapsül, basamak, eğim, zıplama); girdiler Enhanced Input ile okunur, klavye ve kumanda aynı eylemleri kullanır.
 
-#include "Florida/A9Paper.h"
 #include "Florida/A9Walker.h"
+#include "Florida/A9Paper.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9RoadLink.h"
 
