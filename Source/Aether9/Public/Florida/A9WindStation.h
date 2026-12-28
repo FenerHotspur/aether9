@@ -27,6 +27,7 @@ public:
 	double LiftGrams() const { return Lift; }
 	/** Dört okumadan kaçı merceğin içindeydi; ölçülen ve gerçek rüzgârın ortalama farkı, m/sn. */
 	int32 Marks() const { return Good; }
+	int32 Rungs() const { return Rung; }
 	double Error() const { return Wrong; }
 	FVector Spot(int32 Which) const;      // 0 tüp, 1 balon, 2 açıölçer; dünya, cm
 	FVector Stand() const;

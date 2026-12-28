@@ -605,6 +605,7 @@ void UA9Recovery::Wind_(float Dt)
 		if (!Person(true)) { return; } const FVector S = Post->Stand(); Stand(FVector(S.X, S.Y, Post->GetActorLocation().Z), Post->GetActorRotation().Yaw - 30.0); Say(TEXT("DotGiris")); Card(TEXT("Dot"), TEXT("WEATHER POST, PAD ROAD"), TEXT("Fill the balloon, let it go, and follow it through the glass.")); Sub = 1; In = 0.f; HintIn = 0.f; return;
 	}
 	const int32 St = Post->Stage(); if (St == 0 || (St == 1 && Post->LiftGrams() < 8.0)) { Hint(Dt, 16.f, TEXT("DotDolum")); } if (St == 3 && !Post->Looking()) { Hint(Dt, 7.f, TEXT("DotDurbun")); }
+	if (St == 3 && Post->Rungs() >= 3) { Lift_(); }      // helikopter son okumadan önce yola çıkar: ses, söz bitince gelmiş olur
 	if (Sub == 1 && St == 4) { Post->Look(false); Say(Post->Marks() >= 3 ? TEXT("DotIyi") : TEXT("DotKotu")); Say(TEXT("Dinle")); Sub = 2; In = 0.f; }
 	if (Sub == 2 && In > 3.f && Line.Num() == 0) { Lift_(); if (!Talking() && In > 6.f) { Go(EA9Haul::Sky); } }      // "Listen." : ses o anda uzaktan gelmeye başlar
 }
@@ -825,7 +826,7 @@ void UA9Recovery::Play(float Dt)
 		if (Sub != 3 || !Bird) { return; } Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 22.0, 0.0); return;
 	case EA9Haul::Cone:
 	{
-		if (!Bird || !Shell || Sub == 0) { return; } if (Sub == 1) { Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 6.0, 0.0); if (AutoIn > 8.f && Bird->Sway() < 0.35) { Bird->Reel(30.0 + 2.6 - 0.87 - Shell->Ring * 0.01 - A9Haul::Seat + 0.5); } }
+		if (!Bird || !Shell || Sub == 0) { return; } if (Sub == 1) { Bird->Fly(A9Haul::Cradle + FVector(0, 0, 30.0), 6.0, 0.0); if (AutoIn > 8.f && Bird->Sway() < 0.35) { Bird->Reel(30.0 + 2.6 - 0.87 - Shell->Ring * 0.01 - A9Haul::Seat + 0.5 + 0.12 * FMath::Max(0.0, AutoIn - 22.0)); } }
 		if (Sub == 2 && In > 3.f) { Bird->Free(); Bird->Drop(); } return;
 	}
 	case EA9Haul::Bay:
