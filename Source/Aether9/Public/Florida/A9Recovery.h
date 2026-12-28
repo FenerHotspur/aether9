@@ -87,6 +87,7 @@ public:
 	double AutoKmh = 0.0;
 private:
 	void Go(EA9Haul To);
+	void Office(float Dt, class AA9Garage* Bay); float OutFor = 0.f, Quiet3 = 0.f;
 	void Say(const TCHAR* Id, const FVector* From = nullptr);
 	bool Talking() const;
 	void Hint(float Dt, float After, const TCHAR* Id);

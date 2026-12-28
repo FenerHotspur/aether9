@@ -35,7 +35,7 @@ def _():
 @adim('Servis yolu')
 def _():      # kapıdan teslim yerine giden kum yol; yalnız zemin maskesi değişir, yükseklik aynı kalır
     t=eal.load_asset('/Game/Florida/UcKm/Zemin/T_FL3_Zemin');E={k:t.get_editor_property(k) for k in('srgb','compression_settings','max_texture_size','address_x','address_y','mip_gen_settings','lod_group','filter')}
-    t=iceri(KF+'T_FL3_Zemin_Servis.png','UcKm/Zemin','T_FL3_Zemin')
+    t=iceri(KF+'T_FL3_Zemin_Garaj.png','UcKm/Zemin','T_FL3_Zemin')
     for k,v in E.items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t,False);R['servis']=str(E['max_texture_size'])
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

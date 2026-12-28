@@ -4,7 +4,7 @@ Bir kural bilerek aşılıyorsa sebebi ISTISNA tablosuna yazılır; boş geçilm
 import os,re,subprocess,sys,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..');sys.path.insert(0,'Tools');import a9_ses_olc as so
 eski=sys.argv[1];D=[f for f in subprocess.run(['git','diff','--name-only',eski,'HEAD'],capture_output=True,text=True).stdout.split('\n') if f and os.path.exists(f)];K=[]
-ISTISNA={'SW_CK_Difer':'dingil dişlisinin inlemesi: makine sesi, sürekli ton','SW_CK_Pompa':'hidrolik pompa ötüşü: makine sesi, sürekli ton','SW_CK_Kompres':'kompresör 25 vuruş/sn: makinenin kendi hızı','SW_CK_FrenCiyak':'balata ötüşü 2,2 kHz, insan sesi bandının üstünde'}
+ISTISNA={'SW_VH_Pala':'altı palanın saniyede 18,5 vuruşu: rotorun kendi hızı','SW_VH_Kuyruk':'kuyruk rotoru: makine sesi','SW_VH_Disli':'dişli kutusunun inlemesi: makine sesi','SW_VH_Vinc':'hidrolik vinç: makine sesi','SW_VH_Turbin':'türbin: sürekli ton','SW_VH_Mars':'türbin yükselirken ateşleyici tıkırtısı','SW_AK_Telefon':'telefon zili: tokmak hattın 20 Hz akımıyla iki çana sırayla vurur, titreşim zilin kendisidir','SW_AK_Kepenk':'kepenk: zincir baklaları kasnağa düzenli oturur','SW_AK_Demlik':'kaynayan demlik: kabarcık ve kapak tıkırtısı','SW_CK_Difer':'dingil dişlisinin inlemesi: makine sesi, sürekli ton','SW_CK_Pompa':'hidrolik pompa ötüşü: makine sesi, sürekli ton','SW_CK_Kompres':'kompresör 25 vuruş/sn: makinenin kendi hızı','SW_CK_FrenCiyak':'balata ötüşü 2,2 kHz, insan sesi bandının üstünde'}
 # 1 ses sınavı
 for f in D:
     if f.endswith('.wav') and '/Florida/' in f and 'Soz_' not in f and '/Radyo/' not in f:

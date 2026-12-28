@@ -48,3 +48,6 @@ Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında k�
 - Kabin içi gündüz fazla karanlık. İkinci çekicinin eli ve direksiyonu tam sınanmadı.
 - Su izi (`Drip`, `SM_AK_Damla`) yazıldı, oyunda denenmedi.
 - Rampa kapısının kolu: bekçi gelince o kaldıracak (levha 21).
+
+## Walt'ın garajı (sahip, 28 Aralık 2026 16:45 ve 16:46)
+"İkinci kamyon garajdan başlasa daha mantıklı değil mi?" ve "Garajda ofisinde otururken telefon gelsin ve işi kabul etsin. Geçişi iyi yap." Sıra: buhar tıslaması -> aynı tıslama ocaktaki kahvede -> Eddie'nin cümlesinin sonu masa telsizinden -> telefon çalar -> ahize (E / X) = iş kabul -> yürü -> kepenk açılır -> kamyonla çık. Yer: batı yolu, rıhtımla geçit yolu arası (yolun 490. metresi, zemin 2,7 m düz); arızaya 720 m, aynı yön. Bina: sahibin Tamirhane resimleri.

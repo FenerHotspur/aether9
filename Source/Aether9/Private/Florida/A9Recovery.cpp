@@ -1,5 +1,6 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
+#include "Florida/A9Garage.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -256,7 +257,7 @@ void UA9Recovery::Wake()
 	case EA9Haul::Tie: Foot(One); break;
 	case EA9Haul::Road: Sit(One); Sub = 0; break;
 	case EA9Haul::Steam: Sit(One); Sub = 0; break;
-	case EA9Haul::Second: if (Two) { Sit(Two); } break;
+	case EA9Haul::Second: if (AA9Garage* Bay = AA9Garage::Get(GetWorld()); Bay && Two && FVector::Dist2D(Bay->GetActorLocation(), Two->GetActorLocation()) < 1500.0) { Foot(Two); Sub = 13; } else if (Two) { Sit(Two); } break;
 	case EA9Haul::Clear: TowEye = Spot(One, FVector(98.0, 0.0, 74.0), FVector(40.0, 90.0, 40.0), [this](AA9Handy*) { Sub = 10; }); Sub = Bed->Coupled() ? 0 : 1; Foot(One); break;
 	default: if (Two) { Sit(Two); } Sub = 0; break;
 	}
@@ -378,7 +379,7 @@ void UA9Recovery::Alive(float Dt)
 	}
 	else if (Step == EA9Haul::Second && Sub == 1 && Two)
 	{
-		if (In > 13.f && bFree && Once(9)) { Say(TEXT("WaltKendi1")); }
+		if (In > (AA9Garage::Get(GetWorld()) ? 3.f : 13.f) && bFree && Once(9)) { Say(TEXT("WaltKendi1")); }
 		const double D = FVector::Dist2D(Two->GetActorLocation(), One->GetActorLocation()) * 0.01; if (In > 24.f && D > 110.0 && bFree && Once(10)) { Say(TEXT("WaltKendi2")); }
 	}
 	else if (Step == EA9Haul::Home && Sub == 0)
@@ -423,7 +424,8 @@ void UA9Recovery::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Step == EA9Haul::Off) { return; }
-	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Alive(Dt); Score(Dt);
+	In += Dt; if (AutoKmh > 0.0 && Step == EA9Haul::Done && In > 25.f) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sinamasi bitti, oyun kapaniyor")); AutoKmh = 0.0; FPlatformMisc::RequestExit(false); return; }
+	if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Alive(Dt); Score(Dt);
 	// Konuşma sırası: sözler üst üste binmez. Kesme aynı cümlenin ortasında olur (ELDEN_ELE.md).
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
 	{
@@ -504,17 +506,24 @@ void UA9Recovery::Tick(float Dt)
 	}
 	if (Step == EA9Haul::Call)
 	{
-		if (Sub == 0)      // ikinci çekici aynı yoldan, 420 m arkadan gelir: dorseyi sollar, öne geçer ve zincire geri yanaşır
+		if (AA9Garage* Bay = AA9Garage::Get(GetWorld()); Bay && Sub == 0)      // ikinci çekici kendi garajında durur (sahip, 28 Aralık 16:45)
+		{
+			const FTransform T = Bay->TruckAt(); const FRotator Q(0.0, T.Rotator().Yaw, 0.0); FActorSpawnParameters Z; Z.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Two = GetWorld()->SpawnActor<AA9HeavyTruck>(T.GetLocation() + FVector(0, 0, 130.0), Q, Z); Two->SetActorLocation(T.GetLocation() + FVector(0, 0, 4.0) - Q.RotateVector(Two->Skin->GetRelativeLocation()), false, nullptr, ETeleportType::TeleportPhysics);
+			Bay->Roll(0, false); Bay->Roll(1, true); Bay->Boil(1.f); Sub = 1; In = 0.f; OutFor = 0.f; Say(TEXT("RuthBurasiDort")); return;
+		}
+		if (Sub == 0)      // garaj yoksa: ikinci çekici aynı yoldan, 420 m arkadan gelir: dorseyi sollar, öne geçer ve zincire geri yanaşır
 		{
 			double Yaw = 0.0; const double S = FMath::Max(Along(One->GetActorLocation()) - 420.0, 60.0); const FVector P = Point(S, &Yaw); const FVector2D Out(-FMath::Sin(FMath::DegreesToRadians(Yaw)), FMath::Cos(FMath::DegreesToRadians(Yaw))); const FVector At = P + FVector(Out * 260.0, 0.0);
 			const double Z = Ground(At.X * 0.01, At.Y * 0.01); if (Z < -9.0e5) { if (In > 20.f) { UE_LOG(LogA9Haul, Error, TEXT("[A9] GOREV ikinci cekicinin yeri yuklenmedi")); In = 0.f; } return; }
 			FActorSpawnParameters Q; Q.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; Two = GetWorld()->SpawnActor<AA9HeavyTruck>(FVector(At.X, At.Y, Z + 125.0), FRotator(0.0, Yaw, 0.0), Q); Sub = 1; In = 0.f; Say(TEXT("RuthBurasiDort"));
 		}
-		if (Sub == 1 && !Line.Num() && Talking() && In > 1.f) { Two->Warmed(80.0); CutTo = EA9Haul::Second; CutIn = 5.0f; Sub = 2; }      // "...eight tons of rocket engine and" : cümle ikinci kabinde biter
+		if (Sub == 1 && !Line.Num() && Talking() && In > 1.f) { if (!AA9Garage::Get(GetWorld())) { Two->Warmed(80.0); } CutTo = EA9Haul::Second; CutIn = 5.0f; Sub = 2; }      // "...eight tons of rocket engine and" : cümle ikinci kabinde biter
 		return;
 	}
 	if (Step == EA9Haul::Second)
 	{
+		if (AA9Garage* Bay = AA9Garage::Get(GetWorld()); Bay && (Sub == 0 || Sub >= 10)) { Office(Dt, Bay); return; }
 		if (Sub == 0) { Sit(Two); Say(TEXT("Walt")); Card(TEXT("Walt"), TEXT("HEAVY RECOVERY    TRACTOR SEVEN"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 1; }
 		const double D = FVector::Dist2D(Two->GetActorLocation(), One->GetActorLocation()) * 0.01; if (Sub == 1) { Hint(Dt, 90.f, TEXT("WaltIpucu")); if (D < 60.0) { Say(TEXT("OnumeGec")); Sub = 2; } }
 		if (Sub == 2 && D < 22.0 && FMath::Abs(Two->Pace()) < 0.3)
@@ -565,6 +574,39 @@ void UA9Recovery::Tick(float Dt)
 	}
 }
 
+/** Walt'ın ofisi: buharın tıslaması demliğe geçer, cümle masa telsizinde biter, telefon çalar. Ahizeyi kaldıran işi kabul etmiştir; sonra kendi ayağıyla kamyona yürür ve kapıdan çıkar. */
+void UA9Recovery::Office(float Dt, AA9Garage* Bay)
+{
+	AA9Walker* W = Person(false); const bool bIn = Two && UGameplayStatics::GetPlayerPawn(this, 0) == Two;
+	if (Sub == 0)
+	{
+		W = Person(true); if (!W) { return; }
+		const double Yaw = Bay->GetActorRotation().Yaw; Stand(Bay->DeskEye() - FVector(0, 0, 200.0), Yaw + 9.0); W->SetActorLocation(W->GetActorLocation() + Bay->DeskEye() - W->Eye->GetComponentLocation(), false, nullptr, ETeleportType::TeleportPhysics); W->Rest(Bay->DeskEye(), static_cast<float>(Yaw + 9.0), false);
+		Bay->Boil(1.f); Sub = 10; In = 0.f; return;
+	}
+	if (Sub == 10)      // telsiz sustu; oda bir an yalnız demliğin sesidir
+	{
+		if (Talking() || Line.Num() || In < 1.5f) { Quiet3 = 0.f; return; }
+		Quiet3 += Dt; Bay->Boil(0.55f); if (Quiet3 > 2.2f) { Bay->Ring(true); Sub = 11; HintIn = 0.f; } return;
+	}
+	if (Sub == 11)
+	{
+		if (Bay->Answered()) { Say(TEXT("WaltTelefon")); Say(TEXT("WaltKabul")); Sub = 12; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV telefon acildi, is kabul edildi")); } return;
+	}
+	if (Sub == 12)
+	{
+		if (Talking() || Line.Num() || In < 2.f) { return; }
+		Bay->HangUp(); Bay->Boil(0.f); Card(TEXT("Walt"), TEXT("HEAVY RECOVERY    TRACTOR SEVEN"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 13; In = 0.f; HintIn = 0.f; return;
+	}
+	if (Sub == 13)
+	{
+		if (bIn) { Sub = 14; In = 0.f; } else { Hint(Dt, 50.f, TEXT("GarajIpucu")); } return;
+	}
+	if (!bIn) { Sub = 13; return; }
+	if (In > 1.4f && Bay->Rolled(0) < 0.01f) { Bay->Roll(0, true); }      // sürücü camının yanındaki ip: kepengi kabinden de açar
+	if (FVector::Dist2D(Two->GetActorLocation(), Bay->GetActorLocation()) > 2400.0) { Bay->Roll(0, false); Sub = 1; In = 0.f; HintIn = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV garajdan cikildi")); }
+}
+
 void UA9Recovery::Hands(double Wheel, double Pedal, double Brake)
 {
 	if (!FSlateApplication::IsInitialized()) { return; }
@@ -612,6 +654,18 @@ void UA9Recovery::Play(float Dt)
 		if (bAutoHand) { Hands(0.0, 0.0, 0.0); One->Work(TEXT("ElFreni")); } if (AutoIn > 2.5f) { AutoIn = 0.f; Help(); } return;
 	case EA9Haul::Second:
 	{
+		if (AA9Garage* Bay = AA9Garage::Get(W); Bay && Sub >= 10)
+		{
+			if (Sub == 11 && AutoSub == 0 && AutoIn > 9.f) { Bay->Use(Bay->Find(TEXT("Telefon")), Me); Next(); }
+			if (Sub == 13 && AutoSub == 1) { if (AA9Walker* L = Person(false)) { if (L->Resting()) { L->Rise(); } } Next(); }
+			if (Sub == 13 && AutoSub == 2 && AutoIn > 3.f) { Sit(Two); Next(); }
+			if (Sub == 14 && Bay->Rolled(0) > 0.98f)      // göz çizgisi boyunca dışarı, sonra yola
+			{
+				const FVector At = Two->GetActorLocation() * 0.01, F = Two->GetActorForwardVector(); const FVector2D Way(FRotator(0.0, Bay->TruckAt().Rotator().Yaw, 0.0).Vector()), Mid(Bay->TruckAt().GetLocation() * 0.01); const double Side = (At.X - Mid.X) * -Way.Y + (At.Y - Mid.Y) * Way.X, Off = Way.X * F.Y - Way.Y * F.X;
+				Hands(FMath::Clamp(-Side * 0.35 - Off * 1.6, -1.0, 1.0), Two->Pace() < 2.2 ? 0.35 : 0.0, 0.0);
+			}
+			return;
+		}
 		if (Me != Two) { return; } const double A = Along(One->GetActorLocation()), S = Along(Two->GetActorLocation());      // dorse 15 m arkada: 60 m kala sola açılır, çekicinin 14 m önünde sağa döner
 		Drive(Two, A + 13.5, S > A - 70.0 && S < A + 3.0 ? -2.4 : 1.9, FMath::Min(AutoKmh, S > A - 80.0 ? 22.0 : 60.0)); return;
 	}

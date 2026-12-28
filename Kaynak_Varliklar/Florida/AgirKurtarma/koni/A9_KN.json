@@ -1,0 +1,48 @@
+{
+"Koni": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 9976,
+"mal": [
+"VH_Beyaz",
+"VH_Doseme",
+"VH_Titan",
+"VH_Kirmizi",
+"VH_Sari",
+"MP_Demir",
+"MP_Pas"
+]
+},
+"Besik": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 2928,
+"mal": [
+"VH_Sari",
+"MP_Lastik",
+"MP_Demir",
+"VH_Turuncu"
+]
+},
+"_": {
+"mal": [
+"MP_Demir",
+"MP_Lastik",
+"MP_Pas",
+"VH_Beyaz",
+"VH_Doseme",
+"VH_Kirmizi",
+"VH_Sari",
+"VH_Titan",
+"VH_Turuncu"
+]
+}
+}

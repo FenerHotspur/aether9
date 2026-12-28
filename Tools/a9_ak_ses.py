@@ -28,6 +28,9 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  TelsizIpucu=('Eddie','d',"Better call Ruth."),
  RuthBurasiDort=('Eddie','d|r',"Ruth, this is Four. She boiled over. I am on the causeway with a rocket engine and|half a sandwich. Send Walt."),
  Walt=('Ruth','r',"Walt, you heard him. He is just up the road from you. ... Bring the long chain. And lunch."),
+ WaltTelefon=('Ruth','t',"Walt. You heard him on the radio, do not pretend you did not. He is up on the causeway, with a rocket engine and no truck. ... Bring the long chain. And lunch."),
+ WaltKabul=('Walt','k',"I was just about to do nothing, Ruth. ... I am on my way."),
+ GarajIpucu=('Walt','k',"Seven is right there, where she always is. Get in, old man."),
  WaltIpucu=('Ruth','r',"Walt, follow the steam. You cannot miss it. The whole county can see it."),
  OnumeGec=('Eddie','r',"I see you. Pull up right in front of me, close, and we will drag my truck out of the way."),
  AyakIpucu=('Eddie','d',"Legs down first, then the air hose, then the pin. In that order. I did it in the other order once."),
@@ -70,6 +73,8 @@ def yol(x,y,bas=True,son=True):
         x=sosfilt(butter(2,95,'high',fs=SR,output='sos'),x);z=np.concatenate([x,np.zeros(1200)]);w=sosfilt(butter(1,2600,'low',fs=SR,output='sos'),x)
         for d,g in((.0031,.24),(.0052,-.17),(.0083,.12),(.0127,.07)): k=int(d*SR);z[k:k+len(w)]+=g*w
         return z
+    if y=='t':      # karbon mikrofonlu masa telefonu: 300-3400 Hz, hafif bozulma, hattın uğultusu; telsiz tıkırtısı yoktur
+        x=sosfilt(butter(4,[320,3300],'band',fs=SR,output='sos'),x);x=np.tanh(x*2.2)*.34;t=np.arange(n)/SR;h=f_(rg.normal(0,1,n),500,3000);return x+h/h.std()*.0022+.0016*np.sin(2*np.pi*120*t)
     if y=='d':      # açık havada bir iki metre: yakın, tok; çok kısa yer yansıması
         x=sosfilt(butter(2,90,'high',fs=SR,output='sos'),x);d=int(.0065*SR);z=np.concatenate([x,np.zeros(d)]);z[d:]+=.16*sosfilt(butter(1,3500,'low',fs=SR,output='sos'),x);return z*1.05
     for _ in range(2): x=sosfilt(butter(3,[420,2900],'band',fs=SR,output='sos'),x)

@@ -81,3 +81,5 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Teslim: iki ışık direği, iki duba, bir palet, bir bariyer",745,-812,,"Dorsenin duracağı yer gece de görünür","işin gereği",KURGU yer
 6,"Rıhtım: dört çift bağlama kazığı",-606,-1319,,"Mavnanın halatı bağlanır; betonun deniz kenarı boyunca","işin gereği",KURGU yer
 9,"Rıhtım kuşları: 4 kahverengi pelikan, 7 kara başlı martı",-606,-1330,,"Kazık ve rıhtım kenarı konacak yerdir; gürültüde suya kaçarlar","tür: Florida kıyısının yerlisi; davranış Reynolds 1987",tür gerçek; yer KURGU
+6,"Walt'ın garajı: Ağır Kurtarma (16,4 x 16,4 m)",-898.2,-1030,doğu,"Rıhtımla geçit yolu arasında, batı yolunun kenarı; limana ve ana yola yakın; zemin düz (2,7-2,8 m); arızaya 720 m","sahip, 28 Aralık 16:45; bina onun Tamirhane resimleri",KURGU yer
+6,"Walt'ın garajı: avlu betonu, iki varil, lastik, posta kutusu",-878,-1030,doğu,"Kepenkten yola iner; kot ölçülmüş araziden","işin gereği",KURGU yer

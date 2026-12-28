@@ -1,0 +1,44 @@
+{
+ "AgirGaraj": {
+  "klasor": "AgirGaraj",
+  "doku": "T_FL_Hg",
+  "dis": [
+   "HgEv",
+   "HgYol",
+   "HgKapi"
+  ],
+  "ic": "HG",
+  "sinif": "A9Garage",
+  "kapi": {
+   "model": "HgKapi",
+   "m": [
+    -5.0,
+    -8.1,
+    0.0
+   ],
+   "aci": -100.0
+  },
+  "x": -898.2,
+  "y": -1030.0,
+  "z": 2.93,
+  "yaw": -90.0,
+  "cam": "HgCam",
+  "yansi": {
+   "kutu": [
+    -3.6,
+    -8.0,
+    0.0,
+    8.0,
+    8.0,
+    5.4
+   ],
+   "yer": [
+    2.0,
+    -2.0,
+    1.6
+   ],
+   "kabart": 0.7,
+   "mat": 0.35
+  }
+ }
+}

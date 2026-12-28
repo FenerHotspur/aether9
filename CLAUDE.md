@@ -160,3 +160,6 @@ Read in full; what is used, what is not and why: living world, people and animal
 
 ## Four flawless people, the rest from them (owner, 2026-12-28 16:40)
 "Connie, Evi, Eddie mantıklı şekilde diğer NPC'lere kendi karakteristik özelliklerine göre hızlıca modifiye edilecek; siyahî Gospel sanatçımızı da Connie ve Evi seviyesinde yapmanı istiyorum." The four pass the same test. Everyone else is made from them quickly, each with their own face proportions, skin, hair, eyes, age, height, posture, walk, voice and clothes; nobody is a twin.
+
+## Walt's garage, and the player flies the crane helicopter too (owner, 2026-12-28 16:45-16:54)
+"İkinci kamyon garajdan başlasa daha mantıklı değil mi?" "Garajda ofisinde otururken telefon gelsin ve işi kabul etsin. Geçişi iyi yap." The second tractor starts in its own garage (`AA9Garage`, HG): hiss of steam becomes the coffee pot, the radio finishes the sentence, the phone rings, lifting it accepts the job, he walks to the truck. "Yani helikopter'i de biz kullanacağız": in Heavy Recovery the player flies the crane helicopter (pilot, then the aft-facing hoist operator); this replaces "the Huey is the only aircraft the player flies" for this mission. Order stays: quay crane first, helicopter after the delivery (he was told, 16:53).

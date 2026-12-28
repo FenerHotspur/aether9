@@ -45,10 +45,17 @@ AA9Cargo::AA9Cargo()
 	Box->SetBoxExtent(FVector(200, 160, 195)); Box->SetCollisionProfileName(TEXT("BlockAllDynamic"));
 }
 
+/** Yayımlanmış: yükseklik 8,53 m, üst çap 3,91 m, alt çap 6,60 m, 1.840 kg. Kaldırma çerçevesi ve örtüler 480 kg, askı 3,2 m: KABUL. */
+void AA9Cargo::Cone()
+{
+	Kind = 1; Kg = 2320.0; Mid = 426.0; Ring = 1190.0; MassUp = 380.0; WindM2 = 30.0; Half = FVector2D(230, 230); Box->SetBoxExtent(FVector(235, 235, 426)); for (int32 i = 0; i < 4; ++i) { Lug[i] = FVector((i < 2 ? -1.0 : 1.0) * 132.0, (i % 2 ? 1.0 : -1.0) * 132.0, 868.0); }
+}
+
 /** Kök kutunun ortasıdır; modeller tabandan (yer z=0) ölçülüdür. */
 void AA9Cargo::BeginPlay()
 {
 	Super::BeginPlay();
+	if (Kind == 1) { Piece(this, Box, TEXT("SM_KN_Koni"), FVector(0, 0, -Mid)); return; }      // helikopterin altında doğar, yere oturtulmaz
 	for (const TCHAR* K : { TEXT("SM_F1_Araba"), TEXT("SM_F1_Motor"), TEXT("SM_F1_Agiz_Kapak") }) { Piece(this, Box, K, FVector(0, 0, -200)); }
 	FHitResult H; FCollisionQueryParams Q(NAME_None, true, this);      // yere oturur
 	if (GetWorld()->LineTraceSingleByChannel(H, GetActorLocation() + FVector(0, 0, 500), GetActorLocation() - FVector(0, 0, 3000), ECC_Visibility, Q)) { SetActorLocation(H.ImpactPoint + FVector(0, 0, 200)); }
@@ -348,7 +355,7 @@ static FAutoConsoleCommandWithWorldAndArgs GCrane(TEXT("a9.Vinc"), TEXT("Vinc de
 		};
 		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Crane, Display, TEXT("[A9] %s"), *It->Report()); }
 		else if (A[0] == TEXT("hedef") && A.Num() > 3) { It->Aim(FCString::Atod(*A[1]), FCString::Atod(*A[2]), FCString::Atod(*A[3])); }
-		else if (A[0] == TEXT("ustune")) { for (TActorIterator<AA9Cargo> L(W); L; ++L) { const FVector Ring = L->GetActorTransform().TransformPosition(FVector(0, 0, L->Ring - 200.0)); Reach(Ring, Ring.Z); break; } }
+		else if (A[0] == TEXT("ustune")) { for (TActorIterator<AA9Cargo> L(W); L; ++L) { if (L->Kind) { continue; } const FVector Ring = L->GetActorTransform().TransformPosition(FVector(0, 0, L->Ring - 200.0)); Reach(Ring, Ring.Z); break; } }
 		else if (A[0] == TEXT("dorseye")) { for (TActorIterator<AA9Lowboy> L(W); L; ++L) { const FVector At = L->Skin->GetComponentTransform().TransformPosition(FVector(-422, 0, 103.6)); Reach(At, At.Z + 565.0 + (A.Num() > 1 ? FCString::Atod(*A[1]) : 0.0)); break; } }
 		else if (A[0] == TEXT("bak") && A.Num() > 6)
 		{

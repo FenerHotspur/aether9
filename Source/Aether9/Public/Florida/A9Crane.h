@@ -17,6 +17,10 @@ public:
 	virtual void BeginPlay() override;
 	/** Kütle (kg): motor 18.500 lb, araba 5.500 lb (yayımlanmış). Halka: askı halatlarının birleştiği yer, tabandan cm. */
 	double Kg = 10900.0, Ring = 565.0, MassUp = 196.0;
+	/** 0 F-1 motoru, 1 uçuş bağdaştırıcısı konisi. Mid: kutunun ortası tabandan kaç cm; WindM2: havanın gördüğü sürükleme alanı. */
+	int32 Kind = 0; double Mid = 200.0, WindM2 = 9.0;
+	/** Koni olur: yalnız doğarken, BeginPlay'den önce çağrılır. */
+	void Cone();
 	/** Dört kulak, yükün ekseninde cm. */
 	FVector Lug[4] = { FVector(-183, -166, 74), FVector(-183, 166, 74), FVector(115, -166, 74), FVector(115, 166, 74) };
 	/** Yarı boy ve yarı en: zemin araması için. */
