@@ -22,7 +22,7 @@ TUR=dict(
  Cicek=dict(m=(T_,'R'),kutu=ES_,ppm=.16,ex=35.,mod=(('Cicek1',1),('Cicek2',1)),boy=(.6,1.1),z=-2.,uz=55.,golge=False,egik=6.))"""+_m[j:]
 deg("c=Cizge('PCG_FL_'+ad)","c=Cizge('PCG_ES_'+ad)");deg("dolu=ad in('Mese','Palmiye','Lamba')","dolu=ad in('Agac','Palmiye')");deg("w.set_actor_label('FL_Bitki_'+ad)","w.set_actor_label('ES_Bitki_'+ad)")
 deg("[] if ad=='Lamba' else [unreal.Vector4(*q) for q in YASAK]","[unreal.Vector4(8700.,6300.,11800.,10200.)] if dolu else []")      # yükleme sahası: 28 Aralık'ta bir meşe tam vincin altına dikilmişti, vinç devrilip uçtu
-;deg("'Saved/A9_FL_agac.json'","'Saved/A9_ES_agac.json'")
+deg("'Saved/A9_FL_agac.json'","'Saved/A9_ES_agac.json'")
 deg("if isinstance(a,(unreal.PCGVolume,unreal.A9Route,unreal.A9PlantField)) or","if isinstance(a,(unreal.PCGVolume,unreal.A9Route)) or (isinstance(a,unreal.A9PlantField) and a.get_actor_label().startswith('ES_Bitki')) or")
 deg("        try: hacim('Lamba',lamba(),(-45000.,60000.,-45000.,35000.))\n        except Exception: R['hata'].append('Lamba '+traceback.format_exc()[-900:])\n","")
 deg("eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);","");deg("'/Florida/Maps/') if ASIL","'/Florida/EskiSehir/') if ASIL")
