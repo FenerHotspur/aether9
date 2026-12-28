@@ -313,7 +313,8 @@ void UA9Recovery::Tick(float Dt)
 			Load = W->SpawnActor<AA9Cargo>(FVector(Ax * 100.0, A9Haul::LoadAt.Y * 100.0, Ground(Ax, A9Haul::LoadAt.Y) + 205.0), F, P);
 			const double Tx = Ax + Fwd * 8.0; One = W->SpawnActor<AA9HeavyTruck>(FVector(Tx * 100.0, A9Haul::BedAt.Y * 100.0, Ground(Tx, A9Haul::BedAt.Y) + 125.0), F, P);
 			const double PinX = Ax + Fwd * 4.22; One->SetActorLocation(One->GetActorLocation() + FVector(PinX * 100.0 - One->Plate().X, 0.0, 0.0), false, nullptr, ETeleportType::ResetPhysics);      // tablanın ortası pimin 4,22 m gerisinde
-			const double Bx = PinX - Fwd * 6.025; Bed = W->SpawnActor<AA9Lowboy>(FVector(Bx * 100.0, A9Haul::BedAt.Y * 100.0, Ground(Bx, A9Haul::BedAt.Y) + 90.0), F, P);
+			const double Bx = PinX - Fwd * 9.0;      // 3 m geride durur, araçlar oturunca pime çekilir; yerinde doğarsa pim 14 cm alçakta kilitleniyordu
+			 Bed = W->SpawnActor<AA9Lowboy>(FVector(Bx * 100.0, A9Haul::BedAt.Y * 100.0, Ground(Bx, A9Haul::BedAt.Y) + 90.0), F, P);
 			UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV saha: eksen %.2f, yuk %.2f, pim %.2f, cekici %.2f"), Ax, Load->GetActorLocation().X * 0.01, PinX, One->GetActorLocation().X * 0.01);
 			bSet = true; In = 0.f; return;
 		}
