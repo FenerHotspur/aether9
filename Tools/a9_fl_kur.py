@@ -42,7 +42,7 @@ def _():
 float4 m=lerp(k.bgra,float4(0.,smoothstep(.40,.60,g1),0.,smoothstep(.60,.40,g1)),dis);float n=(g2*.6+g3*.4-.5);float kum=max(smoothstep(.25,.75,m.b+n*.9),smoothstep(-.15,-.55,z+n*.7));
 float of=smoothstep(.30,.70,m.g+n*.8);float isl=smoothstep(.2,.8,m.r+n*.5);float ac=smoothstep(.62,.80,g2*.55+g3*.45+g1*.12)*(1.-isl);kum=max(kum,ac*lerp(.75,.45,of));
 float cim=saturate(smoothstep(.42,.66,g1+n*.4)*.85+isl);float4 w=float4(of,(1.-of)*(1.-cim),(1.-of)*cim,0.)*(1.-kum);w.w=kum;return w/max(dot(w,1.),.001);""",unreal.CustomMaterialOutputType.CMOT_FLOAT4,wp=wp,k=(mk,'RGBA'))
-    if globals().get('ot_ek'): ot_ek(m,wp,w)      # arazinin kendi otu: Tools/a9_fl_cim.py
+    if globals().get('ot_ek'): ot_ek(m,wp,w,(mk,'RGBA'))      # arazinin kendi otu: Tools/a9_fl_cim.py
     T_={k:(zemin_dokusu(k,0),zemin_dokusu(k,1)) for k in ZEMIN};OL=dict(Yaprak=(300.,.3),KuruOt=(340.,1.1),Cim=(230.,.7),Kum=(260.,.2));SR=('Yaprak','KuruOt','Cim','Kum');A={k:orn(T_[k][0],OL[k][0],OL[k][1],0) for k in SR};B={k:orn(T_[k][0],OL[k][0]*5.3,OL[k][1]+1.9,0) for k in SR};NO={k:orn(T_[k][1],OL[k][0],0.,1) for k in SR}
     c=m.h(GUR+"""float2 p=wp.xy*.01;float z=wp.z*.01;float uz=smoothstep(6.,60.,length(wp-cam)*.01);float g1=q.b(float3(p*.012,21.)),g2=q.b(float3(p*.09,24.));float3 a=lerp(a1.rgb,a2.rgb,.2+.6*uz),b=lerp(b1.rgb,b2.rgb,.2+.6*uz),c=lerp(c1.rgb,c2.rgb,.2+.6*uz),d=lerp(d1.rgb,d2.rgb,.15+.5*uz);
 #define L(x) dot(x,float3(.3,.59,.11))
