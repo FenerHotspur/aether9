@@ -6355,3 +6355,4 @@ Get up. The crane on the quay needs you at eight. The tomatoes need you now.	Kal
 Mark it with the pencil	Kalemle işaretle
 Rub out the pencil mark	Kalem işaretini sil
 BEYOND THIS SHEET	BU KÂĞIDIN DIŞINDA
+THE JOB WAITS HERE	İŞ BURADA BEKLİYOR

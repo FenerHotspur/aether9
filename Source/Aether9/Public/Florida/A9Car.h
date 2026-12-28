@@ -102,6 +102,7 @@ protected:
 	FA9RideData R;
 	bool bReady = false;
 	UPROPERTY() TObjectPtr<AA9Walker> Driver;
+	bool bStood = false, bAnchored = false;      // zemini bellekten çıkan araç olduğu yerde bekler
 	UPROPERTY() TObjectPtr<UInputMappingContext> Keys;
 	UPROPERTY() TArray<TObjectPtr<UInputAction>> Acts;
 	UPROPERTY() TArray<TObjectPtr<UAudioComponent>> Motor;

@@ -102,6 +102,10 @@ private:
 	void Say(const TCHAR* Id, const FVector* From = nullptr);
 	bool Talking() const;
 	void Hint(float Dt, float After, const TCHAR* Id);
+	/** İşin oyuncuyu beklediği yer (cm). Oyuncu gittiyse iş burada durur; kimse peşinden konuşmaz. */
+public:
+	FVector Waits() const;
+private:
 	AA9Walker* Person(bool bOut);
 	void Stand(const FVector& M, double Yaw, double Pitch = -6.0);
 	void Sit(AA9Car* Car);

@@ -383,6 +383,17 @@ void AA9Car::Tick(float Dt)
 		G[i].bHit = GetWorld()->LineTraceSingleByChannel(H, A, A + D * (Reach + Droop + 1.2) * 100.0, ECC_Visibility, Q);
 		if (G[i].bHit) { G[i].P = H.ImpactPoint; G[i].N = H.ImpactNormal; if (Driver && !Cast<UStaticMeshComponent>(H.GetComponent())) { UA9Ears* E = UA9Ears::Get(this); const FVector2f S = E ? E->Soil(H.ImpactPoint) : FVector2f::ZeroVector; Soil += 0.25f * FMath::Clamp(0.22f + S.X + S.Y, 0.f, 1.f); } }
 	}
+	// Açık dünya: oyuncu aracı bırakıp uzaklaşınca altındaki arazi bellekten çıkar. Duran araç düşmez; zemin geri gelene kadar bırakıldığı yerde bekler.
+	{
+		int32 On = 0; for (const FGround& One : G) { On += One.bHit ? 1 : 0; }
+		if (bAnchored) { if (Driver || On >= 3) { bAnchored = false; Body->SetSimulatePhysics(true); UE_LOG(LogTemp, Display, TEXT("[A9] ARAC %s zemini geri geldi, yer %.1f %.1f %.2f"), *GetName(), GetActorLocation().X * 0.01, GetActorLocation().Y * 0.01, GetActorLocation().Z * 0.01); } }
+		else if (Driver) { bStood = false; }
+		else if (Body->IsSimulatingPhysics())
+		{
+			if (On == 0 && bStood) { bAnchored = true; Body->SetSimulatePhysics(false); UE_LOG(LogTemp, Display, TEXT("[A9] ARAC %s zemini bellekten cikti, yerinde bekliyor: %.1f %.1f %.2f"), *GetName(), GetActorLocation().X * 0.01, GetActorLocation().Y * 0.01, GetActorLocation().Z * 0.01); }
+			else if (On >= 3) { bStood = Body->GetPhysicsLinearVelocity().SizeSquared() < 2500.0; }
+		}
+	}
 	Under(G);
 	if (Since >= 0.f) { Since += Dt; }
 	{

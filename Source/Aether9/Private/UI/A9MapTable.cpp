@@ -49,6 +49,13 @@ void UA9MapTable::Me(const FVector& World, double Yaw)
 	MeAt = U > 640.f && U < 1580.f && V > 70.f && V < 1010.f ? FVector2f(U, V) : FVector2f(-1.f, -1.f); MeWay = FVector2f(static_cast<float>(FMath::Cos(FMath::DegreesToRadians(Yaw))), static_cast<float>(FMath::Sin(FMath::DegreesToRadians(Yaw))));
 }
 
+void UA9MapTable::Job(const FVector* World)
+{
+	static FVector2f Home(-1.f, -1.f); FPin* P = const_cast<TArray<FPin>&>(Pins(true)).FindByPredicate([](const FPin& Q) { return Q.Id == TEXT("agir"); }); if (!P) { return; }
+	if (Home.X < 0.f) { Home = P->At; } bJob = World != nullptr;
+	P->At = World ? FVector2f(static_cast<float>(FMath::Clamp(640.0 + (World->X * 0.01 + 1150.0) / 3000.0 * 940.0, 650.0, 1570.0)), static_cast<float>(FMath::Clamp(70.0 + (World->Y * 0.01 + 1700.0) / 3000.0 * 940.0, 80.0, 1000.0))) : Home;
+}
+
 void UA9MapTable::Ring()
 {
 	if (!Pins(bSheet).IsValidIndex(Pin)) { return; } const FString& Id = Pins(bSheet)[Pin].Id; if (Rings.Contains(Id)) { Rings.Remove(Id); } else { Rings.Add(Id); }
@@ -190,7 +197,7 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	const FPin& P = Pins(bSheet)[Pin];
 	const float X0 = 178.f, Max = 420.f, A = Ease * FMath::Min(Since * 4.f + 0.15f, 1.f);
 	const FLinearColor Pencil = MapInk(0x26, 0x23, 0x20, 0.94f * A);
-	Text(A9Language::T(P.bMission ? TEXT("MISSION") : bSheet && P.Kind == TEXT('U') ? TEXT("BEYOND THIS SHEET") : TEXT("FREE ROAM")), Typed(20.f), X0, 300.f, P.bMission ? MapInk(0xB0, 0x2A, 0x20, A) : MapInk(0x26, 0x23, 0x20, 0.6f * A));
+	Text(A9Language::T(P.bMission && bSheet && bJob && P.Id == TEXT("agir") ? TEXT("THE JOB WAITS HERE") : P.bMission ? TEXT("MISSION") : bSheet && P.Kind == TEXT('U') ? TEXT("BEYOND THIS SHEET") : TEXT("FREE ROAM")), Typed(20.f), X0, 300.f, P.bMission ? MapInk(0xB0, 0x2A, 0x20, A) : MapInk(0x26, 0x23, 0x20, 0.6f * A));
 	float Px = 52.f, Y = 334.f;
 	auto Wrap = [&](const FString& T, const FSlateFontInfo& F) { TArray<FString> Words, L; T.ParseIntoArray(Words, TEXT(" ")); FString Row; for (const FString& K : Words) { const FString Try = Row.IsEmpty() ? K : Row + TEXT(" ") + K; if (!Row.IsEmpty() && Wide(Try, F) > Max) { L.Add(Row); Row = K; } else { Row = Try; } } if (!Row.IsEmpty()) { L.Add(Row); } return L; };
 	while (Px > 30.f && (Wrap(P.Name[Tongue], Serif(Px)).Num() > 2 || Wide(P.Name[Tongue], Serif(Px)) > Max * 1.9f)) { Px -= 2.f; }
@@ -199,7 +206,7 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	Y += 34.f;
 	for (const FString& T : Wrap(P.Text[Tongue], Serif(27.f))) { Text(T, Serif(27.f), X0, Y, MapInk(0x26, 0x23, 0x20, 0.86f * A)); Y += 36.f; }
 	Y += 34.f;
-	const FString Keys[2] = { FString(bPad ? TEXT("A") : TEXT("E")) + TEXT("   ") + A9Language::T(P.bMission ? TEXT("Start the mission") : bSheet && P.Kind == TEXT('Y') ? (Rings.Contains(P.Id) ? TEXT("Rub out the pencil mark") : TEXT("Mark it with the pencil")) : TEXT("Go there")), FString(bPad ? TEXT("B") : TEXT("Q")) + TEXT("   ") + A9Language::T(TEXT("Put the map away")) };
+	const FString Keys[2] = { FString(bPad ? TEXT("A") : TEXT("E")) + TEXT("   ") + A9Language::T(P.bMission && bSheet && bJob && P.Id == TEXT("agir") ? (Rings.Contains(P.Id) ? TEXT("Rub out the pencil mark") : TEXT("Mark it with the pencil")) : P.bMission ? TEXT("Start the mission") : bSheet && P.Kind == TEXT('Y') ? (Rings.Contains(P.Id) ? TEXT("Rub out the pencil mark") : TEXT("Mark it with the pencil")) : TEXT("Go there")), FString(bPad ? TEXT("B") : TEXT("Q")) + TEXT("   ") + A9Language::T(TEXT("Put the map away")) };
 	for (const FString& K : Keys) { Text(K, Typed(21.f), X0, Y, MapInk(0x26, 0x23, 0x20, 0.78f * Ease)); Y += 32.f; }
 	return Layer + 12;
 }

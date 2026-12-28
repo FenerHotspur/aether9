@@ -6355,3 +6355,4 @@ Get up. The crane on the quay needs you at eight. The tomatoes need you now.	St√
 Mark it with the pencil	S√¶t en ring med blyanten
 Rub out the pencil mark	Visk ringen ud
 BEYOND THIS SHEET	UDEN FOR DETTE KORT
+THE JOB WAITS HERE	ARBEJDET VENTER HER

@@ -21,6 +21,8 @@ public:
 	void Sheet(bool bNew) { bSheet = bNew; }
 	/** Oyuncunun gerçek yeri (dünya, cm) ve yönü: kurşun kalem ucuyla kâğıtta. */
 	void Me(const FVector& World, double Yaw);
+	/** Süren görevin iğnesi işin beklediği yere taşınır; iş yoksa kendi yerindedir. */
+	void Job(const FVector* World);
 	/** Seçilen yerin çevresine kalemle halka çizer ya da siler; dünyada hiçbir işaret belirmez. */
 	void Ring();
 	void Open(int32 InPin, bool bInPad);
@@ -41,7 +43,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Board;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Brass;
 	FSlateBrush PinBrush[12];
-	bool bSheet = false; FVector2f MeAt = FVector2f(-1.f, -1.f), MeWay = FVector2f(0.f, -1.f); static TSet<FString> Rings;
+	bool bSheet = false; FVector2f MeAt = FVector2f(-1.f, -1.f), MeWay = FVector2f(0.f, -1.f); static TSet<FString> Rings; bool bJob = false;
 	FSlateBrush BoardBrush;
 	FVector2f Tip = FVector2f::ZeroVector;
 	int32 Pin = 0;

@@ -182,7 +182,12 @@ void UA9Recovery::Say(const TCHAR* Id, const FVector* From)
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV soz sirada: %s"), Id);
 }
 /** Oyuncu uzun süre işi bulamazsa telsizdeki insan bir kez hatırlatır; ekrana yazı çıkmaz. */
-void UA9Recovery::Hint(float Dt, float After, const TCHAR* Id) { HintIn += Dt; if (HintIn > After && !Talking()) { HintIn = -40.f; Say(Id); } }
+void UA9Recovery::Hint(float Dt, float After, const TCHAR* Id)
+{
+	// Açık dünya: işin başından ayrılan oyuncuya kimse söylenmez; döndüğünde süre baştan sayılır.
+	if (Step != EA9Haul::Dawn) { const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0); if (Me && FVector::Dist2D(Me->GetActorLocation(), Waits()) > 9000.0) { HintIn = FMath::Min(HintIn, 0.f); return; } }
+	HintIn += Dt; if (HintIn > After && !Talking()) { HintIn = -40.f; Say(Id); }
+}
 
 AA9Walker* UA9Recovery::Person(bool bOut)
 {
@@ -251,6 +256,24 @@ namespace A9Dawn
 	const FLine Lines[] = { { AA9Farmhouse::Woke, TEXT("EarlSaat") }, { AA9Farmhouse::Coffee, TEXT("EarlKahve") }, { AA9Farmhouse::Pumped, TEXT("EarlTulumba") }, { AA9Farmhouse::Fed, TEXT("EarlTavuk") }, { AA9Farmhouse::Watered, TEXT("EarlBostan") }, { AA9Farmhouse::Read, TEXT("EarlGazete") } };
 }
 
+FVector UA9Recovery::Waits() const
+{
+	const AActor* A = nullptr;
+	switch (Step)
+	{
+	case EA9Haul::Dawn: if (Sub >= 1) { return A9Dawn::Rack * 100.0; } A = AA9Farmhouse::Get(GetWorld()); break;
+	case EA9Haul::Lift: A = Crane; break;
+	case EA9Haul::Tie: case EA9Haul::Road: case EA9Haul::Steam: case EA9Haul::Call: A = One; break;
+	case EA9Haul::Second: case EA9Haul::Home: A = Two; break;
+	case EA9Haul::Clear: case EA9Haul::Hitch: A = Bed; break;
+	case EA9Haul::Wind: A = Post; if (!A) { return FVector(70600.0, -75400.0, 0.0); } break;
+	case EA9Haul::Sky: case EA9Haul::Cone: A = Bird; break;
+	case EA9Haul::Bay: A = AA9Bay::Get(GetWorld()); break;
+	default: break;
+	}
+	return A ? A->GetActorLocation() : FVector::ZeroVector;
+}
+
 void UA9Recovery::Dawn_(float Dt)
 {
 	AA9Farmhouse* H = AA9Farmhouse::Get(GetWorld()); APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0); if (!H || !Me) { BeginCrane(); return; }
@@ -264,7 +287,7 @@ void UA9Recovery::Dawn_(float Dt)
 	const bool bOn = Bike && Me == Bike; const FVector At = Me->GetActorLocation() * 0.01; const double Far = FVector2D::Distance(FVector2D(At), FVector2D(A9Dawn::Rack));
 	if (!bSet && Far < 520.0) { Site(); }
 	if (bOn) { Rode += Dt; }
-	if (Sub == 1) { if (bOn) { Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklette, isler %u"), H->Did()); } else { Hint(Dt, 170.f, TEXT("EarlBisiklet")); } return; }
+	if (Sub == 1) { if (bOn || Far < 330.0) { Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklette, isler %u"), H->Did()); } else { Hint(Dt, 170.f, TEXT("EarlBisiklet")); } return; }
 	if (Sub == 2)
 	{
 		// Yoldan geçenler: gece balığından dönen komşu (sahilden eve, kamyonetle) ve fidelikten portakal almaya giden minibüs. İkisi de kendi evinin ağzında durur ve orada kalır.
@@ -274,14 +297,14 @@ void UA9Recovery::Dawn_(float Dt)
 		if (bOn || Far > 70.0) { return; }
 		// Bisikletten indi: kilit kadronun yanındadır. Kilitlemeden de gidebilir; o zaman kendi kendine söylenir.
 		Say(TEXT("EarlPark")); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: rihtimda, bisiklet %.0f sn surdu"), Rode);
-		if (Bike) { AA9Handy* K = Spot(nullptr, Bike->GetActorLocation() + FVector(0, 0, 55.0) - Bike->GetActorForwardVector() * 40.0, FVector(22.0), [this](AA9Handy* A) { A9Haul::Hit(A, TEXT("CvKilit_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); bLocked = !bLocked; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklet %s"), bLocked ? TEXT("kilitli") : TEXT("acik")); }); Knob.Add(K); }
+		if (Bike && FVector::Dist2D(Me->GetActorLocation(), Bike->GetActorLocation()) < 9000.0) { AA9Handy* K = Spot(nullptr, Bike->GetActorLocation() + FVector(0, 0, 55.0) - Bike->GetActorForwardVector() * 40.0, FVector(22.0), [this](AA9Handy* A) { A9Haul::Hit(A, TEXT("CvKilit_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); bLocked = !bLocked; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklet %s"), bLocked ? TEXT("kilitli") : TEXT("acik")); }); Knob.Add(K); }
 		Sub = 3; In = 0.f; HintIn = 0.f; return;
 	}
 	if (Sub == 3)
 	{
 		if (bOn) { Sub = 2; return; } if (!bSet || !Crane) { return; }
-		if (Knob.Num() < 2) { const FVector C = Crane->GetActorLocation() + FVector(-160.0, 330.0, 0.0); const double Z = Ground(C.X * 0.01, C.Y * 0.01); AA9Handy* K = Spot(nullptr, FVector(C.X, C.Y, (Z < -9.0e5 ? C.Z : Z) + 110.0), FVector(80.0, 70.0, 110.0), [this](AA9Handy* A) { const AA9DockHut* Hut = AA9DockHut::Get(GetWorld()); if (!bGloves && Hut && !(Hut->Did() & AA9DockHut::Gloved)) { if (!Talking()) { Say(TEXT("EarlVinc")); } return; } if (!bGloves) { bGloves = true; if (!Hut) { A9Haul::Hit(A, TEXT("CvKumas_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Say(TEXT("EarlVinc")); return; } } A9Haul::Hit(A, TEXT("CvBot_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Sub = 4; In = 0.f; }); Knob.Add(K); }
-		if (!bLocked && !(Told & 512) && Bike && FVector::Dist2D(Me->GetActorLocation(), Bike->GetActorLocation()) > 1100.0) { Told |= 512; Say(TEXT("EarlKilit")); } return;
+		if (!(Told & 4096)) { Told |= 4096; const FVector C = Crane->GetActorLocation() + FVector(-160.0, 330.0, 0.0); const double Z = Ground(C.X * 0.01, C.Y * 0.01); AA9Handy* K = Spot(nullptr, FVector(C.X, C.Y, (Z < -9.0e5 ? C.Z : Z) + 110.0), FVector(80.0, 70.0, 110.0), [this](AA9Handy* A) { const AA9DockHut* Hut = AA9DockHut::Get(GetWorld()); if (!bGloves && Hut && !(Hut->Did() & AA9DockHut::Gloved)) { if (!Talking()) { Say(TEXT("EarlVinc")); } return; } if (!bGloves) { bGloves = true; if (!Hut) { A9Haul::Hit(A, TEXT("CvKumas_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Say(TEXT("EarlVinc")); return; } } A9Haul::Hit(A, TEXT("CvBot_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Sub = 4; In = 0.f; }); Knob.Add(K); }
+		if (const double Apart = Bike ? FVector::Dist2D(Me->GetActorLocation(), Bike->GetActorLocation()) : 0.0; !bLocked && !(Told & 512) && Apart > 1100.0 && Apart < 9000.0) { Told |= 512; Say(TEXT("EarlKilit")); } return;
 	}
 	if (Sub == 4 && In > 0.5f && !Talking()) { for (AA9Handy* A : Knob) { if (IsValid(A)) { A->Destroy(); } } Knob.Reset(); if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); } Go(EA9Haul::Lift); }
 }
