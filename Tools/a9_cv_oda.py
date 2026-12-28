@@ -70,7 +70,7 @@ for a,b,c,d,s in OD: oda(a,b,c,d,**s);cit(a,b,c,d,**s)
 def pn(a,c,z0,z1_,yan,o,ic,perde=1.,kisa=False,tk=(.13,.13),ek=0.):      # o: duvarın iç yüzü, ic: içeri yön (+1/-1)
     f=lambda u,w:(o-ic*w,u) if yan else (u,o-ic*w);bx=lambda u,z,du,dz,w,dw,ad='dograma':ku((*f(u,w),z),((dw,du,dz) if yan else (du,dw,dz)),ad,olc=1.);zm=(z0+z1_)/2
     for u in(a-.045,c+.045): bx(u,zm,.09,z1_-z0+.18,-.010-ek,.022)
-    bx((a+c)/2,z1_+.05+ek,c-a+.20,.10,-.011-ek,.024);bx((a+c)/2,z0-.012+ek,c-a+.22,.028,-.030-ek,.10);bx((a+c)/2,z0-.06+ek,c-a+.16,.07,-.008-ek,.018)
+    bx((a+c)/2,z1_+.05+ek,c-a+.20,.10,-.011-ek,.024);bx((a+c)/2,z0-.012+ek,c-a+.22,.028,-.016-ek,.072);bx((a+c)/2,z0-.06+ek,c-a+.16,.07,-.008-ek,.018)
     for u in(a+.012,c-.012): bx(u,zm,.024,z1_-z0,.06,.12)
     for z in(z0+.012,z1_-.012): bx((a+c)/2,z,c-a,.024,.06,.12)
     for za,zb,w in((zm-.01,z1_-.03,.085),(z0+.03,zm+.02,.050)):
@@ -80,7 +80,7 @@ def pn(a,c,z0,z1_,yan,o,ic,perde=1.,kisa=False,tk=(.13,.13),ek=0.):      # o: du
     bx((a+c)/2,zm+.03,.05,.02,.022,.02,'pirinc');P=[(*f(a,.07),z0),(*f(c,.07),z0),(*f(c,.07),z1_),(*f(a,.07),z1_)];cam(P)
     zr=z1_+.02;p0,p1=[np.array((*f(u,-.075),zr)) for u in(a-tk[0],c+tk[1])];boru([p0,p1],.008,'pirinc',7)
     for u0,u1 in((a-.11,a-.11+(c-a+.22)*.5*perde*.62),(c+.11-(c-a+.22)*.5*perde*.62,c+.11)) if perde<1.5 else ((a-.11,(a+c)/2),((a+c)/2,c+.11)):
-        n=18;zb=(z0+z1_)/2-.02 if kisa else z0-.10;L=[(u0+(u1-u0)*k/n,-.075+.020*math.sin(k*math.pi/n*7)) for k in range(n+1)]
+        n=32;zb=(z0+z1_)/2-.02 if kisa else z0-.10;L=[(u0+(u1-u0)*k/n,-.075+.020*math.sin(k*math.pi/n*7)) for k in range(n+1)]
         for (u,w),(v,x) in zip(L,L[1:]):
             q9=[(*f(u,w),zb),(*f(v,x),zb),(*f(v,x),zr+.015),(*f(u,w),zr+.015)];k0,k1=(u-u0)/(u1-u0)*.42,(v-u0)/(u1-u0)*.42;uv=[bol('perde',k0,1),bol('perde',k1,1),bol('perde',k1,0),bol('perde',k0,0)];q(q9,uv);q([tuple(np.array(p)+np.array((*(np.array(f(0,.002))-np.array(f(0,0))),0))) for p in q9][::-1],uv[::-1])
 for p in PO: pn(*p,W0,W1,False,Y0,1)
@@ -126,10 +126,21 @@ def karyola():
     uv=lambda a,b:bol('yorgan',a/NX,.02+.96*b/NY)
     for a in range(NX):
         for b in range(NY): q([G[a][b+1],G[a+1][b+1],G[a+1][b],G[a][b]],[uv(a,b+1),uv(a+1,b+1),uv(a+1,b),uv(a,b)])
-    ku((0,-.62,.560),(YW-.02,.26,.035),'kagit',pah=.015,olc=1.)
-    for s in(-1,1):      # yastık: ortası çökük
-        n9=len(V);tor((s*.32,-.26,.60),(1,0,0),[(-.30,0),(-.299,.03),(-.292,.062),(-.275,.092),(-.25,.116),(-.21,.136),(-.16,.149),(-.10,.155),(-.04,.153),(.0,.150),(.04,.153),(.10,.155),(.16,.149),(.21,.136),(.25,.116),(.275,.092),(.292,.062),(.299,.03),(.30,0)],'kagit',44)
-        for i9 in range(n9,len(V)): x,y,z=V[i9];cu=.030*math.exp(-((x-s*.32)/.15)**2-((y+.26)/.09)**2)*(1 if s<0 else .15)*(z>.60);V[i9]=(x+.004*math.sin(y*60),-.26+(y+.26)*1.25,.60+(z-.60)*.52-cu+.0035*math.sin(x*38+y*22))
+    # çarşafın yorganın üstüne dönmüş payı: kalınlığı iki parmak, önü yuvarlak, üstü dalgalı
+    n9,m9=40,9;Pf=lambda i9,j9:(lambda x,t:(x,-.50-.27*min(t*1.25,1.)+(.018*math.sin(x*9)),.555+(.024*math.sin(math.pi*min(max((t-.72)/.28,0),1)*.5+math.pi/2) if t>.72 else .024*min(t/.12,1.))+.006*math.sin(x*21+t*3)+.004*math.sin(x*47)-.10*abs(2*x/YW)**9))(-YW/2+YW*i9/n9,j9/m9)
+    for i9 in range(n9):
+        for j9 in range(m9): q([Pf(i9,j9+1),Pf(i9+1,j9+1),Pf(i9+1,j9),Pf(i9,j9)],[bol('kagit',(i9+a9)/n9,(j9+b9)/m9*.3) for a9,b9 in((0,1),(1,1),(1,0),(0,0))])
+    for s in(-1,1):      # yastık: iki yüzü şişkin torba, dikişte birleşir, köşeleri sivri; solda başın çukuru
+        n9,m9=26,18;w9,d9=.62,.42
+        def yk(u,v,yu):      # u,v -1..1
+            au,av=abs(u),abs(v);sis=((1-au**2.6)*(1-av**2.6))**.42;kose=(au*av)**4;h9=.098*sis;x=s*.325+u*w9/2*(1-.055*(1-av**2)*0-.045*(1-kose)*au**6);y=-.27+v*d9/2*(1-.07*(1-kose)*av**6)
+            cu=.046*math.exp(-((u+.05)/.42)**2-((v+.05)/.50)**2)*(1 if s<0 else .22);kr=.0035*math.sin(u*17+v*6)*sis+.0025*math.sin(v*23-u*9)*sis
+            return (x,y,.652+yu*h9*(1. if yu>0 else .72)-(cu if yu>0 else 0.)+kr+.018*(v+.2))
+        for yu in(1,-1):
+            for i9 in range(n9):
+                for j9 in range(m9):
+                    K9=[(i9,j9),(i9+1,j9),(i9+1,j9+1),(i9,j9+1)];K9=K9 if yu>0 else K9[::-1];q([yk(-1+2*a9/n9,-1+2*b9/m9,yu) for a9,b9 in K9],[bol('kagit',a9/n9*.6,b9/m9*.4) for a9,b9 in K9])
+        U9=np.linspace(-1,1,27);boru([yk(u,-1,1) for u in U9]+[yk(1,v,1) for v in U9[1:]]+[yk(u,1,1) for u in U9[::-1][1:]]+[yk(-1,v,1) for v in U9[::-1][1:]],.0035,'kagit',5)      # dikiş
 yer(karyola,BX_,BB,0.)
 KX_,KY_=-2.16,3.28
 def komodin(x,y):
