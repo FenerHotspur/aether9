@@ -189,6 +189,12 @@ void AA9SkyCrane::Dials(float Dt)
 		const FString Q = FString::FromInt(i); const double Off = i == 1 ? 1.0 : 0.985; Set(TEXT("Ibre_Tork") + Q, Arc(Tq * Off / 120.0), 4.f); Set(TEXT("Ibre_Isi") + Q, Arc((0.08 + On * (0.30 + 0.34 * Load01) * Off)), 0.8f); Set(TEXT("Ibre_Gaz") + Q, Arc(On * (0.56 + 0.40 * FMath::Sqrt(Load01)) * Off * 100.0 / 120.0), 1.2f);
 		Set(TEXT("Ibre_YagB") + Q, Arc(On * (0.42 + 0.10 * Load01) * Off), 1.5f); Set(TEXT("Ibre_YagI") + Q, Arc(0.38 + On * 0.22 * Off), 0.05f); Set(TEXT("Ibre_Hid") + Q, Arc(0.75 * FMath::Clamp(S.Rotor * 1.6, 0.0, 1.0) * Off), 2.f);
 	}
+	// Yapay ufuk: yatışla döner, yunuslamayla kayar (10 derece = yarıçapın 0,168'i). Pusula kartı yönün tersine döner; X doğu, Y güneydir. Sapma (Florida'da 1969'da 1 dereceden az) alınmadı.
+	for (const TCHAR* Z : { TEXT("_R"), TEXT("_L") })
+	{
+		const FString U = FString(TEXT("Ufuk")) + Z; if (UStaticMeshComponent* K = Part.FindRef(*U)) { const FVector N_ = Face.FindRef(*U).GetSafeNormal(), Yuk = (FVector::ZAxisVector - N_ * N_.Z).GetSafeNormal(); if (!CardAt.Contains(*U)) { CardAt.Add(*U, K->GetRelativeLocation()); } K->SetRelativeLocationAndRotation(CardAt[*U] - Yuk * FMath::Clamp(FMath::RadiansToDegrees(S.Pitch) * 0.104, -1.05, 1.05), FQuat(N_, static_cast<float>(-S.Roll))); }
+		const FString C_ = FString(TEXT("Pusula")) + Z; if (UStaticMeshComponent* K = Part.FindRef(*C_)) { K->SetRelativeRotation(FQuat(Face.FindRef(*C_).GetSafeNormal(), FMath::DegreesToRadians(-(90.0 + GetActorRotation().Yaw)))); }
+	}
 	Set(TEXT("Ibre_Yakit"), Arc(S.Fuel * 2.20462 / 8000.0), 1.f);
 }
 

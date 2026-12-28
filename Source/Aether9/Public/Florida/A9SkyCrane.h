@@ -74,6 +74,7 @@ private:
 	TWeakObjectPtr<AA9Cargo> Held;
 	FVector P = FVector::ZeroVector, V = FVector::ZeroVector, Goal = FVector::ZeroVector, Was = FVector::ZeroVector;      // kanca bloğu ve hedef, dünya, m
 	double Cable = 4.0, CableV = 0.0, ReelTo = -1.0, Tension = 0.0, LoadYaw = 0.0, LoadYawV = 0.0, GoalFast = 20.0, GoalYaw = -999.0, Fan = 0.0, Tail = 0.0, Drum = 0.0, WheelsAt = 0.0;
+	TMap<FName, FVector> CardAt;
 	int32 Place = 0; bool bAuto = false, bRested = false, bPosed = false, bReel = false; float TellIn = 0.f, Gust = 0.f, Flick = 0.f, Idle = 9.f;
 	FHands Last;
 };

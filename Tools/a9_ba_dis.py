@@ -1,6 +1,6 @@
 # BAY 3'ÜN DIŞI: oluklu sac hangar, betonarme turkuaz etek, sürgülü çelik kapı, tepe pencereleri; önünde teslim betonuna bağlanan beton -> Florida/Bay3/{SM_FL_BaEv,SM_FL_BaYol,SM_FL_BaKapi,SM_FL_BaCam}.fbx + T_FL_Ba.png, lamba.json, yer.json
 #   python3 Tools/a9_ba_dis.py;  python3 Tools/a9_fl_isik.py Bay3 BaEv 2048  (BaYol 1024, BaKapi 512).  Eksen a9_ba_oda.py ile aynıdır.
-# Yer: teslim betonunun güneyi (745, -837); ön yüz betona bakar. Zemin orada ölçülmüş 2,2-2,3 m, düz. Bina KURGUDUR; resimler AgirKurtarma/sahip/02 ve montaj_sahip/06. Kurum amblemi yok.
+# Yer: teslim betonunun kuzeyi (745, -837); ön yüz betona bakar. Zemin orada ölçülmüş 2,2-2,3 m, düz. Bina KURGUDUR; resimler AgirKurtarma/sahip/02 ve montaj_sahip/06. Kurum amblemi yok.
 h_=open('/home/claude/aether9/Tools/a9_hg_dis.py',encoding='utf-8').read();h_=h_.replace('Florida/AgirGaraj/','Florida/Bay3/').replace('T_FL_Hg','T_FL_Ba');i=h_.index('YX,YY,YZ=');exec(h_[:i])
 YX,YY,YZ=745.,-837.,2.34
 exec(h_[h_.index('def kus('):h_.index("H0=6.2")]);

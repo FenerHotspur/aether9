@@ -307,6 +307,11 @@ def kabin_ic():
         q=lambda a:s*.55+a*-1.      # okuyanın solu +y
         S_('hiz'+T,q(-.135),.165,.056,0,[('Ibre_Hiz_'+T,.0032,.80)]);S_('uf'+T,q(0),.180,.062,14);S_('irt'+T,q(.135),.165,.056,1,[('Ibre_Irtifa_'+T,.0032,.82),('Ibre_IrtBin_'+T,.0045,.52)])
         S_('dik'+T,q(-.135),.028,.056,2,[('Ibre_Dikey_'+T,.0032,.80)]);S_('pus'+T,q(0),.030,.060,3);S_('dev'+T,q(.135),.028,.056,4,[('Ibre_Rotor_'+T,.0034,.80),('Ibre_Dev1_'+T,.0026,.70),('Ibre_Dev2_'+T,.0026,.64)]);S_('sa'+T,q(-.135),-.105,.042,15,[('Ibre_Saat_'+T,.0036,.52),('Ibre_Dakika_'+T,.0028,.80)]);S_('yk'+T,q(.0),-.105,.046,13,[('Ibre_Yuk_'+T,.0032,.80)]);S_('ht'+T,q(.135),-.105,.042,12,[('Ibre_Halat_'+T,.0028,.80)])
+        for ad_,m_,rr,yv in(('Ufuk_'+T,W3(q(0),.180),.062*.80,14),('Pusula_'+T,W3(q(0),.030),.060*.97,3)):      # dönen kartlar: ufuk yatış ve yunuslamayla, pusula yönle döner
+            c_,n_,u_=[np.array(z_,float) for z_ in(m_,nn,uu)];n_/=np.linalg.norm(n_);u_-=n_*(u_@n_);u_/=np.linalg.norm(u_);s_=np.cross(u_,n_);t_=np.arange(40)*2*math.pi/40;f_=.80 if yv==14 else .97;U0,V0=yv%4*.25+.125,1-(yv//4+.5)/4
+            P_=[c_+n_*.0042]+[c_+n_*.0042+rr*(math.sin(a)*s_+math.cos(a)*u_) for a in t_];F_=[(0,1+(i+1)%40,1+i) for i in range(40)]
+            if np.cross(P_[2]-P_[0],P_[1]-P_[0])@n_<0: F_=[g[::-1] for g in F_]
+            nesne(ad_,P_,F_,'VH_Kadran',uv=[(U0,V0)]+[(U0+.1185*f_*math.sin(a),V0+.1185*f_*math.cos(a)) for a in t_],duz=True);GZ.append((ad_,tuple(c_),tuple(n_)))
         # yapay ufkun uçağı
         c=W3(q(0),.180,.007);L.append(birles('ucak'+T,[bit('uc0',[W3(q(a),.180+b,.008) for a,b in((-.030,.0015),(-.010,.0015),(-.010,-.0015),(-.030,-.0015))],[(0,1,2,3)],'VH_Sari',duz=True),bit('uc1',[W3(q(a),.180+b,.008) for a,b in((.010,.0015),(.030,.0015),(.030,-.0015),(.010,-.0015))],[(0,1,2,3)],'VH_Sari',duz=True),don('uc2',[(0,0),(0,.002),(.001,.002),(.001,0)],'VH_Sari',8,'x',c)]))
     for j,(yv,ad) in enumerate(((5,'Tork'),(6,'Isi'),(7,'Gaz'),(8,'YagB'),(9,'YagI'))):      # motor sütunları: 1 sol, 2 sağ

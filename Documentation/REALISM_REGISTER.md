@@ -334,7 +334,7 @@ Every row marked wrong or decorative is work, not a feature.
 - Dayanak: S-64 sınıfının yayımlanmış ölçüleri: rotor 21,95 m, altı pala, boş 8.724 kg, en çok 19.051 kg, iki türbin 2 × 4.500 shp, kuyruk rotoru 4,88 m, dingil arası 7,43 m.
 - Model: rotorun itkisi ve gücü pala alanı, devir ve hava akışından; hızlı dik alçalmada kendi akışına düşer (vorteks halkası). Kancadaki yük halattan gövdeyi çeker, sarkaç gibi salınır.
 - Tahmin: atalet, sürükleme alanı, 185 devir/dk, kumanda hızları.
-- Sadeleştirme: kolay düzeyde bırakılınca olduğu yerde durur. Ufuk ve pusula göstergesi hareket etmez (bilinen eksik). Ses gerçek kayıt değil, sentezdir.
+- Sadeleştirme: kolay düzeyde bırakılınca olduğu yerde durur. Pusulada sapma alınmadı. Ses gerçek kayıt değil, sentezdir.
 - Sınama: `Tools/a9_sky_test.cpp`; oyunda vh1 (28 Aralık 17:38). Koni 2.320 kg KABUL.
 
 ## Meteorolog balonu (28 Aralık 2026)
