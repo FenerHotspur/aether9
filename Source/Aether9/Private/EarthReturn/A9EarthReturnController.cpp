@@ -2,6 +2,8 @@
 
 #include "EarthReturn/A9EarthReturnController.h"
 
+#include "Media/A9MediaSet.h"
+
 #include "Misc/PackageName.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
@@ -500,7 +502,7 @@ void AA9EarthReturnController::SetState(EA9EarthReturnState NewState)
 	case EA9EarthReturnState::Splashdown: Say(TEXT("ER_Splash"), true); break;
 	case EA9EarthReturnState::FlotationCollar: Recovery->BeginCollar(); Say(TEXT("ER_Collar")); break;
 	case EA9EarthReturnState::Helicopter_Recovery: Recovery->BeginHelicopter(); Say(TEXT("ER_Heli")); break;
-	case EA9EarthReturnState::MissionComplete: Finish(true); break;
+	case EA9EarthReturnState::MissionComplete: Finish(true); A9Media::Tell(9); break;      // radyo: kapsül bulundu
 	case EA9EarthReturnState::Failed: Finish(false); break;
 	default: break;
 	}
