@@ -1,0 +1,18 @@
+# Vejlesø ve Holte Havn (sahip, 29 Aralık 2026 01:03)
+"Bu göl ve çevresini topografik olarak mükemmel şekilde gerçek hayatta olduğu gibi oyuna aktarmanı istiyorum ... Holte Havn oradaki Cafe dahil gölü birebir istiyorum ... Gölün yerini en mantıklı yeri sen seç, bu işi de sıraya koy."
+Durum: **SIRADA, hiçbir parçası yapılmadı.** Gönderdiği bağlantı açılamadı (hizmet sınırı); göl, "Holte Havn" adından Vejlesø olarak anlaşıldı: sahip düzeltirse değişir.
+
+**Yeri (Ada'nın kararı):** kendi haritası (`/Game/Danimarka/Holte`). Florida'nın içine konmaz: buzul tepeleri düz lagün kıyısında yalan olur ve "arazi uydurulmaz" kuralını bozar. Meşe Yolu gibi ayrı durur, hiçbir şehirden yer almaz. Bağı Ömeriye'dir (Kopenhaglı): yolu onun hikâyesi açar.
+**Esnetilen kural:** gerçek bir yer birebir yapılır (Florida'daki yerler kurgudur) ve ikinci bir ülke açılır. Esnetilmeyen: Ay/Mars koruması, satın alma, test edilmeden "bitti" dememek.
+
+| Ne | Ne kadar doğru olabilir | Kaynak |
+|---|---|---|
+| Arazi, kıyı, tepeler | 0,4 m ızgara, düşeyde yaklaşık 5 cm | Danmarks Højdemodel (DHM/Terræn), Klimadatastyrelsen; ticari kullanım açık, kaynak yazılır. İndirmek için ücretsiz hesap gerekir: girişi sahip yapar |
+| Göl | 16,7 ha, 587.000 m3, ortalama 3,5 m, en derin 6,3 m | Rudersdal Kommune (rudersdal.dk/media/3048) |
+| Göl dibinin biçimi | derinlik haritası bulunursa ölçülü; bulunmazsa bu dört sayıya uyan TAHMİN, öyle yazılır | aranacak |
+| Kanal | Vejlesø'den Furesø'ye; su iki yöne de akar | aynı belge |
+| Binaların yeri ve boyu | harita verisi (bina izleri) ve DHM/Overflade | aranacak |
+| Holte Havn, café, iskele, kayıklar | yalnız fotoğrafla birebir olur | sahibin çekeceği fotoğraflar |
+
+**Sınırlar:** göl çevresindeki evler gerçek insanların evidir: biçim ve yer kalır; ad, kapı numarası, bahçedeki kişisel eşya, içerisi yapılmaz. Café'nin adı ve levhası, satıştan önce işletmenin yazılı izni olmadan kullanılmaz. Bugünkü hâli mi 1969 hâli mi: sahip birebir dediği için bugünkü ölçüler, dönem eşyasıyla; 1969'da olmayan yapılar bulunursa listelenir.
+**Sıra:** Earl'ün evi, BAY 3, ilk görevin paketi, İsmænd, okul, karakol, SILO-4, sonra burası. Veri toplama öne alınabilir.

@@ -20,7 +20,7 @@ def gp(h,w,s):      # dikişsiz gürültü
 def YUZEY_():      # sahibin malzeme tablosu (montaj_sahip/11): 05 beton, 03 pul pul emaye, 06 lastik; 03'ün yeşil panosu ve limon arabası. Oyunda oda bembeyaz ve düzdü (ba1, 28 Aralık)
     m11=cv2.imread(MS_+'11_malzeme_tablosu.jpg').astype('f');w=1020;yy,xx=np.mgrid[0:w,0:w].astype('f')
     be=cv2.resize(m11[136:330,1086:1212],None,fx=1.5,fy=1.5,interpolation=cv2.INTER_CUBIC);t=dokuma(be,w,w);t*=np.float32((104,110,112))/t.mean((0,1));n1,n2,n3=gp(w,w,120),gp(w,w,30),gp(w,w,7);t*=(1+.055*n1+.035*n2+.02*n3)[...,None]
-    fz=np.minimum(np.minimum(xx,w-1-xx),np.minimum(yy,w-1-yy));dz=np.exp(-(fz/2.2)**2);t*=(1-.62*dz-.10*np.exp(-(fz/14)**2))[...,None];cila=np.clip(92+34*n1+16*n2+12*n3+70*dz,74,205);koy('beton',1026,2,t,cila,ayr(t,.8,7)*4.-3.*dz,3.)      # vernikli beton: dokunulan yer parlak, döküntülü yer mat; lambayı ve kapıyı yansıtır
+    fz=np.minimum(np.minimum(xx,w-1-xx),np.minimum(yy,w-1-yy));dz=np.exp(-(fz/2.2)**2);t*=(1-.62*dz-.10*np.exp(-(fz/14)**2))[...,None];cila=np.clip(92+34*n1+16*n2+12*n3+70*dz,74,205);koy('beton',1026,2,t,cila,cv2.GaussianBlur(ayr(t,.8,7),(0,0),1.6)*1.6-3.*dz,3.)      # vernikli beton: dokunulan yer parlak, döküntülü yer mat; lambayı ve kapıyı yansıtır
     bh,bw=w//10,w//5;kay=((yy//bh)%2)*(bw//2);dx=np.minimum((xx+kay)%bw,bw-1-(xx+kay)%bw);dy=np.minimum(yy%bh,bh-1-yy%bh);dr=np.minimum(dx,dy).astype('f');h9=-3.*(1-sm(1,5,dr));bn=rg.normal(0,1,(10,6));tn=bn[(yy//bh).astype(int)%10,((xx+kay)//bw).astype(int)%6]
     ak=np.zeros((w,w),'f')
     for _ in range(26): x9=int(rg.integers(0,w));y9=int(rg.integers(0,w));l9=int(rg.integers(60,420));b9=float(rg.uniform(.4,1.));k=np.arange(l9);ak[(y9+k)%w,(x9+(2*np.sin(k/40.)).astype(int))%w]+=b9*(1-k/l9)
@@ -165,8 +165,8 @@ res('y_wc',(BX0+.30+.0,-2.2,2.0),(0,1,0),(0,0,1),1.6,.32) if 0 else None
 MX,MY,MH=-9.6,-10.6,.78;ku((MX,MY,MH-.02),(1.7,.80,.05),'mese',olc=1.5);[ku((MX+s*.62,MY,.36),(.40,.70,.72),'gri',pah=.008,olc=1.) for s in(-1,1)]
 res('defter',(MX-.05,MY+.04,MH+.0155),(-1,0,0),(0,-1,0),.40,.264);ku((MX-.05,MY+.04,MH+.008),(.44,.30,.012),'supurge')
 for dx,c,ad,t_ in((.42,'kagit','FisBeyaz','fbeyaz'),(.62,'mercan','FisPembe','fpembe')): ku((MX+dx,MY+.05,MH+.028),(.15,.21,.046),c,pah=.002);par(ad,'Fis',(MX+dx,MY+.05,MH+.053),(0,0,1),0,lambda dx=dx,t_=t_:res(t_,(MX+dx,MY+.05,MH+.053),(-1,0,0),(0,-1,0),.146,.206))
-for k in range(10): par('R%d'%k,'Rakam',(.1*k,0,-.6),(0,0,1),0,lambda k=k:res('r%d'%k,(.1*k,0,-.6),(1,0,0),(0,1,0),.024,.036))
-par('Rn','Rakam',(1.0,0,-.6),(0,0,1),0,lambda:res('rn',(1.0,0,-.6),(1,0,0),(0,1,0),.0144,.0216))
+for k in range(10): par('R%d'%k,'Rakam',(-6.+.1*k,11.6,2.9),(0,0,1),0,lambda k=k:res('r%d'%k,(-6.+.1*k,11.6,2.9),(1,0,0),(0,1,0),.024,.036))
+par('Rn','Rakam',(-5.,11.6,2.9),(0,0,1),0,lambda:res('rn',(-5.,11.6,2.9),(1,0,0),(0,1,0),.0144,.0216))
 par('Damga','Damga',(MX+.52,MY-.24,MH+.05),(0,0,1),0,lambda:(tor((MX+.52,MY-.24,MH+.006),(0,0,1),[(0,0),(.001,.026),(.018,.026),(.022,.010),(.050,.010),(.060,.018),(.080,.020),(.092,.012),(.094,0)],'mese',16)));ku((MX+.36,MY-.25,MH+.012),(.12,.08,.018),'kirmizi')
 tor((MX-.62,MY+.22,MH),(0,0,1),[(0,.085),(.015,.085),(.02,.014),(.03,.012)],'siyah',18);boru([(MX-.62,MY+.22,MH+.02),(MX-.62,MY+.22,MH+.36),(MX-.36,MY+.10,MH+.44)],.009,'siyah',7);tor((MX-.33,MY+.09,MH+.45),(.3,-.1,-1),[(0,.02),(.02,.05),(.10,.10),(.1001,.092),(.03,.04,'isik'),(.06,0,'isik')],'turkuaz',18)
 ku((MX+.02,MY+.95,.46),(.42,.42,.05),'bez',pah=.02,olc=1.);[boru([(MX+.02+a*.17,MY+.95+b*.17,.44),(MX+.02+a*.20,MY+.95+b*.20,0)],.012,'krom',7) for a in(-1,1) for b in(-1,1)]
