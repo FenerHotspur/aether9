@@ -1,6 +1,7 @@
 #include "Florida/A9RoadLink.h"
 
 #include "Camera/PlayerCameraManager.h"
+#include "Components/AudioComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Core/A9Crossing.h"
 #include "Engine/StaticMesh.h"
@@ -16,40 +17,49 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/PackageName.h"
+#include "Sound/SoundBase.h"
 #include "UObject/Package.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Link, Log, All);
 
 namespace A9Link
 {
-	const TCHAR* const NewMap = TEXT("/Game/Florida/Maps/L_A9_Florida");
-	const TCHAR* const OldMap = TEXT("/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir");
-	// Yolun haritadan çıktığı nokta ve dışarı bakan yönü, metre. Yeni: A1A'nın güney ucu (yollar.json, A1A_guneybati). Eski: ana caddenin kuzey ucu.
-	struct FEnd { FVector2D Edge, Out; double Half; };
-	const FEnd New = { FVector2D(-300.0, 516.0), FVector2D(0.5617, 0.8273), 4.2 }, Old = { FVector2D(47.25, -1306.0), FVector2D(0.0, -1.0), 4.6 };
-	constexpr double Gate = 34.0, Preload = 420.0, Arrive = 62.0, Grove = 250.0;      // kapı, belleğe alma, varış yeri (kenardan içeri), meşelik boyu
-	const FEnd& End(bool bOld) { return bOld ? Old : New; }
+	enum { New = 0, Old = 1, Road = 2 };
+	const TCHAR* const Maps[3] = { TEXT("/Game/Florida/Maps/L_A9_Florida"), TEXT("/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir"), TEXT("/Game/Florida/MeseYolu/Harita/L_A9_FL_MeseYolu") };
+	const TCHAR* const Names[3] = { TEXT("yeni sehir"), TEXT("eski sehir"), TEXT("Mese Yolu") };
+	// Yolun haritadan çıktığı nokta ve dışarı bakan yönü, metre. Yeni: A1A'nın güney ucu (yollar.json, A1A_guneybati). Eski: ana caddenin kuzey ucu. Meşe Yolu: Tools/a9_my_hazir.py'nin yol.json'u.
+	struct FEnd { int32 Here; FVector2D Edge, Out; double Half; int32 To; };      // To: karşıdaki uç
+	const FEnd Ends[4] = {
+		{ New, FVector2D(-300.0, 516.0), FVector2D(0.5617, 0.8273), 4.2, 2 },
+		{ Old, FVector2D(47.25, -1306.0), FVector2D(0.0, -1.0), 4.6, 3 },
+		{ Road, FVector2D(-398.27, -1182.96), FVector2D(-0.5769, -0.8168), 5.25, 0 },
+		{ Road, FVector2D(266.6, 602.92), FVector2D(-0.4984, 0.867), 5.25, 1 } };
+	constexpr double Gate = 34.0, Preload = 460.0, Arrive = 62.0, Grove = 250.0;      // kapı, belleğe alma, varış yeri (kenardan içeri), meşelik boyu
+	int32 MapOf(const FString& N) { return N.Contains(TEXT("L_A9_Florida")) ? New : N.Contains(TEXT("L_A9_FL_EskiSehir")) ? Old : N.Contains(TEXT("L_A9_FL_MeseYolu")) ? Road : -1; }
+	/** Karşı uç. Meşe Yolu pakette yoksa iki şehir doğrudan bağlanır: yol hiçbir zaman boşluğa çıkmaz. */
+	int32 Across(int32 e) { const int32 T = Ends[e].To; return T < 2 || FPackageName::DoesPackageExist(Maps[Road]) ? T : 1 - e; }
 }
 
 bool UA9RoadLink::ShouldCreateSubsystem(UObject* Outer) const
 {
-	const UWorld* W = Cast<UWorld>(Outer); const FString N = W ? W->GetOutermost()->GetName() : FString();
-	return W && W->IsGameWorld() && (N.Contains(TEXT("L_A9_Florida")) || N.Contains(TEXT("L_A9_FL_EskiSehir"))) && Super::ShouldCreateSubsystem(Outer);
+	const UWorld* W = Cast<UWorld>(Outer); 
+	return W && W->IsGameWorld() && A9Link::MapOf(W->GetOutermost()->GetName()) >= 0 && Super::ShouldCreateSubsystem(Outer);
 }
 
 TStatId UA9RoadLink::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9RoadLink, STATGROUP_Tickables); }
 
 /** Yolun üstünde, haritanın kenarından Back metre içeride, yolun ortasından Side metre sağda (dışarı bakarken). */
-FVector UA9RoadLink::OnRoad(double Back, double Side) const
+FVector UA9RoadLink::OnRoad(int32 e, double Back, double Side) const
 {
-	const A9Link::FEnd& E = A9Link::End(bOld); const FVector2D P = E.Edge - E.Out * Back + FVector2D(-E.Out.Y, E.Out.X) * Side;
+	const A9Link::FEnd& E = A9Link::Ends[e]; const FVector2D P = E.Edge - E.Out * Back + FVector2D(-E.Out.Y, E.Out.X) * Side;
 	return FVector(P.X, P.Y, 0.0) * 100.0;
 }
 
 void UA9RoadLink::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
-	bOld = W.GetOutermost()->GetName().Contains(TEXT("EskiSehir")); Born = FPlatformTime::Seconds();
+	Here = A9Link::MapOf(W.GetOutermost()->GetName()); Born = FPlatformTime::Seconds();
 }
 
 /** İki yanda canlı meşe: dallar yolun üstünde kavuşur, haritanın kenarı görünmez. Yerler rastgele değil: iki sıra, 9-12 m aralık, gövde yoldan 3-5 m uzakta. */
@@ -62,13 +72,13 @@ void UA9RoadLink::Trees()
 		for (UInstancedStaticMeshComponent* C : Parts) { UStaticMesh* M = C->GetStaticMesh(); if (M && M->GetName().Contains(TEXT("Mese"))) { Kind.AddUnique(M); } }
 	}
 	if (!Kind.Num()) { UE_LOG(LogA9Link, Warning, TEXT("[A9] YOL BAGI: mese modeli yok")); Oaks = -1; return; }
-	const A9Link::FEnd& E = A9Link::End(bOld); FRandomStream Seed(1969); TArray<FTransform> At[2];
+	const int32 e = Here; const A9Link::FEnd& E = A9Link::Ends[e]; FRandomStream Seed(1969); TArray<FTransform> At[2];
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Mese), false);
 	for (int32 s = 0; s < 2; ++s)
 	{
 		for (double B = 4.0 + 5.0 * s; B < A9Link::Grove; B += Seed.FRandRange(9.0, 12.0))
 		{
-			const FVector P = OnRoad(B, (s ? 1.0 : -1.0) * (E.Half + Seed.FRandRange(3.0, 5.0))); FHitResult H;
+			const FVector P = OnRoad(e, B, (s ? 1.0 : -1.0) * (E.Half + Seed.FRandRange(3.0, 5.0))); FHitResult H;
 			if (!GetWorld()->LineTraceSingleByChannel(H, P + FVector(0, 0, 4000), P - FVector(0, 0, 4000), ECC_Visibility, Q) || H.GetComponent()->IsA<UStaticMeshComponent>()) { continue; }      // yalnız toprağa: direk, çit, yol üstüne ağaç dikilmez
 			At[Seed.RandHelper(Kind.Num())].Add(FTransform(FRotator(0.0, Seed.FRandRange(0.0, 360.0), 0.0), H.ImpactPoint - FVector(0, 0, 14), FVector(Seed.FRandRange(0.86, 1.06))));
 		}
@@ -79,13 +89,13 @@ void UA9RoadLink::Trees()
 		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(Holder);
 		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Kind[k]); C->SetCollisionProfileName(TEXT("BlockAll")); C->bReceivesDecals = false; C->SetCullDistances(30000, 34000); C->RegisterComponent(); C->AddInstances(At[k], false, true); Oaks += At[k].Num();
 	}
-	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d mese, %s"), Oaks, bOld ? TEXT("eski sehrin kuzey yolu") : TEXT("A1A guney"));
+	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d mese, %s"), Oaks, A9Link::Names[Here]);
 }
 
-void UA9RoadLink::Go(APawn* P)
+void UA9RoadLink::Go(APawn* P, int32 e)
 {
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X) { return; }
-	const A9Link::FEnd& E = A9Link::End(bOld); FA9Ride R; R.bOn = true;
+	const A9Link::FEnd& E = A9Link::Ends[e]; FA9Ride R; R.bOn = true; R.End = A9Link::Across(e);
 	const FVector2D Off = FVector2D(P->GetActorLocation()) * 0.01 - E.Edge;
 	R.Side = FMath::Clamp(FVector2D::DotProduct(Off, FVector2D(-E.Out.Y, E.Out.X)), -E.Half + 1.2, E.Half - 1.2);
 	R.Pace = P->GetVelocity().Size2D() * 0.01;
@@ -94,7 +104,7 @@ void UA9RoadLink::Go(APawn* P)
 	if (const AA9Sky* S = AA9Sky::Get(GetWorld())) { R.Hour = S->Hour; R.Year = S->Year; R.Month = S->Month; R.Day = S->Day; }
 	R.Left = FPlatformTime::Seconds();
 	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: cikis, tur %d no %d hiz %.1f m/s yan %.1f saat %.2f, bellekte %d"), R.Kind, R.Which, R.Pace, R.Side, R.Hour, bLoaded ? 1 : 0);
-	bGone = X->ByRoad(bOld ? A9Link::NewMap : A9Link::OldMap, R);
+	bGone = X->ByRoad(A9Link::Maps[A9Link::Ends[R.End].Here], R);
 }
 
 bool UA9RoadLink::Land(float Dt)
@@ -102,8 +112,8 @@ bool UA9RoadLink::Land(float Dt)
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X || !X->Ride.bOn) { return false; }
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
 	const AA9FloridaMode* Mode = GetWorld()->GetAuthGameMode<AA9FloridaMode>(); if (!W || !Mode || !Mode->Settled()) { return true; }
-	const FA9Ride R = X->Ride; const A9Link::FEnd& E = A9Link::End(bOld);
-	FVector To = OnRoad(A9Link::Arrive, -R.Side); const FRotator Face(0.0, FMath::RadiansToDegrees(FMath::Atan2(-E.Out.Y, -E.Out.X)), 0.0);
+	const FA9Ride R = X->Ride; const A9Link::FEnd& E = A9Link::Ends[R.End];
+	FVector To = OnRoad(R.End, A9Link::Arrive, -R.Side); const FRotator Face(0.0, FMath::RadiansToDegrees(FMath::Atan2(-E.Out.Y, -E.Out.X)), 0.0);
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Varis2), false, W); FHitResult H;
 	if (!GetWorld()->LineTraceSingleByChannel(H, To + FVector(0, 0, 3000), To - FVector(0, 0, 4000), ECC_Visibility, Q) && FPlatformTime::Seconds() - Born < 20.0)
 	{
@@ -129,28 +139,52 @@ bool UA9RoadLink::Land(float Dt)
 	return false;
 }
 
+/** Yolun müziği (sahip, 03:36: "AAA bir müzik çalsın orada"): yola araçla girince başlar, kapıya yaklaşırken söner. Yürüyen kuşları dinler. */
+void UA9RoadLink::Music(float Dt, const APawn* P, double Near)
+{
+	if (Here != A9Link::Road) { return; }
+	const bool bRide = !P->IsA<AA9Walker>() && P->GetVelocity().Size2D() > 250.0;
+	if (!Song && !bSung && bRide && FPlatformTime::Seconds() - Born > 2.0)
+	{
+		bSung = true; USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Florida/MeseYolu/Ses/SW_MY_Muzik"), nullptr, LOAD_NoWarn);
+		if (S) { Song = UGameplayStatics::SpawnSound2D(this, S, 1.f, 1.f, 0.f, nullptr, false, false); }
+		UE_LOG(LogA9Link, Display, TEXT("[A9] MESE YOLU: muzik %s"), Song ? TEXT("basladi") : TEXT("YOK"));
+	}
+	if (!Song) { return; }
+	SongFor += Dt; const float Want = static_cast<float>(FMath::Clamp((Near - 40.0) / 130.0, 0.0, 1.0)) * 0.62f;
+	Loud = FMath::FInterpTo(Loud, SongFor < 4.f ? FMath::Min(Want, 0.2f + 0.105f * SongFor) : Want, Dt, 1.6f); Song->SetVolumeMultiplier(FMath::Max(Loud, 0.001f));
+}
+
 void UA9RoadLink::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (bGone || Land(Dt)) { return; }
-	if (Oaks == 0 && FPlatformTime::Seconds() - Born > 0.5) { Trees(); }
+	if (Here != A9Link::Road && Oaks == 0 && FPlatformTime::Seconds() - Born > 0.5) { Trees(); }
 	APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!P) { return; }
-	const A9Link::FEnd& E = A9Link::End(bOld); const FVector2D Off = E.Edge - FVector2D(P->GetActorLocation()) * 0.01;
-	const double Left = FVector2D::DotProduct(Off, E.Out), Side = FMath::Abs(FVector2D::DotProduct(Off, FVector2D(-E.Out.Y, E.Out.X))), Toward = FVector2D::DotProduct(FVector2D(P->GetVelocity()) * 0.01, E.Out);
-	if (!bAsked && Left < A9Link::Preload && Side < 160.0 && Toward > 0.5)
+	double Near = 1e9;
+	for (int32 e = 0; e < 4; ++e)
 	{
-		bAsked = true; Asked = FPlatformTime::Seconds();
-		const TCHAR* const To = bOld ? A9Link::NewMap : A9Link::OldMap; UWorld::WorldTypePreLoadMap.FindOrAdd(FName(To)) = GetWorld()->WorldType;
-		LoadPackageAsync(To, FLoadPackageAsyncDelegate::CreateWeakLambda(this, [this](const FName& N, UPackage* Pack, EAsyncLoadingResult::Type Result)
+		const A9Link::FEnd& E = A9Link::Ends[e]; if (E.Here != Here) { continue; }
+		const FVector2D Off = E.Edge - FVector2D(P->GetActorLocation()) * 0.01;
+		const double Left = FVector2D::DotProduct(Off, E.Out), Side = FMath::Abs(FVector2D::DotProduct(Off, FVector2D(-E.Out.Y, E.Out.X))), Toward = FVector2D::DotProduct(FVector2D(P->GetVelocity()) * 0.01, E.Out);
+		if (Toward > 0.5) { Near = FMath::Min(Near, Off.Size()); }
+		if (Asking != e && Left < A9Link::Preload && Off.Size() < A9Link::Preload + 60.0 && Toward > 0.5)
 		{
-			bLoaded = Result == EAsyncLoadingResult::Succeeded; if (UA9Crossing* X = UA9Crossing::Get(GetWorld())) { X->Coming = Pack ? UWorld::FindWorldInPackage(Pack) : nullptr; }
-			UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %s bellege alindi %d, %.1f sn"), *N.ToString(), bLoaded ? 1 : 0, FPlatformTime::Seconds() - Asked);
-		}));
+			Asking = e; bLoaded = false; Asked = FPlatformTime::Seconds();
+			const TCHAR* const To = A9Link::Maps[A9Link::Ends[A9Link::Across(e)].Here]; UWorld::WorldTypePreLoadMap.FindOrAdd(FName(To)) = GetWorld()->WorldType;
+			LoadPackageAsync(To, FLoadPackageAsyncDelegate::CreateWeakLambda(this, [this, e](const FName& N, UPackage* Pack, EAsyncLoadingResult::Type Result)
+			{
+				if (Asking != e) { return; }
+				bLoaded = Result == EAsyncLoadingResult::Succeeded; if (UA9Crossing* X = UA9Crossing::Get(GetWorld())) { X->Coming = Pack ? UWorld::FindWorldInPackage(Pack) : nullptr; }
+				UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %s bellege alindi %d, %.1f sn"), *N.ToString(), bLoaded ? 1 : 0, FPlatformTime::Seconds() - Asked);
+			}));
+		}
+		if (Left < A9Link::Gate && Left > -40.0 && Side < 14.0 && Toward > 0.5) { Go(P, e); return; }
 	}
-	if (Left < A9Link::Gate && Side < 14.0 && Toward > 0.5) { Go(P); }
+	Music(Dt, P, Near);
 }
 
-FString UA9RoadLink::State() const { return FString::Printf(TEXT("YOL BAGI %s, %d mese, istendi %d, bellekte %d"), bOld ? TEXT("eski") : TEXT("yeni"), Oaks, bAsked ? 1 : 0, bLoaded ? 1 : 0); }
+FString UA9RoadLink::State() const { return FString::Printf(TEXT("YOL BAGI %s, %d mese, istendi %d, bellekte %d"), A9Link::Names[FMath::Clamp(Here, 0, 2)], Oaks, Asking, bLoaded ? 1 : 0); }
 
 static FAutoConsoleCommandWithWorldAndArgs GA9Link(TEXT("a9.YolBagi"), TEXT("Iki sehri baglayan yolun durumu"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W)
 {

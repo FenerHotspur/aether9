@@ -408,7 +408,7 @@ void AA9FloridaMode::BeginPlay()
 	// Sınama koşusu her zaman haritanın ilk hâliyle başlar; kaydı yalnız a9.Fl kaydet / yukle dener.
 	UA9FloridaSave::bOldTown = GetWorld()->GetOutermost()->GetName().Contains(TEXT("EskiSehir"));
 	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
-	if (!bTest) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
+	if (!bTest && !GetWorld()->GetOutermost()->GetName().Contains(TEXT("MeseYolu"))) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
 	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }
 	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld())) { GoPin = Crossing->TakePin(); }
 	if (!GoPin.IsEmpty()) { Book->Driving.Reset(); }
@@ -423,7 +423,7 @@ void AA9FloridaMode::EndPlay(const EEndPlayReason::Type Why)
 
 bool AA9FloridaMode::Keep(bool bWait)
 {
-	if (!Book || Phase != 0 || !Book->Read(GetWorld())) { return false; }
+	if (!Book || Phase != 0 || GetWorld()->GetOutermost()->GetName().Contains(TEXT("MeseYolu")) || !Book->Read(GetWorld())) { return false; }      // yolda kayıt tutulmaz: şehrin kaydının üstüne yazmasın
 	Book->Store(bWait);
 	return true;
 }

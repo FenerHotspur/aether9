@@ -14,7 +14,7 @@ class UWorld;
 /** Bir şehirden ötekine yoldan geçenin kendisiyle götürdüğü şey. */
 struct FA9Ride
 {
-	bool bOn = false; int32 Kind = 0, Which = 0;      // 0 yaya, 1 araba, 2 iki teker
+	bool bOn = false; int32 Kind = 0, Which = 0, End = 0;      // 0 yaya, 1 araba, 2 iki teker
 	TSubclassOf<APawn> Class; double Pace = 0.0, Side = 0.0, Hour = 9.0, Left = 0.0; int32 Year = 1969, Month = 7, Day = 14;
 };
 

@@ -1,5 +1,5 @@
 // A9RoadLink.h : iki şehri bağlayan yol (sahip, 28 Aralık 2026 03:30 ve 03:32).
-// Yeni haritanın güney yolu (A1A) meşelerin altına girer, eski şehrin kuzeyden gelen toprak yolundan çıkar; dönüş de öyle. Aynı araç, aynı hız, aynı saat.
+// Yeni haritanın güney yolu (A1A) meşelerin altına girer, geniş ve dolambaçlı Meşe Yolu'na (3,9 km, lagün manzarası, kendi müziği) çıkar; onun öteki ucu eski şehrin kuzey yoludur. Dönüş de öyle. Aynı araç, aynı hız, aynı saat.
 // Öteki harita oyuncu yoldayken arkada belleğe alınır; siyah ekran ve yazı yoktur. Haritalar birleştirilmez: ikisi birden ekran kartına sığmaz, 2 x 2 km sınırı da sahibin onayına bağlıdır.
 #pragma once
 
@@ -23,9 +23,13 @@ public:
 private:
 	void Trees();
 	bool Land(float Dt);
-	void Go(APawn* P);
-	FVector OnRoad(double Back, double Side) const;
-	bool bOld = false, bAsked = false, bLoaded = false, bGone = false;
+	void Go(APawn* P, int32 e);
+	void Music(float Dt, const APawn* P, double Near);
+	FVector OnRoad(int32 e, double Back, double Side) const;
+	bool bLoaded = false, bGone = false, bSung = false;
+	int32 Here = 0, Asking = -1;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Song;
+	float SongFor = 0.f, Loud = 0.f;
 	double Asked = 0.0, Born = 0.0;
 	int32 Oaks = 0;
 };
