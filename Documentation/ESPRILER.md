@@ -1,0 +1,2 @@
+# Oyundaki espriler (gerçekten başımıza gelenler)
+- **Uçan vinç** (sahip, 28 Aralık 2026 04:09: "Vinçler havada da uçuyor bazen, bunu bir yerde espri olarak yazmalıyız"). O gece bir meşe vincin tam altına dikilmişti; vinç bir kilometre yükseldi. Yer: yükleme sahasındaki servis kulübesinin duvarı. Tabela: "SAFETY FIRST · 3 DAYS SINCE THE CRANE LAST FLEW", altında kalemle "Who planted a tree under the crane?" (DA/TR karşılıkları altyazıda). Operatör telsizde: "Any wind today? No? Pity." Vinç oyunda yük kaldırdığı gün asılır.
