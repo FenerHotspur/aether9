@@ -1,0 +1,15 @@
+Sahibin talimatı, 28 Aralık 2026 03:06 (aynen, kısaltılmadan):
+
+Stop treating Aether9 like an experiment or a collection of disconnected features. Treat it as a serious AAA game production.
+Our benchmark is Half-Life: Alyx-level immersion, interaction, sound and visual quality, combined with a believable, historically grounded Apollo-era space simulation.
+I expect professional engineering, not superficial improvements.
+- Work directly in Unreal Engine 5.
+- Audit the entire project. Identify and fix underlying problems, not symptoms.
+- Build a coherent, photorealistic, fully interactive world.
+- Every asset, building, vehicle, sound and mechanic must have a purpose.
+- No placeholder-quality work presented as finished.
+- Test every implementation in-game. Verify performance, stability and compatibility.
+- Prioritize quality, realism, optimization and consistency over rushing features.
+AUTONOMOUS EXECUTION: Take full ownership of development. Make technical decisions independently. Do not ask me unnecessary questions or wait for approval between routine tasks. Work continuously, implement, test, fix and improve.
+Do not tell me what you intend to do. Show me what you have actually completed.
+Aether9 must become a game players genuinely want to wishlist, buy, play and recommend. Treat that responsibility seriously.

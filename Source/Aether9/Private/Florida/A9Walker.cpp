@@ -284,6 +284,7 @@ void AA9Walker::Step(float Dt)
 	LastFoot = (LastFoot + FMath::RandRange(1, 4)) % 5;
 	// Basılan yer: altındaki modelin adı söyler.
 	const TCHAR* Floor = TEXT("Cim");
+	FVector2f Earth = FVector2f::ZeroVector;
 	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Adim), true, this);
 	if (GetWorld()->LineTraceSingleByChannel(H, GetActorLocation(), GetActorLocation() - FVector(0.0, 0.0, 130.0), ECC_Visibility, Q))
 	{
@@ -293,12 +294,20 @@ void AA9Walker::Step(float Dt)
 		else if (N.Contains(TEXT("_Oda")) || N.Contains(TEXT("SM_EV_Ev")) || N.Contains(TEXT("Iskele")) || N.Contains(TEXT("Merdiven"))) { Floor = TEXT("Tahta"); }
 		else if (N.Contains(TEXT("Avlu")) || N.Contains(TEXT("Cakil"))) { Floor = TEXT("Cakil"); }
 		else if (!N.IsEmpty()) { Floor = TEXT("Asfalt"); }
+		else if (UA9Ears* E = UA9Ears::Get(this)) { Earth = E->Soil(H.ImpactPoint); if (H.ImpactPoint.Z < 90.0 && Earth.IsZero()) { Earth.X = 0.6f; } }      // kıyıda kum
 	}
 	const bool bFast = V > 2.6f;
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_%s_%s_%d"), Floor, bFast ? TEXT("k") : TEXT("y"), 1 + LastFoot), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
 		const float Vol = (bFast ? 0.50f : 0.34f) * FMath::FRandRange(0.85f, 1.f) * (IsCrouched() ? 0.5f : 1.f), Pit = FMath::FRandRange(0.95f, 1.05f);
-		if (UA9Ears* E = UA9Ears::Get(this)) { E->Self(S, Vol, Pit); } else { UGameplayStatics::PlaySound2D(this, S, Vol, Pit); }
+		if (UA9Ears* E = UA9Ears::Get(this))
+		{
+			// Toprak: ot sesi azalır, altından sıkışmış toprağın kısa çıtırtısı gelir. Paylar göze görünen aşınmayla aynıdır.
+			const float Bare = FMath::Clamp(Earth.X + Earth.Y, 0.f, 1.f);
+			E->Self(S, Vol * (1.f - 0.65f * Bare), Pit * (1.f - 0.18f * Bare));
+			if (Bare > 0.15f) { if (USoundBase* G = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_Cakil_%s_%d"), bFast ? TEXT("k") : TEXT("y"), 1 + LastFoot), nullptr, LOAD_NoWarn | LOAD_Quiet)) { E->Self(G, Vol * (0.32f * Earth.X + 0.95f * Earth.Y), Pit * FMath::Lerp(0.72f, 1.f, Earth.Y)); } }
+		}
+		else { UGameplayStatics::PlaySound2D(this, S, Vol, Pit); }
 	}
 }
 

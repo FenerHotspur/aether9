@@ -30,6 +30,8 @@ public:
 	void Self(USoundBase* S, float Volume, float Pitch);
 	/** Yalnız duvarlardan dönen pay: sesin kendisini başkası çalıyorsa. */
 	void Echo(USoundBase* S, const FVector& At, float Volume, float Pitch, float Loud);
+	/** Arazinin o noktası: X toprak, Y çakıl payı (0-1). Göze görünen aşınma haritasının aynısı; haritası olmayan yerde sıfır. */
+	FVector2f Soil(const FVector& At);
 	/** 0 kapalı yer, 1 açık gökyüzü. */
 	float Open() const { return OpenNow; }
 	/** 0 canlılar sustu, 1 her şey olağan. */
@@ -46,6 +48,7 @@ private:
 	void Room();
 	FVector Ear() const;
 	void Later(USoundBase* S, const FVector& At, float Volume, float Pitch, float Wait, float Cut, USoundAttenuation* A);
+	TArray<uint8> Ground; bool bGround = false;
 	FRay Ray[Rays];
 	int32 Next = 0;
 	float Beat = 0.f, OpenNow = 1.f, CalmNow = 1.f, Quiet = 0.f, Decay = 0.4f, Wet = 0.f, SetDecay = -1.f, SetWet = -1.f, Turn = 0.f;

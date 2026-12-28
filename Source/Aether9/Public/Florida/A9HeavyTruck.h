@@ -39,6 +39,7 @@ protected:
 	virtual void Pose(float Dt) override;
 	virtual void Cabin(float Dt) override;
 	virtual void Sound(float Dt) override;
+	virtual bool OwnRattle() const override { return true; }
 	virtual void OnHorn() override;
 
 private:

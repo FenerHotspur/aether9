@@ -127,6 +127,10 @@ protected:
 	// Gövdenin altındaki koyuluk: göğün ve lambaların giremediği yer. Bu olmadan gece araç havada duruyor gibi görünüyordu (28 Aralık, mp4).
 	void Under(const FGround* G);
 	float Walls(float Dt); float NearWall = 0.f;
+	void Road(float Dt, float Soil);
+	virtual bool OwnRattle() const { return false; }
+	UPROPERTY() TObjectPtr<UAudioComponent> Gravel;
+	float Dirt = 0.f, StoneIn = 1.f, Shiver = 0.f, RattleIn = 0.f; FVector WasGo = FVector::ZeroVector, WasPush = FVector::ZeroVector;
 	/** Cam ve kapıların açıklığı: dışarının sesi ne kadar girer. */
 	virtual float OpenCab() { return 0.25f; }
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dim;

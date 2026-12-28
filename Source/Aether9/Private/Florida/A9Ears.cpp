@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Sound/ReverbEffect.h"
 #include "Sound/SoundAttenuation.h"
@@ -81,6 +82,19 @@ float UA9Ears::SoakOf(const UPrimitiveComponent* C)
 	const FString N = M->GetStaticMesh()->GetName();
 	for (const TCHAR* K : { TEXT("Agac"), TEXT("Tree"), TEXT("Palm"), TEXT("Bush"), TEXT("Plant"), TEXT("Grass"), TEXT("Foliage"), TEXT("Oak"), TEXT("Cali") }) { if (N.Contains(K)) { return 0.75f; } }
 	return 0.08f;
+}
+
+FVector2f UA9Ears::Soil(const FVector& At)
+{
+	constexpr int32 Side1 = 2016;      // Tools/a9_es_ses_zemin.py ile aynı kare: köşe (-700, -1316) m, 1 m aralık
+	if (!bGround)
+	{
+		bGround = true;
+		if (GetWorld()->GetOutermost()->GetName().Contains(TEXT("EskiSehir")) && (!FFileHelper::LoadFileToArray(Ground, *(FPaths::ProjectContentDir() + TEXT("Data/A9_ES_Zemin.bin"))) || Ground.Num() != Side1 * Side1)) { Ground.Reset(); UE_LOG(LogA9Ears, Error, TEXT("[A9] EKSIK VERI A9_ES_Zemin.bin")); }
+	}
+	const int32 X = FMath::FloorToInt32(At.X * 0.01 + 700.0), Y = FMath::FloorToInt32(At.Y * 0.01 + 1316.0);
+	if (!Ground.Num() || X < 0 || Y < 0 || X >= Side1 || Y >= Side1) { return FVector2f::ZeroVector; }
+	const uint8 B = Ground[Y * Side1 + X]; return FVector2f((B >> 4) / 15.f, (B & 15) / 15.f);
 }
 
 void UA9Ears::Tick(float Dt)

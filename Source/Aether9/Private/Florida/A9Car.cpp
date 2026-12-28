@@ -97,7 +97,7 @@ void AA9Car::BeginPlay()
 UAudioComponent* AA9Car::Loop(const FString& Name)
 {
 	// Motorlar gerçek kayıttan (sahip, 28 Aralık 02:46: hesaplanan motorlar geğirme ve 8 bit gibiydi). MAY (motor 6) da: "MAY sesi de 8 bit" (02:50); eski dosyaları durur.
-	USoundBase* S = Name.StartsWith(TEXT("SW_DV_M")) ? LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Araclar/Ses/") + Name.Replace(TEXT("SW_DV_"), TEXT("SW_FL_"))), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;
+	USoundBase* S = Name.StartsWith(TEXT("SW_DV_M")) || Name.StartsWith(TEXT("SW_FL_")) ? LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Araclar/Ses/") + Name.Replace(TEXT("SW_DV_"), TEXT("SW_FL_"))), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;
 	if (!S) { S = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Aether9/Expedition/Audio/") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 	if (!S) { UE_LOG(LogA9Car, Warning, TEXT("[A9] EKSIK SES %s"), *Name); return nullptr; }
 	UAudioComponent* C = NewObject<UAudioComponent>(this);
@@ -224,7 +224,7 @@ bool AA9Car::Leave()
 		W->SetActorLocationAndRotation(To, Yaw, false, nullptr, ETeleportType::TeleportPhysics);
 		W->SetActorHiddenInGame(false); W->SetActorEnableCollision(true);
 		for (UAudioComponent* C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); } }
-		Motor.Reset(); Since = -1.f; Gas = Turn = 0.f;
+		Motor.Reset(); if (Gravel) { Gravel->Stop(); Gravel->DestroyComponent(); Gravel = nullptr; } Since = -1.f; Gas = Turn = 0.f;
 		if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : TEXT("/Game/Florida/Araclar/Ses/SW_FL_M6_Dur"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = 1.f; }
 		PC->SetControlRotation(FRotator(0.0, Yaw.Yaw + LookYaw, 0.0));
@@ -289,6 +289,21 @@ void AA9Car::OnLook(const FInputActionValue& V) { const FVector2D D = V.Get<FVec
 void AA9Car::OnStick(const FInputActionValue& V) { Stick = V.Get<FVector2D>(); }
 void AA9Car::OnLeave() { if (Since > 0.5f && !Grab()) { Leave(); } }
 
+/** Yolun sesi: toprakta çakıl ezilir ve çamurluğa taş sıçrar; çukurda kabin zangırdar. Rastgele çalmaz, sarsıntının değişiminden doğar (Flight Simulator dersi). */
+void AA9Car::Road(float Dt, float Soil)
+{
+	const float V = static_cast<float>(FMath::Abs(SeenV.load())); Dirt = FMath::FInterpTo(Dirt, Soil, Dt, 7.f);
+	if (!Gravel) { Gravel = Loop(TEXT("SW_FL_Toprak")); }
+	if (Gravel) { const float K = FMath::Clamp(V / 14.f, 0.f, 1.f); Gravel->SetVolumeMultiplier(FMath::Max(Dirt * FMath::Pow(K, 0.8f) * 0.85f, 0.001f)); Gravel->SetPitchMultiplier(0.55f + 0.65f * K); Gravel->SetLowPassFilterEnabled(true); Gravel->SetLowPassFilterFrequency(FMath::Lerp(1500.f, 9000.f, OpenCab())); }
+	auto One = [this](const FString& Path, const FVector& Local, float Vol, float Pit) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, Skin->GetComponentTransform().TransformPosition(Local), Vol, Pit); } } };
+	StoneIn -= Dt;
+	if (Dirt > 0.4f && V > 5.f && StoneIn <= 0.f) { StoneIn = FMath::FRandRange(0.3f, 1.4f) * 14.f / V; const int32 w = FMath::RandHelper(4); One(FString::Printf(TEXT("/Game/Florida/Araclar/Ses/SW_FL_TasVur_%d"), FMath::RandRange(1, 5)), (FootAt(w) * FVector(1, 1, 0) + FVector(-0.3, 0, 0.5)) * 100.0, FMath::FRandRange(0.10f, 0.35f) * FMath::Min(V / 12.f, 1.f), FMath::FRandRange(0.8f, 1.25f)); }
+	if (OwnRattle()) { return; }
+	const FVector Now = Body->GetPhysicsLinearVelocityAtPoint(Eye->GetComponentLocation()) * 0.01, A = (Now - WasGo) / FMath::Max(Dt, 0.004f); const float Jolt = static_cast<float>((A - WasPush).Size()); WasGo = Now; WasPush = FMath::Lerp(WasPush, A, 0.35);
+	Shiver = FMath::Max(Shiver - Dt * 14.f, Jolt); RattleIn -= Dt;
+	if (Shiver > 3.6f && RattleIn <= 0.f && Since > 1.5f) { RattleIn = FMath::FRandRange(0.10f, 0.26f); const int32 k = FMath::RandRange(1, 3); One(FString(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_CK_Zangir")) + (k > 1 ? FString::Printf(TEXT("_%d"), k) : FString()), Skin->GetComponentTransform().InverseTransformPosition(Eye->GetComponentLocation()) + FVector(45, FMath::FRandRange(-60.f, 60.f), -35), FMath::Clamp((Shiver - 3.f) * 0.03f, 0.03f, 0.28f), FMath::FRandRange(1.12f, 1.3f)); Shiver = 0.f; }
+}
+
 /** Yanından geçilen ev ya da duvar: 0 açık yol, 1 bitişik duvar. */
 float AA9Car::Walls(float Dt)
 {
@@ -333,13 +348,13 @@ void AA9Car::Tick(float Dt)
 	// Tekerlerin altındaki gerçek zemin: arazi, yol, köprü, bordür, ne varsa.
 	const FTransform T = Skin->GetComponentTransform();
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Teker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); } if (Mate) { Q.AddIgnoredActor(Mate); }
-	FGround G[4];
+	FGround G[4]; float Soil = 0.f;
 	for (int32 i = 0; i < 4; ++i)
 	{
 		const FVector A = T.TransformPositionNoScale(FootAt(i) * 100.0), D = -T.GetUnitAxis(EAxis::Z);
 		FHitResult H;
 		G[i].bHit = GetWorld()->LineTraceSingleByChannel(H, A, A + D * (Reach + Droop + 1.2) * 100.0, ECC_Visibility, Q);
-		if (G[i].bHit) { G[i].P = H.ImpactPoint; G[i].N = H.ImpactNormal; }
+		if (G[i].bHit) { G[i].P = H.ImpactPoint; G[i].N = H.ImpactNormal; if (Driver && !Cast<UStaticMeshComponent>(H.GetComponent())) { UA9Ears* E = UA9Ears::Get(this); const FVector2f S = E ? E->Soil(H.ImpactPoint) : FVector2f::ZeroVector; Soil += 0.25f * FMath::Clamp(0.22f + S.X + S.Y, 0.f, 1.f); } }
 	}
 	Under(G);
 	if (Since >= 0.f) { Since += Dt; }
@@ -358,7 +373,7 @@ void AA9Car::Tick(float Dt)
 		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -60.f, 60.f); Stick = FVector2D::ZeroVector; }
 		else if (FMath::Abs(SeenV.load()) > 3.0) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, -4.f, Dt, 1.1f); }      // giderken bakış yola döner
 		Eye->SetRelativeRotation(FRotator(LookPitch, LookYaw, 0.f));
-		Sound(Dt); Cabin(Dt);
+		Sound(Dt); Road(Dt, Soil); Cabin(Dt);
 		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
 }

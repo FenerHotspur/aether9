@@ -124,3 +124,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Sound lesson (owner, 2026-12-28 02:30)
 "Ses konusunda iyi değilsin, sana bir ders hazırladım, oku ve öğren iyice." Rules for every sound: `Documentation/SES_DERSI.md` (four layers, at least three takes, real recordings before synthesis, one shared short reverb, no sound enters the game without passing `Tools/a9_ses_olc.py`). A hinge must never sound like a throat again.
+
+## Serious production (owner, 2026-12-28 03:06)
+"Audit the entire project. Identify and fix underlying problems, not symptoms." "No placeholder-quality work presented as finished." "Do not tell me what you intend to do. Show me what you have actually completed." Text: `Documentation/gorev_ciddi_uretim_2026-12-28.txt`; findings and their state: `Documentation/DENETIM.md`. Reports list finished and tested work, then known faults; plans are not reported. Moon/Mars protection, purchases, downloads, menus and MAY rules are not lifted.
