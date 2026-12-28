@@ -1,6 +1,7 @@
 // A9Walker.cpp : bkz. A9Walker.h. Yürüyüş motorun karakter hareketidir (kapsül, basamak, eğim, zıplama); girdiler Enhanced Input ile okunur, klavye ve kumanda aynı eylemleri kullanır.
 
 #include "Florida/A9Walker.h"
+#include "Florida/A9Ears.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -296,7 +297,8 @@ void AA9Walker::Step(float Dt)
 	const bool bFast = V > 2.6f;
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_%s_%s_%d"), Floor, bFast ? TEXT("k") : TEXT("y"), 1 + LastFoot), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
-		UGameplayStatics::PlaySound2D(this, S, (bFast ? 0.50f : 0.34f) * FMath::FRandRange(0.85f, 1.f) * (IsCrouched() ? 0.5f : 1.f), FMath::FRandRange(0.95f, 1.05f));
+		const float Vol = (bFast ? 0.50f : 0.34f) * FMath::FRandRange(0.85f, 1.f) * (IsCrouched() ? 0.5f : 1.f), Pit = FMath::FRandRange(0.95f, 1.05f);
+		if (UA9Ears* E = UA9Ears::Get(this)) { E->Self(S, Vol, Pit); } else { UGameplayStatics::PlaySound2D(this, S, Vol, Pit); }
 	}
 }
 
@@ -326,7 +328,7 @@ void AA9Door::Use(const AActor* Who)
 	{
 		const float Side = Who && bPush && FVector::DotProduct(Who->GetActorLocation() - GetActorLocation(), GetActorForwardVector()) > 0.0 ? -1.f : 1.f;
 		Want = Swing * Side;
-		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *OpenSound, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, S, Leaf->Bounds.Origin, 0.8f); }
+		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *OpenSound, nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, Leaf->Bounds.Origin, 0.8f, FMath::FRandRange(0.97f, 1.03f), 0.15f); } else { UGameplayStatics::PlaySoundAtLocation(this, S, Leaf->Bounds.Origin, 0.8f); } }
 	}
 	bRest = false;
 }
@@ -347,7 +349,7 @@ void AA9Door::Tick(float Dt)
 	if (FMath::Abs(Want - At) < 0.4f && FMath::Abs(Speed) < 2.f)
 	{
 		At = Want; Speed = 0.f; bRest = true; Leaf->SetRelativeRotation(FRotator(0.0, At, 0.0));
-		if (Want == 0.f) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *ShutSound, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, S, Leaf->Bounds.Origin, 0.7f); } }
+		if (Want == 0.f) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *ShutSound, nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, Leaf->Bounds.Origin, 0.7f, FMath::FRandRange(0.97f, 1.03f), 0.5f); } else { UGameplayStatics::PlaySoundAtLocation(this, S, Leaf->Bounds.Origin, 0.7f); } } }
 	}
 }
 
@@ -585,6 +587,7 @@ void AA9FloridaMode::Outside(float Dt)
 	float Want = 1.f;
 	for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { Want = FMath::Min(Want, It->Openness(At)); }
 	if (Cast<AA9Car>(P)) { Want = FMath::Min(Want, 0.35f); }
+	float Calm = 1.f; if (const UA9Ears* E = UA9Ears::Get(this)) { Want = FMath::Min(Want, FMath::Lerp(0.22f, 1.f, FMath::SmoothStep(0.05f, 0.6f, E->Open()))); Calm = E->Calm(); }      // sundurma, garaj, istasyon çatısı dışarıyı boğar
 	Open = FMath::FInterpTo(Open, Want, Dt, 5.f);
 	const float Cut = 650.f * FMath::Pow(30.f, Open);
 	const float Beach = FMath::Clamp(1.f - ShoreFar / 9000.f, 0.f, 1.f);
@@ -592,11 +595,11 @@ void AA9FloridaMode::Outside(float Dt)
 	const float Dark = Sky ? Sky->Night() : 0.f, Up = Sky ? static_cast<float>(Sky->SunHeight()) : 40.f, Gust = Sky ? Sky->WindSpeed() / 4.f : 1.f;
 	const float Hot = Sky ? FMath::Clamp((Sky->Celsius() - 21.f) / 8.f, 0.f, 1.f) : 1.f;
 	if (Wind) { Wind->SetVolumeMultiplier(FMath::Max(0.001f, Open * (0.30f * Gust + 0.35f * Beach * Gust + 0.02f * static_cast<float>(P->GetVelocity().Size() * 0.01)))); Wind->SetLowPassFilterFrequency(Cut); }
-	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.22f * (1.f - Beach) * Hot * FMath::Clamp((Up - 4.f) / 14.f, 0.f, 1.f))); Bugs->SetLowPassFilterFrequency(Cut); }
-	if (NightBugs) { NightBugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * 0.24f * (1.f - Beach) * Dark * FMath::Lerp(0.25f, 1.f, Hot))); NightBugs->SetLowPassFilterFrequency(Cut); }
+	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * Calm * 0.22f * (1.f - Beach) * Hot * FMath::Clamp((Up - 4.f) / 14.f, 0.f, 1.f))); Bugs->SetLowPassFilterFrequency(Cut); }
+	if (NightBugs) { NightBugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * Calm * 0.24f * (1.f - Beach) * Dark * FMath::Lerp(0.25f, 1.f, Hot))); NightBugs->SetLowPassFilterFrequency(Cut); }
 	// Kuşlar: gün doğarken sık, öğleyin seyrek, gece yok. Her öten gerçek bir yerde durur.
 	BirdIn -= Dt;
-	if (BirdIn <= 0.f && Up > -5.f && Open > 0.05f)
+	if (BirdIn <= 0.f && Up > -5.f && Open > 0.05f && Calm > 0.7f)
 	{
 		const float Dawn = FMath::Clamp(1.f - FMath::Abs(Up - 4.f) / 16.f, 0.f, 1.f);
 		BirdIn = FMath::FRandRange(0.5f, 1.5f) * FMath::Lerp(11.f, 2.2f, Dawn);

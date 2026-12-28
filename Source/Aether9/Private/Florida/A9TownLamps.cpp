@@ -49,6 +49,12 @@ void AA9TownLamps::Tick(float Dt)
 		TArray<int32> Free; for (int32 I = 0; I < Pool; ++I) { if (Held[I] >= 0 && Order.Contains(Held[I])) { Order.Remove(Held[I]); } else { Free.Add(I); } }
 		for (int32 I : Free) { if (Now[I] <= 0.01f && Order.Num() > 0) { Held[I] = Order[0]; Order.RemoveAt(0); Lights[I]->SetWorldLocation(Heads[Held[I]]); } else if (Held[I] >= 0) { Held[I] = -2 - FMath::Max(Held[I], 0); } }
 	}
+	{	// En yakın iki lamba gerçek gölge verir; ötekilerin gölgesi uzaktan seçilmez, ekran kartı da küçüktür.
+		const FVector Eye = GetWorld()->GetFirstPlayerController() && GetWorld()->GetFirstPlayerController()->PlayerCameraManager ? GetWorld()->GetFirstPlayerController()->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+		int32 A = -1, B = -1; double Da = 1e18, Db = 1e18;
+		for (int32 I = 0; I < Pool; ++I) { if (Now[I] <= 0.f) { continue; } const double D = FVector::DistSquared(Lights[I]->GetComponentLocation(), Eye) * (Lights[I]->CastShadows ? 0.7 : 1.0); if (D < Da) { B = A; Db = Da; A = I; Da = D; } else if (D < Db) { B = I; Db = D; } }
+		for (int32 I = 0; I < Pool; ++I) { const bool bCast = I == A || I == B; if (static_cast<bool>(Lights[I]->CastShadows) != bCast) { Lights[I]->SetCastShadows(bCast); } }
+	}
 	for (int32 I = 0; I < Pool; ++I)
 	{
 		// Her fotoselin eşiği biraz başkadır: lambalar aynı anda değil, birer birer yanar.

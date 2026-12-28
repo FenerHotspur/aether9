@@ -22,6 +22,10 @@ def _():
     for s in 'LR': MM['Kapi_'+s]=arac_mal('Boya_'+s,KU+'/Malzeme',yazi=YZ)
     for a,k in(('Cam',dict(toz=.10)),('FarCam',dict(ton=(.8,.8,.76),dolu=.10,toz=.12)),('GostergeCam',dict(toz=.03,dolu=.0)),('SuCam',dict(ton=(.7,.8,.8),dolu=.10,toz=.10))): MM['MP_'+a]=arac_cam(a,KU+'/Malzeme',**k)
     m=MatF('M_AR_Kadran',KU+'/Malzeme');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=KAD);yk=m.n('ScalarParameter',parameter_name='Yanik',default_value=0.,use_custom_primitive_data=True,primitive_data_index=1);c=m.h('return s.rgb;',s=(s,'RGBA'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.6),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');isikla(m,c,wp,cam,nw,yan='am*=lerp(.30,1.,vc.g);yan_+=c*float3(1.05,.95,.62)*yk1*.9;',vc=vc,yk1=yk);m.bit();eal.save_loaded_asset(m.m,False);MM['MP_Kadran']=m.m;R['mal']=len(MM)
+@adim('Aracın altı')
+def _():      # her aracın altındaki koyuluk (A9Car::Under): çarpan karışım, ışık kaynağına bakmaz; gündüz de gece de aracı yere oturtur
+    m=MatF('M_FL_AracAlti','Araclar',blend_mode=unreal.BlendMode.BLEND_MODULATE,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,use_translucency_vertex_fog=False,translucency_pass=unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF)
+    m.cik(m.h('float2 p=lp.xy/50.*(go.xy+.8);float2 q=abs(p)-(go.xy-.30);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.30;float a=.72*pow(smoothstep(.62,-.75,d),1.35);float w=0.;for(int i=0;i<2;i++){float2 e=(float2(p.x-(i?te.y:te.x),abs(p.y)-te.z))/float2(.30,.17);w=max(w,exp(-dot(e,e)));}return lerp(float3(1.,1.,1.),float3(.02,.022,.026),1.-(1.-a)*(1.-.80*w));',lp=m.n('LocalPosition'),go=m.n('VectorParameter',parameter_name='Govde',default_value=unreal.LinearColor(2.4,.95,0.,0.)),te=m.n('VectorParameter',parameter_name='Teker',default_value=unreal.LinearColor(1.5,-1.4,.75,0.))),'MP_EMISSIVE_COLOR');m.bit();eal.save_loaded_asset(m.m,False)
 @adim('Modeller')
 def _():
     J=j_.load(open(KT+'fbx/A9_MP08.json'));sm_=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['model']={}

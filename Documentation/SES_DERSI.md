@@ -34,3 +34,25 @@ Tamamı okundu; içindeki 75 bağlantı tek tek okunmadı, gerektikçe bakılır
 16. **Havadan gelen ses ile gövdeden gelen ses ayrı yollardır** (Star Citizen): basınç düşünce birincisi söner, ikincisi kalır.
 17. **Dinleme odası**: bütün seslerin yan yana denendiği boş bir harita (yapılacak).
 Yeniden giriş, plazma sessizliği, S-band kaybı, F-1 ateşleme sırası ve alarm sayıları: Ay ve kapsül işine dönülünce NASA kaynağından doğrulanır ve sahibe sorulur (korunan dünya).
+
+## Derslerin oyundaki karşılığı (28 Aralık 03:00; sahip 02:58: "free sesler mi buldun sadece? ... Half-Life Alyx seviyesi araştırma yaptım ben")
+Durum: **var** = oyunda ve duyuldu/ölçüldü; **yazıldı** = kod hazır, oyunda daha denenmedi; **yok** = yapılacak. Kod: `Florida/A9Ears.{h,cpp}` (yalnız Florida haritaları).
+
+| Dersten | Karşılığı | Durum |
+|---|---|---|
+| Alyx: "ne kadar dışarıdayım" tek sayısı | 14 ışın kulağın çevresini tarar, 0-1 açıklık verir; rüzgâr, böcek, kuş ona göre boğulur | yazıldı |
+| Alyx: pişmiş oda yankısı | aynı ışınlardan oda ölçüsü ve yutma, Eyring formülüyle yankı süresi (en çok 1,5 sn); her sokak, garaj, sundurma kendi yankısını alır | yazıldı |
+| Alyx/Cyberpunk: yansıma | kapı, korna, kapak, çan en çok üç gerçek duvardan, yolun uzunluğu kadar gecikerek (343 m/sn) ve tizi azalarak döner | yazıldı |
+| Sesin hızı | uzaktaki ses geç gelir | yazıldı |
+| Flight Simulator: sarsıntıdan zangırtı | ağır çekicide var; kamyonet ve ötekiler | yazıldı / yok |
+| Kabin ile dışarısı | motorun tizi sacın ardında kalır, cam ve kapı açılınca açılır; yakın duvar egzozu geri yollar | yazıldı |
+| Canlı çevre | yüksek sesten sonra böcek ve kuş susar, yavaşça geri gelir | yazıldı |
+| Dört katman (baş, gövde, alt, kuyruk) | kuyruk yankıdan gelir; ayrı alt katman | yok |
+| Katı cisim çarpması: hız ve malzeme | dokunulan eşyalar (A9Touch) var; Florida eşyaları | yok |
+| The Last of Us II: zemine göre ayak sesi | beş zemin; toprak sokak ve çimen ayrımı eski şehirde eksik | kısmen |
+| Star Citizen: havadan ve gövdeden iki yol | Ay ve kapsül işi: sahibin onayıyla | yok |
+| Dead Space: geç düzelen nefes | oyuncu nefesi | yok |
+| Konuşmada yalnız orta bandın kısılması | telsiz görevlerinde | yok |
+| Arıza kulakla anlaşılır | çekicide hava zili ve fan var; motor ısısı, kayış, ıslık | kısmen |
+| Toplam yükseklik -24 LUFS | `a9.Kulak kayit` / `bitir`: oyunun karışımı dosyaya alınır, ölçülür | yazıldı |
+| Dinleme odası haritası | | yok |

@@ -2,6 +2,7 @@
 
 #include "Components/AudioComponent.h"
 #include "Components/SceneComponent.h"
+#include "Florida/A9Ears.h"
 #include "Florida/A9Sky.h"
 #include "HAL/IConsoleManager.h"
 #include "EngineUtils.h"
@@ -41,7 +42,7 @@ void AA9TownVoice::BeginPlay()
 void AA9TownVoice::Strike(int32 I, float Level, float Pitch)
 {
 	const FA9Voice& V = Voices[I]; if (V.Waves.Num() == 0) { return; }
-	if (USoundWave* W = V.Waves[Struck[I]++ % V.Waves.Num()]) { UGameplayStatics::PlaySoundAtLocation(this, W, V.At, FRotator::ZeroRotator, V.Level * Level, Pitch, 0.f, Reach[I]); }
+	if (USoundWave* W = V.Waves[Struck[I]++ % V.Waves.Num()]) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(W, V.At, V.Level * Level, Pitch, V.Kind == TEXT("Saat") ? 0.35f : 0.f, Reach[I]); } else { UGameplayStatics::PlaySoundAtLocation(this, W, V.At, FRotator::ZeroRotator, V.Level * Level, Pitch, 0.f, Reach[I]); } }
 }
 
 void AA9TownVoice::Tick(float Dt)

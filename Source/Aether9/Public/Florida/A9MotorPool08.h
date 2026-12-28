@@ -48,6 +48,8 @@ protected:
 	virtual bool Grab() override;
 	virtual void Cabin(float Dt) override;
 	virtual void Sound(float Dt) override;
+	virtual float OpenCab() override { return CabOpen; }
+	float CabOpen = 0.25f;
 	virtual void OnHorn() override;
 	virtual void OnGearUp() override;
 	virtual void OnGearDown() override;

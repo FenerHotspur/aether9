@@ -124,4 +124,10 @@ protected:
 	std::atomic<int32> SeenGear{ 1 }, SeenDown{ 0 };
 	int32 Gear = 1;
 	double Cut = 0.0;
+	// Gövdenin altındaki koyuluk: göğün ve lambaların giremediği yer. Bu olmadan gece araç havada duruyor gibi görünüyordu (28 Aralık, mp4).
+	void Under(const FGround* G);
+	float Walls(float Dt); float NearWall = 0.f;
+	/** Cam ve kapıların açıklığı: dışarının sesi ne kadar girer. */
+	virtual float OpenCab() { return 0.25f; }
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dim;
 };

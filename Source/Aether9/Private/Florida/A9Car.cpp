@@ -5,12 +5,14 @@
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Florida/A9Ears.h"
 #include "Florida/A9Walker.h"
 #include "GameFramework/PlayerController.h"
 #include "InputAction.h"
@@ -108,9 +110,9 @@ void AA9Car::Play(const TCHAR* Name, float Volume, float Pitch) const
 	if (R.Motor != 6 && FCString::Strstr(Name, TEXT("_Kapi")))      // kapı: gerçek kayıt, üç çekimden biri
 	{
 		const int32 Take = FMath::RandRange(1, 3); const FString N = FString(FCString::Strstr(Name, TEXT("KapiKapa")) ? TEXT("SW_MP_KapiKapa") : TEXT("SW_MP_KapiAc")) + (Take > 1 ? FString::Printf(TEXT("_%d"), Take) : FString());
-		if (USoundBase* X = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Kamyonet/Ses/") + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, X, Volume, Pitch * FMath::FRandRange(1.02f, 1.10f)); return; }
+		if (USoundBase* X = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Kamyonet/Ses/") + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { const float P = Pitch * FMath::FRandRange(1.02f, 1.10f); UGameplayStatics::PlaySound2D(this, X, Volume, P); if (UA9Ears* E = UA9Ears::Get(this)) { E->Echo(X, GetActorLocation(), Volume, P, 0.55f); } return; }
 	}
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); if (UA9Ears* E = UA9Ears::Get(this)) { E->Echo(S, GetActorLocation(), Volume, Pitch, FCString::Strstr(Name, TEXT("Korna")) ? 1.f : FCString::Strstr(Name, TEXT("Kapa")) ? 0.55f : 0.f); } }
 }
 
 void AA9Car::OnHorn()
@@ -224,6 +226,7 @@ bool AA9Car::Leave()
 		for (UAudioComponent* C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); } }
 		Motor.Reset(); Since = -1.f; Gas = Turn = 0.f;
 		if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : TEXT("/Game/Florida/Araclar/Ses/SW_FL_M6_Dur"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = 1.f; }
 		PC->SetControlRotation(FRotator(0.0, Yaw.Yaw + LookYaw, 0.0));
 		PC->Possess(W);
 		{ FScopeLock L(&Gate); Order.Gas = Order.Turn = 0.f; Order.bHand = true; Order.bOn = false; }
@@ -286,6 +289,42 @@ void AA9Car::OnLook(const FInputActionValue& V) { const FVector2D D = V.Get<FVec
 void AA9Car::OnStick(const FInputActionValue& V) { Stick = V.Get<FVector2D>(); }
 void AA9Car::OnLeave() { if (Since > 0.5f && !Grab()) { Leave(); } }
 
+/** Yanından geçilen ev ya da duvar: 0 açık yol, 1 bitişik duvar. */
+float AA9Car::Walls(float Dt)
+{
+	float Want = 0.f; const FVector A = Eye->GetComponentLocation(), Y = Body->GetRightVector();
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Yan), true, this); if (Driver) { Q.AddIgnoredActor(Driver); } if (Mate) { Q.AddIgnoredActor(Mate); }
+	for (double S : { -1.0, 1.0 }) { FHitResult H; if (GetWorld()->LineTraceSingleByChannel(H, A, A + Y * S * 1100.0, ECC_Visibility, Q)) { Want = FMath::Max(Want, FMath::Square(1.f - FMath::Clamp((H.Distance - 120.f) / 980.f, 0.f, 1.f))); } }
+	return NearWall = FMath::FInterpTo(NearWall, Want, Dt, 9.f);
+}
+
+void AA9Car::Under(const FGround* G)
+{
+	if (!Dim)
+	{
+		UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Araclar/M_FL_AracAlti"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UStaticMesh* Flat = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane"));
+		Dim = NewObject<UStaticMeshComponent>(this);
+		Dim->SetMobility(EComponentMobility::Movable); Dim->SetUsingAbsoluteLocation(true); Dim->SetUsingAbsoluteRotation(true); Dim->SetUsingAbsoluteScale(true);
+		Dim->SetStaticMesh(M ? Flat : nullptr); Dim->SetCollisionEnabled(ECollisionEnabled::NoCollision); Dim->SetCastShadow(false); Dim->SetupAttachment(Skin); Dim->RegisterComponent();
+		if (M)
+		{
+			UMaterialInstanceDynamic* I = Dim->CreateDynamicMaterialInstance(0, M);
+			const double Mid = (R.Nose - R.Tail) * 0.5, F = FootAt(0).X - Mid, B = FootAt(2).X - Mid, Side = FMath::Abs(FootAt(1).Y);
+			I->SetVectorParameterValue(TEXT("Govde"), FLinearColor(static_cast<float>((R.Nose + R.Tail) * 0.5), static_cast<float>(R.Half), 0.f, 0.f));
+			I->SetVectorParameterValue(TEXT("Teker"), FLinearColor(static_cast<float>(F), static_cast<float>(B), static_cast<float>(Side), 0.f));
+		}
+		else { UE_LOG(LogA9Car, Warning, TEXT("[A9] EKSIK MALZEME M_FL_AracAlti")); }
+	}
+	const bool bAll = G[0].bHit && G[1].bHit && G[2].bHit && G[3].bHit; if (Dim->IsVisible() != bAll) { Dim->SetVisibility(bAll); }
+	if (!bAll) { return; }
+	const FVector Front = (G[0].P + G[1].P) * 0.5, Back = (G[2].P + G[3].P) * 0.5, X = (Front - Back).GetSafeNormal(), Y = ((G[1].P - G[0].P) + (G[3].P - G[2].P)).GetSafeNormal();
+	const FMatrix Axes = FRotationMatrix::MakeFromXY(X, Y); const FVector N = Axes.GetUnitAxis(EAxis::Z);
+	const double Mid = ((R.Nose - R.Tail) * 0.5 - FootAt(0).X) * 100.0;
+	Dim->SetWorldLocationAndRotation(Front + X * Mid + N * 1.6, Axes.ToQuat());
+	Dim->SetWorldScale3D(FVector(R.Nose + R.Tail + 1.6, R.Half * 2.0 + 1.6, 1.0));      // çevresinde 80 cm yumuşak kenar
+}
+
 void AA9Car::Tick(float Dt)
 {
 	Super::Tick(Dt);
@@ -302,6 +341,7 @@ void AA9Car::Tick(float Dt)
 		G[i].bHit = GetWorld()->LineTraceSingleByChannel(H, A, A + D * (Reach + Droop + 1.2) * 100.0, ECC_Visibility, Q);
 		if (G[i].bHit) { G[i].P = H.ImpactPoint; G[i].N = H.ImpactNormal; }
 	}
+	Under(G);
 	if (Since >= 0.f) { Since += Dt; }
 	{
 		FScopeLock L(&Gate);
@@ -319,6 +359,7 @@ void AA9Car::Tick(float Dt)
 		else if (FMath::Abs(SeenV.load()) > 3.0) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, -4.f, Dt, 1.1f); }      // giderken bakış yola döner
 		Eye->SetRelativeRotation(FRotator(LookPitch, LookYaw, 0.f));
 		Sound(Dt); Cabin(Dt);
+		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
 }
 
@@ -337,6 +378,8 @@ void AA9Car::Sound(float Dt)
 		Motor[i]->SetVolumeMultiplier(FMath::Max(In * S * (i % 2 ? Load : 1.f - Load), 0.001f));
 	}
 	const float Roll = FMath::Clamp(static_cast<float>(FMath::Abs(SeenV.load())) / 18.f, 0.f, 1.f);
+	// Motor kaputun altında, sürücü camın ardında: tizi sac ve cam yutar; yakın duvar egzozu geri yollar.
+	const float Near = Walls(Dt); for (int32 i = 0; i < 8; ++i) { if (Motor[i]) { Motor[i]->SetLowPassFilterEnabled(true); Motor[i]->SetLowPassFilterFrequency((2100.f + 1700.f * Load) * (1.f + 0.7f * Near)); Motor[i]->SetVolumeMultiplier(Motor[i]->VolumeMultiplier * (1.f + 0.28f * Near)); } }
 	if (Motor[8]) { Motor[8]->SetPitchMultiplier(0.75f + 0.45f * Roll); Motor[8]->SetVolumeMultiplier(FMath::Max(FMath::Pow(Roll, 1.3f), 0.001f)); }
 }
 

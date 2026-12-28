@@ -3,6 +3,7 @@
 #include "Florida/A9MotorPool08.h"
 
 #include "Core/Aether9CVars.h"
+#include "Florida/A9Ears.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -143,7 +144,10 @@ void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVe
 	if (!S) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] EKSIK SES SW_MP_%s"), Name); return; }
 	static USoundAttenuation* Near = nullptr;
 	if (!Near) { Near = NewObject<USoundAttenuation>(GetTransientPackage()); Near->AddToRoot(); Near->Attenuation.AttenuationShapeExtents = FVector(160.0); Near->Attenuation.FalloffDistance = 4200.f; Near->Attenuation.bAttenuateWithLPF = true; }
-	UGameplayStatics::PlaySoundAtLocation(this, S, Skin->GetComponentTransform().TransformPosition(At), FRotator::ZeroRotator, Volume, Pitch, 0.f, Near);
+	const FVector Here = Skin->GetComponentTransform().TransformPosition(At);
+	const float Loud = FCString::Strstr(Name, TEXT("Korna")) ? 1.f : FCString::Strstr(Name, TEXT("Kapa")) || FCString::Strstr(Name, TEXT("Mars")) || FCString::Strstr(Name, TEXT("HavaFren")) ? 0.6f : FCString::Strstr(Name, TEXT("Catirti")) || FCString::Strstr(Name, TEXT("Zincir")) ? 0.45f : 0.f;
+	if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, Here, Volume, Pitch, Loud * Volume); return; }
+	UGameplayStatics::PlaySoundAtLocation(this, S, Here, FRotator::ZeroRotator, Volume, Pitch, 0.f, Near);
 }
 
 UAudioComponent* AA9MotorPool08::Keep(const TCHAR* Name, const FVector& At)
@@ -298,13 +302,14 @@ void AA9MotorPool08::Sound(float Dt)
 	for (UAudioComponent* C : Motor) { if (C) { C->SetVolumeMultiplier(0.001f); } }      // eski aracın motoru susar
 	const float Rpm = static_cast<float>(SeenRpm.load()); Load = FMath::FInterpTo(Load, FMath::Abs(Gas), Dt, 9.f);
 	const float Open = FMath::Max3(Move[TEXT("YanCam_L")].At, Move[TEXT("YanCam_R")].At, FMath::Max(Move[TEXT("Kapi_L")].At, Move[TEXT("Kaput")].At));
+	Walls(Dt); CabOpen = FMath::Lerp(0.25f, 1.f, FMath::Clamp(Open, 0.f, 1.f));
 	int32 K = 0; while (K < 2 && Rpm > Kit.LoopAt[K + 1]) { ++K; }
 	const float Mix = FMath::Clamp((Rpm - Kit.LoopAt[K]) / (Kit.LoopAt[K + 1] - Kit.LoopAt[K]), 0.f, 1.f), On = FMath::Clamp((Rpm - 180.f) / 300.f, 0.f, 1.f);
 	for (int32 i = 0; i < 4; ++i)
 	{
 		UAudioComponent* C = Keep(*FString::Printf(TEXT("Motor_%d"), i), Kit.Engine); if (!C) { continue; }
 		const float S = i == K ? 1.f - Mix : i == K + 1 ? Mix : 0.f;
-		C->SetPitchMultiplier(FMath::Clamp(Rpm / Kit.LoopAt[i], 0.2f, 3.f)); C->SetVolumeMultiplier(FMath::Max(On * FMath::Sqrt(S) * (0.40f + 0.45f * Load), 0.001f)); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(950.f + 1300.f * Load, 9000.f, Open));
+		C->SetPitchMultiplier(FMath::Clamp(Rpm / Kit.LoopAt[i], 0.2f, 3.f)); C->SetVolumeMultiplier(FMath::Max(On * FMath::Sqrt(S) * (0.40f + 0.45f * Load), 0.001f)); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(950.f + 1300.f * Load, 9000.f, Open) * (1.f + 0.6f * NearWall)); C->SetVolumeMultiplier(C->VolumeMultiplier * (1.f + 0.28f * NearWall));
 	}
 	const float V = static_cast<float>(FMath::Abs(SeenV.load())), Fast = FMath::Clamp(V / 24.f, 0.f, 1.f);
 	if (UAudioComponent* C = Keep(TEXT("Yol"), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(FMath::Pow(Fast, 1.2f) * 0.7f, 0.001f)); C->SetPitchMultiplier(0.7f + 0.5f * Fast); }
