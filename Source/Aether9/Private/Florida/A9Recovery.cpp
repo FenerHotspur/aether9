@@ -1,5 +1,6 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
+#include "Core/Aether9CVars.h"
 #include "Florida/A9Bay.h"
 #include "Language/A9Language.h"
 #include "Florida/A9Garage.h"
@@ -572,6 +573,10 @@ void UA9Recovery::Tick(float Dt)
 	}
 	if (Step == EA9Haul::Hitch)
 	{
+		if (Two && !Bed->Coupled())      // kolay düzey: geri geri yanaşırken direksiyonu hafifçe pime doğru tutar; kolun kendisi oyuncuda kalır
+		{
+			double Far = 0.0, Off = 0.0, Lean = 0.0; const double Want = Back(Far, Off, Lean); const bool bNear = Aether9CVars::IsEasyMode() && AutoKmh <= 0.0 && Two->Pace() < -0.05 && Far > -0.5 && Far < 26.0 && FMath::Abs(Off) < 3.5 && FMath::Abs(Lean) < 35.0; Two->Nudge = FMath::FInterpTo(Two->Nudge, bNear ? static_cast<float>(Want) : 0.f, Dt, 4.f);
+		} else if (Two) { Two->Nudge = 0.f; }
 		if (Bed->Tractor() == Two) { if (Sub == 0) { Say(TEXT("PimOturdu")); Sub = 1; } if (Bed->Hosed() && !Bed->LegsDown() && Two->Pace() > 1.2) { Say(TEXT("Uyuyan")); Card(TEXT("Walt"), TEXT("THE ROAD TO THE PAD"), TEXT("Take the engine home. Stop inside the white line.")); Go(EA9Haul::Home); } else if (Sub == 1) { Hint(Dt, 40.f, TEXT("HortumIpucu")); } }
 		else { Hint(Dt, 70.f, TEXT("GeriIpucu")); }
 		return;
@@ -730,6 +735,14 @@ void UA9Recovery::Office(float Dt, AA9Garage* Bay)
 	if (FVector::Dist2D(Two->GetActorLocation(), Bay->GetActorLocation()) > 2400.0) { Bay->Roll(0, false); Sub = 1; In = 0.f; HintIn = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV garajdan cikildi")); }
 }
 
+/** Geri yanaşma: beşinci tekerin pime göre yeri ve gereken direksiyon (-1..1). Arka dingil referanslı bisiklet modeli: yana kaçıklık ve açı birlikte söner. */
+double UA9Recovery::Back(double& Far, double& Off, double& Lean) const
+{
+	const FTransform B = Bed->Skin->GetComponentTransform(); const FVector P = B.InverseTransformVectorNoScale(Two->Plate() - Bed->Pin()) * 0.01; const FVector N = B.InverseTransformVectorNoScale(Two->GetActorForwardVector());
+	Lean = FMath::RadiansToDegrees(FMath::Atan2(N.Y, N.X)); Off = P.Y; Far = P.X; const double Pass = Far > 24.0 ? -0.5 : 0.0, Steer = FMath::Atan(4.265 * (0.50 * FMath::DegreesToRadians(Lean) - 0.062 * (Off - Pass)));      // arızalı çekici sağda durur: yanından geçerken yarım metre solda
+	return FMath::Clamp(FMath::RadiansToDegrees(Steer) / 34.0, -1.0, 1.0);
+}
+
 void UA9Recovery::Hands(double Wheel, double Pedal, double Brake)
 {
 	if (!FSlateApplication::IsInitialized()) { return; }
@@ -747,7 +760,7 @@ bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 && V > 1.2 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
 	return bStop && FMath::Abs(V) < 0.3;
 }
-/** Sınama oyuncusu. Vinç kolları konsoldaki aynı komutlarla, yol kumandayla, eller Help ile yapılır. Tek kestirme: dorseye geri yanaşmanın başında ikinci çekici 11 m öne, düz konulur; kayda yazılır. */
+/** Sınama oyuncusu. Vinç kolları konsoldaki aynı komutlarla, yol kumandayla, eller Help ile yapılır. Dorseye de geri geri kendisi yanaşır (kestirme 28 Aralık 18:05'te kalktı). */
 void UA9Recovery::Play(float Dt)
 {
 	if (AutoKmh <= 0.0) { if (bAutoHand) { Hands(0.0, 0.0, 0.0); bAutoHand = false; } return; }
@@ -798,10 +811,11 @@ void UA9Recovery::Play(float Dt)
 		if (AutoIn > 3.f) { Drive(Two, Along(Bed->GetActorLocation()) + 90.0, 5.6, 9.0); } return;
 	case EA9Haul::Hitch:
 		if (AutoSub > 0 && AutoIn > 60.f && !Bed->Coupled()) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: pim tutmadi, yeniden")); AutoSub = 0; AutoIn = 0.f; }
-		if (AutoSub == 0) { if (FMath::Abs(Two->Pace()) > 0.1) { Hands(0.0, 0.0, 0.5); return; } Hands(0.0, 0.0, 0.0); if (AutoIn < 3.f) { return; }
-			const FRotator F(0.0, Bed->Skin->GetComponentRotation().Yaw, 0.0); const FVector At = Bed->Skin->GetComponentTransform().TransformPosition(FVector(1502.5, 0.0, 0.0)); Two->SetActorLocationAndRotation(FVector(At.X, At.Y, Ground(At.X * 0.01, At.Y * 0.01, Two)) - F.RotateVector(Two->Skin->GetRelativeLocation()) + FVector(0, 0, 4), F, false, nullptr, ETeleportType::ResetPhysics); UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: KESTIRME, cekici dorsenin onune kondu")); Next(); return; }
+		if (Me != Two && Bed->Tractor() != Two) { Sit(Two); AutoIn = 0.f; return; }
 		if (Bed->Tractor() == Two) { if (Me != Two) { Sit(Two); return; } if (!Bed->Hosed() || Bed->LegsDown()) { Hands(0.0, 0.0, 0.0); if (AutoIn > 2.f) { AutoIn = 0.f; Help(); } return; } Drive(Two, 1e5, Along(Two->GetActorLocation()) < Along(One->GetActorLocation()) + 22.0 ? -1.7 : 1.9, FMath::Min(AutoKmh, 25.0)); return; }
-		if (Me != Two) { Sit(Two); AutoIn = 0.f; return; } if (AutoIn > 3.f) { const FVector2D N = FVector2D(Two->GetActorForwardVector()).GetSafeNormal(), B = FVector2D(Bed->Skin->GetForwardVector()).GetSafeNormal(), Of = FVector2D(Two->GetActorLocation() - Bed->Skin->GetComponentLocation()) * 0.01; const double Yaw = FMath::Atan2(B.X * N.Y - B.Y * N.X, FVector2D::DotProduct(B, N)), Side = B.X * Of.Y - B.Y * Of.X; Hands(FMath::Clamp(3.0 * Yaw + 0.5 * Side, -1.0, 1.0), 0.0, FMath::Abs(Two->Pace()) < 0.6 ? 0.42 : 0.10); } return;
+		// Kestirme yok: ileri gidip hizaya girer, sonra geri geri pime yanaşır; oyuncunun yapacağı işin aynısı.
+		if (AutoSub == 0) { if (AutoIn < 2.f) { Hands(0.0, 0.0, 0.5); return; } if (Drive(Two, Along(Bed->GetActorLocation()) + 62.0, 1.4, 14.0)) { Next(); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV oyuncu: hizada, geri basliyor")); } return; }
+		if (AutoIn > 2.f) { double Far = 0.0, Off = 0.0, Lean = 0.0; const double Turn_ = Back(Far, Off, Lean); Hands(Turn_, 0.0, FMath::Abs(Two->Pace()) < (Far > 14.0 ? 1.8 : 0.7) ? 0.42 : 0.0); if (static_cast<int32>(AutoIn) % 5 == 0 && AutoIn - Dt < static_cast<int32>(AutoIn)) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV geri: pime %.1f m, yana %.2f m, aci %.1f"), Far, Off, Lean); } } else { Hands(0.0, 0.0, 0.5); } return;
 	case EA9Haul::Wind:
 	{
 		if (!Post || Sub != 1) { return; } const int32 St = Post->Stage(); AA9Walker* L = Person(false);

@@ -29,7 +29,7 @@ GD=((-2.9,1.5),(3.1,7.5));DZ=4.4;KA=(-5.0,-4.05);PV=(-7.55,-5.35);PS=(-6.9,-4.6)
 # ön yüz: alçak yazıhane ve yüksek garaj; yanlar ve arka
 dis((X0,Y0),(1,0),XO-X0,HO,[(PV[0]-X0,PV[1]-X0,WZ0,WZ1),(KA[0]-X0,KA[1]-X0,0.,KH)]);dis((XO,Y0),(1,0),X1-XO,H0,[(a-XO,b-XO,0.,DZ) for a,b in GD])
 dis((X1,Y0),(0,1),Y1-Y0,5.7,[(-5.6-Y0,-3.0-Y0,2.5,4.1),(1.4-Y0,4.0-Y0,2.5,4.1)]);dis((X1,Y1),(-1,0),X1-XO,5.7,[(X1-6.8,X1-4.2,2.5,4.1),(X1-.2,X1+2.4,2.5,4.1)]);dis((XO,Y1),(-1,0),XO-X0,HO);dis((X0,Y1),(0,-1),Y1-Y0,HO,[(Y1-PS[1],Y1-PS[0],WZ0,WZ1)])
-n=len(V);dis((XO,Y1),(0,-1),Y1-Y0,5.7);      # garajın yazıhane çatısından yüksek kalan yan duvarı
+dis((XO,Y1),(0,-1),Y1-Y0,5.7,[(-1.,Y1-Y0+1.,-1.,HO)]);      # garajın yazıhane çatısından yüksek kalan yan duvarı
 # basamaklı alınlık: ortada 6,9; iki kademe; üstünde turkuaz beton başlık
 XM=(XO+X1)/2
 for a,b,z in((XO,X1,6.2),(XO+1.6,X1-1.6,6.55),(XM-2.9,XM+2.9,6.95)): ku(((a+b)/2,Y0+.12,(5.6+z)/2),(b-a,.24,z-5.6),'dograma',olc=2.);[ku(((c+d)/2,Y0+.12,z+.04),(d-c+.04,.32,.09),'turkuaz',olc=2.) for c,d in((a,b),)]

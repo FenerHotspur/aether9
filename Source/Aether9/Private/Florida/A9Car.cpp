@@ -389,7 +389,7 @@ void AA9Car::Tick(float Dt)
 		FScopeLock L(&Gate);
 		for (int32 i = 0; i < 4; ++i) { Order.G[i] = G[i]; }
 		Order.bOn = Driver != nullptr && Since > 1.0f;      // marş bir saniye sürer
-		Order.Gas = Order.bOn ? Gas : 0.f; Order.Turn = Driver ? Turn : bLoose ? Led : 0.f;
+		Order.Gas = Order.bOn ? Gas : 0.f; Order.Turn = Driver ? FMath::Clamp(Turn + Nudge, -1.f, 1.f) : bLoose ? Led : 0.f;
 		if (!Driver) { Order.bHand = !bLoose; }
 		else if (!bWasIn) { Order.bHand = false; }      // el freni, süreye değil binişe bağlı iner: kabin yüklenirken uzun süren bir kare onu çekili bırakıyordu ve MAY yürümüyordu (27 Aralık, ev2)
 		bWasIn = Driver != nullptr;
