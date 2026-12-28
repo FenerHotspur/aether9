@@ -44,5 +44,7 @@ for c in range(3):
     v=np.zeros(N)
     for at in (.0,.065,.13,.195,.37): q=bp(oku(ME('light',c),2.0,0,.04),1500,9000);i=int(at*p*SR);m=min(len(q),N-i);v[i:i+m]+=q[:m]*.25
     yaz(n('CvZil'),x/np.abs(x).max()*.7+v,.36)
+for c in range(3):      # işbaşı saati: kol, yay, damga; ince saçın içinde
+    p=(1.,.95,1.05)[c];yaz('CvDamga_%d'%(c+1),oda(kat(.7,(0,.5,oku(ME('light',c),1.2*p,0,.12)),(.09,1.,lp(oku(ME('medium',c),1.05*p,0,.16),4200)),(.09,.7,alt(.09,170,120)),(.17,.35,oku(ME('light',c+1),1.7*p,0,.10)),(.30,.3,oku(OG('gear')if 0 else ME('light',c+2),1.4*p,0,.1))),.16,.22),.42)
 L=4.;N=int(L*SR);x=gur(L,lambda q:tepe(np.maximum(q,1),2100,.9)+.5*tepe(np.maximum(q,1),420,.7),31)*(1+.10*gur(L,lambda q:(q<9)*1.,32));dz('CvGaz',x,.06)
 import glob,subprocess;print(subprocess.run(['python3',os.path.dirname(os.path.abspath(__file__))+'/a9_ses_olc.py',*sorted(glob.glob(O+'Cv*.wav'))],capture_output=True,text=True).stdout[-1500:])

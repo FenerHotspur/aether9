@@ -3,6 +3,7 @@
 #include "Core/Aether9CVars.h"
 #include "Florida/A9Bay.h"
 #include "Language/A9Language.h"
+#include "Florida/A9DockHut.h"
 #include "Florida/A9Farmhouse.h"
 #include "Florida/A9Garage.h"
 #include "Camera/CameraActor.h"
@@ -243,8 +244,8 @@ bool UA9Recovery::Site()
 namespace A9Dawn
 {
 	/** Bisikletin yolu, metre: çiftliğin yolu, bağlantı yolu, kuzeye inen yol, sahil yolu, rıhtım (yollar_3km.json). */
-	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -924 }, { -556, -931.5 }, { -365, -932 }, { -353, -940 }, { -353, -1268 }, { -362, -1281.5 }, { -560, -1284 }, { -582, -1292 }, { -586, -1300 } };
-	const FVector Rack(-586.0, -1301.0, 0.0);
+	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -924 }, { -556, -931.5 }, { -365, -932 }, { -353, -940 }, { -353, -1268 }, { -362, -1281.5 }, { -563, -1284.5 }, { -569, -1291 }, { -570, -1298 } };
+	const FVector Rack(-570.0, -1299.6, 0.0);
 	struct FLine { uint32 Bit; const TCHAR* Id; };
 	const FLine Lines[] = { { AA9Farmhouse::Woke, TEXT("EarlSaat") }, { AA9Farmhouse::Coffee, TEXT("EarlKahve") }, { AA9Farmhouse::Pumped, TEXT("EarlTulumba") }, { AA9Farmhouse::Fed, TEXT("EarlTavuk") }, { AA9Farmhouse::Watered, TEXT("EarlBostan") }, { AA9Farmhouse::Read, TEXT("EarlGazete") } };
 }
@@ -275,7 +276,7 @@ void UA9Recovery::Dawn_(float Dt)
 	if (Sub == 3)
 	{
 		if (bOn) { Sub = 2; return; } if (!bSet || !Crane) { return; }
-		if (Knob.Num() < 2) { const FVector C = Crane->GetActorLocation() + FVector(-160.0, 330.0, 0.0); const double Z = Ground(C.X * 0.01, C.Y * 0.01); AA9Handy* K = Spot(nullptr, FVector(C.X, C.Y, (Z < -9.0e5 ? C.Z : Z) + 110.0), FVector(80.0, 70.0, 110.0), [this](AA9Handy* A) { if (!bGloves) { bGloves = true; A9Haul::Hit(A, TEXT("CvKumas_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Say(TEXT("EarlVinc")); return; } A9Haul::Hit(A, TEXT("CvBot_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Sub = 4; In = 0.f; }); Knob.Add(K); }
+		if (Knob.Num() < 2) { const FVector C = Crane->GetActorLocation() + FVector(-160.0, 330.0, 0.0); const double Z = Ground(C.X * 0.01, C.Y * 0.01); AA9Handy* K = Spot(nullptr, FVector(C.X, C.Y, (Z < -9.0e5 ? C.Z : Z) + 110.0), FVector(80.0, 70.0, 110.0), [this](AA9Handy* A) { const AA9DockHut* Hut = AA9DockHut::Get(GetWorld()); if (!bGloves && Hut && !(Hut->Did() & AA9DockHut::Gloved)) { if (!Talking()) { Say(TEXT("EarlVinc")); } return; } if (!bGloves) { bGloves = true; if (!Hut) { A9Haul::Hit(A, TEXT("CvKumas_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Say(TEXT("EarlVinc")); return; } } A9Haul::Hit(A, TEXT("CvBot_") + FString::FromInt(FMath::RandRange(1, 3)), A->GetActorLocation(), 0.8f); Sub = 4; In = 0.f; }); Knob.Add(K); }
 		if (!bLocked && !(Told & 512) && Bike && FVector::Dist2D(Me->GetActorLocation(), Bike->GetActorLocation()) > 1100.0) { Told |= 512; Say(TEXT("EarlKilit")); } return;
 	}
 	if (Sub == 4 && In > 0.5f && !Talking()) { for (AA9Handy* A : Knob) { if (IsValid(A)) { A->Destroy(); } } Knob.Reset(); if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); } Go(EA9Haul::Lift); }
@@ -872,7 +873,7 @@ void UA9Recovery::Play(float Dt)
 			return;
 		}
 		if (Sub == 2) { if (Me == Bike && Ride(Dt)) { Hands(0.0, 0.0, 0.0); Bike->Leave(); } return; }
-		if (Sub == 3 && AutoIn > 4.f) { AutoIn = 0.f; if (Knob.Num() > 0 && !bLocked) { Knob[0]->Take(nullptr); } else if (Knob.Num() > 1) { Knob[1]->Take(nullptr); } } return;
+		if (Sub == 3 && AutoIn > 4.f) { AutoIn = 0.f; if (Knob.Num() > 0 && !bLocked) { Knob[0]->Take(nullptr); } else if (Knob.Num() > 1) { AA9DockHut* Hut = AA9DockHut::Get(W); if (Hut && !(Hut->Did() & AA9DockHut::Gloved)) { static const TCHAR* const Do[] = { TEXT("KapiOn"), TEXT("Kart"), TEXT("YukKagidi"), TEXT("Baret"), TEXT("Eldiven") }; Hut->Use(Hut->Find(Do[FMath::Min(AutoSub, 4)]), Me); Next(); } else { Knob[1]->Take(nullptr); } } } return;
 	}
 	case EA9Haul::Lift:
 	{

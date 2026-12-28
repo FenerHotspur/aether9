@@ -43,7 +43,7 @@ def kur():
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
         if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
-            for X0,X1,Y0,Y1 in((-58100.,-53700.,-82000.,-78300.),(-56450.,-56150.,-92800.,-82000.)):      # evin avlusu, kümes, bostan, kulübe, tulumba; toprak yol
+            for X0,X1,Y0,Y1 in((-58100.,-53700.,-82000.,-78300.),(-56450.,-56150.,-92800.,-82000.),(-49500.,-46600.,-92700.,-89200.),(-34600.,-30900.,-106200.,-103200.),(-39900.,-36100.,-119100.,-115200.)):      # evin avlusu, kümes, bostan, kulübe, tulumba; toprak yol; üç komşunun evi ve ağzı
                 L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
                 if L: a.modify();m.modify();m.remove_instances(L);say[a.get_actor_label()]=say.get(a.get_actor_label(),0)+len(L)
     R['silinen_bitki']=say

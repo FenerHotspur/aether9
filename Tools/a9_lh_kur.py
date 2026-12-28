@@ -1,0 +1,35 @@
+# İŞBAŞI KULÜBESİ (Unreal): rıhtımdaki kulübe; a9_hg_kur.py ile aynı kurucu. Bina, A9DockHut, bisiklet askılığı; parseldeki bitkiler kalkar.   Rapor: Saved/A9_LH_Kur.json
+#   py Tools/a9_kos.py a9_lh_kur.py      Yer ve neden: RihtimKulubesi/yer.json, YERLESIM_DEFTERI.csv
+import unreal,traceback
+_q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
+exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_LH_Kur'));exec(_k[_k.index('def koy(yol'):_k.index('def kur2()')])
+import json,math,glob
+HAR='/Game/Florida/UcKm/Harita/L_A9_Florida_3km';V=unreal.Vector;KSO=KF+'RihtimKulubesi/';LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+exec('if 1:\n'+(_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_Esya'")]))
+BY_AYRI=json.load(open(KSO+'yer.json'))
+@adim('Atölyenin modelleri')
+def _(): exec(compile(open(P+'Tools/a9_fl_bina.py',encoding='utf-8').read(),'a9_fl_bina','exec'),globals())
+@adim('Atölyenin sesleri')
+def _():
+    for f in sorted(glob.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.wav')):
+        ad=os.path.basename(f)[:-4]
+        if any(k in ad for k in('_CvDamga','_CvZil')): w=iceri(f,'AgirKurtarma/Ses',ad);w.set_editor_property('looping',ad=='SW_AK_BayMotor');eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(ad)
+def kur():
+    if not le.load_level(HAR): R['hata'].append('harita acilmadi');return
+    n=0
+    for a in ea.get_all_level_actors():
+        if str(a.get_actor_label()).startswith('RihtimKulubesi'): ea.destroy_actor(a);n+=1
+    R['eski']=n;kasaba_koy();say={}
+    for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
+        if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
+        for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+            for X0,X1,Y0,Y1 in((-57100.,-56150.,-130700.,-129700.),):      # kulübenin yeri
+                L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
+                if L: a.modify();m.modify();m.remove_instances(L);say[a.get_actor_label()]=say.get(a.get_actor_label(),0)+len(L)
+    R['silinen_bitki']=say
+    for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages():
+        if '/Florida/' not in p.get_path_name(): R.setdefault('dokunulmayan',[]).append(p.get_name())
+    R['kayit']=bool(le.save_current_level());R['kayit2']=bool(unreal.EditorLoadingAndSavingUtils.save_packages([p for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages() if '/Florida/' in p.get_path_name()],True))
+try: kur()
+except Exception: R['hata'].append(traceback.format_exc()[-1800:])
+R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

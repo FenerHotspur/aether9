@@ -43,3 +43,8 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Kask mikrofonu, Mors (F / X) | Vurulan harfler okunur, Connie ona göre cevap verir | ışık gecikmesi, vuruş süresi | kodda, denenmedi |
 | İstasyon saati | Oyunun saatini gösterir | - | kodda, denenmedi |
 | Teleprinter | İletiyi harf harf basar, kâğıt koparılıp okunur | baskı hızı | kodda: daktilo olarak, Thomas'ın odasında; ileti alma bekliyor |
+| Earl'ün evi: çalar saat, gazlı ocak, demlik, kupa, kilitli kapı, giysi, bot, sefer tası | Tokmağa basınca susar; ocak yanar, su 24 saniyede kaynar, demlik dökülür, kupa içilir; kapının tokmağı döner, açılmaz | ısı (kısaltılmış süre), akış | kodda, denenmedi |
+| Tulumba, kova, bostan sırası | İlk iki çekiş hava, üçüncüde su; kova dolunca sıra sulanır, toprak koyu kalır | silindirin dolması | kodda, denenmedi |
+| Yem kovası, altı tavuk, horoz | Yem serpilir, tavuklar koşar ve gagalar; hızlı yaklaşınca ürkerler; horoz sabah sık öter | baş sabitleme, adım | kodda, denenmedi |
+| Bisikletin zili | H / Y: iki kez çınlar | - | kodda, denenmedi |
+| İşbaşı saati, kart, yük kâğıdı, eldiven, baret, Earl'ün dolabı | Kart yarığa girer, kol iner, damga vurur; pano göze kalkar okunur; eldiven alınır | - | kodda, denenmedi |

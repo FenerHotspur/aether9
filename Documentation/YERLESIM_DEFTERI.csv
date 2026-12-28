@@ -86,3 +86,8 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Koninin beşiği (sarı halka, dört kılavuz direk) ve kum iniş dairesi (r 15 m, ağaçsız r 23 m)",690,-772,,"Teslim betonunun batısı; helikopterin rotoru 22 m, çevresinde ağaç duramaz; kapıya ve paletli yola yakın","AGIR_KURTARMA.md 6. sahne",KURGU yer
 6,"BAY 3: yük kabul ve muayene atölyesi (24,5 x 26,5 m, saçak 12 m)",745,-837,güney,"Teslim betonunun kuzey kenarı; büyük kapı dorsenin durduğu yere bakar; zemin ölçülmüş 2,2-2,3 m, düz; iki ışık direğinin arasında","sahibin resimleri AgirKurtarma/sahip/02, 03 ve montaj_sahip/03, 06",KURGU yer
 6,"BAY 3: ön beton (18,4 x 1,3 m)",745,-823,güney,"Kapı eşiğini teslim betonuna bağlar",işin gereği,KURGU yer
+6,"Earl'ün evi (10,5 x 7,4 m), verandası, bacası",-560,-800,kuzey,"Limanın 950 m içerisinde, ucuz kıyı ardı toprak; ön yüz bağlantı yoluna, yatak odası doğuya bakar: güneşi ilk o alır","sahibin resmi Ciftlik/sahip/01; sahip 18:54",KURGU yer
+6,"Earl'ün kulübesi, kümesi, bostanı (altı sıra), tulumbası, çamaşır ipi",-560,-800,,"Tulumba arka basamağın yanında, bostan kuyunun suyuna ve güneşe açık batı yanda, kümes bostanın ucunda: gübresi yakında","sahibin resimleri 04, 05, 07; yerleri avlu.json",KURGU yer
+6,"Altı tavuk ve bir horoz",-547,-798,,"Kümesin telli avlusu; gece içeridedirler","sahibin resmi 06",KURGU
+6,"Posta kutusu, bahçe kapısı, toprak yol (125 m)",-566,-925,kuzey,"Yolun bağlantı yoluna çıktığı yer: postacı oraya kadar gelir","sahibin resmi 08",KURGU yer
+6,"Rıhtımın işbaşı kulübesi (4,5 x 3,3 m) ve bisiklet askılığı",-566.5,-1303,batı,"Beton sahanın doğu kenarı: işçi yoldan gelince önce buraya uğrar; kamyonun ve vincin yolunun dışında, penceresi vinci görür","sahibin resmi 09",KURGU yer

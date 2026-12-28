@@ -5,7 +5,7 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | # | İş | Durum | Not |
 |---|---|---|---|
 | 1 | Kamyonun mekanik sesleri | TESTED | 20 çeşit ses; ak4 ve ak1 (28 Aralık 16:35, 16:49); kulak onayı sahibin |
-| 2 | Dorsenin pimi | TESTED | ikinci çekicide kilitlendi (ak1, 16:46). Sınama oyuncusu geri yanaşmada kestirme kullanır: elle geri yanaşma denenmedi |
+| 2 | Dorsenin pimi | TESTED | gy1 (28 Aralık): iki çekici de gerçekten geri yanaştı, pim kilitlendi |
 | 3 | Görevin iki müziği | TESTED | ak1: yol, sıcak, son tema sırayla girdi |
 | 4 | Ruth'un yol tarifi, Eddie ve Walt | TESTED | ak1; garaj ve telefon sahnesi eklendi, o kısım denenmedi |
 | 5 | Geyik | TESTED | ak4 (18:08): anne ve yavru yolda göründü, durup kamyona baktı, sonra kaçtı; kamyon durdu |
@@ -13,9 +13,9 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 7 | Doğa sesleri, su izi, son tema | IMPLEMENTED | denenmedi |
 | 8 | Birinci yarı baştan sona | TESTED | ak1, 28 Aralık 16:49: vinçten teslime ilk kez tamamlandı (editör -game; paketli değil) |
 | 9 | Servis yolu, karanlık kabin, bariyer bekçisi | NOT STARTED |  |
-| 10 | Vinç helikopteri | IN PROGRESS | vh1 (17:38): oyunda uçtu, koni kancada; havada sallanma ve arka koltuk görüşü düzeltildi, ufuk ve pusula eklendi, yeniden denenecek |
+| 10 | Vinç helikopteri | TESTED | he2 (28 Aralık 19:48, editör -game): koni yuvaya 0,13 m sapmayla oturdu, arka koltuktan koni ve halat görünüyor (sahip 19:19 ve 19:39). Kumanda: kc2. Paketli değil |
 | 11 | Meteorologun balonu | TESTED | he1 (18:00): doldu, bırakıldı, mercekten izlendi, 4/4 okuma; sınama oyuncusu açıölçeri kendi çevirir, gamepad ile kc1 denenecek |
-| 12 | BAY 3 atölyesi | IMPLEMENTED | bina, muayene sahnesi ve sesler yazıldı; oyuncu Evi'dir; denenmedi |
+| 12 | BAY 3 atölyesi | IN PROGRESS | ba1: muayene baştan sona çalıştı; GÖRÜNTÜ YETERSİZ (düz ışık, boş duvar, karanlık motor), Earl'den sonra baştan ele alınacak |
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
 | 14 | Görevin tamamı pakette, oyunun açılışı | NOT STARTED | `a9.AcilisGorevi` 0 |
 | 15 | Connie ve Eddie | IN PROGRESS | sahibin onayını bekleyecek |
@@ -50,6 +50,6 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 | 15 | **Dört kusursuz insan:** Connie, Eddie, Evi Alia ve siyahi gospel sanatçısı (sahip 16:40: "Connie ve Evi seviyesinde"); dördü aynı sınavdan geçer | IN PROGRESS |
 | 17 | **Ötekiler bu dördünden türer** (sahip 16:40): beden, malzeme ve hareket ortak; yüz oranları, ten, saç, göz, yaş, boy, duruş, yürüyüş, ses ve giysi herkesin kendi karakterinden gelir; kimse ikiz değildir | NOT STARTED |
 | 8 | **Her işin yeri ve saati** görev yazısında, oyunun kendi saatiyle; yazı kaybolur (sahip, 17:51) | IMPLEMENTED |
-| 8 | **Vinççinin sabahı, 5-6 dk:** ahşap evi, küçük çiftliği, bisiklet yolu, liman, kilit, işbaşı, vince tırmanış (sahip, 18:45 ve 18:48) | NOT STARTED |
+| 8 | **Vinççinin sabahı, 5-6 dk:** ahşap evi, küçük çiftliği, bisiklet yolu, liman, kilit, işbaşı, vince tırmanış (sahip, 18:45 ve 18:48) | IN PROGRESS: ev, çiftlik, bostan, tavuklar, kulübe ve kod yazıldı; oyunda daha görülmedi |
 | 8 | **Gamepad ve kontrol denetimi** (sahip, 17:51): `KUMANDA_KONTROL.md` | IN PROGRESS |
 | 13 | **Teslimden sonra kendi evinde uyanış**, telefon, üsse yolculuk, montaj salonu ve laboratuvar (sahip, 17:48) | NOT STARTED |
