@@ -110,7 +110,10 @@ void AA9TieDown::Lay(AA9Lowboy* Bed_, const FVector& From, const FVector& To)
 {
 	A = From; B = To; AttachToComponent(Bed_->Skin, FAttachmentTransformRules::SnapToTargetNotIncludingScale); SetActorRelativeLocation(FMath::Lerp(A, B, 0.42)); Box->SetBoxExtent(FVector(34.0, 30.0, 34.0));
 	Link = NewObject<UInstancedStaticMeshComponent>(this); Link->SetMobility(EComponentMobility::Movable); Link->SetStaticMesh(A9Haul::Mesh(TEXT("SM_AK_Bakla"))); Link->SetCollisionEnabled(ECollisionEnabled::NoCollision); Link->SetupAttachment(Box); Link->RegisterComponent();
-	Lever = Wear(TEXT("SM_AK_Gergi")); Draw();
+	// Cırcırlı gergi: gövde vidaları çevirir, kol salınır, iki ucun kancası içeri çekilir (sahibin resmi, baglama_sahip/02).
+	Lever = Wear(TEXT("SM_AK_GergiGovde"));
+	auto Part = [this](const TCHAR* N) { UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(A9Haul::Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(Box); C->RegisterComponent(); return C; };
+	Arm = Part(TEXT("SM_AK_GergiKol")); Tip[0] = Part(TEXT("SM_AK_GergiUc")); Tip[1] = Part(TEXT("SM_AK_GergiUc")); Draw();
 }
 void AA9TieDown::Between(const FVector& From, const FVector& To, double Slack)
 {
@@ -136,7 +139,7 @@ void AA9TieDown::Take(AA9Walker* Who)
 void AA9TieDown::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	if (Swing > 0.f) { Swing = FMath::Max(Swing - Dt * 2.6f, 0.f); Shown = -1.f; }
+	if (Swing > 0.f) { Swing = FMath::Max(Swing - Dt * 1.5f, 0.f); Shown = -1.f; }
 	if (Shown < 0.f) { Draw(); }
 }
 /** Zincir iki uç arasında sarkar: sarkma gerginlikle azalır. Takılı değilken dorsenin yanında yığılı durur. */
@@ -147,12 +150,20 @@ void AA9TieDown::Draw()
 	const double Sag = Loop >= 0.0 ? FMath::Min(FMath::Sqrt(0.375 * Long * Loop), FMath::Max(FMath::Min(A.Z, B.Z) - Low, 2.0)) : bOn ? FMath::Lerp(17.0, 0.4, FMath::Clamp(Pull / 4.0, 0.0, 1.0)) : 0.0; Link->ClearInstances();
 	for (int32 i = 0; i < N; ++i)
 	{
-		const double t = (i + 0.5) / N; if (bOn && Lever && FMath::Abs(t - 0.42) * Long < 17.0) { continue; }      // gerginin yeri
+		const double t = (i + 0.5) / N; if (bOn && Lever && FMath::Abs(t - 0.42) * Long < 30.5) { continue; }      // gerginin yeri
 		FVector P = FMath::Lerp(A, B, t); P.Z -= Sag * 4.0 * t * (1.0 - t); FVector D = B - A; D.Z -= Sag * 4.0 * (1.0 - 2.0 * t);
 		if (!bOn) { const double w = i * 0.9; P = A + FVector(9.0 * FMath::Sin(w) * (1.0 - 0.3 * t), 7.0 * FMath::Cos(w * 1.31), 2.0 + 5.0 * t); D = FVector(FMath::Cos(w), -FMath::Sin(w * 1.31), 0.15); }
 		Link->AddInstance(FTransform(FRotationMatrix::MakeFromXZ(D.GetSafeNormal(), i % 2 ? FVector::UpVector : FVector::RightVector).ToQuat(), P - O));
 	}
-	if (Lever) { Lever->SetVisibility(bOn); Lever->SetRelativeLocationAndRotation(FVector(0, 0, -Sag * 4.0 * 0.42 * 0.58), FRotationMatrix::MakeFromX((B - A).GetSafeNormal()).ToQuat()); Lever->SetCustomPrimitiveDataFloat(1, Swing); }
+	if (Lever && Arm && Tip[0] && Tip[1])
+	{
+		// Kol: çekiş vuruşunda (ilk yarı) dişliyi götürür, dönüşte mandal dişlerin üstünden atlar ve gövde yerinde kalır.
+		const FVector C(0, 0, -Sag * 4.0 * 0.42 * 0.58); const FQuat Q = FRotationMatrix::MakeFromX((B - A).GetSafeNormal()).ToQuat(); const double Go = 1.0 - Swing, Hub = Swing > 0.f ? FMath::SmoothStep(0.0, 0.5, Go) : 1.0, Throw = Swing > 0.f ? FMath::SmoothStep(0.0, 0.5, Go) - FMath::SmoothStep(0.5, 1.0, Go) : 0.0;
+		auto Roll = [&Q](double Deg) { return Q * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(Deg)); };
+		Lever->SetRelativeLocationAndRotation(C, Roll((FMath::Max(Pull - 1.f, 0.f) + Hub) * 62.0)); Arm->SetRelativeLocationAndRotation(C, Roll(-14.0 + 62.0 * Throw));
+		const double Out = 1.8 * (1.0 - FMath::Clamp((Pull - 0.6) / 4.4, 0.0, 1.0)); Tip[0]->SetRelativeLocationAndRotation(C + Q.GetForwardVector() * Out, Q); Tip[1]->SetRelativeLocationAndRotation(C - Q.GetForwardVector() * Out, Q * FQuat(FVector::UpVector, UE_PI));
+		for (UStaticMeshComponent* K : { Lever.Get(), Arm.Get(), Tip[0].Get(), Tip[1].Get() }) { K->SetVisibility(bOn); }
+	}
 }
 
 // ---------------------------------------------------------------- görev

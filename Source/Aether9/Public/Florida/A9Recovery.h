@@ -54,6 +54,8 @@ private:
 	void Draw();
 	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Link;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Lever;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Arm;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Tip[2];
 	FVector A = FVector::ZeroVector, B = FVector::ZeroVector;
 	float Shown = -1.f, Swing = 0.f;
 	double Loop = -1.0, Low = 0.0;

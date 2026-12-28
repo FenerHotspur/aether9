@@ -6,23 +6,48 @@
 0.0
 ],
 "ust": "",
-"ucgen": 144,
+"ucgen": 256,
 "mal": [
 "CK_Celik"
 ]
 },
-"Gergi": {
+"GergiGovde": {
 "pv": [
 0.0,
 -0.0,
 0.0
 ],
 "ust": "",
-"ucgen": 1256,
+"ucgen": 1036,
 "mal": [
 "AK_GergiBoya",
-"MP_Pas",
 "CK_Celik"
+]
+},
+"GergiKol": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 1064,
+"mal": [
+"AK_GergiBoya",
+"CK_Celik"
+]
+},
+"GergiUc": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 4348,
+"mal": [
+"CK_Celik",
+"AK_GergiBoya"
 ]
 },
 "Takoz": {
@@ -32,11 +57,10 @@
 0.0
 ],
 "ust": "",
-"ucgen": 272,
+"ucgen": 396,
 "mal": [
 "CK_Mese",
-"MP_Pas",
-"CK_Halat"
+"MP_Pas"
 ]
 },
 "Kelepce": {
@@ -109,7 +133,6 @@
 "AK_Damla",
 "AK_GergiBoya",
 "CK_Celik",
-"CK_Halat",
 "CK_Mese",
 "MP_Kaucuk",
 "MP_Pas"
