@@ -28,6 +28,8 @@ namespace
 	FString Sound(const A9Media::FStation& S, int32 i)
 	{
 		const A9Media::FShow& W = S.Shows[i];
+		if (W.Kind == TEXT('M') && W.Asset.StartsWith(TEXT("/"))) { return W.Asset + TEXT(".") + FPaths::GetBaseFilename(W.Asset); }      // yeni üssün parçaları kendi klasöründe
+		if (S.Id == TEXT("Calvin") && W.Kind == TEXT('S')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_%s_%d.SW_FR_%s_%d"), *S.Id, i, *S.Id, i); }
 		const FString N = W.Kind == TEXT('M') ? W.Asset : W.Kind == TEXT('P') ? FString(TEXT("SW_MD_Saat")) : FString::Printf(TEXT("SW_MD_%s_%d"), *S.Id, i);
 		return (W.Kind == TEXT('M') ? FString(TEXT("/Game/Aether9/Radio/")) : FString(TEXT("/Game/Aether9/Expedition/Audio/"))) + N + TEXT(".") + N;
 	}
@@ -47,6 +49,7 @@ const TArray<A9Media::FStation>& A9Media::Stations()
 		TArray<FStation> L;
 		TArray<FString> Rows;
 		FFileHelper::LoadFileToStringArray(Rows, *(FPaths::ProjectContentDir() / TEXT("Data/Media/yayin.txt")));
+		TArray<FString> More; if (FFileHelper::LoadFileToStringArray(More, *(FPaths::ProjectContentDir() / TEXT("Data/Media/yayin_florida.txt")))) { Rows.Append(More); }
 		for (const FString& Row : Rows)
 		{
 			if (Row.IsEmpty() || Row[0] == TEXT('#')) { continue; }

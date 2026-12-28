@@ -21,6 +21,7 @@
 #include "HAL/IConsoleManager.h"
 #include "InputActionValue.h"
 #include "Kismet/GameplayStatics.h"
+#include "Media/A9MediaSet.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -129,9 +130,13 @@ void AA9MotorPool08::BeginPlay()
 	if (bReady) { Parts(); Pose(0.f); }
 }
 
+/** Harita değişince araç yeniden kurulur; radyo kaldığı istasyonda sürer. */
+static bool GRadioWas = false; static double GDialWas = 1060.0;
+
 void AA9MotorPool08::Rolling()
 {
 	bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; Move[TEXT("Kapi_L")].To = 0.f; bManual = false; WantGear = Box.Start;
+	if (GRadioWas && Move.Contains(TEXT("Radyo_Ses"))) { bRadio = true; Move[TEXT("Radyo_Ses")].To = 1.f; Tune(0); }      // yolda çalan radyo susmaz
 }
 
 void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
@@ -164,6 +169,22 @@ UAudioComponent* AA9MotorPool08::Keep(const TCHAR* Name, const FVector& At)
 	UAudioComponent* C = NewObject<UAudioComponent>(this); C->SetSound(S); C->SetupAttachment(Skin); C->SetRelativeLocation(At);
 	C->bAllowSpatialization = true; C->bOverrideAttenuation = true; C->AttenuationOverrides.AttenuationShapeExtents = FVector(220.0); C->AttenuationOverrides.FalloffDistance = 9000.f; C->AttenuationOverrides.bAttenuateWithLPF = true;
 	C->RegisterComponent(); C->SetVolumeMultiplier(0.001f); C->Play(); Loops.Add(Name, C); return C;
+}
+
+/** Araç radyosu: üssün kendi alıcısıdır (UA9MediaSet), yayınlar dünyanın saatiyle akar. Way 1: sıradaki istasyon. Kontak kapalıyken susar. */
+void AA9MotorPool08::Tune(int32 Way)
+{
+	if (!Radio)
+	{
+		if (!bRadio) { return; }
+		Radio = NewObject<UA9MediaSet>(this); Radio->SetupAttachment(Skin);
+		const FVector* At = Pivot.Find(TEXT("Radyo_Ses")); const FA9Grip* G = Kit.Grips.FindByPredicate([](const FA9Grip& X) { return X.Name == FString(TEXT("Radyo_Ses")); });
+		Radio->SetRelativeLocation(G ? G->At : At ? *At : FVector(-90, 0, 100)); Radio->RegisterComponent(); Radio->Build(false, false, GDialWas, 0, 1.f);
+	}
+	if (Way && Radio->IsOn()) { Radio->NextPreset(); }
+	if (Radio->IsOn() != (bRadio && bKey)) { Radio->SetOn(bRadio && bKey); }
+	GRadioWas = bRadio; GDialWas = Radio->Dial();
+	UE_LOG(LogA9Mp08, Display, TEXT("[A9] ARAC RADYOSU: %s"), *Radio->State());
 }
 
 void AA9MotorPool08::Turn_(const TCHAR* Name, const FQuat& Q, const FVector& Shift)
@@ -305,6 +326,7 @@ void AA9MotorPool08::Cabin(float Dt)
 void AA9MotorPool08::Sound(float Dt)
 {
 	for (UAudioComponent* C : Motor) { if (C) { C->SetVolumeMultiplier(0.001f); } }      // eski aracın motoru susar
+	if (Radio && Radio->IsOn() != RadioOn()) { Tune(0); }
 	const float Rpm = static_cast<float>(SeenRpm.load()); Load = FMath::FInterpTo(Load, FMath::Abs(Gas), Dt, 9.f);
 	const float Open = FMath::Max3(Move[TEXT("YanCam_L")].At, Move[TEXT("YanCam_R")].At, FMath::Max(Move[TEXT("Kapi_L")].At, Move[TEXT("Kaput")].At));
 	Walls(Dt); CabOpen = FMath::Lerp(0.25f, 1.f, FMath::Clamp(Open, 0.f, 1.f));
@@ -351,9 +373,9 @@ bool AA9MotorPool08::Work(const FString& N)
 	else if (N == TEXT("Dugme_Silecek")) { WipeSpeed = (WipeSpeed + 1) % 3; Move[TEXT("Dugme_Silecek")].To = WipeSpeed * 0.5f; Say(TEXT("Dugme"), 0.5f, 1.1f, Seat); }
 	else if (N == TEXT("Dugme_Jikle")) { Flip(TEXT("Dugme_Jikle")); Say(TEXT("Dugme"), 0.5f, 0.85f, Seat); }
 	else if (N == TEXT("Dugme_Isik") || N == TEXT("Tavan_Lamba")) { bDome = !bDome; Move[TEXT("Dugme_Isik")].To = bDome; Say(TEXT("Tik"), 0.5f, 1.f, Seat); }
-	else if (N == TEXT("Anahtar")) { bKey = !bKey; Move[TEXT("Anahtar")].To = bKey; Say(bKey ? TEXT("Mars") : TEXT("Dur"), 0.9f, 1.f, Kit.Engine); }
-	else if (N == TEXT("Radyo_Ses")) { bRadio = Flip(TEXT("Radyo_Ses")); Say(TEXT("Tik"), 0.5f, 1.1f, Seat); }
-	else if (N == TEXT("Radyo_Ayar")) { Say(TEXT("Tik"), 0.3f, 1.3f, Seat); }
+	else if (N == TEXT("Anahtar")) { bKey = !bKey; Move[TEXT("Anahtar")].To = bKey; Say(bKey ? TEXT("Mars") : TEXT("Dur"), 0.9f, 1.f, Kit.Engine); Tune(0); }
+	else if (N == TEXT("Radyo_Ses")) { bRadio = Flip(TEXT("Radyo_Ses")); Say(TEXT("Tik"), 0.5f, 1.1f, Seat); Tune(0); }
+	else if (N == TEXT("Radyo_Ayar")) { Flip(TEXT("Radyo_Ayar")); Say(TEXT("Tik"), 0.3f, 1.3f, Seat); Tune(1); }
 	else if (N == TEXT("Torpido")) { const bool b = Flip(TEXT("Torpido")); Say(b ? TEXT("TorpidoAc") : TEXT("TorpidoKapa"), 0.6f, 1.f, FVector(-87, 48, 105)); }
 	else if (N.StartsWith(TEXT("Guneslik_")) || N.StartsWith(TEXT("Kelebek_"))) { Flip(*N); Say(TEXT("Gicir"), 0.35f, 1.f, Pivot.FindRef(*N)); }
 	else if (N.StartsWith(TEXT("Cam_Kolu_"))) { Flip(N.EndsWith(TEXT("L")) ? TEXT("YanCam_L") : TEXT("YanCam_R")); }

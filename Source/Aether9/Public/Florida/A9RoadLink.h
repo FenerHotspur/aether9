@@ -29,6 +29,8 @@ private:
 	void Go(APawn* P, int32 e);
 	void Music(float Dt, const APawn* P, double Near);
 	FVector OnRoad(int32 e, double Back, double Side) const;
+	bool ReadAxis();
+	FVector Spot(int32 e, double Back, double Side, double& Yaw);
 	bool bLoaded = false, bGone = false, bSung = false;
 	int32 Here = 0, Asking = -1;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Song;

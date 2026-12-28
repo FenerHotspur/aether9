@@ -72,6 +72,11 @@ protected:
 	virtual void Pose(float Dt);
 	void Lamps(float Dt);
 	UAudioComponent* Keep(const TCHAR* Name, const FVector& At);
+	void Tune(int32 Way);
+public:
+	bool RadioOn() const { return bRadio && bKey; }
+protected:
+	UPROPERTY() TObjectPtr<class UA9MediaSet> Radio;
 
 	UPROPERTY() TMap<FName, TObjectPtr<UStaticMeshComponent>> Part;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Tyre;

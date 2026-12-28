@@ -63,6 +63,27 @@ FVector UA9RoadLink::OnRoad(int32 e, double Back, double Side) const
 	return FVector(P.X, P.Y, 0.0) * 100.0;
 }
 
+/** Meşe Yolu'nun ekseni, metre, 10 m aralık (Content/Data/A9_MeseYolu.bin). */
+bool UA9RoadLink::ReadAxis()
+{
+	if (Axis.Num()) { return true; }
+	TArray<uint8> B; FFileHelper::LoadFileToArray(B, *(FPaths::ProjectContentDir() + TEXT("Data/A9_MeseYolu.bin"))); const float* F = reinterpret_cast<const float*>(B.GetData());
+	for (int32 i = 0; i + 2 < B.Num() / 4; i += 3) { Axis.Add(FVector2D(F[i], F[i + 1])); }
+	return Axis.Num() > 1;
+}
+
+/** Varış yeri ve yönü. Meşe Yolu kapıya kadar kıvrılır: düz çizgiyle hesaplanan yer yoldan 11 m dışarıda kalıyor, araç meşeye giriyordu (28 Aralık 04:54); eksen boyunca yürünür. */
+FVector UA9RoadLink::Spot(int32 e, double Back, double Side, double& Yaw)
+{
+	const A9Link::FEnd E = A9Link::End(e, GetWorld()); Yaw = FMath::RadiansToDegrees(FMath::Atan2(-E.Out.Y, -E.Out.X));
+	if (Here != A9Link::Road || !ReadAxis()) { return OnRoad(e, Back, -Side); }
+	int32 n = 0; double Best = 1e18; for (int32 i = 0; i < Axis.Num(); ++i) { const double D = FVector2D::DistSquared(Axis[i], E.Edge); if (D < Best) { Best = D; n = i; } }
+	const int32 Step = n < Axis.Num() / 2 ? 1 : -1; int32 k = n; double Left = Back;
+	while (Axis.IsValidIndex(k + 2 * Step)) { const double D = FVector2D::Distance(Axis[k], Axis[k + Step]); if (Left <= D) { break; } Left -= D; k += Step; }
+	const FVector2D Dir = (Axis[k + Step] - Axis[k]).GetSafeNormal(), P = Axis[k] + Dir * Left + FVector2D(-Dir.Y, Dir.X) * Side; Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+	return FVector(P.X, P.Y, 0.0) * 100.0;
+}
+
 void UA9RoadLink::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
@@ -119,8 +140,8 @@ bool UA9RoadLink::Land(float Dt)
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X || !X->Ride.bOn) { return false; }
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
 	const AA9FloridaMode* Mode = GetWorld()->GetAuthGameMode<AA9FloridaMode>(); if (!W || !Mode || !Mode->Settled()) { return true; }
-	const FA9Ride R = X->Ride; const A9Link::FEnd E = A9Link::End(R.End, GetWorld());
-	FVector To = OnRoad(R.End, A9Link::Arrive, -R.Side); const FRotator Face(0.0, FMath::RadiansToDegrees(FMath::Atan2(-E.Out.Y, -E.Out.X)), 0.0);
+	const FA9Ride R = X->Ride;
+	double Yaw = 0.0; FVector To = Spot(R.End, A9Link::Arrive, R.Side, Yaw); const FRotator Face(0.0, Yaw, 0.0);
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Varis2), false, W); FHitResult H;
 	if (!GetWorld()->LineTraceSingleByChannel(H, To + FVector(0, 0, 3000), To - FVector(0, 0, 4000), ECC_Visibility, Q) && FPlatformTime::Seconds() - Born < 20.0)
 	{
@@ -158,7 +179,8 @@ void UA9RoadLink::Music(float Dt, const APawn* P, double Near)
 		UE_LOG(LogA9Link, Display, TEXT("[A9] MESE YOLU: muzik %s"), Song ? TEXT("basladi") : TEXT("YOK"));
 	}
 	if (!Song) { return; }
-	SongFor += Dt; const float Want = static_cast<float>(FMath::Clamp((Near - 40.0) / 130.0, 0.0, 1.0)) * 0.62f;
+	const AA9MotorPool08* Truck = Cast<AA9MotorPool08>(P); const float Hush = Truck && Truck->RadioOn() ? 0.f : 1.f;      // oyuncu radyoyu açtıysa yolun müziği susar
+	SongFor += Dt; const float Want = Hush * static_cast<float>(FMath::Clamp((Near - 40.0) / 130.0, 0.0, 1.0)) * 0.62f;
 	Loud = FMath::FInterpTo(Loud, SongFor < 4.f ? FMath::Min(Want, 0.2f + 0.105f * SongFor) : Want, Dt, 1.6f); Song->SetVolumeMultiplier(FMath::Max(Loud, 0.001f));
 }
 
@@ -200,7 +222,7 @@ void UA9RoadLink::Chauffeur(const APawn* P)
 	FVector2D Aim; const double Look = 7.0 + 0.75 * V;
 	if (Here == A9Link::Road)
 	{
-		if (!Axis.Num()) { TArray<uint8> B; FFileHelper::LoadFileToArray(B, *(FPaths::ProjectContentDir() + TEXT("Data/A9_MeseYolu.bin"))); const float* F = reinterpret_cast<const float*>(B.GetData()); for (int32 i = 0; i + 2 < B.Num() / 4; i += 3) { Axis.Add(FVector2D(F[i], F[i + 1])); } if (!Axis.Num()) { return; } }
+		if (!ReadAxis()) { return; }
 		int32 n = 0; double Best = 1e18; for (int32 i = 0; i < Axis.Num(); ++i) { const double D = FVector2D::DistSquared(Axis[i], At); if (D < Best) { Best = D; n = i; } }
 		const int32 a = FMath::Clamp(n, 0, Axis.Num() - 2); const bool bOn = FVector2D::DotProduct((Axis[a + 1] - Axis[a]).GetSafeNormal(), Nose) > 0.0;
 		const double S = FMath::Clamp(n + (bOn ? 1.0 : -1.0) * Look / 10.0, 0.0, Axis.Num() - 1.001); const int32 k = FMath::FloorToInt32(S); const FVector2D Dir = (Axis[k + 1] - Axis[k]).GetSafeNormal() * (bOn ? 1.0 : -1.0);

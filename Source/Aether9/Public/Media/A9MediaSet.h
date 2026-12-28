@@ -53,6 +53,7 @@ public:
 	void NextPreset();
 	/** Sınama: kadranı doğrudan koyar. */
 	virtual void TuneTo(double InAt) { At = InAt; Place(); }
+	double Dial() const { return At; }
 	virtual void Louder(int32 Way);
 	/** Odanın ışığı (0-1.2). */
 	void SetPower(float P);

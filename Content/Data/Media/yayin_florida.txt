@@ -1,0 +1,11 @@
+# Yeni Dünya üssünün gece istasyonu: Calvin Monroe (kurgusal). Biçim yayin.txt ile aynıdır. "/" ile başlayan M satırı tam yoldur. Söz sesleri /Game/Florida/Radyo/SW_FR_<kimlik>_<sıra>.
+# S satırları CANLANDIRMADIR, yapay sesle okunur (Tools/a9_fr_radyo.py). Yeni satır istasyonun SONUNA eklenir.
+@Calvin|R|0|1060|NIGHT LINE
+S|19570101|19781231|0|This is Calvin Monroe, and this is the night line. If you are on your way to work, I am with you. If you are on your way home, leave a light on for the next one.|
+M|/Game/Florida/Radyo/SW_FR_Isik
+S|19570101|19781231|0|This one is for the hands that poured the concrete. You know who you are. That is the trouble. Nobody else does.|
+M|/Game/Florida/Radyo/SW_FR_Duvar
+S|19570101|19781231|0|My grandfather kept time with a hoe. My father kept time with a hoe. I got a microphone. Same song.|
+M|/Game/Florida/Radyo/SW_FR_Tarla
+S|19570101|19781231|0|For everybody who is waiting on somebody tonight. I will play it slow.|
+M|/Game/Florida/Radyo/SW_FR_Nehir
