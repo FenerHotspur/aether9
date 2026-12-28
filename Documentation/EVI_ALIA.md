@@ -12,3 +12,21 @@ Resim: `Kaynak_Varliklar/Florida/Insanlar/sahip/01_elektronik_teknisyeni.jpg` (y
 **Bitti sayılması için (Connie ile aynı sınav):** yakından bakılan yüz ve göz; gözlük camında gerçek yansıma; saçın ışığı; elin alete oturması; önce göz, sonra baş, en son gövde; kendine ait nefes; ses ile ağız uyumu. Hepsi oyunun içinden resimle ve sahibin onayıyla.
 
 **Açık:** sesi (Kokoro'dan üç örnek, sahibin seçimi), gerekirse gözlüksüz ve gülen yüz levhası.
+
+# Evi'nin yolu (sahip, 28 Aralık 14:24: "Bu kadın oyunda hayatî bir öneme sahip olsun, For All Mankind'daki Margo Madison gibi. Beni şaşırt bakalım")
+Durum: **TASARIM, hiçbiri oyunda yok.** Ölçü alınan şey ağırlıktır (sıradan bir masadan başlayıp herkesin beklediği sese dönüşen kadın); o dizinin olayları, sözleri ve kişisi kullanılmaz.
+
+**Tek cümle:** Evi'nin yaptığı en büyük iş, olmayan bir şeydir. Onun durdurduğu kaza hiç yaşanmadı, bu yüzden kimse ona teşekkür etmedi. Bunu bir tek oyuncu bilir.
+
+**Oyundaki işi (hayatî olan):** REALISM kuralımız "her arızanın bir sebebi, bir belirtisi, bir çözümü vardır" der. Evi belirtidir. Ekranda yazı yoktur; tehlikeyi oyuncuya onun ibresi ve sesi söyler. Benzetim gerçekte ne hesaplıyorsa Evi onu okur, hiç yalan söylemez, hiç süslemez.
+**Susuşu:** sayıyı hep aynı hızla okur. Bir şey ters gidince önce susar. Oyuncu bunu kimse anlatmadan öğrenir; onuncu saatte telsizde üç saniyelik sessizlik, her alarmdan daha korkutucudur.
+
+**Perdeler**
+1. 1968, Ağır Kurtarma'nın sonu. Motoru ölçer. Defterine kurşun kalemle tek bir sayı yazar: yolda yükün gördüğü en sert değiş (oyuncunun gerçek değeri). Altını çizer. "Yolda bir şey oldu mu?" diye sorar. Oyuncunun verdiği kâğıt cevaptır.
+2. Kalkış günü. Herkes "hazır" der. Sıra Evi'ye gelince susar. Sonra: "Hayır." Kalkış durur. Motor sökülür, hiçbir şey bulunmaz. Evi masasını toplar; oyuncu kutuyu kamyonete taşır.
+3. Yıllar sonra oyuncu depoda aynı motoru bulur (kendi getirdiği, seri numarası aynı). Evi'nin aletini, onun gösterdiği noktaya değdirir. İbre oynar. Çatlak oradadır; haklıydı. Aleti değdiren oyuncudur: kimse anlatmaz, kendi görür.
+4. Geri çağrılır; artık son söz onundur. Oyuncunun kulağındaki ses Evi'dir.
+5. 2029. Yaşlı bir ses, Mars'a giden gemide bir kayıt. Çantada eski bir ölçü aleti ve defter. İlk sayfada 1968'in sayısı: oyuncunun ilk görevde yaptığı sayı.
+
+**Sınırlar:** 2. perdede çatlağı oyuncu yaptı diye suçlanmaz: motorun kusuru dökümdendir, yolculuk onu yalnız görünür kılar (yumuşak getirildiyse Evi daha zor bulur, sert getirildiyse daha çabuk; sonuç aynı). Jack Reed ile bağı kurulmaz ve anlatılmaz. 4. ve 5. perde Ay ve Mars'a değer: sahibin açık onayı olmadan yapılmaz. Evi ölmez.
+**Sıra:** 1. perde ilk görevin son sahnesiyle birlikte yapılır; ötekiler ondan sonra.
