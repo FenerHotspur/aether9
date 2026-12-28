@@ -28,6 +28,8 @@ public:
 	bool Hosed() const { return bHose; }
 	bool LegsDown() const { return LegTo > 0.5f; }
 	AA9HeavyTruck* Tractor() const { return Truck.Get(); }
+	/** Zincirlerin gevşekliği 0..1 (görev bildirir): gevşek zincir her sarsıntıda şakırdar, sıkı zincir susar. */
+	float Loose = 0.f;
 	/** Görev kurulurken: dorse çekicinin tablasına oturmuş ve kilitli başlar. */
 	void Couple(AA9HeavyTruck* T);
 
@@ -52,7 +54,10 @@ private:
 	TMap<FName, FVector> Pivot;
 	double LoadKg = 0.0; FVector LoadAt = FVector::ZeroVector, Gap = FVector::ZeroVector;
 	float Leg = 1.f, LegTo = 1.f, Turned = 0.f, Rise[4] = { 0.f, 0.f, 0.f, 0.f }, Settle = -1.f, Click = 0.f, Away = 0.f;
-	double WasOff = -1000.0;
+	TMap<TWeakObjectPtr<AActor>, double> WasOff;
+	/** Sarsıntı sesi: dorsenin dingil üstündeki hızının değişimi. */
+	void Rattle(float Dt);
+	FVector WasGo_ = FVector::ZeroVector, WasPush_ = FVector::ZeroVector; float Shake_ = 0.f, BoomIn = 0.f, LinkIn = 0.f, HeldBrake = 0.f;
 	bool bHose = false, bHeld = false, bLoaded = false;
 	/** Fizik iş parçacığına: fren 0..1, ayak yerde mi, toplam kütle. */
 	std::atomic<double> WantBrake{ 1.0 }, WantLeg{ 1.0 }, WantMass{ 7600.0 };

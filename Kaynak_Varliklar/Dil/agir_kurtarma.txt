@@ -1,0 +1,10 @@
+; Ağır Kurtarma'nın görev yazıları (28 Aralık 2026)
+The crane|Kranen|Vinç
+Eddie|Eddie|Eddie
+Walt|Walt|Walt
+HEAVY RECOVERY    THE QUAY    14 JULY 1969|TUNG BJÆRGNING    KAJEN    14. JULI 1969|AĞIR KURTARMA    RIHTIM    14 TEMMUZ 1969
+HEAVY RECOVERY    TRACTOR FOUR|TUNG BJÆRGNING    TRÆKKER FIRE|AĞIR KURTARMA    ÇEKİCİ DÖRT
+HEAVY RECOVERY    TRACTOR SEVEN|TUNG BJÆRGNING    TRÆKKER SYV|AĞIR KURTARMA    ÇEKİCİ YEDİ
+Lift a rocket engine onto a trailer. Eight tons, and no second one.|Løft en raketmotor op på en trailer. Otte ton, og der findes ikke én til.|Bir roket motorunu dorseye indir. Sekiz ton, yedeği de yok.
+Chain the engine down. Then drive it to the pad, and keep an eye on the water.|Spænd motoren fast. Kør den så til rampen, og hold øje med kølevandet.|Motoru zincirle. Sonra rampaya götür, gözün su göstergesinde olsun.
+Follow the steam. Move the dead truck, take the trailer, finish the drive.|Følg dampen. Flyt den døde lastbil, overtag traileren, og kør turen færdig.|Buharı takip et. Bozulan kamyonu çek, dorseyi al, yolu tamamla.

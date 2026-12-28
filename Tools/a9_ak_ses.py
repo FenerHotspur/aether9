@@ -41,7 +41,23 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  Uyuyan=('Eddie','r',"Drive like somebody is asleep back there."),
  BeyazCizgi=('Ruth','r',"I see you, Walt. Through the gate, then left. Stop on the white line. Pull the brake, and breathe."),
  Imza=('Ruth','d',"Sign here. And here. ... And here, for the fisherman. He wants it known that he saw it first."),
- Dinle=('Ruth','d',"Listen. ... Hear that? That is the other half of your day."))
+ Dinle=('Ruth','d',"Listen. ... Hear that? That is the other half of your day."),
+ # 28 Aralık 16:07, sahip: "radyo direktifleri, şoförün kendi kendine konuşması, birden bir geyiğin geçmesi". k: kabinde, kendi kendine.
+ Yol1=('Ruth','r',"Halcyon Four, Ruth. Quay to the end, then left, and follow the water. If you are driving in the water, you have gone too far."),
+ Yol2=('Ruth','r',"Left again now, Four, onto the causeway road. After that it is straight. Even you cannot get lost on straight."),
+ Yol3=('Ruth','r',"Four, right at the highway, then the first left. ... The other left, if you are holding the map like last time."),
+ EddieKendi1=('Eddie','k',"Okay. Eight tons behind me. ... My mother asked if I work with rockets. I said, mostly with straps."),
+ EddieKendi2=('Eddie','k',"Look at that. The whole lagoon, and nobody up but me and the pelicans. ... They do not have a form to sign."),
+ EddieKendi3=('Eddie','k',"Come on, old girl. You are a little warm. I am a little warm. We do not have to talk about it."),
+ Geyik1=('Eddie','k',"Whoa. Whoa, whoa! ... Good morning to you too."),
+ Geyik2=('Eddie','k',"Wait for it. There is never just one. ... There she is. Late, like my sister."),
+ GeyikKorna=('Eddie','k',"That is right. Eight tons, coming through. Go tell your friends."),
+ ZincirDinle=('Eddie','k',"Hear that? That is a chain with an opinion. ... I should get out and pull her tight."),
+ WaltKendi1=('Walt','k',"Lunch, she says. ... Nobody ever calls Walt because the day went well."),
+ WaltKendi2=('Walt','k',"Thirty one years I have been driving toward smoke. ... Nice morning for it."),
+ WaltKendi3=('Walt','k',"Sleep well back there, big fella. Walt has got you."),
+ Yol4=('Ruth','r',"All the way down this road, Walt. The gate is open. The coffee is almost still warm."))
+import sys;YENI=[a for a in S if 'hepsi' in sys.argv or not os.path.exists(K0+'SW_AK_Soz_%s.wav'%a)]
 def soyle(kim,m):
     st,h=KIM[kim];o=[]
     for c in re.split(r'(?<=[.!?])\s+',m):
@@ -50,6 +66,10 @@ def soyle(kim,m):
     x=resample_poly(np.concatenate(o),2,1);return x/np.sqrt((x[np.abs(x)>.01]**2).mean())*.16
 def yol(x,y,bas=True,son=True):
     n=len(x)
+    if y=='k':      # kabinde kendi kendine: sac tavan ve cam hemen geri verir, gövde alçakları biraz toplar
+        x=sosfilt(butter(2,95,'high',fs=SR,output='sos'),x);z=np.concatenate([x,np.zeros(1200)]);w=sosfilt(butter(1,2600,'low',fs=SR,output='sos'),x)
+        for d,g in((.0031,.24),(.0052,-.17),(.0083,.12),(.0127,.07)): k=int(d*SR);z[k:k+len(w)]+=g*w
+        return z
     if y=='d':      # açık havada bir iki metre: yakın, tok; çok kısa yer yansıması
         x=sosfilt(butter(2,90,'high',fs=SR,output='sos'),x);d=int(.0065*SR);z=np.concatenate([x,np.zeros(d)]);z[d:]+=.16*sosfilt(butter(1,3500,'low',fs=SR,output='sos'),x);return z*1.05
     for _ in range(2): x=sosfilt(butter(3,[420,2900],'band',fs=SR,output='sos'),x)
@@ -59,6 +79,7 @@ def yol(x,y,bas=True,son=True):
     return o+h*z
 KES=dict(Eddie=2.22,RuthBurasiDort=4.96);SU={}
 for ad,(kim,y,m) in S.items():
+    if ad not in YENI: continue
     if '|' in y:
         a,b=[yol(soyle(kim,c),yy,k==0,k==1) for k,(c,yy) in enumerate(zip(m.split('|'),y.split('|')))];n=int(KES[ad]*SR);print(ad,'ilk yari %.2f sn, kesme %.2f'%(len(a)/SR,KES[ad]))
         if len(a)>n: a=resample_poly(a,1,1)[:0] if 0 else __import__('scipy.signal',fromlist=['resample']).resample(a,n) if len(a)<n*1.12 else a
@@ -66,5 +87,5 @@ for ad,(kim,y,m) in S.items():
     else: x=yol(soyle(kim,m),y)
     yaz('Soz_'+ad,x,.72);SU[ad]=len(x)/SR
 # buhar: kaputun kenarından kaçan; döngü, dikişsiz (uç bindirme)
-n=SR*4;h=rg.normal(0,1,n+SR);a=f_(h,900,9000);b=f_(h,3000,14000);g=1+.16*np.interp(np.arange(n+SR),np.arange(0,n+SR+4000,4000),rg.normal(0,1,(n+SR)//4000+2)[:len(np.arange(0,n+SR+4000,4000))]);x=(a/a.std()*.6+b/b.std()*.4)*g;c=np.linspace(0,1,SR);x[:SR]=x[:SR]*np.sqrt(c)+x[n:n+SR]*np.sqrt(1-c);yaz('Buhar',x[:n],.45)
+n=SR*4;h=rg.normal(0,1,n+SR);a=f_(h,900,9000);b=f_(h,3000,14000);g=1+.16*np.interp(np.arange(n+SR),np.arange(0,n+SR+4000,4000),rg.normal(0,1,(n+SR)//4000+2)[:len(np.arange(0,n+SR+4000,4000))]);x=(a/a.std()*.6+b/b.std()*.4)*g;c=np.linspace(0,1,SR);x[:SR]=x[:SR]*np.sqrt(c)+x[n:n+SR]*np.sqrt(1-c);yaz('Buhar',x[:n],.45) if 'hepsi' in sys.argv else None
 print({k:round(t,1) for k,t in SU.items()})

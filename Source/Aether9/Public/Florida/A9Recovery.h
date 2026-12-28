@@ -10,6 +10,7 @@
 class AA9Car;
 class AA9Cargo;
 class AA9Crane;
+class AA9Deer;
 class AA9HeavyTruck;
 class AA9Lowboy;
 class AA9Walker;
@@ -113,7 +114,7 @@ private:
 	int32 Sub = 0;
 	bool bSet = false;
 	/** Elden ele geçenler. */
-	double Knock = 0.0, Farthest = 0.0, Tight = 0.0, Began = 0.0, Shaken = 0.0;
+	double Knock = 0.0, Push = 0.0, Farthest = 0.0, Tight = 0.0, Began = 0.0, Shaken = 0.0;
 	bool bClamp = false, bPuddle = false, bSaved = false; float Cool = 0.f;
 	UPROPERTY() TObjectPtr<AA9Crane> Crane;
 	UPROPERTY() TObjectPtr<AA9Cargo> Load;
@@ -131,7 +132,17 @@ private:
 	void Drip(float Dt);
 	/** Ana tema: ikinci çekici yükle yola çıkınca girer, teslimde kapanışına geçer, "Listen" sözünden önce susar. Konuşmada 9 dB geri çekilir. */
 	void Score(float Dt);
-	void Tune(double At, float Fade);
+	void Tune(int32 Song, double At, float Fade);
+	/** Yaşayan yol: telsizle yol tarifi, kendi kendine konuşma, geyikler (sahip, 28 Aralık 16:07). Her söz yolun bir yerine ya da olana bağlıdır, bir kez söylenir. */
+	void Alive(float Dt);
+	bool Once(int32 Bit) { const bool b = !(Heard & (1u << Bit)); Heard |= 1u << Bit; return b; }
+	/** Görev yazısı: oyunun kendi stili (A9Moment, "Started"). Yeni insanın adı ve işi. */
+	void Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const;
+	/** Yolda hayvan var ve burnun önünde mi (sınama oyuncusu da görür). */
+	bool Beast(double Within) const;
+	uint32 Heard = 0; float Hush = 1.f, SinceDeer = 0.f; int32 Song = 0;
+	UPROPERTY() TObjectPtr<AA9Deer> Doe;
+	UPROPERTY() TObjectPtr<AA9Deer> Fawn;
 	UPROPERTY() TObjectPtr<UAudioComponent> Tune_[2]; int32 TuneOn = 0; double TuneAt = -1.0; float TuneGain[2] = { 0.f, 0.f }, TuneTo[2] = { 0.f, 0.f }, TuneRate = 1.f, Duck = 1.f; bool bEnding = false;
 	UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Drops;
 	TArray<FVector4> Spot4; TArray<FVector> SpotN; float DropIn = 0.f, DropDraw = 0.f; int32 DropAt = 0;

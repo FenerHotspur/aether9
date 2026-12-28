@@ -6300,3 +6300,12 @@ Choose a Mission	Görev seç
 Every Flight, the Moonbase, Career and Your Records	Bütün uçuşlar, Ay üssü, kariyer ve kayıtların
 Go Back to Where You Are	Bulunduğun yere dön
 Powered Descent	Motorlu alçalma
+The crane	Vinç
+Eddie	Eddie
+Walt	Walt
+HEAVY RECOVERY    THE QUAY    14 JULY 1969	AĞIR KURTARMA    RIHTIM    14 TEMMUZ 1969
+HEAVY RECOVERY    TRACTOR FOUR	AĞIR KURTARMA    ÇEKİCİ DÖRT
+HEAVY RECOVERY    TRACTOR SEVEN	AĞIR KURTARMA    ÇEKİCİ YEDİ
+Lift a rocket engine onto a trailer. Eight tons, and no second one.	Bir roket motorunu dorseye indir. Sekiz ton, yedeği de yok.
+Chain the engine down. Then drive it to the pad, and keep an eye on the water.	Motoru zincirle. Sonra rampaya götür, gözün su göstergesinde olsun.
+Follow the steam. Move the dead truck, take the trailer, finish the drive.	Buharı takip et. Bozulan kamyonu çek, dorseyi al, yolu tamamla.

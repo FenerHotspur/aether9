@@ -379,7 +379,7 @@ void AA9MotorPool08::Sound(float Dt)
 		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolH_%d"), i), FVector(-60, -95, 10))) { C->SetVolumeMultiplier(FMath::Max(S * Hum * FMath::Lerp(0.10f, 0.62f, Open), 0.001f)); C->SetPitchMultiplier(Pit); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(520.f, 7000.f, Open)); }
 	}
 	if (UAudioComponent* C = Keep(TEXT("Ruzgar"), FVector(-110, -80, 140))) { C->SetVolumeMultiplier(FMath::Max(FMath::Square(Fast) * (0.12f + 0.8f * Open), 0.001f)); }
-	if (UAudioComponent* C = Keep(TEXT("Disli"), FVector(-90, 0, 45))) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == Box.Top ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }
+	if (UAudioComponent* C = Kit.Tag == TEXT("MP") ? Keep(TEXT("Disli"), FVector(-90, 0, 45)) : nullptr) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == Box.Top ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }
 	if (UAudioComponent* C = Keep(TEXT("CamKolu"), FVector(-97, -80, 90))) { const FMove &A = Move[TEXT("YanCam_L")], &B = Move[TEXT("YanCam_R")]; C->SetVolumeMultiplier(A.At != A.To || B.At != B.To ? 0.5f : 0.001f); }
 }
 

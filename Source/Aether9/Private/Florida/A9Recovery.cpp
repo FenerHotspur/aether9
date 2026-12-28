@@ -10,6 +10,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9Crane.h"
+#include "Florida/A9Deer.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9HeavyTruck.h"
@@ -22,6 +23,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
+#include "Presentation/A9PresentationSubsystem.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Haul, Log, All);
@@ -35,7 +37,7 @@ namespace A9Haul
 	/** Yol: rıhtım, batı yolu, geçit yolu (SR), A1A, üs yolu, kapı, beton saha. */
 	const FVector2D Way[] = { { -620, -1312.5 }, { -676, -1310 }, { -704, -1294 }, { -728, -1282 }, { -848, -1279 }, { -865, -1262 }, { -865, -948 }, { -848, -930 }, { -700, -929 }, { -400, -931 }, { 60, -935 }, { 108, -932 }, { 140, -912 }, { 155, -880 }, { 158, -850 }, { 146, -770 }, { 160, -749.5 }, { 500, -745 }, { 740, -741.5 }, { 776, -739 }, { 784, -738.6 }, { 790, -740.4 }, { 795, -744 }, { 798.6, -749 }, { 800.2, -755 }, { 800.5, -762 }, { 800.5, -786 }, { 799.5, -792 }, { 796, -798 }, { 790.5, -802.8 }, { 784, -805.3 }, { 777, -806 }, { 715, -806 } };      // son dönüş rampanın kapısından geçer: tırın süpürdüğü alan kapının modeliyle ölçüldü, en dar yerde 1,1 m kalır
 	const FVector2D Drop(745.0, -806.0);
-	constexpr double Boil = 107.0;
+	constexpr double Boil = 107.0, DeerAt = 1150.0;
 	/** Zincirin dorsedeki kancası, dorse ekseninde cm; öteki ucu yükün gerçek kulağıdır (AA9Cargo::Lug): 0-1 arka, 2-3 ön. */
 	const FVector Hooks[4] = { FVector(-716, -127, 101), FVector(-716, 127, 101), FVector(-196, -127, 101), FVector(-196, 127, 101) };
 	UStaticMesh* Mesh(const TCHAR* N)
@@ -186,7 +188,7 @@ void UA9Recovery::End()
 	for (AActor* A : TArray<AActor*>{ Crane, Load, Bed, One, Two, Hose, TowEye, TowLine }) { if (IsValid(A)) { A->Destroy(); } }
 	for (AA9TieDown* A : Chain) { if (IsValid(A)) { A->Destroy(); } } for (AA9Handy* A : Wedge) { if (IsValid(A)) { A->Destroy(); } }
 	for (UStaticMeshComponent* C : Puff) { if (IsValid(C)) { C->DestroyComponent(); } }
-	for (TObjectPtr<UAudioComponent>& C : Tune_) { if (C) { C->Stop(); C = nullptr; } } TuneAt = -1.0; bEnding = false; TuneGain[0] = TuneGain[1] = TuneTo[0] = TuneTo[1] = 0.f;
+	for (TObjectPtr<UAudioComponent>& C : Tune_) { if (C) { C->Stop(); C = nullptr; } } TuneAt = -1.0; Song = 0; Heard = 0; Hush = 1.f; bEnding = false; for (TObjectPtr<AA9Deer>* D : { &Doe, &Fawn }) { if (IsValid(D->Get())) { (*D)->Destroy(); } *D = nullptr; } TuneGain[0] = TuneGain[1] = TuneTo[0] = TuneTo[1] = 0.f;
 	bTow = false; if (Drops) { Drops->ClearInstances(); } Spot4.Reset(); SpotN.Reset(); DropAt = 0; if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
 	Crane = nullptr; Load = nullptr; Bed = nullptr; One = Two = nullptr; Hose = TowEye = nullptr; TowLine = nullptr; Voice = Hiss = nullptr; Chain.Reset(); Wedge.Reset(); Puff.Reset(); PuffAge.Reset(); Line.Reset(); Step = Waking = EA9Haul::Off; CutIn = -1.f;
 }
@@ -299,24 +301,91 @@ void UA9Recovery::Steam_(float Dt)
 	}
 }
 
-void UA9Recovery::Tune(double At, float Fade)
+void UA9Recovery::Tune(int32 To, double At, float Fade)
 {
-	USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Florida/Doga/Ses/SW_MZ_AnaTema"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { static bool bSaid = false; if (!bSaid) { bSaid = true; UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK SES: SW_MZ_AnaTema")); } return; }
+	static const TCHAR* const Path[] = { nullptr, TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_MuzikYol"), TEXT("/Game/Florida/AgirKurtarma/Ses/SW_AK_MuzikSicak"), TEXT("/Game/Florida/Doga/Ses/SW_MZ_AnaTema") };
+	TuneRate = 1.f / FMath::Max(Fade, 0.05f); if (To <= 0) { TuneTo[0] = TuneTo[1] = 0.f; Song = 0; TuneAt = -1.0; return; }
+	USoundBase* S = LoadObject<USoundBase>(nullptr, Path[To], nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { static uint32 Said = 0; if (!(Said & (1u << To))) { Said |= 1u << To; UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK SES: %s"), Path[To]); } return; }
 	TuneOn = 1 - TuneOn; TObjectPtr<UAudioComponent>& C = Tune_[TuneOn]; if (!C) { C = UGameplayStatics::CreateSound2D(this, S, 1.f, 1.f, 0.f, nullptr, false, false); } if (!C) { return; }
-	C->SetVolumeMultiplier(0.001f); C->Play(static_cast<float>(At)); TuneAt = At; TuneGain[TuneOn] = 0.f; TuneTo[TuneOn] = 1.f; TuneTo[1 - TuneOn] = 0.f; TuneRate = 1.f / FMath::Max(Fade, 0.05f);
-	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV muzik: %.0f. saniyeden"), At);
+	C->SetSound(S); C->SetVolumeMultiplier(0.001f); C->Play(static_cast<float>(At)); Song = To; TuneAt = At; TuneGain[TuneOn] = 0.f; TuneTo[TuneOn] = 1.f; TuneTo[1 - TuneOn] = 0.f;
+	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV muzik %d: %.0f. saniyeden"), To, At);
 }
 void UA9Recovery::Score(float Dt)
 {
-	// Temanın haritası (ölçüldü): 0-27 sakin, 27-66 orta, 72-111 doruk, 114-148 kapanış.
-	if (Step == EA9Haul::Home && Sub < 2 && TuneAt < 0.0 && In > 3.f && !Talking()) { Tune(0.0, 2.5f); }
-	if (TuneAt < 0.0) { return; }
-	TuneAt += Dt;
-	if (!bEnding && Sub < 2 && TuneAt > 110.0) { Tune(30.0, 3.5f); }      // yavaş süren oyuncu: orta bölüme sessizce dönülür
-	if (!bEnding && (Sub >= 2 || Step == EA9Haul::Done)) { bEnding = true; if (TuneAt < 106.0) { Tune(112.5, 2.0f); } }
-	if (Step == EA9Haul::Done && In > 9.f) { TuneTo[0] = TuneTo[1] = 0.f; TuneRate = 0.12f; }
+	// Yol: Eddie yola çıkınca girer; su ısınınca yerini tek notalı gerilime bırakır; motor susunca müzik de susar.
+	if (Step == EA9Haul::Road && One)
+	{
+		if (Song == 0 && One->WaterC() < 94.0 && Along(One->GetActorLocation()) > 150.0 && !Talking()) { Tune(1, 0.0, 1.5f); }
+		if (Song != 2 && One->WaterC() > 95.5) { Tune(2, 0.0, 4.f); }
+		if (Song == 1 && TuneAt > 98.18) { Tune(1, 21.82, 0.7f); }      // ölçü başından ölçü başına
+	}
+	if (Song == 2 && TuneAt > 80.0) { Tune(2, 26.67, 0.7f); }
+	if (Song != 0 && Song != 3 && Step != EA9Haul::Road && Step != EA9Haul::Off) { Tune(0, 0.0, 2.5f); }
+	// Ana temanın haritası (ölçüldü): 0-27 sakin, 27-66 orta, 72-111 doruk, 114-148 kapanış.
+	if (Step == EA9Haul::Home && Sub < 2 && Song == 0 && In > 3.f && !Talking()) { Tune(3, 0.0, 2.5f); }
+	if (TuneAt >= 0.0) { TuneAt += Dt; }
+	if (Song == 3)
+	{
+		if (!bEnding && Sub < 2 && TuneAt > 110.0) { Tune(3, 30.0, 3.5f); }      // yavaş süren oyuncu: orta bölüme sessizce dönülür
+		if (!bEnding && (Sub >= 2 || Step == EA9Haul::Done)) { bEnding = true; if (TuneAt < 106.0) { Tune(3, 112.5, 2.0f); } }
+		if (Step == EA9Haul::Done && In > 9.f) { TuneTo[0] = TuneTo[1] = 0.f; TuneRate = 0.12f; }
+	}
+	// Geyik yola çıkınca müzik bir anda susar: sessizlik en büyük sestir. Yol boşalınca yavaşça geri gelir.
+	const bool bDeer = (Doe && Doe->InWay()) || (Fawn && Fawn->InWay()); SinceDeer = bDeer ? 0.f : SinceDeer + Dt; const bool bStill = Doe && SinceDeer < 5.f; Hush = FMath::FInterpConstantTo(Hush, bStill ? 0.f : 1.f, Dt, bStill ? 5.f : 0.3f);
 	Duck = FMath::FInterpConstantTo(Duck, Talking() ? 0.355f : 1.f, Dt, Talking() ? 8.f : 1.45f);
-	for (int32 i = 0; i < 2; ++i) { if (!Tune_[i]) { continue; } TuneGain[i] = FMath::FInterpConstantTo(TuneGain[i], TuneTo[i], Dt, TuneRate); Tune_[i]->SetVolumeMultiplier(FMath::Max(0.001f, 0.72f * Duck * FMath::Sqrt(TuneGain[i]))); if (TuneGain[i] <= 0.f && TuneTo[i] <= 0.f && Tune_[i]->IsPlaying()) { Tune_[i]->Stop(); } }
+	const float Loud = Step == EA9Haul::Road ? 0.50f : 0.72f;      // kabinde motorun altında kalır
+	for (int32 i = 0; i < 2; ++i) { if (!Tune_[i]) { continue; } TuneGain[i] = FMath::FInterpConstantTo(TuneGain[i], TuneTo[i], Dt, TuneRate); Tune_[i]->SetVolumeMultiplier(FMath::Max(0.001f, Loud * Duck * Hush * FMath::Sqrt(TuneGain[i]))); if (TuneGain[i] <= 0.f && TuneTo[i] <= 0.f && Tune_[i]->IsPlaying()) { Tune_[i]->Stop(); } }
+}
+
+void UA9Recovery::Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const { UA9PresentationSubsystem::Tell(this, EA9Moment::Started, FString::Printf(TEXT("agir%s%.0f"), Who, Began), Who, Where, Job); }
+
+bool UA9Recovery::Beast(double Within) const
+{
+	const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!P) { return false; }
+	for (const AA9Deer* D : { Doe.Get(), Fawn.Get() }) { if (D && D->InWay()) { const FVector To = D->GetActorLocation() - P->GetActorLocation(); if (To.Size2D() < Within * 100.0 && FVector::DotProduct(To, P->GetActorForwardVector()) > 0.0) { return true; } } }
+	return false;
+}
+
+/** Sözler yolun yerine bağlıdır; geyik ise aracı duyan bir hayvandır. Metre, rıhtımdan ölçülür. */
+void UA9Recovery::Alive(float Dt)
+{
+	const bool bFree = !Talking() && !Line.Num();
+	if (Step == EA9Haul::Road && One)
+	{
+		const double S = Along(One->GetActorLocation()), Hot = One->WaterC(); const FVector Nose = One->Skin->GetComponentTransform().TransformPosition(FVector(95.0, 0.0, 60.0));
+		if (S > 45.0 && S < 150.0 && bFree && Once(0)) { Say(TEXT("Yol1")); }
+		if (S > 400.0 && S < 700.0 && bFree && Once(1)) { Say(TEXT("Yol2")); }
+		if (S > 660.0 && S < 1000.0 && bFree && Once(2)) { Say(TEXT("EddieKendi1")); }
+		if (S > 850.0 && !Doe)      // geyikler yolun solundaki otta
+		{
+			double Yaw = 0.0; const FVector M = Point(A9Haul::DeerAt, &Yaw), N = FRotator(0.0, Yaw, 0.0).RotateVector(FVector::RightVector), X = FRotator(0.0, Yaw, 0.0).Vector(); const double Z = Ground(M.X * 0.01, M.Y * 0.01);
+			if (Z > -9.0e5)
+			{
+				const FVector Up(0, 0, Z); Doe = GetWorld()->SpawnActor<AA9Deer>(); Fawn = GetWorld()->SpawnActor<AA9Deer>();
+				Doe->Place(M - N * 1150.0 + Up, M + N * 60.0 + Up, M + N * 3400.0 + X * 900.0 + Up, 1.f, 0.f); Fawn->Place(M - N * 1500.0 - X * 260.0 + Up, M - X * 120.0 + N * 40.0 + Up, M + N * 3300.0 + X * 500.0 + Up, 0.72f, 2.3f); Fawn->Follow(Doe);
+			}
+		}
+		if (Doe)
+		{
+			Doe->Hear(Nose, One->Pace(), One->HornAgo()); Fawn->Hear(Nose, One->Pace(), One->HornAgo());
+			if (Doe->Moved() && Once(3)) { Line.Reset(); if (Voice && Voice->IsPlaying()) { Voice->Stop(); } Quiet = 0.f; Say(Doe->ByHorn() ? TEXT("GeyikKorna") : TEXT("Geyik1")); if (Doe->ByHorn()) { Once(4); } }      // cümlesi ağzında kalır
+			if (Doe->Over() && bFree && Once(4)) { Say(TEXT("Geyik2")); }
+		}
+		if (Tight < 3.0 && Doe && Fawn->Over() && bFree && Once(5)) { Say(TEXT("ZincirDinle")); }
+		if (Hot > 92.0 && Hot < 97.0 && S > 900.0 && bFree && (!Doe || Fawn->Over() || !Doe->Moved()) && Once(6)) { Say(TEXT("EddieKendi3")); }
+		if (S > 1290.0 && Hot < 92.0 && bFree && Once(7)) { Say(TEXT("EddieKendi2")); }
+		if (S > 1420.0 && bFree && Once(8)) { Say(TEXT("Yol3")); }
+	}
+	else if (Step == EA9Haul::Second && Sub == 1 && Two)
+	{
+		if (In > 13.f && bFree && Once(9)) { Say(TEXT("WaltKendi1")); }
+		const double D = FVector::Dist2D(Two->GetActorLocation(), One->GetActorLocation()) * 0.01; if (In > 24.f && D > 110.0 && bFree && Once(10)) { Say(TEXT("WaltKendi2")); }
+	}
+	else if (Step == EA9Haul::Home && Sub == 0)
+	{
+		if (In > 6.f && bFree && Once(11)) { Say(TEXT("Yol4")); }
+		if (In > 26.f && bFree && Once(12)) { Say(TEXT("WaltKendi3")); }
+	}
 }
 
 void UA9Recovery::Drip(float Dt)
@@ -354,7 +423,7 @@ void UA9Recovery::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Step == EA9Haul::Off) { return; }
-	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Score(Dt);
+	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Alive(Dt); Score(Dt);
 	// Konuşma sırası: sözler üst üste binmez. Kesme aynı cümlenin ortasında olur (ELDEN_ELE.md).
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
 	{
@@ -382,7 +451,7 @@ void UA9Recovery::Tick(float Dt)
 			bSet = true; In = 0.f; return;
 		}
 		if (Sub == 0 && In > 1.2f) { One->Warmed(82.0); if (!Bed->Coupled()) { Bed->Couple(One); } Crane->Work(TEXT("ayak")); Sub = 1; }
-		if (Sub == 1 && In > 1.6f) { Sit(Crane); Say(TEXT("Gunaydin")); Sub = 2; }
+		if (Sub == 1 && In > 1.6f) { Sit(Crane); Say(TEXT("Gunaydin")); Card(TEXT("The crane"), TEXT("HEAVY RECOVERY    THE QUAY    14 JULY 1969"), TEXT("Lift a rocket engine onto a trailer. Eight tons, and no second one.")); Sub = 2; }
 		if (Sub == 2) { if (Crane->Load_()) { Say(TEXT("Kancada")); Sub = 3; HintIn = 0.f; } else { Hint(Dt, 45.f, TEXT("KancaIpucu")); } }
 		if (Sub == 3)
 		{
@@ -399,14 +468,14 @@ void UA9Recovery::Tick(float Dt)
 		{
 			Chains();
 			const FVector At = Bed->Skin->GetComponentTransform().TransformPosition(FVector(-60.0, -330.0, 0.0)); Stand(FVector(At.X, At.Y, Ground(At.X * 0.01, At.Y * 0.01)), Bed->Skin->GetComponentRotation().Yaw + 120.0);
-			Say(TEXT("DortZincir")); Sub = 1;
+			Say(TEXT("DortZincir")); Card(TEXT("Eddie"), TEXT("HEAVY RECOVERY    TRACTOR FOUR"), TEXT("Chain the engine down. Then drive it to the pad, and keep an eye on the water.")); Sub = 1;
 		}
 		Tight = 9.0; int32 On = 0; for (const AA9TieDown* C : Chain) { Tight = FMath::Min(Tight, static_cast<double>(C->Pull)); On += C->Pull >= 3.f ? 1 : 0; }
 		if (Sub == 1) { Hint(Dt, 50.f, TEXT("ZincirIpucu")); if (On == 4) { Say(TEXT("Saglam")); Sub = 2; HintIn = 0.f; } }
 		if (Sub == 2) { if (!Bed->Hosed() || Bed->LegsDown()) { Hint(Dt, 40.f, TEXT("HortumIpucu")); } if (One->Pace() > 1.2 && One->GetController()) { Go(EA9Haul::Road); } }
 		return;
 	}
-	Steam_(Dt);
+	Steam_(Dt); if (Bed && Chain.Num()) { float Low = 5.f; for (const AA9TieDown* C : Chain) { Low = FMath::Min(Low, C->Pull); } Bed->Loose = FMath::Clamp((3.8f - Low) / 3.f, 0.f, 1.f); }
 	if (Step == EA9Haul::Road)
 	{
 		double Off = 0.0; const double S = Along(One->GetActorLocation(), &Off); Farthest = FMath::Max(Farthest, S);
@@ -414,6 +483,9 @@ void UA9Recovery::Tick(float Dt)
 		One->Leak = S > 90.0 ? (bClamp ? 1.9 : 3.0) : 0.4;
 		// Zincir: sert sarsıntı ve viraj gevşek zinciri daha da gevşetir.
 		const FVector V = One->GetVelocity() * 0.01, A = (V - WasV) / FMath::Max(Dt, 0.004f); WasV = V; const double G = FVector2D(A.X, A.Y).Size() / 9.81; if (G > 0.32 && In > 1.f) { Shaken += (G - 0.32) * Dt; for (AA9TieDown* C : Chain) { C->Slacken(static_cast<float>((G - 0.32) * Dt * (C->Pull < 3.f ? 1.6 : 0.35))); } }
+		// Sert fren: sekiz ton öne yüklenir, zincirleri çeker; geyiğe basılan fren zincirde kalır.
+		const double Stop = FMath::Min(-FVector::DotProduct(A, One->GetActorForwardVector()) / 9.81, 0.8); Push = FMath::FInterpTo(Push, Stop, static_cast<double>(Dt), 6.0); if (Push > 0.26 && In > 1.f) { for (AA9TieDown* C : Chain) { C->Slacken(static_cast<float>((Push - 0.26) * Dt * (C->Pull < 3.f ? 9.0 : 5.0))); } }
+		Tight = 9.0; for (const AA9TieDown* C : Chain) { Tight = FMath::Min(Tight, static_cast<double>(C->Pull)); }
 		if (Sub == 0 && S > 330.0) { Say(TEXT("RuthKahve")); Sub = 1; }
 		if (Sub == 1 && One->WaterC() > 97.0) { Say(TEXT("HavaDurumu")); Sub = 2; }      // balıkçı buharı görür
 		// Göstergeyi okuyup kaynamadan duran sürücü motoru kurtarır; su yine bitmiştir, yol yine Walt'undur (GOREV_KITABI.md: iki sonuç da geçerli).
@@ -443,7 +515,7 @@ void UA9Recovery::Tick(float Dt)
 	}
 	if (Step == EA9Haul::Second)
 	{
-		if (Sub == 0) { Sit(Two); Say(TEXT("Walt")); Sub = 1; }
+		if (Sub == 0) { Sit(Two); Say(TEXT("Walt")); Card(TEXT("Walt"), TEXT("HEAVY RECOVERY    TRACTOR SEVEN"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 1; }
 		const double D = FVector::Dist2D(Two->GetActorLocation(), One->GetActorLocation()) * 0.01; if (Sub == 1) { Hint(Dt, 90.f, TEXT("WaltIpucu")); if (D < 60.0) { Say(TEXT("OnumeGec")); Sub = 2; } }
 		if (Sub == 2 && D < 22.0 && FMath::Abs(Two->Pace()) < 0.3)
 		{
@@ -529,7 +601,7 @@ void UA9Recovery::Play(float Dt)
 	case EA9Haul::Tie:
 		if (Me != One) { if (AutoIn > 1.6f) { AutoIn = 0.f; if (AutoSub++ == 0) { for (int32 i = 0; i < 3; ++i) { Hose->Take(nullptr); } } Help(); } }
 		else if (AutoIn > 4.f) { Drive(One, 1e5, 0.0, AutoKmh); } return;
-	case EA9Haul::Road: Drive(One, 1e5, One && Along(One->GetActorLocation()) > 60.0 ? 1.9 : 0.0, AutoKmh); return;
+	case EA9Haul::Road: if (Beast(45.0)) { Hands(0.0, 0.0, 0.85); return; } Drive(One, 1e5, One && Along(One->GetActorLocation()) > 60.0 ? 1.9 : 0.0, AutoKmh); return;
 	case EA9Haul::Steam:
 		if (FMath::Abs(One->Pace()) > 0.12) { Hands(0.0, 0.0, 0.55); AutoIn = 0.f; return; }
 		if (bAutoHand) { Hands(0.0, 0.0, 0.0); One->Work(TEXT("ElFreni")); } if (AutoIn > 2.5f) { AutoIn = 0.f; Help(); } return;
@@ -543,6 +615,7 @@ void UA9Recovery::Play(float Dt)
 		if (Me != Two) { if (AutoIn > 1.5f) { Sit(Two); AutoIn = 0.f; } return; }
 		if (AutoIn > 3.f) { Drive(Two, Along(Bed->GetActorLocation()) + 90.0, 5.6, 9.0); } return;
 	case EA9Haul::Hitch:
+		if (AutoSub > 0 && AutoIn > 60.f && !Bed->Coupled()) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: pim tutmadi, yeniden")); AutoSub = 0; AutoIn = 0.f; }
 		if (AutoSub == 0) { if (FMath::Abs(Two->Pace()) > 0.1) { Hands(0.0, 0.0, 0.5); return; } Hands(0.0, 0.0, 0.0); if (AutoIn < 3.f) { return; }
 			const FRotator F(0.0, Bed->Skin->GetComponentRotation().Yaw, 0.0); const FVector At = Bed->Skin->GetComponentTransform().TransformPosition(FVector(1502.5, 0.0, 0.0)); Two->SetActorLocationAndRotation(FVector(At.X, At.Y, Ground(At.X * 0.01, At.Y * 0.01, Two)) - F.RotateVector(Two->Skin->GetRelativeLocation()) + FVector(0, 0, 4), F, false, nullptr, ETeleportType::ResetPhysics); UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: KESTIRME, cekici dorsenin onune kondu")); Next(); return; }
 		if (Bed->Tractor() == Two) { if (Me != Two) { Sit(Two); return; } if (!Bed->Hosed() || Bed->LegsDown()) { Hands(0.0, 0.0, 0.0); if (AutoIn > 2.f) { AutoIn = 0.f; Help(); } return; } Drive(Two, 1e5, Along(Two->GetActorLocation()) < Along(One->GetActorLocation()) + 22.0 ? -1.7 : 1.9, FMath::Min(AutoKmh, 25.0)); return; }
@@ -570,10 +643,10 @@ void UA9Recovery::Haul_(float Dt)
 /** Sınama: araçları yolun buhar yerinde (1817 m) kurar ve o bölümün kaydından uyanır. */
 void UA9Recovery::Jump(int32 To)
 {
-	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 9)); double Yaw = 0.0; const FVector P0 = Point(1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
+	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 9)); double Yaw = 0.0; const FVector P0 = Point(S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
 	const double Z = Ground(P0.X * 0.01, P0.Y * 0.01), Zg = Z < -9.0e5 ? 300.0 : Z; const FVector Bir = P0 + Y * 190.0 + FVector(0, 0, Zg + 105.0), Dorse = P0 + Y * 190.0 - X * 780.0 + FVector(0, 0, Zg + 85.0), Yuk = Dorse + X * (602.5 - 422.0) + FVector(0, 0, -83.0 + 303.6);
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
-	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S == EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
+	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), S == EA9Haul::Road ? 80 : 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S == EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
 	const FVector Ileri = S >= EA9Haul::Hitch ? X * 2900.0 + Y * 420.0 : FVector::ZeroVector;
 	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : S == EA9Haul::Home ? Bir : Bir + X * 1350.0)); const FVector Geri = X * (S == EA9Haul::Hitch ? 0.0 : -110.0); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse + Geri)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk + Geri)); Resume(*K);
 }

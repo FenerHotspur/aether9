@@ -151,3 +151,9 @@ Read in full; what is used, what is not and why: living world, people and animal
 
 ## The first mission is a living world (owner, 2026-12-28 16:07)
 "Bu görevin müzikleri olmak zorunda, radyo direktifleri, şoförün kendi kendine konuşması, birden bir geyiğin geçmesi yoldan etc. Bu Mission çok değerli, yaşayan bir evren yap." Heavy Recovery gets its own music, radio directions, drivers who talk to themselves and life that crosses the road. Each of these changes the drive (a hard stop for the deer loosens the chains); none is decoration. List and state: `Documentation/AGIR_KURTARMA.md`.
+
+## Standards are Ada's job (owner, 2026-12-28 16:11)
+"Neden her seferinde ben sana hatırlatmak zorundayım bu standartları, sen kendin hatırla artık her işte." Before every job read the document of that job and say nothing about it: sound `SES_DERSI.md`, light `ISIK_KITABI.md`, material `MATERIAL_AND_LIGHT_GUIDE.md`, mission `GOREV_KITABI.md`, animals and people `YASAYAN_DUNYA.md`, objects `ESYA_MEKANIKLERI.md`. The gate `Tools/a9_standart.py` runs before every package and stops it when a rule fails; an exception needs a written reason in its table. 16:10: truck sounds as in real life, every mechanical part audible: `Tools/a9_ck_mekanik_ses.py`.
+
+## The 27 tasks (owner, 2026-12-28 16:23)
+"DURMA O ZAMAN NONSTOP FULL OTONOM ÇALIŞ." Text: `Documentation/gorev_27_is_2026-12-28.txt`; live checklist: `Documentation/YIRMIYEDI_IS.md`, updated after every test. Strict order, no questions, inspect, implement, test, fix, optimize, document, next. Owner approval is never marked by Ada. Mission text: the game's own mission style (`EA9Moment::Started`), not letters in the world (16:15).

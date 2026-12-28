@@ -1,5 +1,6 @@
 // A9Lowboy.cpp : alçak dorse, beşinci teker bağlantısı, ayaklar, hava hortumları.
 #include "Florida/A9Lowboy.h"
+#include "Florida/A9Ears.h"
 #include "Florida/A9HeavyTruck.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -90,8 +91,15 @@ void AA9Lowboy::Carry(double Kg, const FVector& At) { LoadKg = FMath::Max(Kg, 0.
 void AA9Lowboy::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
 {
 	USoundBase* S = nullptr;
-	for (const TCHAR* K : { TEXT("/Game/Florida/AgirKurtarma/Ses/SW_CK_"), TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_") }) { if (!S) { S = LoadObject<USoundBase>(nullptr, *(FString(K) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); } }
+	// Üç çekimden biri (SES_DERSI.md 2); ses dünyanın yankısından geçer.
+	for (const TCHAR* K : { TEXT("/Game/Florida/AgirKurtarma/Ses/SW_CK_"), TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_") })
+	{
+		TArray<USoundBase*, TInlineAllocator<3>> All; for (int32 i = 0; i < 3; ++i) { USoundBase* X = LoadObject<USoundBase>(nullptr, *(FString(K) + Name + (i ? FString::Printf(TEXT("_%d"), i + 1) : FString())), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!X) { break; } All.Add(X); }
+		if (All.Num()) { S = All[FMath::RandHelper(All.Num())]; break; }
+	}
+	Pitch *= FMath::FRandRange(0.965f, 1.035f);
 	if (!S) { UE_LOG(LogA9Lowboy, Warning, TEXT("[A9] EKSIK SES %s"), Name); return; }
+	if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, Skin->GetComponentTransform().TransformPosition(At), Volume, Pitch, 0.3f * Volume); return; }
 	static USoundAttenuation* Near = nullptr;
 	if (!Near) { Near = NewObject<USoundAttenuation>(GetTransientPackage()); Near->AddToRoot(); Near->Attenuation.AttenuationShapeExtents = FVector(220.0); Near->Attenuation.FalloffDistance = 5200.f; Near->Attenuation.bAttenuateWithLPF = true; }
 	UGameplayStatics::PlaySoundAtLocation(this, S, Skin->GetComponentTransform().TransformPosition(At), FRotator::ZeroRotator, Volume, Pitch, 0.f, Near);
@@ -179,10 +187,23 @@ bool AA9Lowboy::Touch(AA9Walker* Who, const FVector& From, const FVector& Dir)
 	return true;      // dorseye binilmez
 }
 
+void AA9Lowboy::Rattle(float Dt)
+{
+	const FVector Go = Body->GetPhysicsLinearVelocityAtPoint(Skin->GetComponentTransform().TransformPosition(FVector(-700, 0, 90))) * 0.01, A = (Go - WasGo_) / FMath::Max(Dt, 0.004f); const float Jolt = static_cast<float>((A - WasPush_).Size()); WasGo_ = Go; WasPush_ = FMath::Lerp(WasPush_, A, 0.35);
+	Shake_ = FMath::Max(Shake_ - Dt * 12.f, FMath::Min(Jolt, 30.f)); BoomIn -= Dt; LinkIn -= Dt;
+	const float V = static_cast<float>(FMath::Abs(SeenV.load()));
+	if (V > 0.4f && Shake_ > 5.5f && BoomIn <= 0.f) { BoomIn = FMath::FRandRange(0.25f, 0.5f); Say(TEXT("Tabla"), FMath::Clamp((Shake_ - 4.f) * 0.05f, 0.08f, 0.7f) * (LoadKg > 0.0 ? 0.7f : 1.f), LoadKg > 0.0 ? 0.9f : 1.08f, FVector(-600, 0, 95)); }      // boş döşeme daha çok gümler
+	const float Need = FMath::Lerp(7.f, 1.6f, FMath::Clamp(Loose, 0.f, 1.f));
+	if (LoadKg > 0.0 && V > 0.4f && Shake_ > Need && LinkIn <= 0.f) { LinkIn = FMath::FRandRange(0.12f, 0.4f); Say(TEXT("ZincirTik"), FMath::Clamp((Shake_ - Need) * 0.05f + 0.35f * Loose, 0.05f, 0.7f), 1.f, FVector(FMath::RandBool() ? -716 : -196, FMath::RandBool() ? 127 : -127, 105)); }
+	// Dorsenin kendi röle sübabı: fren bırakılınca arkadan bir tıslama daha.
+	const float B = Truck.IsValid() && bHose ? Truck->Brake() : 0.f; if (B > HeldBrake) { HeldBrake = B; } else if (HeldBrake > 0.12f && B < HeldBrake * 0.4f) { Say(TEXT("HavaFren"), 0.2f + 0.35f * HeldBrake, 0.88f, FVector(-880, 0, 60)); HeldBrake = 0.f; }
+}
+
 void AA9Lowboy::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (!bReady || !Part.Num()) { return; }
+	Rattle(Dt);
 	AA9HeavyTruck* T = Truck.Get();
 	Away = FMath::Max(Away - Dt, 0.f);
 	if (!T && Away <= 0.f)      // beşinci teker pimin altına geldi mi
@@ -191,10 +212,11 @@ void AA9Lowboy::Tick(float Dt)
 		{
 			const FVector Off = It->Heading().UnrotateVector(Pin() - It->Plate()); const double Yaw = FMath::Abs(FMath::FindDeltaAngleDegrees(It->Heading().Rotator().Yaw, Skin->GetComponentRotation().Yaw));
 			if (*It == Freed.Get()) { if (Off.Size() < 60.0) { continue; } Freed.Reset(); }      // açılan pim, çekici altından çıkmadan yeniden kilitlenmez
-			const double Was = WasOff; WasOff = Off.X;
+			double& Last = WasOff.FindOrAdd(*It, -1000.0); const double Was = Last; Last = Off.X;      // her çekicinin kendi kaydı: tek kayıtta duran çekici ötekinin geçişini siliyordu (28 Aralık 16:16)
 			// Çene pimi hangi hızda gelirse gelsin tutar: iki kare arasında pimin öbür yanına geçtiyse de (28 Aralık, ds1: çekici hızlı girince kabin boynun altına kadar kaymıştı)
 			const bool bAt = FMath::Abs(Off.X) < 9.0 || (Was > -900.0 && Was * Off.X < 0.0 && FMath::Abs(Was - Off.X) < 120.0);
-			if (bAt && FMath::Abs(Off.Y) < 24.0 && FMath::Abs(Off.Z) < 20.0 && Yaw < 50.0) { UE_LOG(LogA9Lowboy, Display, TEXT("[A9] DORSE pim yuvada, hiz %.2f m/s"), It->Pace()); WasOff = -1000.0; Join(*It); break; }      // tablanın ağzı pimi ortaya alır
+			if (bAt && FMath::Abs(Off.Y) < 40.0 && FMath::Abs(Off.Z) < 28.0 && Yaw < 50.0) { UE_LOG(LogA9Lowboy, Display, TEXT("[A9] DORSE pim yuvada, hiz %.2f m/s"), It->Pace()); WasOff.Reset(); Join(*It); break; }
+			if (Was > -900.0 && Was * Off.X < 0.0 && FMath::Abs(Off.X) < 120.0) { UE_LOG(LogA9Lowboy, Warning, TEXT("[A9] DORSE pim kacti: yan %.0f, yukseklik %.0f cm, aci %.0f"), Off.Y, Off.Z, Yaw); }      // tablanın ağzı pimi ortaya alır
 		}
 	}
 	if (T && Settle >= 0.f)      // ağız pimi ortaya çeker: aralık yarım saniyede kapanır

@@ -33,6 +33,8 @@ public:
 	float Brake() const { return Pedal[1]; }
 	bool Parked() const { return bHandPull; }
 	double Pace() const { return SeenV.load(); }
+	/** Son kornadan bu yana geçen süre, sn: hayvanlar ve insanlar duyar. */
+	float HornAgo() const { return Horned; }
 	FQuat Heading() const { return Skin->GetComponentQuat(); }
 	bool BeamsOn() const { return Head > 0; }
 	int32 Turning() const { return Signal != 0 && Blink < 0.5f ? Signal : 0; }
@@ -54,6 +56,11 @@ private:
 	bool bSeized = false, bPump = true, bHeater = false, bPanel = false, bWasHand = true, bFastIdle = false;
 	float Aux = 1.f, Own[4] = { -135.f, -60.f, -60.f, -60.f }, Held = 0.f, Oil = 32.f;
 	int32 AuxWas = 0;
+	/** Mekanik sesler (sahip, 28 Aralık 16:10): her biri kendi parçasının işinden doğar. */
+	void Machine(float Dt);
+	void Run_(const TCHAR* Name, const FVector& At, float Volume, float Pitch);
+	TMap<FName, bool> Hushed;
+	float Horned = 99.f, Squash = 0.f, Lean = 0.f, FootWas = 0.f, ClutchWas = 0.f, SteerWas = 0.f, Cooling = 0.f, SlipIn = 0.f, BlowIn = 0.f, Crept = 0.f; int32 Torque = 0, Thrust = 0; bool bSqueal = false; double Surge = 0.0;
 	/** Kabinin sarsıntısı: koltuğun yerindeki hız ve ivme (m/s, m/s2). */
 	FVector WasV = FVector::ZeroVector, WasA = FVector::ZeroVector; float Shake = 0.f, Quiet = 0.f;
 	UPROPERTY() TObjectPtr<UBoxComponent> CabBox;

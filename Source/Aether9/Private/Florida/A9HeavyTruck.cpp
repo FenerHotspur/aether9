@@ -124,8 +124,10 @@ void AA9HeavyTruck::Tick(float Dt)
 		Water = FMath::Clamp(Water + (0.85 * Shaft - Lost) / (550000.0 + 190000.0 * Coolant) * Dt, Outside, 135.0);
 		Oil = FMath::FInterpTo(Oil, static_cast<float>(Outside + (bOn ? 18.0 + V * 1.9 : 0.0)), Dt, 0.006f);
 	}
-	Super::Tick(Dt);
+	Super::Tick(Dt); Horned += Dt;
 	if (!bReady || !Part.Num()) { return; }
+	// Duran motorun egzozu soğurken büzülür ve tık eder: sıcakken sık, soğudukça seyrek.
+	if (SeenRpm.load() < 100.0 && Water > 60.0 && (Cooling -= Dt) <= 0.f) { Cooling = FMath::FRandRange(0.5f, 1.6f) * FMath::GetMappedRangeValueClamped(FVector2f(60.f, 100.f), FVector2f(6.f, 1.f), static_cast<float>(Water)); Say(TEXT("Sogu"), FMath::FRandRange(0.10f, 0.30f), FMath::FRandRange(0.85f, 1.15f), FVector(10, 40, 100)); }
 	const bool bWarn = bKey && Driver && (Air < 60.0 || TruckF(Water) > 210.0);
 	Lit(TEXT("Uyari"), bWarn ? 1.f : 0.f);
 	if (bPanel) { Lit(TEXT("Kabin"), 1.f); }
@@ -154,12 +156,54 @@ void AA9HeavyTruck::Sound(float Dt)
 	if (Shake > 3.2f && Quiet <= 0.f && Since > 1.5f) { Quiet = FMath::FRandRange(0.09f, 0.22f); Say(TEXT("Zangir"), FMath::Clamp((Shake - 2.6f) * 0.045f, 0.04f, 0.45f), 1.f, FVector(-100, FMath::FRandRange(-70.f, 70.f), FMath::FRandRange(150.f, 215.f))); Shake *= 0.4f; }
 	if (UAudioComponent* C = Keep(TEXT("Zil"), FVector(-108, -40, 180))) { C->SetVolumeMultiplier(bKey && Air < 60.0 ? 0.30f : 0.001f); }      // düşük hava zili
 	if (UAudioComponent* C = Keep(TEXT("Isitici"), FVector(-105, 20, 150))) { C->SetVolumeMultiplier(bKey && bHeater ? 0.22f : 0.001f); }
+	Machine(Dt);
 	const float Rpm = static_cast<float>(SeenRpm.load());
 	if (UAudioComponent* C = Keep(TEXT("FanHava"), FVector(50, 0, 136))) { C->SetVolumeMultiplier(FMath::Max(0.34f * FMath::Square(FMath::Clamp(Rpm / 2100.f, 0.f, 1.2f)), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1500.f, 0.35f, 1.6f)); }
 }
 
+void AA9HeavyTruck::Run_(const TCHAR* Name, const FVector& At, float Volume, float Pitch)
+{
+	UAudioComponent* C = Keep(Name, At); if (!C) { return; }
+	const bool bHush = Volume < 0.004f; bool& bWas = Hushed.FindOrAdd(FName(Name), false); if (bWas != bHush) { bWas = bHush; C->SetPaused(bHush); }      // susan ses kanal tutmaz
+	if (!bHush) { C->SetVolumeMultiplier(Volume); C->SetPitchMultiplier(FMath::Clamp(Pitch, 0.25f, 2.5f)); }
+}
+
+/** Makinenin sesi: her parça kendi işini yaparken duyulur, hiçbiri rastgele çalmaz (SES_DERSI.md 11-12). Perdeler dişli ve mil devrinden gelir. */
+void AA9HeavyTruck::Machine(float Dt)
+{
+	const float Rpm = static_cast<float>(SeenRpm.load()), V = static_cast<float>(FMath::Abs(SeenV.load())), Foot = Pedal[1], On = FMath::Clamp((Rpm - 250.f) / 250.f, 0.f, 1.f); const int32 G = SeenGear.load();
+	const float Clutch = static_cast<float>(SeenClutch.load()), Steer = static_cast<float>(SeenSteer.load()), Ratio = static_cast<float>(FMath::Abs(Box.Ratio[FMath::Clamp(G, 0, Box.Top)]));
+	// Dönenler. Giriş mili kavrama ayrılınca yavaşlar: dişli sesi motorla değil, milin kendisiyle ötüşür.
+	const float Shaft = Clutch > 0.6f ? V / static_cast<float>(Box.Tyre) * Ratio * static_cast<float>(Box.Final) * 9.55f : Rpm;
+	Run_(TEXT("Disli"), FVector(-90, 0, 45), (G == Box.Top ? 0.05f : 0.20f) * On * FMath::Clamp(V / 3.f, 0.f, 1.f) * (0.55f + 0.45f * Load), Shaft / 1800.f);
+	Run_(TEXT("Difer"), FVector(-426, 0, 55), 0.20f * FMath::Clamp((V - 2.f) / 10.f, 0.f, 1.f) * (0.5f + 0.5f * Load), V / 10.f);
+	Run_(TEXT("Emis"), FVector(20, 95, 170), 0.42f * On * Load * FMath::Clamp(Rpm / 1900.f, 0.f, 1.1f), Rpm / 1500.f);
+	Run_(TEXT("Kompres"), FVector(5, -40, 105), bPump ? 0.20f * On : 0.f, Rpm / 1500.f);
+	const float Turning_ = FMath::Abs(Steer - SteerWas) / FMath::Max(Dt, 0.004f); SteerWas = Steer; Lean = FMath::FInterpTo(Lean, FMath::Clamp(Turning_ * 1.6f + (FMath::Abs(Steer) > FMath::DegreesToRadians(R.Lock) * 0.96f ? 0.7f : 0.f), 0.f, 1.f), Dt, 7.f);
+	Run_(TEXT("Pompa"), FVector(30, -55, 90), (0.03f + 0.22f * Lean) * On, Rpm / 1500.f * (1.f - 0.05f * Lean));
+	Run_(TEXT("CamTitre"), FVector(-118, -92, 175), 0.30f * On * FMath::Exp(-FMath::Square((Rpm - 590.f) / 90.f)) + 0.10f * On * FMath::Exp(-FMath::Square((Rpm - 1180.f) / 60.f)), Rpm / 560.f);      // cam kendi titreşiminde öter
+	Run_(TEXT("FrenSur"), FVector(-380, 0, 50), 0.34f * Foot * FMath::Clamp(V / 5.f, 0.f, 1.f), 0.6f + V / 25.f);
+	Run_(TEXT("LastikSur"), FVector(-426, 100, 10), 0.40f * FMath::Clamp((FMath::Abs(Steer) - 0.22f) / 0.3f, 0.f, 1.f) * FMath::Clamp(V / 1.2f, 0.f, 1.f) * FMath::Clamp((9.f - V) / 5.f, 0.f, 1.f), 0.8f + V / 20.f);
+	// Pedallar ve hava.
+	if (Foot > FootWas + 0.10f) { if (FootWas < 0.05f && BlowIn <= 0.f) { BlowIn = 0.35f; Say(TEXT("HavaBas"), 0.30f, 1.f, FVector(-112, 10, 60)); } FootWas = Foot; } else if (Foot < FootWas) { FootWas = Foot; } BlowIn -= Dt;
+	if ((Clutch > 0.5f) != (ClutchWas > 0.5f)) { Say(TEXT("Debriyaj"), Clutch > 0.5f ? 0.28f : 0.36f, Clutch > 0.5f ? 1.08f : 0.94f, FVector(-108, -48, 60)); } ClutchWas = Clutch;
+	// Aktarma boşluğu: çekişten sürüklenmeye geçince dişlerin arası karşı yana vurur; küçük viteste daha sert.
+	const int32 Side = Clutch > 0.5f || G == 0 ? 0 : Load > 0.18f ? 1 : V > 1.2f && Load < 0.05f ? -1 : Torque;
+	if (Side != 0 && Torque != 0 && Side != Torque && V > 0.4f) { Say(TEXT("Bosluk"), FMath::Clamp(0.10f + 0.05f * Ratio, 0.10f, 0.45f), 1.f, FVector(-240, 0, 55)); } if (Side != 0) { Torque = Side; }
+	// Beşinci teker: dorse çekerken öne, frende arkadan dayanır; yük çene ile pim arasında vurur.
+	Surge = FMath::FInterpTo(Surge, FVector::DotProduct(WasA, Skin->GetForwardVector()), Dt, 9.f);
+	const int32 Way = Surge > 0.45 ? 1 : Surge < -0.55 ? -1 : Thrust;
+	if (Mate && Way != Thrust && Thrust != 0) { Say(TEXT("Boyun"), FMath::Clamp(0.22f + 0.16f * static_cast<float>(FMath::Abs(Surge)), 0.2f, 0.75f), 1.f, FVector(-420, 0, 125)); } Thrust = Way;
+	// Makaslar: gövde yaylarının üstünde ne kadar gezindiyse yapraklar o kadar sürtünür.
+	const FRotator Q = Skin->GetComponentRotation(); const float Now = static_cast<float>(Q.Roll * 1.3 + Q.Pitch); SlipIn -= Dt; Crept += FMath::Min(FMath::Abs(Now - Squash), 1.f); Squash = Now;
+	if (Crept > 1.7f && SlipIn <= 0.f) { Say(TEXT("Yay"), FMath::Clamp(0.14f + 0.05f * Crept, 0.14f, 0.38f), 1.f, FVector(FMath::RandBool() ? -426.f : 0.f, FMath::RandBool() ? 60.f : -60.f, 60)); Crept = 0.f; SlipIn = 0.8f; }
+	// Durmanın son metresinde kampana öter; pedal bırakılana kadar bir kez.
+	if (V > 3.f || Foot < 0.05f) { bSqueal = V > 3.f; } else if (bSqueal && Foot > 0.15f && V < 1.4f && V > 0.2f) { bSqueal = false; Say(TEXT("FrenCiyak"), 0.10f + 0.22f * Foot, FMath::FRandRange(0.92f, 1.06f), FVector(-426, 90, 50)); }
+}
+
 void AA9HeavyTruck::OnHorn()
 {
+	Horned = 0.f;
 	if (Air < 30.0) { Say(TEXT("HavaFren"), 0.4f, 1.2f, FVector(-90, 30, 275)); return; }
 	Say(TEXT("HavaliKorna"), 1.f, 1.f, FVector(-90, 30, 275)); Air -= 1.6;
 }

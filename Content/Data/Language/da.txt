@@ -6300,3 +6300,12 @@ Choose a Mission	Vælg en mission
 Every Flight, the Moonbase, Career and Your Records	Alle flyvninger, månebasen, karrieren og dine optegnelser
 Go Back to Where You Are	Vend tilbage til, hvor du er
 Powered Descent	Motordrevet nedstigning
+The crane	Kranen
+Eddie	Eddie
+Walt	Walt
+HEAVY RECOVERY    THE QUAY    14 JULY 1969	TUNG BJÆRGNING    KAJEN    14. JULI 1969
+HEAVY RECOVERY    TRACTOR FOUR	TUNG BJÆRGNING    TRÆKKER FIRE
+HEAVY RECOVERY    TRACTOR SEVEN	TUNG BJÆRGNING    TRÆKKER SYV
+Lift a rocket engine onto a trailer. Eight tons, and no second one.	Løft en raketmotor op på en trailer. Otte ton, og der findes ikke én til.
+Chain the engine down. Then drive it to the pad, and keep an eye on the water.	Spænd motoren fast. Kør den så til rampen, og hold øje med kølevandet.
+Follow the steam. Move the dead truck, take the trailer, finish the drive.	Følg dampen. Flyt den døde lastbil, overtag traileren, og kør turen færdig.

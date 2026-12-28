@@ -1,0 +1,27 @@
+"""STANDART KAPISI (sahip, 28 Aralık 2026 16:11: "sen kendin hatırla artık her işte"). Oyuna giden her paketten önce çalışır; kalan varsa paket yapılmaz.
+python3 Tools/a9_standart.py <eski commit>      Bakar: SES_DERSI.md (sınav, en az üç çekim), HLSL/py söz dizimi yok sayılmaz, korunan dünyalara dokunulmaz.
+Bir kural bilerek aşılıyorsa sebebi ISTISNA tablosuna yazılır; boş geçilmez."""
+import os,re,subprocess,sys,glob
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..');sys.path.insert(0,'Tools');import a9_ses_olc as so
+eski=sys.argv[1];D=[f for f in subprocess.run(['git','diff','--name-only',eski,'HEAD'],capture_output=True,text=True).stdout.split('\n') if f and os.path.exists(f)];K=[]
+ISTISNA={'SW_CK_Difer':'dingil dişlisinin inlemesi: makine sesi, sürekli ton','SW_CK_Pompa':'hidrolik pompa ötüşü: makine sesi, sürekli ton','SW_CK_Kompres':'kompresör 25 vuruş/sn: makinenin kendi hızı','SW_CK_FrenCiyak':'balata ötüşü 2,2 kHz, insan sesi bandının üstünde'}
+# 1 ses sınavı
+for f in D:
+    if f.endswith('.wav') and '/Florida/' in f and 'Soz_' not in f and '/Radyo/' not in f:
+        r,t,H=so.olc(f);ad=re.sub(r'_\d$','',os.path.basename(f)[:-4]);H=[h for h in H if not(h.startswith('GIRTLAK') and ad in ISTISNA)]
+        if H: K.append('SES %s: %s'%(os.path.basename(f),', '.join(H)))
+# 2 en az üç çekim: kodda Say(...) ile çalınan yeni vurmalı sesin _2 ve _3'ü olmalı
+yeni={re.sub(r'_[23]$','',os.path.basename(f)[:-4]) for f in D if f.endswith('.wav') and 'SW_CK_' in f};kod=''.join(open(f,encoding='utf-8').read() for f in glob.glob('Source/Aether9/Private/Florida/*.cpp'))
+TEK={'Mars','Dur','Bogul','HavaliKorna','KornaIc','TelsizAc','TelsizKapa'}      # uzun, tek seferlik olaylar
+for a in sorted(yeni):
+    k=a[6:]
+    if k not in TEK and re.search(r'Say\(TEXT\("%s"\)'%k,kod) and not all(glob.glob('Kaynak_Varliklar/Florida/AgirKurtarma/ses/%s_%d.wav'%(a,i)) for i in(2,3)): K.append('CEKIM %s: üç çekim yok'%a)
+# 3 korunan dünyalar
+for f in D:
+    if re.search(r'(^|/)(Moon|Mars|Ay|L_Test)(/|\.|_)',f) and f.startswith(('Content/','Source/')): K.append('KORUNAN '+f)
+# 4 betik söz dizimi
+for f in D:
+    if f.endswith('.py'):
+        try: compile(open(f,encoding='utf-8').read(),f,'exec')
+        except SyntaxError as e: K.append('BETIK %s: %s'%(f,e))
+print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)
