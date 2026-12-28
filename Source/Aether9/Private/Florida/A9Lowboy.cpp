@@ -269,7 +269,7 @@ static FAutoConsoleCommandWithWorldAndArgs GLowboy(TEXT("a9.Dorse"), TEXT("Alcak
 		else if (A[0] == TEXT("koy") && A.Num() > 3)
 		{
 			const FRotator Q(0, FCString::Atod(*A[3]), 0); const FVector At(FCString::Atod(*A[1]) * 100., FCString::Atod(*A[2]) * 100., 0.); FHitResult Hit; FCollisionQueryParams P(NAME_None, false, *It);
-			if (W->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 1500), At - FVector(0, 0, 1500), ECC_Visibility, P)) { It->SetActorLocationAndRotation(Hit.ImpactPoint - Q.RotateVector(It->Skin->GetRelativeLocation()) + FVector(0, 0, 4), Q, false, nullptr, ETeleportType::ResetPhysics); }
+			if (W->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 350), At - FVector(0, 0, 1500), ECC_Visibility, P)) { It->SetActorLocationAndRotation(Hit.ImpactPoint - Q.RotateVector(It->Skin->GetRelativeLocation()) + FVector(0, 0, 4), Q, false, nullptr, ETeleportType::ResetPhysics); }
 		}
 		else if (!It->Work(A[0])) { UE_LOG(LogA9Lowboy, Warning, TEXT("[A9] DORSE boyle is yok: %s"), *A[0]); }
 		return;
