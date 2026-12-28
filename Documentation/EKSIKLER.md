@@ -35,7 +35,7 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 
 | Ne | Eski dünyada | Yeni haritada | Durum |
 |---|---|---|---|
-| Postacı | yok | yalnız posta kutuları | açık. Sahip 29 Aralık 00:46: **iki postacı, biri genç biri yaşlı** (`Florida/Posta/sahip/03, 04`); bedenleri Eddie onaylanınca. Yaşlı kasabayı yürür, genç kırı araçla dolaşır; kutunun bayrağını oyuncu kaldırır, postacı indirir |
+| Postacı | yok | yalnız posta kutuları | izi var, bedeni yok: çalışan kutu, bayrak, mektuplar yazıldı (A9Mailbox), denenecek. Oyuncunun evindeki kutu daha değişmedi. açık. Sahip 29 Aralık 00:46: **iki postacı, biri genç biri yaşlı** (`Florida/Posta/sahip/03, 04`); bedenleri Eddie onaylanınca. Yaşlı kasabayı yürür, genç kırı araçla dolaşır; kutunun bayrağını oyuncu kaldırır, postacı indirir |
 | Gazeteci çocuk | yok (gazete var) | gazete okunuyor, getiren yok | gazetenin kendisi yazıldı (A9Rounds: sabah sundurmaya düşer, 14-16 Temmuz sayıları), denenmedi. Bedeni sonra |
 | İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | üç araç, turları, levha, altı dondurma yazıldı | YAZILDI, oyunda denenmedi (`A9IceCream.cpp`, is1). Sahil 10.30-17.30, okul 11-18, liman 13-20; kapalı havada satış yok; güneşte erir. Şoför insanlar onaylanınca |
 | Otobüs ve durağı | sürülüyor | yok | açık: tek hat, ev, okul, liman, üs |
