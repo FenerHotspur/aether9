@@ -64,4 +64,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Evin önündeki kamyonet (sahip 29 Aralık 00:38: "en son ürettiğimiz truck neden orada değil") | yeni model var | eski model duruyordu | düzeltildi, oyunda görülecek (`a9_mp_ev.py`; `a9_fl_kur.py` de artık yenisini koyar) |
 | İstenen resimler: dondurma 3, okul 4, karakol 4, SILO-4 3, posta 4, durak 1, su kulesi 1, liman 2, itfaiye 1 | yok | geldi, 29 Aralık 00:34-00:50 | dondurma kullanıldı; ötekiler sırasını bekler. Posta kutuları da geldi (00:55): 23 resmin hepsi tamam |
 | Her eşya Evi'nin aletleri seviyesinde (sahip, 29 Aralık 01:29: "bazı telefonlar görüyorum oyunda sürükle bırak Asset gibi hepsini düzelt. Tüm Assetleri") | yok | telefonlar kutudan yapılmış, tuşsuz | sürekli kural. Sıra: telefonlar (6 yerde), sonra oda oda: Earl, BAY 3, garaj, siren odası, lokanta, oyuncunun evi. Liste `ESYA_STANDARDI.md` |
-| Eksik resim listesi (sahip, 29 Aralık 01:31) | | 11 resim | `EKSIK_RESIMLER_2.txt` |
+| Eksik resim listesi (sahip, 29 Aralık 01:31) | | 11 resimden 6. geldi (01:38, `AgirKurtarma/baglama_sahip`) | `EKSIK_RESIMLER_2.txt` |
