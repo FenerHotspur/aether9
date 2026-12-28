@@ -22,6 +22,7 @@ cg=cv2.blur(h,(61,61))-h;cuk=np.clip(sm(.10,.45,cg)+wet+sm(1.3,.8,h),0,1)      #
 veg=cv2.GaussianBlur(veg,(0,0),2.);ic=sm(90.,260.,du)      # tuz rüzgârının etkisi azalır
 kumul=sm(20.,34.,du)*sm(125.,88.,du)*sm(.9,1.6,h);cali=np.clip(veg*(1-.55*ic)+.75*sm(84.,112.,du)*sm(230.,150.,du)*(1-kumul),0,1);mese=veg*ic*(1-.8*cuk)*np.clip(.75+.35*gur(22),0,1)
 palm=np.clip(veg*(.30+.70*cuk)*np.clip(.6+.5*gur(14),0,1)+.16*ot*sm(.6,1.6,gur(9)),0,1)*sm(60.,130.,du)
+mese=mese*sm(9.,15.,dy)      # tacı 8-10 m: yolun üstüne dal sarkmasın (sahip, 28 Aralık 06:14)
 H=np.dstack([mese,cali,kumul,palm])*bos[...,None]      # BGRA dosya: B meşe, G çalı, R kumul, A palmiye
 os.makedirs(K+'Pcg3',exist_ok=True);o=cv2.resize(H,(2048,2048),interpolation=cv2.INTER_AREA);H[...]=H;cv2.imwrite(K+'Pcg3/T_FL3_Habitat.png',(np.clip(o,0,1)*255+.5).astype('uint8'))
 for ad,m in(('kumul otu',H[...,2]),('çalı',H[...,1]),('meşe',H[...,0]),('palmiye',H[...,3])): print('%-10s %.2f km2'%(ad,(m>.3).sum()/1e6))
