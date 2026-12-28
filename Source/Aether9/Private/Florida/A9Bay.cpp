@@ -72,9 +72,9 @@ void AA9Bay::Turn(int32 i, double Deg)
 /** Fişin uçları değiyorsa devrenin kendi direnci, değmiyorsa açık devre. */
 double AA9Bay::Ohms(int32 k) const { return Loose[k] > 0.25 ? 1.0e9 : A9Bay::Coil[k]; }
 
-void AA9Bay::Receive(double Knock)
+void AA9Bay::Receive(double Crane, double Road)
 {
-	Peak = FMath::Max(Knock, 0.0); for (int32 k = 0; k < 3; ++k) { Loose[k] = 0.0; Seen[k] = 0; }
+	Peak = FMath::Max3(Crane, Road, 0.0); for (int32 k = 0; k < 3; ++k) { Loose[k] = 0.0; Seen[k] = 0; }
 	// Neden sonuç: sert değiş, kutunun en ucundaki (en uzun kolu olan) fişi yarım santim çıkarır.
 	if (Peak > A9Bay::Gate) { Loose[2] = 0.55; }
 	for (int32 k = 0; k < 3; ++k) { if (Comps.IsValidIndex(Plug[k])) { Comps[Plug[k]]->SetRelativeLocation(Parts[Plug[k]].At + Parts[Plug[k]].Axis.GetSafeNormal() * Loose[k]); } }
@@ -86,6 +86,12 @@ void AA9Bay::Receive(double Knock)
 			UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/AgirKurtarma/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Bay, Error, TEXT("[A9] BAY model yok: %s"), N); continue; }
 			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(M); C->SetRelativeLocationAndRotation(FVector(0.0, -60.0, 0.0), FRotator(0.0, 90.0, 0.0)); C->SetCollisionProfileName(TEXT("BlockAll")); C->RegisterComponent(); Engine.Add(C);
 		}
+	}
+	for (UStaticMeshComponent* C : Trace) { if (C) { C->DestroyComponent(); } } Trace.Reset();
+	for (const double M : { Crane, Road })      // her darbenin izi kâğıtta kalır: ince, kısa çizgi
+	{
+		if (M < 0.05 || !Parts.IsValidIndex(PRec) || !Parts[PRec].Mesh) { continue; } UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[PRec].Mesh); C->SetMaterial(0, Comps[PRec]->GetMaterial(0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->RegisterComponent();
+		const FVector Up = Parts[PRec].Axis.GetSafeNormal(); C->SetRelativeLocationAndRotation(Parts[PRec].At + Up * 0.4, FQuat(Up, -FMath::DegreesToRadians(-150.0 + 100.0 * FMath::Min(M, 3.0)))); C->SetRelativeScale3D(FVector(0.86)); Trace.Add(C);
 	}
 	UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY motor iceride: en sert degis %.2f m/s, gevsek fis %s"), Peak, Loose[2] > 0.0 ? TEXT("var") : TEXT("yok"));
 }
@@ -176,6 +182,6 @@ FString AA9Bay::Report() const { return FString::Printf(TEXT("BAY kapi %.2f, kop
 static FAutoConsoleCommandWithWorldAndArgs GBay(TEXT("a9.Bay"), TEXT("BAY 3 denemesi: a9.Bay motor <degis> | ac | kapa | kullan <parca> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	AA9Bay* B = AA9Bay::Get(W); if (!B) { UE_LOG(LogA9Bay, Warning, TEXT("[A9] BAY haritada yok")); return; } const FString C = A.Num() ? A[0] : TEXT("durum");
-	if (C == TEXT("motor")) { B->Receive(A.Num() > 1 ? FCString::Atod(*A[1]) : 0.3); } else if (C == TEXT("ac")) { B->Door(true); } else if (C == TEXT("kapa")) { B->Door(false); } else if (C == TEXT("kullan") && A.Num() > 1) { B->Use(B->Find(*A[1]), nullptr); }
+	if (C == TEXT("motor")) { B->Receive(A.Num() > 1 ? FCString::Atod(*A[1]) : 0.3, A.Num() > 2 ? FCString::Atod(*A[2]) : 0.1); } else if (C == TEXT("ac")) { B->Door(true); } else if (C == TEXT("kapa")) { B->Door(false); } else if (C == TEXT("kullan") && A.Num() > 1) { B->Use(B->Find(*A[1]), nullptr); }
 	UE_LOG(LogA9Bay, Display, TEXT("[A9] %s"), *B->Report());
 }));

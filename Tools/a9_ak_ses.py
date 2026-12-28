@@ -81,6 +81,8 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  EviYumusak=('Evi','d',"That is nothing. I have had worse from an elevator."),
  EviOrta=('Evi','d',"A knock. A small one. ... I will write it down, so it stays small."),
  EviSert=('Evi','d',"Hm. ... Somebody met a pothole. The pothole won."),
+ EviVinc=('Evi','d',"That one is the crane. ... Eight tons, and a nervous hand."),
+ EviYol=('Evi','d',"That one is the road. Something ran out in front of you. ... Or you were thinking about lunch."),
  EviUclar=('Evi','d',"Now the leads. One, two, three. The needle should come up, near ten."),
  EviIpucu=('Evi','d',"Touch the lead, and wait for the needle. It is shy. It is not wrong."),
  EviBir=('Evi','d',"Good."),

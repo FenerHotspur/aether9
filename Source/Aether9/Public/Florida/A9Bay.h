@@ -19,8 +19,8 @@ public:
 	virtual const TCHAR* FloorAt(const FVector& World) const override { return TEXT("Asfalt"); }
 	virtual FString Report() const override;
 
-	/** Motoru içeri alır ve yolun izini yazar: en sert değiş (m/sn). */
-	void Receive(double Knock);
+	/** Motoru içeri alır ve yolun izini yazar: vincin indirişi ve yoldaki en sert fren (m/sn). Kâğıtta ikisi ayrı izdir, ibre büyüğünde durur. */
+	void Receive(double Crane, double Road);
 	/** Teknisyenin durduğu yer ve masanın önü (dünya, cm), bakış yönü. */
 	FVector Stand() const { return GetActorTransform().TransformPosition(FVector(385.0, -60.0, 0.0)); }
 	double Facing() const { return GetActorRotation().Yaw + 180.0; }
@@ -56,6 +56,7 @@ private:
 	bool bRead = false, bMended = false;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Engine;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Ink;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Trace;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Rail;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor;
 };

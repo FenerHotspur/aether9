@@ -101,7 +101,7 @@ void AA9TieDown::Take(AA9Walker* Who)
 	if (Loop >= 0.0) { return; }
 	const FVector At = GetActorLocation();
 	if (!bOn) { bOn = true; Pull = 0.6f; A9Haul::Hit(this, TEXT("Zincir"), At, 0.9f, 0.9f); }
-	else if (Pull < 4.5f) { Pull = FMath::Min(FMath::FloorToFloat(Pull) + 1.f, 5.f); Swing = 1.f; A9Haul::Hit(this, TEXT("ElFrenCek"), At, 0.75f, 0.72f + 0.11f * Pull); if (Pull >= 4.f) { A9Haul::Hit(this, TEXT("Gicir"), At, 0.35f, 1.35f); } }
+	else if (Pull < 4.5f) { Pull = bRust && Pull < 3.f ? Pull + 0.5f : FMath::Min(FMath::FloorToFloat(Pull) + 1.f, 5.f); Swing = 1.f; A9Haul::Hit(this, TEXT("ElFrenCek"), At, 0.75f, (bRust ? 0.58f : 0.72f) + 0.11f * Pull); if (bRust && Pull < 4.f) { A9Haul::Hit(this, TEXT("Gicir"), At, 0.55f, 0.62f + 0.05f * Pull); } if (Pull >= 4.f) { A9Haul::Hit(this, TEXT("Gicir"), At, 0.35f, 1.35f); } }
 	else { A9Haul::Hit(this, TEXT("Tik"), At, 0.7f, 0.55f); }      // dolu diş: kol artık kıpırdamaz
 	Shown = -1.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV zincir %.1f dis"), Pull);
 	if (Do) { Do(this); }
@@ -188,7 +188,7 @@ AA9Handy* UA9Recovery::Spot(AActor* On, const FVector& At, const FVector& Half, 
 
 void UA9Recovery::Begin()
 {
-	End(); Step = EA9Haul::Lift; Sub = 0; In = 0.f; bSet = false; HintIn = 0.f; Knock = Farthest = Tight = Shaken = 0.0; Cool = 0.f; bSaved = false; bClamp = bPuddle = false; Began = FPlatformTime::Seconds();
+	End(); Step = EA9Haul::Lift; Sub = 0; In = 0.f; bSet = false; HintIn = 0.f; Knock = Farthest = Tight = Shaken = Bump = 0.0; Cool = 0.f; bSaved = false; bClamp = bPuddle = false; Began = FPlatformTime::Seconds();
 	if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 14; S->Hour = 6.7; S->Pass(0.0); }      // sabahın ilk işi: güneş yeni doğmuş
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV basladi: Agir Kurtarma"));
 	if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(FVector(A9Haul::CraneAt * 100.0, 900.0), false, nullptr, ETeleportType::TeleportPhysics); }
@@ -211,7 +211,7 @@ void UA9Recovery::Go(EA9Haul To)
 /** Dört zincir ve üst su hortumunun kelepçesi. */
 void UA9Recovery::Chains()
 {
-	for (int32 i = 0; i < 4; ++i) { AA9TieDown* C = GetWorld()->SpawnActor<AA9TieDown>(); C->Lay(Bed, A9Haul::Hooks[i], Bed->Skin->GetComponentTransform().InverseTransformPosition(Load->GetActorTransform().TransformPosition(Load->Lug[i] - FVector(0, 0, 200.0)))); Chain.Add(C); }
+	for (int32 i = 0; i < 4; ++i) { AA9TieDown* C = GetWorld()->SpawnActor<AA9TieDown>(); C->Lay(Bed, A9Haul::Hooks[i], Bed->Skin->GetComponentTransform().InverseTransformPosition(Load->GetActorTransform().TransformPosition(Load->Lug[i] - FVector(0, 0, 200.0)))); C->bRust = i == 2; Chain.Add(C); }      // dört zincirden biri paslıdır: iki kat çekiş ister, inler (sahibin raporu, 28 Aralık)
 	Hose = Spot(One, FVector(38.0, 34.0, 118.0), FVector(20.0), nullptr); Hose->Wear(TEXT("SM_AK_Kelepce"));
 	Hose->Do = [this](AA9Handy* H) { if (H->Count < 3) { ++H->Count; A9Haul::Hit(H, TEXT("Gicir"), H->GetActorLocation(), 0.5f, 1.2f + 0.12f * H->Count); H->Shape->AddLocalRotation(FRotator(0, 0, 60)); if (H->Count == 3) { bClamp = true; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV kelepce sikildi")); } } else { A9Haul::Hit(H, TEXT("Tik"), H->GetActorLocation(), 0.5f, 0.7f); } };
 }
@@ -220,7 +220,7 @@ void UA9Recovery::Remember(UA9FloridaSave& B) const
 {
 	B.Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(Step)); if (Step == EA9Haul::Off) { return; }
 	auto N = [&B](const TCHAR* K, double V) { B.Parts.Add(FString(TEXT("Gorev/Agir/")) + K, FMath::RoundToInt32(V)); };
-	N(TEXT("Degis"), Knock * 100.0); N(TEXT("Zincir"), Tight * 10.0); N(TEXT("Sarsinti"), Shaken * 100.0); N(TEXT("Kurtuldu"), bSaved); N(TEXT("Kelepce"), bClamp); N(TEXT("Yol"), Farthest);
+	N(TEXT("Degis"), Knock * 100.0); N(TEXT("Zincir"), Tight * 10.0); N(TEXT("Sarsinti"), Shaken * 100.0); N(TEXT("Fren"), Bump * 100.0); N(TEXT("Kurtuldu"), bSaved); N(TEXT("Kelepce"), bClamp); N(TEXT("Yol"), Farthest);
 	if (One) { N(TEXT("Su"), One->WaterC()); }
 	if (Bed) { N(TEXT("Bagli"), Bed->Tractor() == One ? 1 : Bed->Tractor() == Two && Two ? 2 : 0); N(TEXT("Hortum"), Bed->Hosed()); N(TEXT("Ayak"), Bed->LegsDown()); }
 	for (int32 i = 0; i < Chain.Num(); ++i) { N(*FString::Printf(TEXT("Dis%d"), i), Chain[i]->Pull * 10.f); }
@@ -235,7 +235,7 @@ bool UA9Recovery::Resume(const UA9FloridaSave& B)
 	if (To == EA9Haul::Lift || !B.Cars.Contains(TEXT("Gorev/Bir")) || !B.Cars.Contains(TEXT("Gorev/Dorse")) || !B.Cars.Contains(TEXT("Gorev/Yuk"))) { Begin(); return true; }
 	WasAt = B.Cars; WasIs = B.Parts; Waking = To == EA9Haul::Call ? EA9Haul::Steam : To == EA9Haul::Cone ? EA9Haul::Sky : To; Step = Waking; In = 0.f; Sub = 0; bSet = false; HintIn = 0.f; Cool = 0.f; Began = FPlatformTime::Seconds();
 	auto N = [this](const TCHAR* K) { const int32* V = WasIs.Find(FString(TEXT("Gorev/Agir/")) + K); return V ? *V : 0; };
-	Knock = N(TEXT("Degis")) * 0.01; Tight = N(TEXT("Zincir")) * 0.1; Shaken = N(TEXT("Sarsinti")) * 0.01; bSaved = N(TEXT("Kurtuldu")) > 0; bClamp = N(TEXT("Kelepce")) > 0; Farthest = N(TEXT("Yol"));
+	Knock = N(TEXT("Degis")) * 0.01; Tight = N(TEXT("Zincir")) * 0.1; Shaken = N(TEXT("Sarsinti")) * 0.01; Bump = N(TEXT("Fren")) * 0.01; bSaved = N(TEXT("Kurtuldu")) > 0; bClamp = N(TEXT("Kelepce")) > 0; Farthest = N(TEXT("Yol"));
 	if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(WasAt[TEXT("Gorev/Bir")].GetLocation() + FVector(0, 0, 700.0), false, nullptr, ETeleportType::TeleportPhysics); }
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV kayittan: %s"), A9Haul::Names[static_cast<int32>(Waking)]); return true;
 }
@@ -500,7 +500,8 @@ void UA9Recovery::Tick(float Dt)
 		// Zincir: sert sarsıntı ve viraj gevşek zinciri daha da gevşetir.
 		const FVector V = One->GetVelocity() * 0.01, A = (V - WasV) / FMath::Max(Dt, 0.004f); WasV = V; const double G = FVector2D(A.X, A.Y).Size() / 9.81; if (G > 0.32 && In > 1.f) { Shaken += (G - 0.32) * Dt; for (AA9TieDown* C : Chain) { C->Slacken(static_cast<float>((G - 0.32) * Dt * (C->Pull < 3.f ? 1.6 : 0.35))); } }
 		// Sert fren: sekiz ton öne yüklenir, zincirleri çeker; geyiğe basılan fren zincirde kalır.
-		const double Stop = FMath::Min(-FVector::DotProduct(A, One->GetActorForwardVector()) / 9.81, 0.8); Push = FMath::FInterpTo(Push, Stop, static_cast<double>(Dt), 6.0); if (Push > 0.26 && In > 1.f) { for (AA9TieDown* C : Chain) { C->Slacken(static_cast<float>((Push - 0.26) * Dt * (C->Pull < 3.f ? 9.0 : 5.0))); } }
+		const double Stop = FMath::Min(-FVector::DotProduct(A, One->GetActorForwardVector()) / 9.81, 0.8); Push = FMath::FInterpTo(Push, Stop, static_cast<double>(Dt), 6.0); if (In > 1.f) { Bump = FMath::Max(Bump, (Push - 0.30) * 1.96); }      // kaydedicinin yol izi: 0,3 g üstündeki frenin 0,2 saniyede verdiği hız değişimi, m/sn
+		 if (Push > 0.26 && In > 1.f) { for (AA9TieDown* C : Chain) { C->Slacken(static_cast<float>((Push - 0.26) * Dt * (C->Pull < 3.f ? 9.0 : 5.0))); } }
 		Tight = 9.0; for (const AA9TieDown* C : Chain) { Tight = FMath::Min(Tight, static_cast<double>(C->Pull)); }
 		if (Sub == 0 && S > 330.0) { Say(TEXT("RuthKahve")); Sub = 1; }
 		if (Sub == 1 && One->WaterC() > 97.0) { Say(TEXT("HavaDurumu")); Sub = 2; }      // balıkçı buharı görür
@@ -683,12 +684,12 @@ void UA9Recovery::Bay_(float Dt)
 	if (Sub == 0)
 	{
 		if (Talking() || Line.Num() || In < 1.f) { return; } if (Bird && UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->HandOver(); } AA9Walker* W = Person(true); if (!W) { return; }
-		B->Receive(FMath::Max(Knock, Shaken)); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("BAY 3, RECEIVING AND INSPECTION"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
+		B->Receive(Knock, Bump); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("BAY 3, RECEIVING AND INSPECTION"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
 	}
 	if (Sub == 1)
 	{
 		Hint(Dt, 22.f, TEXT("EviKutu")); if (!B->Opened() || Talking()) { return; }
-		Count(B->Worst()); Say(B->Worst() < 0.35 ? TEXT("EviYumusak") : B->Worst() > 0.55 ? TEXT("EviSert") : TEXT("EviOrta")); Say(TEXT("EviUclar")); Sub = 2; In = 0.f; HintIn = 0.f; return;
+		Count(B->Worst()); Say(B->Worst() < 0.35 ? TEXT("EviYumusak") : B->Worst() > 0.55 ? TEXT("EviSert") : TEXT("EviOrta")); if (B->Worst() >= 0.35) { Say(Knock >= Bump ? TEXT("EviVinc") : TEXT("EviYol")); } Say(TEXT("EviUclar")); Sub = 2; In = 0.f; HintIn = 0.f; return;
 	}
 	if (Sub == 2)
 	{

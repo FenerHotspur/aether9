@@ -46,7 +46,7 @@ public:
 	void Lay(AA9Lowboy* Bed, const FVector& From, const FVector& To);
 	/** 0 takılı değil, 1-5 diş. Yolda sarsıntı gevşetir. */
 	float Pull = 0.f;
-	bool bOn = false;
+	bool bOn = false, bRust = false;
 	/** Çekme zinciri: iki araç arasında, dünyada iki nokta. Boşluk (cm) sarkmayı verir. */
 	void Between(const FVector& From, const FVector& To, double Slack);
 	void Slacken(float By) { Pull = FMath::Max(Pull - By, 0.f); Shown = -1.f; }
@@ -121,7 +121,7 @@ private:
 	int32 Sub = 0;
 	bool bSet = false;
 	/** Elden ele geçenler. */
-	double Knock = 0.0, Push = 0.0, Farthest = 0.0, Tight = 0.0, Began = 0.0, Shaken = 0.0;
+	double Knock = 0.0, Push = 0.0, Farthest = 0.0, Tight = 0.0, Began = 0.0, Shaken = 0.0, Bump = 0.0;
 	bool bClamp = false, bPuddle = false, bSaved = false; float Cool = 0.f;
 	UPROPERTY() TObjectPtr<AA9Crane> Crane;
 	UPROPERTY() TObjectPtr<AA9Cargo> Load;
