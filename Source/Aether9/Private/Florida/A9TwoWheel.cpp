@@ -478,7 +478,7 @@ void AA9TwoWheel::StepBike(float Dt)
 	{
 		const float Hard = FMath::Clamp((Hit - 12.f) / 130.f, 0.f, 1.f);
 		Play(Hard > 0.12f ? TEXT("SW_BK_Vur") : TEXT("SW_BK_Tas"), 0.20f + 0.75f * FMath::Sqrt(Hard), FMath::FRandRange(0.92f, 1.08f) * (1.1f - 0.25f * Hard));
-		A9Gamepad::Kick(this, 0.25f + 0.75f * Hard, 0.07f + 0.13f * Hard, Hard > 0.15f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f;
+		A9Gamepad::Kick(this, 0.25f + 0.75f * Hard, 0.07f + 0.13f * Hard, Hard > 0.15f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f; ++Knocks;
 	}
 	Jolt = FMath::FInterpTo(Jolt, 0.f, Dt, 7.f);
 	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(B.Buzz) / 26.f, 0.f, 0.55f));

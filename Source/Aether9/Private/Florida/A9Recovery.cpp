@@ -320,7 +320,7 @@ bool UA9Recovery::Ride(float Dt)
 	RideAt = FMath::Max(RideAt, 1); double T9 = 0.0; FVector2D On = Along(RideAt, T9); while (RideAt < N - 1 && T9 >= 1.0) { ++RideAt; On = Along(RideAt, T9); }
 	double Ahead = 3.0 + 0.9 * V; int32 k9 = RideAt; FVector2D To = On; while (Ahead > 0.0) { const double Gap = FVector2D::Distance(To, A9Dawn::Way[k9]); if (Gap >= Ahead) { To += (A9Dawn::Way[k9] - To).GetSafeNormal() * Ahead; break; } Ahead -= Gap; To = A9Dawn::Way[k9]; if (k9 == N - 1) { break; } ++k9; }
 	const FVector2D T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, A9Dawn::Way[RideAt]), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
-	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V); }
+	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f, vurus %d"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V, Bike->Knocks); }
 	const bool bLast = RideAt == N - 1; double Want = FMath::Abs(Turn) > 0.35 ? 2.6 : 6.2; if (bLast) { Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.6 * FMath::Max(Left - 1.5, 0.0))); } else if (Left < 14.0) { Want = FMath::Min(Want, 3.4); }
 	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 0.9, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
 }

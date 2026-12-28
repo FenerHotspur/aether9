@@ -24,6 +24,7 @@ class AETHER9_API AA9TwoWheel : public APawn
 {
 	GENERATED_BODY()
 public:
+	int32 Knocks = 0;      // gidona gelen vuruş sayısı: sınama yazar
 	AA9TwoWheel();
 	virtual void OnConstruction(const FTransform& At) override;
 	virtual void BeginPlay() override;
