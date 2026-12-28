@@ -1,5 +1,6 @@
 // A9SkyCrane.cpp : bkz. A9SkyCrane.h
 #include "Florida/A9SkyCrane.h"
+#include "Haptics/A9Haptics.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -220,6 +221,11 @@ void AA9SkyCrane::Tick(float Dt)
 		const float J = static_cast<float>(S.Shake) * 0.05f, T = GetWorld()->GetTimeSeconds(); Eye->SetRelativeRotation(FRotator(LookPitch + J * FMath::Sin(T * 116.f), LookYaw + (Place ? 180.f : 0.f), J * FMath::Sin(T * 87.f))); if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
 	Sound(Dt);
+	if (UA9Haptics* Hap = Driver ? UA9Haptics::Get(this) : nullptr)      // palin geçişi: 185 devir/dk x 6 pal = 18,5 Hz; geçiş hızındaki titreme ve ip yükü benzetimden gelir
+	{
+		A9Haptic::FTelemetry T; const float Lift = FMath::Clamp(static_cast<float>(S.Thrust / 1.35e5), 0.f, 1.5f); T.Blade = static_cast<float>(S.Rotor) * 18.5f; T.Strain = FMath::Clamp(0.45f * static_cast<float>(S.Shake) + 0.35f * Lift + static_cast<float>(RopeTons()) / 9.f * 0.3f, 0.f, 1.2f);
+		T.Torque = Lift / 1.5f; T.Speed = static_cast<float>(Speed().Size()); const float Tug = static_cast<float>(FMath::Abs(RopeTons() - FeltRope)) / Dt; FeltRope = RopeTons(); T.Jolt = Tug / 30.f; T.bGround = true; Hap->Feed(A9Haptic::Helicopter, T);
+	}
 	if ((Gust -= Dt) <= 0.f && S.Rotor > 0.5) { Gust = 1.2f; AA9Birds::Scare(this, GetActorLocation(), 14000.f); }
 	if ((TellIn -= Dt) <= 0.f && S.Rotor > 0.3) { TellIn = 10.f; UE_LOG(LogA9SkyCrane, Display, TEXT("[A9] %s"), *Report()); }
 }

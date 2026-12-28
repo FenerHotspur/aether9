@@ -1,5 +1,6 @@
 // A9Crane.cpp : dönüş, bom, kanca, dört ayak, sarkaç ve yük.
 #include "Florida/A9Crane.h"
+#include "Haptics/A9Haptics.h"
 #include "Core/Aether9CVars.h"
 #include "Florida/A9Birds.h"
 #include "Camera/CameraActor.h"
@@ -346,6 +347,13 @@ void AA9Crane::Sound(float Dt)
 	if (UAudioComponent* C = Keep(TEXT("Zil"), U, FVector(90, -90, 300))) { C->SetVolumeMultiplier(Bell > 0.5f ? 0.35f : 0.001f); }
 }
 
+/** Ele giden: devirme payı, halatın gerginliği ve bir anda değişmesi (yük kalkar, değer, savrulur), pompanın işi. */
+void AA9Crane::Feels(A9Haptic::FTelemetry& T)
+{
+	const double Dt = FMath::Max(static_cast<double>(GetWorld()->GetDeltaSeconds()), 0.004), Snatch = FMath::Abs(Tension - FeltPull) / 9810.0 / Dt; FeltPull = Tension;
+	const float Moving = FMath::Clamp(static_cast<float>(FMath::Abs(SlewV) / 8.0 + FMath::Abs(BoomV) / 3.0 + FMath::Abs(CableV) / 0.6), 0.f, 1.f), Full = FMath::Clamp(static_cast<float>(Over), 0.f, 1.2f);
+	T = A9Haptic::FTelemetry(); T.Rpm = static_cast<float>(SeenRpm.load()); T.Torque = Moving * (0.2f + 0.8f * Full); T.Flow = Moving * (0.25f + 0.75f * Full); T.Strain = FMath::Max(Strain, Full); T.Jolt = static_cast<float>(Snatch / 45.0); T.Gas = FMath::Abs(Gas);
+}
 FString AA9Crane::Report() const
 {
 	const FVector T1 = Tip() * 0.01, D = P - T1; const FRotator Q = GetActorRotation();

@@ -18,6 +18,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
+#include "Haptics/A9Haptics.h"
 #include "Gamepad/A9Gamepad.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -414,11 +415,15 @@ void AA9TwoWheel::StepMoto(float Dt)
 	{
 		const float Hard = FMath::Clamp((Hit - 60.f) / 420.f, 0.f, 1.f);
 		Play(*FString::Printf(TEXT("SW_DV_Yay_%d"), FMath::RandRange(1, 3)), 0.18f + 0.75f * FMath::Sqrt(Hard), FMath::FRandRange(1.02f, 1.18f) - 0.15f * Hard);
-		A9Gamepad::Kick(this, 0.12f + 0.80f * Hard, 0.06f + 0.14f * Hard, Hard > 0.2f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.10f;
+		Jolt = FMath::Max(Jolt, Hard); Quiet = 0.10f;
 	}
 	Jolt = FMath::FInterpTo(Jolt, 0.f, Dt, 7.f);
-	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(M.Buzz) / 90.f + (M.bRun ? 0.045f + 0.10f * Gas : 0.f), 0.f, 0.6f));
-	if (Gear != M.Gear) { Play(*FString::Printf(TEXT("SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.50f, 1.18f); A9Gamepad::Kick(this, 0.16f, 0.05f, false); }
+	if (UA9Haptics* Hap = UA9Haptics::Get(this))      // ele giden: motorun devri ve yükü, yayın darbesi, iki lastiğin kayması
+	{
+		A9Haptic::FTelemetry T; T.Rpm = M.bRun ? Rpm : 0.f; T.Torque = Gas; T.Gas = Gas; T.Brake = Squeeze; T.Speed = V; T.Rough = static_cast<float>(M.Buzz) * 0.16f; T.Jolt = Hit / 95.f; T.Gear = M.Gear; T.bShift = M.Cut > 0.0; T.bGround = !(M.F.bAir && M.B.bAir);
+		T.Spin = FMath::Clamp((static_cast<float>(M.B.Slip) - 0.12f) * 2.5f, 0.f, 1.5f); T.Skid = V > 1.5f ? FMath::Clamp((-static_cast<float>(FMath::Min(M.F.Slip, M.B.Slip)) - 0.12f) * 2.5f, 0.f, 1.5f) : 0.f; Hap->Feed(A9Haptic::Motorcycle, T);
+	}
+	if (Gear != M.Gear) { Play(*FString::Printf(TEXT("SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.50f, 1.18f); }
 
 	// Far: karanlıkta kendiliğinden yanar.
 	const AA9Sky* Sky = AA9Sky::Get(GetWorld());
@@ -480,10 +485,13 @@ void AA9TwoWheel::StepBike(float Dt)
 	{
 		const float Hard = FMath::Clamp((Hit - 12.f) / 130.f, 0.f, 1.f);
 		Play(Hard > 0.12f ? TEXT("SW_BK_Vur") : TEXT("SW_BK_Tas"), 0.20f + 0.75f * FMath::Sqrt(Hard), FMath::FRandRange(0.92f, 1.08f) * (1.1f - 0.25f * Hard));
-		A9Gamepad::Kick(this, 0.10f + 0.80f * Hard, 0.05f + 0.13f * Hard, Hard > 0.15f); Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f; ++Knocks;
+		Jolt = FMath::Max(Jolt, Hard); Quiet = 0.09f; ++Knocks;
 	}
 	Jolt = FMath::FInterpTo(Jolt, 0.f, Dt, 7.f);
-	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(B.Buzz) / 26.f, 0.f, 0.55f));
+	if (UA9Haptics* Hap = UA9Haptics::Get(this))      // bisikletin motoru yoktur: yol gidona doğrudan gelir
+	{
+		A9Haptic::FTelemetry T; T.Brake = static_cast<float>(In.Brake); T.Speed = V; T.Rough = V > 0.3f ? static_cast<float>(B.Buzz) * 0.22f : 0.f; T.Jolt = bHit ? 0.f : Hit / 42.f; T.Impact = bHit ? Hit / 45.f - 0.8f : 0.f; Hap->Feed(A9Haptic::Bicycle, T);
+	}
 	Squeeze = static_cast<float>(In.Brake);
 	Pose(Dt);
 	const double Yaw = B.Yaw, Sway = 0.013 * B.Effort * FMath::Sin(B.Crank) * (B.bCoast ? 0.0 : 1.0), Tilt = FMath::Sin(B.Lean * 0.86);

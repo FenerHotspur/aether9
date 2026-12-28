@@ -10,7 +10,7 @@
 #include "A9Haptics.generated.h"
 
 UENUM(BlueprintType)
-enum class EA9Machine : uint8 { Car, Bicycle, Truck, Trailer, Crane, Helicopter, Aircraft, Spacecraft, Rover, Mars };
+enum class EA9Machine : uint8 { Car, Bicycle, Truck, Trailer, Crane, Helicopter, Aircraft, Spacecraft, Rover, Mars, Motorcycle };
 
 /** Blueprint'in verebildiği telemetri: A9Haptic::FTelemetry'nin aynısı, aynı birimlerle. */
 USTRUCT(BlueprintType)

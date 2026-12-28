@@ -80,4 +80,5 @@ private:
 	TMap<FName, FVector> CardAt;
 	int32 Place = 0; bool bAuto = false, bRested = false, bPosed = false, bReel = false; float TellIn = 0.f, Gust = 0.f, Flick = 0.f, Idle = 9.f;
 	FHands Last;
+	double FeltRope = 0.0;
 };

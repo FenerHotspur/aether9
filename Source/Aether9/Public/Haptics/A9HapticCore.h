@@ -10,7 +10,7 @@
 
 namespace A9Haptic
 {
-	enum EMachine : int { Car, Bicycle, Truck, Trailer, Crane, Helicopter, Aircraft, Spacecraft, Rover, Mars, MachineCount };
+	enum EMachine : int { Car, Bicycle, Truck, Trailer, Crane, Helicopter, Aircraft, Spacecraft, Rover, Mars, Motorcycle, MachineCount };
 	inline float Clamp(float X, float A, float B) { return X < A ? A : X > B ? B : X; }
 	inline float Smooth(float A, float B, float X) { const float T = Clamp((X - A) / (B - A), 0.f, 1.f); return T * T * (3.f - 2.f * T); }
 	inline float Ease(float Now, float Want, float Dt, float Rate) { return Now + (Want - Now) * (1.f - std::exp(-Dt * Rate)); }

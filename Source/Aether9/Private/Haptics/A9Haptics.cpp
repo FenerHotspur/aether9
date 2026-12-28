@@ -18,7 +18,7 @@ namespace
 	TAutoConsoleVariable<int32> CVarHapEngine(TEXT("a9.PadTitresimMotor"), 100, TEXT("Motorun titreşimi (%), 0 = kapalı."));
 	TAutoConsoleVariable<int32> CVarHapRoad(TEXT("a9.PadTitresimYol"), 100, TEXT("Yolun titreşimi (%), 0 = kapalı."));
 	TAutoConsoleVariable<int32> CVarHapTrigger(TEXT("a9.PadTetikGuc"), 2, TEXT("Tetiklerin direnci (DualSense): 0 kapalı, 1 zayıf, 2 güçlü."));
-	const TCHAR* HapNames[A9Haptic::MachineCount] = { TEXT("Car"), TEXT("Bicycle"), TEXT("Truck"), TEXT("Trailer"), TEXT("Crane"), TEXT("Helicopter"), TEXT("Aircraft"), TEXT("Spacecraft"), TEXT("Rover"), TEXT("Mars") };
+	const TCHAR* HapNames[A9Haptic::MachineCount] = { TEXT("Car"), TEXT("Bicycle"), TEXT("Truck"), TEXT("Trailer"), TEXT("Crane"), TEXT("Helicopter"), TEXT("Aircraft"), TEXT("Spacecraft"), TEXT("Rover"), TEXT("Mars"), TEXT("Motorcycle") };
 }
 
 UA9Haptics* UA9Haptics::Get(const UObject* Context)
