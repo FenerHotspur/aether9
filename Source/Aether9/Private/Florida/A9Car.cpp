@@ -570,7 +570,8 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 		if (All > Limit)
 		{
 			if (Fast > 1.0 && Limit > 1.0) { const float Over = static_cast<float>(FMath::Min(All / Limit - 1.0, 2.0)); std::atomic<float>& To = Stop > 0.0 || O.bHand ? SeenSkid : SeenSpin; if (Over > To.load()) { To.store(Over); } }      // yalnız okunur: ele ve kulağa gider
-			Side *= Limit / All; Along *= Limit / All;
+			const double Hold2 = Ride == 8 || Fast < 2.0 ? 1.0 : 0.80 + 0.20 * FMath::Exp(-0.6 * FMath::Max(All / Limit - 2.0, 0.0));      // kayan lastik, tutunan lastikten az tutar (kitap 2.3): tepe yaklaşık 7 derece kaymada, sonrası yüzde 80'e iner
+			Side *= Hold2 * Limit / All; Along *= Hold2 * Limit / All;
 		}
 		Push(S * Side + F * Along, C + Up * 18.0);      // kuvvet biraz yukarıdan: gövde fazla yatmasın
 	}
