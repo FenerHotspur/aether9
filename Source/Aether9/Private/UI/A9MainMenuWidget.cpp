@@ -52,6 +52,8 @@
 #include "Letters/A9Letters.h"
 #include "UI/A9MenuSubsystem.h"
 
+void UA9MainMenuWidget::SetOwnerSubsystem(UA9MenuSubsystem* InOwner) { Owner = InOwner; }
+
 DEFINE_LOG_CATEGORY_STATIC(LogA9MenuUI, Log, All);
 
 namespace

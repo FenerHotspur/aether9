@@ -16,7 +16,7 @@ class AETHER9_API UA9PrologueWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	void SetDirector(UA9PrologueDirector* In) { Director = In; }
+	void SetDirector(UA9PrologueDirector* In);
 
 protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;

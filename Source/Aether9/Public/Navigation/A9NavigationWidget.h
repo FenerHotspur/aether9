@@ -17,7 +17,7 @@ class AETHER9_API UA9NavigationWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	void SetSource(UA9NavigationSubsystem* In) { Source = In; }
+	void SetSource(UA9NavigationSubsystem* In);
 	/** Kadraj poligonunu dikdörtgene kırpar ve ortasına doğru daraltır (saf hesap). */
 	static TArray<FVector2D> ClipToRect(const TArray<FVector2D>& Poly, const FVector2D& Min, const FVector2D& Max, float Shrink);
 	FString DebugState() const { return Debug; }

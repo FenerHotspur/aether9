@@ -130,7 +130,7 @@ class AETHER9_API UA9MainMenuWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	void SetOwnerSubsystem(UA9MenuSubsystem* InOwner) { Owner = InOwner; }
+	void SetOwnerSubsystem(UA9MenuSubsystem* InOwner);
 
 	/** Menü her açıldığında: ana panel, CONTINUE kullanılabilir mi? */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")

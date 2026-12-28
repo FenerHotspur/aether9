@@ -22,6 +22,8 @@
 #include "Styling/CoreStyle.h"
 #include "UI/A9Type.h"
 
+void UA9NavigationWidget::SetSource(UA9NavigationSubsystem* In) { Source = In; }
+
 namespace
 {
 	const FLinearColor Way = A9Semiotic::Linear(EA9State::Info);   // yön ve hedef: mavi

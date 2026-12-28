@@ -16,6 +16,8 @@
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 
+void UA9PrologueWidget::SetDirector(UA9PrologueDirector* In) { Director = In; }
+
 namespace
 {
 	const FLinearColor Paper(0.86f, 0.83f, 0.74f);
