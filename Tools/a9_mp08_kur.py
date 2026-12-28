@@ -26,6 +26,18 @@ def _():
 def _():      # her aracın altındaki koyuluk (A9Car::Under): çarpan karışım, ışık kaynağına bakmaz; gündüz de gece de aracı yere oturtur
     m=MatF('M_FL_AracAlti','Araclar',blend_mode=unreal.BlendMode.BLEND_MODULATE,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,use_translucency_vertex_fog=False,translucency_pass=unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF)
     m.cik(m.h('float2 p=lp.xy/50.*(go.xy+.8);float2 q=abs(p)-(go.xy-.30);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.30;float a=.72*pow(smoothstep(.62,-.75,d),1.35);float w=0.;for(int i=0;i<2;i++){float2 e=(float2(p.x-(i?te.y:te.x),abs(p.y)-te.z))/float2(.30,.17);w=max(w,exp(-dot(e,e)));}return lerp(float3(1.,1.,1.),float3(.02,.022,.026),1.-(1.-a)*(1.-.80*w));',lp=m.n('LocalPosition'),go=m.n('VectorParameter',parameter_name='Govde',default_value=unreal.LinearColor(2.4,.95,0.,0.)),te=m.n('VectorParameter',parameter_name='Teker',default_value=unreal.LinearColor(1.5,-1.4,.75,0.))),'MP_EMISSIVE_COLOR');m.bit();eal.save_loaded_asset(m.m,False)
+@adim('Minibüs')
+def _():      # sahip, 28 Aralık 03:40: "oyunun başından beri dış kaplaması berbat". Kaplama dosyası doğru, eski malzeme başka bir resme bağlanmıştı. Kendi klasörümüzde, doğru resimle ve ortak gökle yeniden giydirilir; eski varlık durur.
+    KT2=P+'Kaynak_Varliklar/Paket/Tunel/';t=iceri(KT2+'T_TN_Van.png','Araclar','T_FL_Minibus')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=2048).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t,False);AF1_=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+    m=MatF('M_FL_Minibus','Araclar',two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vn=m.n('VertexNormalWS');s_=m.n('TextureSample',texture=t);lp=m.n('LocalPosition')
+    c=m.h('return s.rgb*lerp(.35,.92,s.a);',s=(s_,'RGBA'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.07,.38,s.a);',AF1_,s=(s_,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.45),'MP_SPECULAR')
+    isikla(m,c,wp,cam,nw,yan='''float al=lerp(.34,1.,smoothstep(8.,95.,lp.z));am*=al;float3 V=normalize(wp-cam);float3 r3=reflect(V,nw);float F=.045+.955*pow(1.-saturate(dot(-V,nw)),5.);float3 r4=normalize(float3(r3.xy,max(r3.z,.02)));float3 gk=lt.SampleLevel(sm,H.uv(r4),0.);gk=lerp(float3(za.x,za.y,za.z)*.55,gk,smoothstep(-.12,.10,r3.z));yan_=gk*F*lerp(1.4,.75,s.a)*al;''',s=(s_,'RGBA'),lp=lp);m.bit();eal.save_loaded_asset(m.m,False)
+    b=MatF('M_FL_Bos','Araclar',blend_mode=unreal.BlendMode.BLEND_MASKED);b.cik(b.n('Constant',r=0.),'MP_OPACITY_MASK');b.bit();eal.save_loaded_asset(b.m,False)      # eski boyanmış yer gölgesi: yerine A9Car::Under
+    o=iceri(KT2+'SM_TN_Van.fbx','Araclar','SM_FL_Minibus');z=o.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z)
+    for i,q in enumerate(o.get_editor_property('static_materials')): o.set_material(i,b.m if 'Golge' in str(q.get_editor_property('material_slot_name')) else m.m)
+    k=o.get_bounding_box();R['minibus']=[round(v) for v in(k.min.x,k.min.y,k.min.z,k.max.x,k.max.y,k.max.z)]+[str(q.get_editor_property('material_slot_name')) for q in o.get_editor_property('static_materials')];eal.save_loaded_asset(o,False)
 @adim('Modeller')
 def _():
     J=j_.load(open(KT+'fbx/A9_MP08.json'));sm_=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['model']={}

@@ -63,7 +63,8 @@ void AA9Car::Build()
 {
 	bReady = A9Base::RideData(Ride, R);
 	if (!bReady) { return; }
-	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *R.Mesh);
+	UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;      // minibüsün doğru kaplanmış hâli
+	if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
 	Skin->SetStaticMesh(M);
 	const double Tall = M ? FMath::Max(M->GetBoundingBox().Max.Z * 0.01, 1.2) : 1.6, Low = 0.32;
 	const FVector Half((R.Nose + R.Tail) * 0.5, R.Half, (Tall - Low) * 0.5), Mid((R.Nose - R.Tail) * 0.5, 0.0, (Tall + Low) * 0.5);
