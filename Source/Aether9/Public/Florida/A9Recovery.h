@@ -78,7 +78,7 @@ public:
 	/** Kayda yazar ve kayıttan sürdürür (GOREV_KITABI.md, 8): görev, son el değişiminin başından devam eder. */
 	void Remember(class UA9FloridaSave& Book) const;
 	bool Resume(const UA9FloridaSave& Book);
-	/** Sınama oyuncusu: görevi baştan sona gerçek kumanda girdisiyle oynar (a9.Gorev oyna <km/sa>). 0 bırakır. */
+	/** Sınama oyuncusu: görevi baştan sona gerçek kumanda girdisiyle oynar (a9.Agir oyna <km/sa>). 0 bırakır. */
 	double AutoKmh = 0.0;
 private:
 	void Go(EA9Haul To);

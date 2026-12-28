@@ -511,9 +511,9 @@ FString UA9Recovery::State() const
 	return S;
 }
 
-static FAutoConsoleCommandWithWorldAndArgs GHaul(TEXT("a9.Gorev"), TEXT("Agir Kurtarma: a9.Gorev agir | durum | yap | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+static FAutoConsoleCommandWithWorldAndArgs GHaul(TEXT("a9.Agir"), TEXT("Agir Kurtarma: a9.Agir basla | durum | yap | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	UA9Recovery* G = W ? W->GetSubsystem<UA9Recovery>() : nullptr; if (!G || !A.Num()) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV bu haritada yok")); return; }
-	if (A[0] == TEXT("agir")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
+	if (A[0] == TEXT("basla")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] %s"), *G->State());
 }));

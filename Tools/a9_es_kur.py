@@ -60,6 +60,7 @@ def kopya(y):      # eski malzemenin kendi klasörümüzdeki eşi: tek fark, "di
     if y in KOP: return KOP[y]
     h=G+'EskiSehir/Malzeme/'+y.split('/')[-1];m=eal.load_asset(h) if eal.does_asset_exist(h) else eal.duplicate_asset(y,h);KOP[y]=m
     if not m: R['hata'].append('malzeme kopya yok '+y);return None
+    eal.save_loaded_asset(m,False)      # yalnız işareti değişen kaydediliyordu: M_ED_Projektor diskte hiç yoktu (28 Aralık 14:11)
     if isinstance(m,unreal.MaterialInstanceConstant):
         a=m.get_editor_property('parent')
         if a and '/Florida/' not in a.get_path_name(): mel.set_material_instance_parent(m,kopya(a.get_path_name().split('.')[0]));mel.update_material_instance(m);eal.save_loaded_asset(m,False)
