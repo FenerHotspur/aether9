@@ -73,3 +73,4 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Çit, kapı ve LC-9 tabelası",703..1262,-1052..-760,,Güneydeki gerçek toprak yoldan tek giriş,emniyet sınırı,KURGU
 6,"Uyarı sireni (12,8 m direk)",815,-772,,"Rampanın kapısı: kalkıştan önce ve pazartesi öğle denemesinde duyulur","sahibin resmi, 28 Aralık 06:09; ses rotor denklemi",KURGU yer
 6,"Siren odası (4,2 x 3,6 m briket kulübe)",820,-783,165,"Sirenin motorunu, hattını ve telefonunu barındırır; penceresi rampaya bakar, kapıdan giren herkes önünden geçer","sahibin dört resmi, 28 Aralık 06:09; Documentation/SIREN_ODASI.md",KURGU
+5,"Ortega's Grocery (12 x 28 m, bakkal)",120,85,180,"Gerçek bina izi; ön yüzü ana caddeye bakar, otoparkı yola iner","USGS 1976 paftası (iz); sahibin on resmi",yer gerçek; tür ve ad KURGU

@@ -1,0 +1,43 @@
+{
+ "Bakkal": {
+  "klasor": "Bakkal",
+  "doku": "T_FL_Bk",
+  "dis": [
+   "BkEv",
+   "BkYol",
+   "BkOnYol",
+   "BkKapi"
+  ],
+  "ic": "BK",
+  "sinif": "A9Shop",
+  "kapi": {
+   "model": "BkKapi",
+   "m": [
+    -0.55,
+    -6.08,
+    0.0
+   ],
+   "aci": -100.0
+  },
+  "x": 120.0,
+  "y": 77.2,
+  "z": 2.88,
+  "yaw": 180.0,
+  "cam": "BkCam",
+  "yansi": {
+   "kutu": [
+    -5.6,
+    -6.0,
+    0.0,
+    5.6,
+    6.0,
+    3.4
+   ],
+   "yer": [
+    -0.2,
+    -0.5,
+    1.55
+   ]
+  }
+ }
+}

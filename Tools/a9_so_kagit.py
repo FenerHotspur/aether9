@@ -17,3 +17,11 @@ def defter(d):
     d.text((512,90),'SIREN No. 1   DUTY LOG',font=ImageFont.truetype(FB,60),fill=(50,50,54),anchor='mm');d.line([80,135,944,135],fill=(150,44,34),width=4);[d.line([80,205+62*i,944,205+62*i],fill=(176,188,198),width=2) for i in range(19)]
     satir(d,('Mon 12:00  38 s. Good. Wind NE.','Gulls annoyed. No complaints.','Mon 12:00  38 s. Good.','Boy on the dock covered his ears.','Mon 12:00  38 s. Good.','Same boy. Waved.','Mon 12:00  37 s. I sneezed.','Mon 12:00  38 s. Good.','Mrs. Ortega says it is her favorite song.','Mon 12:00  38 s. Nobody looked up.','That is the job. If it ever works,','nobody will have been hurt, and nobody','will remember why.','Tue  Launch tomorrow. Not on my list','but I went out and watched the lights.','','Leave the light on.   R.H.'),96,150,46,62,MV)
 kagit('Defter',1024,1408,(236,232,218),defter)
+# bakkalın veresiye defteri ve kapının yanındaki ilan (python3 Tools/a9_so_kagit.py ikisini de yazar)
+KB_='/home/claude/aether9/Kaynak_Varliklar/Florida/Bakkal/'
+def veresiye(d):
+    d.text((512,86),'ON THE BOOK',font=ImageFont.truetype(FB,70),fill=(150,44,34),anchor='mm');d.text((512,140),'pay when you can. you know who you are.',font=ImageFont.truetype(FC,46),fill=MV,anchor='mm');fo=ImageFont.truetype(FC,48)
+    for i,(a,b) in enumerate((('Hale, R.   coffee, plant food','1.12'),('Pad 9, night shift   everything','14.60'),('J. (no last name)   one orange','.12'),('Fisherman, one glove   the other glove','.80'),('Mrs. Dole   bread, talk','.23'),("Somebody's boy   candy",'a shell'),('The boy again   candy','better shell'),('Crew.   When they are back.','---'),('Crew.   When they are back.','---'),('Crew.','paid'),('Their wives   flowers','no charge'),('Man who fixed the fan','coffee, always'),('Me   for the broken jar','.40'))):
+        y=212+78*i;d.line([70,y+34,954,y+34],fill=(178,190,200),width=2);d.text((80,y),a,font=fo,fill=MV,anchor='lm');d.text((948,y),b,font=fo,fill=MV,anchor='rm')
+    d.text((512,1290),'Nobody on this page is late.',font=ImageFont.truetype(FC,56),fill=(150,44,34),anchor='mm')
+K=KB_;kagit('Veresiye',1024,1408,(238,232,214),veresiye)
