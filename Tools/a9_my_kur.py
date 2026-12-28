@@ -32,7 +32,7 @@ def kur2():
         a=koy(G+'MeseYolu/Yol/'+ad,x,y,z);a.static_mesh_component.set_cast_shadow(False);a.set_editor_property('is_spatially_loaded',False)
     R['yol']=len(yer)
     # bitki: model, katı mı, gölge, görüş (m)
-    TUR=dict(Mese0=('SM_FLD_Mese0',True,True,900),Mese1=('SM_FLD_Mese1',True,True,900),Elm10=('SM_FLD_Elm10',True,True,800),Maple10=('SM_FLD_Maple10',True,True,800),Palm=('SM_FLD_Palmiye',True,True,1300),EsCim=('SM_ES_Cimen',False,False,32),EsUzun=('SM_ES_UzunOt',False,False,75),KumOt3=('SM_FLD_KumOt3',False,False,75),Egrelti=('SM_FLD_Egrelti',False,False,50),Palmetto1=('SM_FLD_Palmetto1',False,True,150),Palmetto2=('SM_FLD_Palmetto2',False,True,150),Cali2=('SM_FLD_Cali2',False,True,150),Cicek1=('SM_FLD_Cicek1',False,False,60),Ufuk=('SM_FLD_Mese0',False,False,0))
+    TUR=dict(Elm09=('SM_FLD_Elm09',True,True,800),Maple11=('SM_FLD_Maple11',True,True,800),Elm10=('SM_FLD_Elm10',True,True,800),Maple10=('SM_FLD_Maple10',True,True,800),Palm=('SM_FLD_Palmiye',True,True,1300),EsCim=('SM_ES_Cimen',False,False,32),EsUzun=('SM_ES_UzunOt',False,False,75),KumOt3=('SM_FLD_KumOt3',False,False,75),Egrelti=('SM_FLD_Egrelti',False,False,50),Palmetto1=('SM_FLD_Palmetto1',False,True,150),Palmetto2=('SM_FLD_Palmetto2',False,True,150),Cali2=('SM_FLD_Cali2',False,True,150),Cicek1=('SM_FLD_Cicek1',False,False,60),Ufuk=('SM_FLD_Mese0',False,False,0))
     AS={}
     for y in eal.list_assets('/Game/Florida',recursive=True):
         n=str(y).split('/')[-1].split('.')[0]

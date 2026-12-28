@@ -26,6 +26,21 @@ float k=(1.-uz)*smoothstep(.40,.48,max(f.x+.0,f.y));float3 c=lerp(float3(.25,.15
     m_('RP_IrmakTasi','''float2 u=p*7.;float2 ci=floor(u),cf=frac(u);float f1=9.,f2=9.,ha=0.;[loop]for(int y=-1;y<=1;y++)[loop]for(int x=-1;x<=1;x++){float2 cc=float2(x,y);float2 hh=frac(sin(float2(dot(ci+cc,float2(127.1,311.7)),dot(ci+cc,float2(269.5,183.3))))*43758.545);float dd=length(cc+hh-cf);if(dd<f1){f2=f1;f1=dd;ha=hh.x;}else if(dd<f2)f2=dd;}
 float3 ts=lerp(float3(.42,.34,.25),float3(.27,.23,.20),ha)*(.75+.5*frac(ha*7.7))*lerp(.25,1.12,smoothstep(.02,.30,f2-f1));float3 o=float3(.315,.262,.205)*(.80+.4*g2);float ez=smoothstep(4.6,1.5,abs(abs(p.y+900.)-14.2));return lerp(lerp(ts,o,ez*.45),o,uz)*(.85+.3*g1);''',.90)
     m_('RP_Asfalt','''float3 c=lerp(float3(.070,.068,.066),float3(.115,.110,.103),g2*.6+g1*.4);c*=.86+.28*frac(sin(dot(floor(p*90.),float2(12.98,78.23)))*43758.5)*(1.-uz);float ca=smoothstep(.485,.5,g2)*smoothstep(.515,.5,g2)*smoothstep(.5,.7,g1);return lerp(c,float3(.03,.03,.03),ca*.7);''',.88)
+@adim('Sirenin modeli ve sesi')
+def _():      # sahibin resmi: sarı boya, köşede ve cıvata dibinde pas, aşağı akan pas izi; galvaniz direk
+    B=GUR+'float3 p=lp*.01;float g1=q.b(p*1.7+3.),g2=q.b(p*7.+9.),g3=q.b(p*23.);float ak=q.b(float3(p.x*9.,p.y*9.,p.z*.7));'
+    def m_(ad,kod,pr,sp):
+        m=MatF('M_'+ad,'Siren');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');lp=m.n('LocalPosition');c=m.h(B+kod,lp=lp,nw=nw);m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=pr),'MP_ROUGHNESS');m.cik(m.n('Constant',r=sp),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);RM[ad]=m.m
+    m_('SR_Sari','float3 c=lerp(float3(.52,.33,.050),float3(.62,.43,.10),g1)*(.86+.28*g2);float pa=smoothstep(.63,.70,g2*.6+g3*.4);float iz=smoothstep(.62,.80,ak)*smoothstep(.35,.75,g1)*(1.-abs(nw.z));c=lerp(c,float3(.21,.085,.030),saturate(iz*.55));return lerp(c,lerp(float3(.13,.050,.022),float3(.24,.095,.040),g3),pa);',.62,.25)
+    m_('SR_Galvaniz','float2 u=float2(atan2(p.y,p.x)*3.,p.z)*7.;float k=frac(sin(dot(floor(u+g2*1.5),float2(12.98,78.23)))*43758.5);float3 c=float3(.33,.345,.355)*(.80+.30*k)*(.9+.2*g1);return lerp(c,float3(.22,.11,.055),smoothstep(.70,.85,ak)*.45);',.55,.35)
+    m_('SR_Koyu','return float3(.055,.040,.032)*(.7+.6*g3);',.7,.2)
+@adim('Sirenin parçaları')
+def _():
+    for ad in('SM_SR_Govde','SM_SR_Bas'):
+        o=iceri(KF+'Siren/fbx/%s.fbx'%ad,'Siren',ad);z_=o.get_editor_property('nanite_settings');z_.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z_)
+        for i,q in enumerate(o.get_editor_property('static_materials')): n=str(q.get_editor_property('imported_material_slot_name')).split('.')[0];o.set_material(i,RM.get(n) or RM['RP_Beton'])
+        o.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False)
+    w=iceri(KF+'Siren/ses/SW_SR_Dongu.wav','Siren','SW_SR_Dongu');w.set_editor_property('looping',True);eal.save_loaded_asset(w,False)
 def don10(q): return unreal.Transform(V(q[0],q[1],q[2]),unreal.Quat(*q[3:7]).rotator(),V(*q[7:10]))
 def zem(x,y):
     import struct
@@ -76,6 +91,7 @@ def kur():
     # gece: sekiz ışık kulesinin başı kuleye ve rokete bakar (A9TownLamps, Aim ile)
     a=ea.spawn_actor_from_class(unreal.A9TownLamps,V(0.,0.,0.));a.set_actor_label('RP_Isiklar');a.set_editor_property('is_spatially_loaded',False);a.set_editor_property('heads',[V((CX+x*.985)*100.,(CY+y*.985)*100.,4240.) for x,y in ISIK]);a.set_editor_property('aim',V(CX*100.,CY*100.+800.,7200.));a.set_editor_property('power',60000000.)
     R['isik']=len(ISIK)
+    if hasattr(unreal,'A9Siren'): a=ea.spawn_actor_from_class(unreal.A9Siren,V(81500.,-77200.,zem(815,-772)*100.));a.set_actor_label('RP_Siren');a.set_editor_property('is_spatially_loaded',False)      # kapının yanı: kalkıştan önce herkesi uyarır
     for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages():
         if '/Florida/' not in p.get_path_name(): R.setdefault('dokunulmayan',[]).append(p.get_name())
     R['kayit']=bool(le.save_current_level());R['kayit2']=bool(unreal.EditorLoadingAndSavingUtils.save_packages([p for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages() if '/Florida/' in p.get_path_name()],True))
