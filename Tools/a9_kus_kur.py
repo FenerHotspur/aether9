@@ -7,6 +7,10 @@ exec(compile(open(P+'Tools/a9_arac_malzeme.py',encoding='utf-8').read(),'a9_arac
 import glob as g2
 KU='Kuslar';KG=KF+'Kuslar/';GM={}
 RENK=dict(PelikanGovde='.14,.12,.105',PelikanKarin='.075,.06,.05',PelikanEnse='.10,.045,.025',PelikanBas='.58,.52,.36',PelikanGaga='.27,.24,.19',PelikanKese='.10,.085,.07',PelikanKanat='.20,.18,.16',PelikanTelek='.040,.036,.034',PelikanAlt='.16,.145,.13',PelikanAyak='.03,.03,.03',MartiAyak='.085,.020,.020',Goz='.010,.010,.010',MartiBeyaz='.62,.62,.60',MartiBas='.030,.028,.028',MartiGaga='.16,.02,.015',MartiSirt='.16,.17,.185',MartiKara='.02,.02,.02')
+def cirp(m,lp,vc,fa,gu,mar):
+    # çırpış: kanat omuzdan döner, uç yarım evre geriden gelir (vc.x omuzdan uca pay); süzülürken hafif yukarı V
+    o=m.h('float w=vc.x;if(w<.002) return float3(0.,0.,0.);float a=gu*(.62*sin(fa)+.10)+.09;float b=gu*.55*sin(fa-1.15)*w;float d=(a+b)*smoothstep(0.,.12,w);float y=abs(lp.y),z=lp.z,s=sign(lp.y);float2 r=float2(y*cos(d)-z*sin(d),y*sin(d)+z*cos(d));return float3(-gu*%s*w*max(0.,-sin(fa-.6)),(r.x-y)*s,r.y-z);'%('4.' if mar else '9.'),lp=lp,vc=vc,fa=fa,gu=gu)
+    tr=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);unreal.MaterialEditingLibrary.connect_material_expressions(o,'',tr,'');m.cik(tr,'MP_WORLD_POSITION_OFFSET');
 @adim('Kuşların malzemeleri')
 def _():
     for ad,rk in RENK.items():
@@ -15,17 +19,18 @@ def _():
         # tüy: gövde boyunca bindirmeli sıralar; her tüyün ucu açık, dibi koyu
         c=m.h(GUR+'float3 c=float3(%s);%sreturn max(c*vc.y,0.);'%(rk,('float u=lp.x*%s,v=lp.y*%s+lp.z*%s;float s=floor(u);float2 h=float2(frac(u),frac(v+.5*fmod(abs(s),2.)))-float2(0.,.5);float uc=smoothstep(.55,1.,h.x+1.2*h.y*h.y);float n=q.b(lp*%s);c*=(.80+.34*uc)*(.84+.32*n);'%(('.55','.70','.70','.9') if mar else('.24','.30','.30','.35'))) if tuy else 'float n=q.b(lp*.6);c*=.85+.3*n;'),lp=lp,vc=vc)
         m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.12 if ad=='Goz' else .5 if not tuy else .78),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.5 if ad=='Goz' else .25),'MP_SPECULAR');isikla(m,c,wp,cam,nw)
-        # çırpış: kanat omuzdan döner, uç yarım evre geriden gelir (vc.x omuzdan uca pay); süzülürken hafif yukarı V
-        o=m.h('float w=vc.x;if(w<.002) return float3(0.,0.,0.);float a=gu*(.62*sin(fa)+.10)+.09;float b=gu*.55*sin(fa-1.15)*w;float d=(a+b)*smoothstep(0.,.12,w);float y=abs(lp.y),z=lp.z,s=sign(lp.y);float2 r=float2(y*cos(d)-z*sin(d),y*sin(d)+z*cos(d));return float3(-gu*%s*w*max(0.,-sin(fa-.6)),(r.x-y)*s,r.y-z);'%('4.' if mar else '9.'),lp=lp,vc=vc,fa=fa,gu=gu)
-        tr=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);unreal.MaterialEditingLibrary.connect_material_expressions(o,'',tr,'');m.cik(tr,'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);GM['KS_'+ad]=m.m
+        cirp(m,lp,vc,fa,gu,mar);m.bit();eal.save_loaded_asset(m.m,False);GM['KS_'+ad]=m.m
 @adim('Kuşların resimli malzemesi')
 def _():
-    # sahibin levhası: yan görünüş iki yana da giydirilir. Yumuşak stüdyo ışığı resmin içindedir, bu yüzden köşe karanlığı yarım uygulanır
+    # sahibin levhaları: konuk kuşa yan görünüş, uçana üst ve alt görünüş. Yumuşak stüdyo ışığı resmin içindedir, bu yüzden köşe karanlığı yarım uygulanır
     for ad in('Pelikan','Marti'):
-        t=iceri(KG+'T_KS_%s.png'%ad,KU,'T_KS_'+ad)
-        for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7).items(): t.set_editor_property(k,v)
-        eal.save_loaded_asset(t,False);m=MatF('M_KS_%sResim'%ad,KU+'/Malzeme');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=t)
-        c=m.h('return max(s.rgb*%s*lerp(1.,vc.y,.5),0.);'%('.92' if ad=='Pelikan' else '.80'),s=(s,'RGB'),vc=vc);m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.75),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);GM['KS_%sResim'%ad]=m.m
+        for ek in('','Ucan'):
+            t=iceri(KG+'T_KS_%s%s.png'%(ad,ek),KU,'T_KS_'+ad+ek)
+            for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7).items(): t.set_editor_property(k,v)
+            eal.save_loaded_asset(t,False);m=MatF('M_KS_%s%sResim'%(ad,ek),KU+'/Malzeme',two_sided=bool(ek));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=t)
+            c=m.h('return max(s.rgb*%s*lerp(1.,vc.y,.5),0.);'%('.92' if ad=='Pelikan' else '.80'),s=(s,'RGB'),vc=vc);m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.75),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw)
+            if ek: pg=lambda a,i:m.n('ScalarParameter',parameter_name=a,default_value=0.,use_custom_primitive_data=True,primitive_data_index=i);cirp(m,m.n('LocalPosition'),vc,pg('Faz',0),pg('Guc',1),ad=='Marti')
+            m.bit();eal.save_loaded_asset(m.m,False);GM['KS_%s%sResim'%(ad,ek)]=m.m
 @adim('Kazığın malzemesi')
 def _():
     # su çizgisinin altı koyu ve midyeli, üstü güneşte ağarmış; tepede kuşların bıraktığı beyaz
