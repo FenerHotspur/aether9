@@ -26,3 +26,5 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **28.12 07:34 Menü:** Play Game'de iki dal (Continue, Choose a Mission); Dünya'dayken arkada Dünya. **geçti** (mn1, oyunun kendi görüntüsü).
 - **28.12 08:05 Haritalar arası geçiş 3,4 ve 7,3 sn takılıyor.** Günlük: sürenin çoğu paketlenmemiş oyuna özgü iki iş (dünya ızgarasının yeniden hesaplanması, zemin malzemesinin derlenmesi). Durum: gerçek süre v45 paketinde ölçülecek.
 - **28.12 13:00 Yolda radyo duyulmuyor.** Sebep: ilk ses kademesi 10 üzerinden 4 idi, motorun altında kaldı; ayar düğmesi istasyondaydı. Düzeltme: kademeler 6, 8, 10. Durum: rd2 koşusunda sınanacak.
+
+- **28 Aralık 14:56 (sahip gördü): zemin parlıyor ve patlıyor.** Sebep: siren odasının ve bakkalın dış kabuğundaki beton döşeme odanın zeminiyle aynı yükseklikteydi (z = 0); ekran kartı her karede birini seçiyordu. İlk tahmin (arazinin yükseklik dokusu bellekten düşüyor) ölçümle çürüdü. Düzeltme: beton 3 cm aşağı indi (`Tools/blender/a9_doseme_indir.py`), ot kutusu eklendi, boyanın kabartısı ve parlaklığı düşürüldü. Durum: oyunda denenecek.

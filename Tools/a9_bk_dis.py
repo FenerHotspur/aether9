@@ -32,7 +32,7 @@ for s in(-1,1):
         y0,y1=Y0+.28+(Y1-Y0+.02)*a/7,Y0+.28+(Y1-Y0+.02)*(a+1)/7;q([(s*6.35,y0,H-.12),(s*6.35,y1,H-.12),(0,y1,RZ),(0,y0,RZ)][::s],[bol('cati',*t) for t in T4][::s]);q([(s*6.35,y0,H-.20),(s*6.35,y1,H-.20),(s*5.9,y1,H-.02),(s*5.9,y0,H-.02)][::-s],[bol('krem',*t) for t in T4][::-s])
     ku((s*6.36,(Y0+Y1)/2+.2,H-.15),(.05,Y1-Y0,.16),'krem',olc=2.)
 q([(X1,Y1,H),(X0,Y1,H),(0,Y1,RZ-.05)],[bol('tahta0',1,1),bol('tahta0',0,1),bol('tahta0',.5,.6)]);tor((0,Y1-6,RZ-.1),(0,0,1),[(0,.14),(.7,.14),(.72,.22),(.82,.22),(.84,0)],'celik',14)
-ku((0,(Y0+Y1)/2,-.25),(X1-X0-.04,Y1-Y0-.04,.50),'beton',olc=2.)
+ku((0,(Y0+Y1)/2,-.265),(X1-X0-.04,Y1-Y0-.04,.47),'beton',olc=2.)      # üstü odanın zemininden 3 cm aşağıda: aynı yükseklikte iki yüzey titrer
 # vitrin ve kapı çerçeveleri, tente (beş göz) ve kolları
 for a,b in VT:
     for x in(a,b): ku((x,Y0+.05,(WZ0+WZ1)/2),(.12,.20,WZ1-WZ0+.12),'yesil')

@@ -1,5 +1,5 @@
-// A9Ground.h : toprağı yerinde tutar. Ekran belleği dolunca motor arazinin yükseklik dokusunu kabalaştırır, toprak yükselip binaların döşemesinden içeri çıkar (siren odası, 28 Aralık 2026).
-// Oyuncunun çevresindeki yükseklik dokuları tam boyda tutulur; binaların içinde ot bitmez.
+// A9Ground.h : binaların içinde arazi otu bitmez; arazinin yükseklik dokuları ölçülür (a9.Zemin durum) ve istenirse tam boyda tutulur.
+// Siren odasının titreyen zemini araziden DEĞİLDİ (ölçüldü, 28 Aralık 2026): dış kabuğun betonu odanın zeminiyle aynı yükseklikteydi, bkz. Tools/blender/a9_doseme_indir.py.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -16,7 +16,7 @@ public:
 	virtual TStatId GetStatId() const override;
 	/** Kutunun içinde arazi otu bitmez. */
 	static void Bare(AActor* Owner, const FBox& Box);
-	bool bHold = true;
+	bool bHold = false;
 	FString State() const;
 private:
 	float Wait = 0.f; int32 Maps = 0, Coarse = 0, Worst = 0, Ever = 0;
