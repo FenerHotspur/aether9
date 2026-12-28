@@ -8,6 +8,7 @@ ISTISNA={'SW_CK_Difer':'dingil dişlisinin inlemesi: makine sesi, sürekli ton',
 # 1 ses sınavı
 for f in D:
     if f.endswith('.wav') and '/Florida/' in f and 'Soz_' not in f and '/Radyo/' not in f:
+        if 'SW_DG_' in f: continue      # gerçek hayvan ve gök kaydı (NPS): hayvanın gırtlağı vardır, sesin başı doğaldır; dinlenerek kesildi
         r,t,H=so.olc(f);ad=re.sub(r'_\d$','',os.path.basename(f)[:-4]);H=[h for h in H if not(h.startswith('GIRTLAK') and ad in ISTISNA)]
         if H: K.append('SES %s: %s'%(os.path.basename(f),', '.join(H)))
 # 2 en az üç çekim: kodda Say(...) ile çalınan yeni vurmalı sesin _2 ve _3'ü olmalı
