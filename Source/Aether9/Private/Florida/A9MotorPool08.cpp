@@ -132,12 +132,13 @@ void AA9MotorPool08::BeginPlay()
 }
 
 /** Harita değişince araç yeniden kurulur; radyo kaldığı istasyonda sürer. */
-static int32 GRadioWas = 0; static double GDialWas = 1060.0;
+static int32 GRadioWas = 0, GHeadWas = 0; static double GDialWas = 1060.0;
 
 void AA9MotorPool08::Rolling()
 {
 	bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; Move[TEXT("Kapi_L")].To = 0.f; bManual = false; WantGear = Box.Start;
 	if (GRadioWas && Move.Contains(TEXT("Radyo_Ses"))) { RadioStep = GRadioWas; Tune(0); }      // yolda çalan radyo susmaz
+	if (GHeadWas) { Head = GHeadWas; Move[TEXT("Dugme_Far")].To = 1.f; }      // farlar da yanık kalır
 }
 
 void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
@@ -298,10 +299,10 @@ void AA9MotorPool08::Lamps(float Dt)
 		const bool bMine = Signal == (i ? 1 : -1); const float Rear = bMine ? (bFlash ? 1.f : 0.f) : (bBrake ? 1.f : bOn ? 0.28f : 0.f);
 		Lit(i ? TEXT("Stop_R") : TEXT("Stop_L"), Rear); Lit(i ? TEXT("Sinyal_R") : TEXT("Sinyal_L"), bMine && bFlash ? 1.f : bOn ? 0.10f : 0.f); Lit(i ? TEXT("Geri_Cam_R") : TEXT("Geri_Cam_L"), Driver && SeenGear.load() == 0 ? 0.8f : 0.f);
 	}
-	Lit(TEXT("Kabin"), bOn ? FMath::Lerp(0.15f, 1.f, Night) : 0.f);
+	Lit(TEXT("Kabin"), bOn ? FMath::Lerp(0.15f, 0.07f, Night) : 0.f);
 	const bool bDoor = Move[TEXT("Kapi_L")].At > 0.05f || Move[TEXT("Kapi_R")].At > 0.05f, bLamp = bDome || bDoor;
 	Dome->SetVisibility(bLamp); if (bLamp) { Dome->SetIntensity(2600.f); }
-	Glow->SetVisibility(bOn && Night > 0.05f); Glow->SetIntensity(260.f * Night);
+	Glow->SetVisibility(bOn && Night > 0.05f); Glow->SetIntensity(14.f * Night);      // 260 kandela gece kadranları bembeyaz yakıyordu (28 Aralık, rd1)
 }
 
 void AA9MotorPool08::Tick(float Dt)
@@ -395,7 +396,7 @@ bool AA9MotorPool08::Work(const FString& N)
 {
 	auto Flip = [this](const TCHAR* K) { FMove& M = Move[K]; M.To = M.To > 0.5f ? 0.f : 1.f; return M.To > 0.5f; };
 	const FVector Seat = Kit.Seat;
-	if (N == TEXT("Dugme_Far")) { Head = Head ? 0 : 1; Flip(TEXT("Dugme_Far")); Say(TEXT("Dugme"), 0.6f, 1.f, Seat); }
+	if (N == TEXT("Dugme_Far")) { Head = Head ? 0 : 1; GHeadWas = Head; Flip(TEXT("Dugme_Far")); Say(TEXT("Dugme"), 0.6f, 1.f, Seat); }
 	else if (N == TEXT("Dugme_Silecek")) { WipeSpeed = (WipeSpeed + 1) % 3; Move[TEXT("Dugme_Silecek")].To = WipeSpeed * 0.5f; Say(TEXT("Dugme"), 0.5f, 1.1f, Seat); }
 	else if (N == TEXT("Dugme_Jikle")) { Flip(TEXT("Dugme_Jikle")); Say(TEXT("Dugme"), 0.5f, 0.85f, Seat); }
 	else if (N == TEXT("Dugme_Isik") || N == TEXT("Tavan_Lamba")) { bDome = !bDome; Move[TEXT("Dugme_Isik")].To = bDome; Say(TEXT("Tik"), 0.5f, 1.f, Seat); }

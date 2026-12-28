@@ -131,3 +131,8 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Oak Road between the towns (owner, 2026-12-28 03:30, 03:36, 03:54)
 "Yol geniş ve dolambaçlı olsun, vista geniş olsun, AAA bir müzik çalsın orada." Its own map (`/Game/Florida/MeseYolu`), takes no ground from either town; no loading screen, no text. Builders: `Tools/a9_my_hazir.py`, `a9_my_yol.py`, `a9_my_kur.py`, music `a9_my_muzik.py` (he liked it, 03:54). Fictional connection, flat like the lagoon coast. The tourist Ömeriye (35, a Viking woman from Copenhagen) will ask the way there: `Documentation/OMERIYE.md`.
+
+## Night of 28 Dec, three requests (owner, 06:14, 06:19, 06:29)
+- Oak road: "o ağaçlar hiç olmamış ... daha renkli açık yeşil ince ağaçlar koy. Yolun ortasına kadar yaprakları var": slender light green trees, nothing hangs over the road.
+- "roket rampasının bir kopyasını yeni haritaya kur, zenginleştirilmiş": `Tools/a9_rp_arazi.py`, `a9_rp_mesh.py`, `a9_rp_kur.py` at (1020, -900); the original pad stays.
+- Menu: "Play Game içinde iki dal olsun sadece" and the main screen shows the world the character is on (Earth, Moon or Mars). This is his permission for exactly these two menu changes.

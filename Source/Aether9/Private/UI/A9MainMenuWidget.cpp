@@ -109,11 +109,12 @@ namespace
 		case EA9MenuPanel::LunarLog:
 		case EA9MenuPanel::Statistics:
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
-		case EA9MenuPanel::Missions:
+		case EA9MenuPanel::Missions: return EA9MenuPanel::Choose;
 		case EA9MenuPanel::Join: return EA9MenuPanel::Main;
 		case EA9MenuPanel::Campaigns:
 		case EA9MenuPanel::Crew:
-		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
+		case EA9MenuPanel::Career: return EA9MenuPanel::Choose;
+		case EA9MenuPanel::Choose: return EA9MenuPanel::Play;
 		case EA9MenuPanel::Codex:
 		case EA9MenuPanel::Personnel:
 		case EA9MenuPanel::Records:
@@ -138,6 +139,7 @@ namespace
 		case EA9MenuPanel::Talk: return TEXT("Talk to Houston");
 		case EA9MenuPanel::Subtitles: return TEXT("Subtitles");
 		case EA9MenuPanel::Play: return TEXT("Play Game");
+		case EA9MenuPanel::Choose: return TEXT("Choose a Mission");
 		case EA9MenuPanel::Missions: return TEXT("Mission Select");
 		case EA9MenuPanel::Records: return TEXT("Flight Records");
 		case EA9MenuPanel::Video: return TEXT("Video");
@@ -279,7 +281,9 @@ void UA9MainMenuWidget::BuildTree()
 	}
 	Stars->SetVisibility(ESlateVisibility::HitTestInvisible);
 	Root->AddChildToCanvas(Stars);
-	Moon = MakeImage(TEXT("T_A9_Menu_Ay"), TEXT("Ay"));
+	// Karakter hangi dünyadaysa o görünür (sahibin isteği, 28 Aralık 2026 06:29). Üç levhanın kadrajı aynıdır.
+	static const TCHAR* const Worlds[] = { TEXT("T_A9_Menu_Dunya"), TEXT("T_A9_Menu_Ay"), TEXT("T_A9_Menu_Mars") };
+	const int32 Here = UA9MenuSubsystem::PlayerWorld(); Moon = MakeImage(Tex(Worlds[Here]) ? Worlds[Here] : Worlds[1], TEXT("Ay"));
 	Moon->SetRenderTransformPivot(MoonCentre);
 	Root->AddChildToCanvas(Moon);
 	Module = MakeImage(TEXT("T_A9_Menu_Modul"), TEXT("Modul"));
@@ -618,8 +622,19 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Play:
+		// Yalnız iki dal (sahibin kararı, 28 Aralık 2026 06:29): kaldığın yerden sür, ya da görev seç. Gerisi bir alt sayfada durur.
+		{
+			FA9ExpeditionRecord Saved;
+			if (bInFlight) { AddRow(I::Continue, K::Action, TEXT("Continue"), TEXT("Go Back to Where You Are")); }
+			else if (A9ExpeditionSave::Read(Saved)) { AddRow(I::ContinueExpedition, K::Action, TEXT("Continue"), FString::Printf(TEXT("From %s, %s Into the Mission"), FA9ExpeditionRecord::PhaseTitle(Saved.Phase), *Saved.TimeText())); }
+			else { AddRow(I::Expedition, K::Action, TEXT("Begin"), TEXT("Wake Up at Home. Florida, July 1969")); }
+			AddRow(I::Choose, K::Action, TEXT("Choose a Mission"), TEXT("Every Flight, the Moonbase, Career and Your Records"));
+		}
+		break;
+
+	case EA9MenuPanel::Choose:
 		// Oyun evde başlar: ilk satır odur. Önceden ilk satır uzaydaki kokpitti ve oyun boşlukta açılıyordu (sahibin bulduğu hata, 27 Aralık 2026 13:32).
-		if (!bInFlight) { AddRow(I::Expedition, K::Action, TEXT("New Expedition"), TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home")); }
+		{ FA9ExpeditionRecord Kept; if (!bInFlight && A9ExpeditionSave::Read(Kept)) { AddRow(I::Expedition, K::Action, TEXT("New Expedition"), TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home")); } }
 		if (!bInFlight && A9FlightLog::GetStat(TEXT("School")) < 1.f)
 		{
 			// Hiç uçmamış oyuncu: önce okul. Bitince satır Single Mission sayfasında kalır.
@@ -633,14 +648,9 @@ void UA9MainMenuWidget::BuildRows()
 			AddRow(I::NextStep, K::Action, bDay ? TEXT("Your First Day") : TEXT("Your First Landing"), bDay ? TEXT("Wake a Dark Cockpit With Houston, Then Fly It") : TEXT("The Last 900 m to the Moon. About Three Minutes"));
 			Rows.Last().Param = FMath::Max(UA9MissionProgram::Find(bDay ? TEXT("PowerUp") : TEXT("Approach")), 0);
 		}
-		if (bInFlight || bContinue) AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
-			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
+		if (!bInFlight && bContinue) { AddRow(I::Continue, K::Action, TEXT("Powered Descent"), TEXT("Begin at Powered Descent, 900 m")); }
 		if (bInFlight) { AddRow(I::ShowHints, K::Action, TEXT("Show Controls"), TEXT("Return and See the Buttons for What You Are Doing")); }
 		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
-		{
-			FA9ExpeditionRecord Saved;
-			if (A9ExpeditionSave::Read(Saved)) { AddRow(I::ContinueExpedition, K::Action, TEXT("Continue Expedition"), FString::Printf(TEXT("From %s, %s Into the Mission"), FA9ExpeditionRecord::PhaseTitle(Saved.Phase), *Saved.TimeText())); }
-		}
 		if (bInFlight) { AddRow(I::Expedition, K::Action, TEXT("New Expedition"), TEXT("Abandon This Flight and Start From the Launch Pad")); }
 		AddRow(I::NewMission, K::Action, TEXT("Moon and Home"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("The Short Mission: Land on the Moon, Then Bring Your Crew Home"));
 		{
@@ -1292,7 +1302,7 @@ bool UA9MainMenuWidget::OpenByName(const FString& Start)
 	for (int32 i = 0; i < Rows.Num(); ++i) { if (Rows[i].Label && (Rows[i].Key.StartsWith(Start) || Rows[i].Label->GetText().ToString().StartsWith(Start))) { SelectIndex(i); ActivateSelected(); return true; } }
 	if (Panel != EA9MenuPanel::Main) { return false; }
 	// Sınama: ana başlıklarda yoksa Arşiv'e, sonra Oyna'ya bakılır.
-	for (const EA9MenuPanel P : { EA9MenuPanel::Library, EA9MenuPanel::Play }) { OpenPanel(P); if (OpenByName(Start)) { return true; } }
+	for (const EA9MenuPanel P : { EA9MenuPanel::Library, EA9MenuPanel::Play, EA9MenuPanel::Choose }) { OpenPanel(P); if (OpenByName(Start)) { return true; } }
 	OpenPanel(EA9MenuPanel::Main);
 	return false;
 }
@@ -1315,6 +1325,7 @@ void UA9MainMenuWidget::ActivateSelected()
 		break;
 	}
 	case I::NextStep: O->PlayUISound(EA9UISound::Confirm); BriefIndex = FMath::Clamp(Rows[Index].Param, 0, UA9MissionProgram::All().Num() - 1); OpenPanel(EA9MenuPanel::Briefing); break;
+	case I::Choose: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Choose); break;
 	case I::Options: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Settings); break;
 	case I::Missions: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Missions); break;
 	case I::Records: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Records); break;

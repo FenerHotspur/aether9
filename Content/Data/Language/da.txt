@@ -6294,3 +6294,9 @@ Pump it into the depot tank	Pump det over i depotets tank
 The tanker is empty. Load at the railroad.	Tankbilen er tom. Last ved jernbanen.
 This tank is full.	Denne tank er fuld.
 Connect the hose and fill the tank	Tilslut slangen og fyld tanken
+Begin	Begynd
+Wake Up at Home. Florida, July 1969	Vågn op derhjemme. Florida, juli 1969
+Choose a Mission	Vælg en mission
+Every Flight, the Moonbase, Career and Your Records	Alle flyvninger, månebasen, karrieren og dine optegnelser
+Go Back to Where You Are	Vend tilbage til, hvor du er
+Powered Descent	Motordrevet nedstigning

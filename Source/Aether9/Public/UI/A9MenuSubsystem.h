@@ -44,6 +44,10 @@ public:
 	virtual void Deinitialize() override;
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
+	/** Karakterin en son bulunduğu dünya: 0 Dünya, 1 Ay, 2 Mars. Ana ekran bunu gösterir. */
+	static int32 PlayerWorld();
+	/** Şu anki dünyayı sayaçlara yazar (yalnız değişince). */
+	void NoteWorld() const;
 	virtual bool IsTickableWhenPaused() const override { return true; }
 
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")

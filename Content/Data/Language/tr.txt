@@ -6294,3 +6294,9 @@ Pump it into the depot tank	Garajın tankına boşalt
 The tanker is empty. Load at the railroad.	Tanker boş. Demiryolundan doldur.
 This tank is full.	Bu depo dolu.
 Connect the hose and fill the tank	Hortumu bağla, depoyu doldur
+Begin	Başla
+Wake Up at Home. Florida, July 1969	Evinde uyan. Florida, Temmuz 1969
+Choose a Mission	Görev seç
+Every Flight, the Moonbase, Career and Your Records	Bütün uçuşlar, Ay üssü, kariyer ve kayıtların
+Go Back to Where You Are	Bulunduğun yere dön
+Powered Descent	Motorlu alçalma

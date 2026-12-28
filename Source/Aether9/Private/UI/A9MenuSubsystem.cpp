@@ -18,6 +18,10 @@
 #include "EarthReturn/A9EarthReturnController.h"
 #include "Expedition/A9ExpeditionController.h"
 #include "Environment/A9EarthSubsystem.h"
+#include "Florida/A9FloridaMode.h"
+#include "Mission/A9FlightLog.h"
+#include "Expedition/A9ExpeditionSave.h"
+#include "Drone/A9MarsGround.h"
 #include "Engine/Console.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -1196,6 +1200,25 @@ void UA9MenuSubsystem::UpdateScene()
 // Tick
 // ---------------------------------------------------------------------------
 
+int32 UA9MenuSubsystem::PlayerWorld()
+{
+	if (const float Kept = A9FlightLog::GetStat(TEXT("World")); Kept >= 1.f) { return FMath::Clamp(FMath::RoundToInt32(Kept) - 1, 0, 2); }
+	FA9ExpeditionRecord Saved; if (!A9ExpeditionSave::Read(Saved)) { return 0; }      // oyun evde başlar
+	return Saved.Phase >= EA9ExPhase::OrbitInsertion && Saved.Phase <= EA9ExPhase::Docking ? 1 : 0;
+}
+
+void UA9MenuSubsystem::NoteWorld() const
+{
+	const UWorld* World = GetWorld(); if (!World || !bSessionActive) { return; }
+	int32 Here = 1;      // ana haritanın kokpiti ve Ay üssü
+	if (AA9FloridaMode::Is(World)) { Here = 0; }
+	else if (TActorIterator<AA9MarsGround> It(World); It) { Here = 2; }
+	else if (const AA9ExpeditionController* E = AA9ExpeditionController::Find(World)) { const EA9ExPhase P = E->GetPhase(); Here = P >= EA9ExPhase::OrbitInsertion && P <= EA9ExPhase::Docking ? 1 : 0; }
+	else if (AA9EarthReturnController::Find(World)) { Here = 0; }
+	const float Kept = FMath::Max(0.f, A9FlightLog::GetStat(TEXT("World")));
+	if (FMath::RoundToInt32(Kept) != Here + 1) { A9FlightLog::AddStat(TEXT("World"), static_cast<float>(Here + 1) - Kept); UE_LOG(LogA9Menu, Display, TEXT("[A9] ANA EKRAN dünyası: %d"), Here); }
+}
+
 void UA9MenuSubsystem::Tick(float DeltaTime)
 {
 	UWorld* World = GetWorld();
@@ -1234,6 +1257,7 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 		}
 		return;
 	}
+	if (static_cast<int32>(World->GetTimeSeconds() * 0.25) != static_cast<int32>((World->GetTimeSeconds() - DeltaTime) * 0.25)) { NoteWorld(); }      // 4 saniyede bir
 	if (bSessionActive)
 	{
 		APlayerController* PC = World->GetFirstPlayerController();
