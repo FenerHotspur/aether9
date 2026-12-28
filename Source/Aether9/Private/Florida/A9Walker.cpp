@@ -659,6 +659,11 @@ namespace
 		}
 		else if (A[0] == TEXT("arac")) { for (TActorIterator<AA9Car> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } }
 		else if (A[0] == TEXT("kaydet") || A[0] == TEXT("yukle")) { if (AA9FloridaMode* M = W->GetAuthGameMode<AA9FloridaMode>()) { if (A[0] == TEXT("yukle")) { M->Recall(); } else { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYDET %d"), M->Keep(false) ? 1 : 0); } } }
+		else if (A[0] == TEXT("motor"))      // deneme: motosikleti x y yön'e getirir ve oyuncuyu bindirir
+		{
+			AA9Walker* X = Cast<AA9Walker>(P); FHitResult H; FCollisionQueryParams Q(NAME_None, true, P); const FVector To(F(1) * 100.0, F(2) * 100.0, 0.0);
+			for (TActorIterator<AA9TwoWheel> It(W); It && X; ++It) { if (It->bMotor) { if (W->LineTraceSingleByChannel(H, To + FVector(0, 0, 3000), To - FVector(0, 0, 3000), ECC_Visibility, Q)) { It->Arrive(X, FTransform(FRotator(0.0, F(3), 0.0), H.ImpactPoint), 0.0); } break; } }
+		}
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(P)) { T->Leave(); } }
 		else if (A[0] == TEXT("ev"))      // ev | ev parça: durum ya da parçayı kullan;  evbak parça: önüne geçip bak
