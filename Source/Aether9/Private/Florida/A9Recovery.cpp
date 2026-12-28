@@ -19,6 +19,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9Crane.h"
@@ -886,6 +887,17 @@ bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 	const double Look = 9.0 + 0.8 * FMath::Max(V, 0.0); double Yaw = 0.0; const FVector G = Point(FMath::Min(S + Look, To + 12.0), &Yaw) * 0.01; const double R = FMath::DegreesToRadians(Yaw); const FVector2D Aim = FVector2D(G) + FVector2D(-FMath::Sin(R), FMath::Cos(R)) * Side;
 	double Want = Kmh / 3.6; for (int32 k = 1; k < 9; ++k) { double Y0 = 0.0, Y1 = 0.0; const double D = k * 8.0; Point(S + D - 6.0, &Y0); Point(S + D + 6.0, &Y1); const double Bend = FMath::Abs(FMath::DegreesToRadians(FMath::FindDeltaAngleDegrees(Y0, Y1))) / 12.0; Want = FMath::Min(Want, FMath::Sqrt(1.1 / FMath::Max(Bend, 1e-4) + 2.0 * 0.9 * D)); }
 	Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.9 * FMath::Max(Left, 0.0)));
+	// Şeridin denetimi: kamyonun süpüreceği yerde duran her şey bir kez günlüğe yazılır (posta kutusu şeridin içindeydi, 28 Aralık 22:46).
+	if (V > 1.0 && GetWorld()->GetTimeSeconds() > LaneAt)
+	{
+		LaneAt = GetWorld()->GetTimeSeconds() + 0.7f; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Serit), true, Car); if (Bed) { Q.AddIgnoredActor(Bed.Get()); }
+		for (double D = 14.0; D < 74.0; D += 5.0)
+		{
+			double Y9 = 0.0; const FVector C = Point(S + D, &Y9); const FRotator Q9(0.0, Y9, 0.0); const FVector W = C + Q9.RotateVector(FVector(0.0, Side * 100.0, 0.0)); const double Z = Ground(W.X * 0.01, W.Y * 0.01); if (Z < -9.0e5) { continue; }
+			TArray<FOverlapResult> Hit; GetWorld()->OverlapMultiByChannel(Hit, FVector(W.X, W.Y, Z + 190.0), Q9.Quaternion(), ECC_Pawn, FCollisionShape::MakeBox(FVector(250.0, 132.0, 140.0)), Q);
+			for (const FOverlapResult& O : Hit) { const UPrimitiveComponent* P9 = O.GetComponent(); if (!O.bBlockingHit || !P9 || !P9->GetOwner() || P9->GetOwner() == Two.Get() || P9->GetOwner() == One.Get() || LaneSaid.Contains(P9->GetUniqueID())) { continue; } LaneSaid.Add(P9->GetUniqueID()); UE_LOG(LogA9Haul, Warning, TEXT("[A9] SERIT engel: %s / %s, yol %.0f m, yer %.1f %.1f %.1f"), *P9->GetOwner()->GetName(), *GetNameSafe(P9->IsA<UStaticMeshComponent>() ? static_cast<const UObject*>(CastChecked<UStaticMeshComponent>(P9)->GetStaticMesh()) : P9), S + D, W.X * 0.01, W.Y * 0.01, Z * 0.01); }
+		}
+	}
 	const FVector2D T = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); const bool bStop = Left < 0.6;
 	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 && V > 1.2 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
 	return bStop && FMath::Abs(V) < 0.3;

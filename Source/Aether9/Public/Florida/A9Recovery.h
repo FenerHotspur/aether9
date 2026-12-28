@@ -121,6 +121,7 @@ private:
 	/** Yolu Side metre sağdan izler; To: varılacak yol metresi, Rev: geri sürer. Durunca true. */
 	bool Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh);
 	double Back(double& Far, double& Off, double& Lean) const;
+	float LaneAt = 0.f; TSet<uint32> LaneSaid;
 	void Hands(double Wheel, double Pedal, double Brake, bool bTrue = false);
 	float AutoIn = 0.f; int32 AutoSub = 0; EA9Haul AutoStep = EA9Haul::Off; bool bAutoHand = false;
 	void Chock(AA9HeavyTruck* T, bool bPlace);
