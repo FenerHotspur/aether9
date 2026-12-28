@@ -25,7 +25,9 @@ L+=[boru('h6',[(TX+.11,TY,1.52),(TX+.13,TY,1.38),(TX+.10,TY-.10,1.05),(TX+.22,TY
 don('Cark',[(-.008,0),(-.008,.012),(-.004,.014),(-.004,.040),(-.010,.046),(.0,.052),(.010,.046),(.004,.040),(.004,.014),(.008,.012),(.008,0)],'VH_Kirmizi',28,'z')
 bit('Ibre',[(0,-.003,-.008),(0,.003,-.008),(0,.0010,.030),(0,-.0010,.030)],[(0,1,2,3)],KO,duz=True)
 # balon: kırmızı kauçuk, damla biçimi, boğazı ve ipi; 1 m çapında modellenir, oyunda gazıyla büyür
-don('Balon',[(-.62,.012),(-.60,.030),(-.56,.030),(-.52,.10),(-.44,.21),(-.32,.335),(-.16,.44),(.0,.485),(.16,.462),(.30,.385),(.41,.265),(.47,.13),(.485,0)],'MT_Balon',48,'z')
+from scipy.interpolate import PchipInterpolator as _P      # siluet yuvarlak olsun: 13 ölçü noktasından 48 halka
+_a=np.array([(-.62,.012),(-.60,.030),(-.56,.030),(-.52,.10),(-.44,.21),(-.32,.335),(-.16,.44),(.0,.485),(.16,.462),(.30,.385),(.41,.265),(.47,.13),(.485,0)]);_u=np.r_[0,np.cumsum(np.hypot(*np.diff(_a,axis=0).T))];_v=np.linspace(0,_u[-1],48)
+don('Balon',[(float(x),float(max(y,0))) for x,y in zip(_P(_u,_a[:,0])(_v),_P(_u,_a[:,1])(_v))],'MT_Balon',64,'z')
 # kayıt masası: katlanır, üstünde cetvel tahtası, kronometre ve kalem
 MX,MY=-.95,-.75;L=[kutu('m0',(MX-.42,MY-.28,.72),(MX+.42,MY+.28,.745),ME,.006)]+[boru('m1',[(MX+q*.36,MY+t*.24,.72),(MX-q*.30,MY+t*.24,.01)],.014,PO,8) for q in(-1,1) for t in(-1,1)]+[kutu('m2',(MX-.22,MY-.20,.746),(MX+.22,MY+.17,.754),'VH_Beyaz',.002),don('m3',[(.746,0),(.746,.030),(.758,.030),(.760,.0)],PI_,24,'z',(MX+.32,MY+.12,0)),boru('m4',[(MX+.05,MY-.16,.760),(MX+.19,MY-.12,.760)],.004,'VH_Sari',7)];birles('Masa',L)
 print('üçgen',{k:sum(len(p.vertices)-2 for p in o.data.polygons) for k,o in PAR.items()})

@@ -293,7 +293,7 @@ void AA9MotorPool08::Lamps(float Dt)
 	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Night = Sky ? FMath::Clamp(static_cast<float>(1.0 - (Sky->SunHeight() + 2.0) / 10.0), 0.f, 1.f) : 0.f;
 	const bool bOn = Head > 0; const float F = bOn ? 1.f : 0.f;
 	Lit(TEXT("Far_Cam_L"), F); Lit(TEXT("Far_Cam_R"), F);
-	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(Kit.Power * FMath::Pow(140.f, Night)); } }      // oyunun gece pozlaması (12,3 EV) gerçek karanlığa uymuş gözden 2^12 kat dardır; 30 bin kandelalık gerçek far aynı oranda büyütülür, yoksa yol karanlık kalır (28 Aralık, fa1)
+	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(Kit.Power * FMath::Pow(230.f, Night)); } }      // oyunun gece pozlaması (12,3 EV) gerçek karanlığa uymuş gözden 2^12 kat dardır; 30 bin kandelalık gerçek far aynı oranda büyütülür, yoksa yol karanlık kalır (28 Aralık, fa1)
 	const bool bBrake = Pedal[1] > 0.1f;
 	if (Signal) { Blink += Dt / 0.70f; if (Blink >= 1.f) { Blink -= 1.f; } } else { Blink = 0.f; }
 	const bool bFlash = Signal && Blink < 0.5f;
@@ -306,7 +306,7 @@ void AA9MotorPool08::Lamps(float Dt)
 	Lit(TEXT("Kabin"), bOn ? FMath::Lerp(0.15f, 0.07f, Night) : 0.f);
 	const bool bDoor = Move[TEXT("Kapi_L")].At > 0.05f || Move[TEXT("Kapi_R")].At > 0.05f, bLamp = bDome || bDoor;
 	Dome->SetVisibility(bLamp); if (bLamp) { Dome->SetIntensity(2600.f); }
-	Glow->SetVisibility(bOn && Night > 0.05f); Glow->SetIntensity(14.f * Night);      // 260 kandela gece kadranları bembeyaz yakıyordu (28 Aralık, rd1)
+	Glow->SetVisibility(bOn && Night > 0.05f); Glow->SetIntensity(5.f * Night);      // 260 kandela gece kadranları bembeyaz yakıyordu (28 Aralık, rd1)
 }
 
 void AA9MotorPool08::Tick(float Dt)
