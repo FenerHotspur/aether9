@@ -26,7 +26,7 @@ def YUZEY_():      # sahibin malzeme tablosu (montaj_sahip/11): 05 beton, 03 pul
     for _ in range(26): x9=int(rg.integers(0,w));y9=int(rg.integers(0,w));l9=int(rg.integers(60,420));b9=float(rg.uniform(.4,1.));k=np.arange(l9);ak[(y9+k)%w,(x9+(2*np.sin(k/40.)).astype(int))%w]+=b9*(1-k/l9)
     ak=cv2.GaussianBlur(ak,(0,0),2.2)*7;kir=(1+.03*tn+.035*gp(w,w,90)+.018*gp(w,w,2.)-.20*(1-sm(0,4,dr))-.16*np.clip(ak,0,1))[...,None];koy('blok',2050,2,duz((150,150,136),w,w)*kir,158,h9+.25*gp(w,w,1.6),2.)
     x0,y0,ww,hh=Y['blokt'];zt=dokuma(cv2.resize(m11[150:330,572:772],None,fx=1.4,fy=1.4,interpolation=cv2.INTER_CUBIC),ww,hh);zt*=np.float32((74,92,84))/zt.mean((0,1));kb9=cv2.resize(kir[...,0],(ww,hh),interpolation=cv2.INTER_AREA)[...,None];koy('blokt',x0,y0,zt*kb9,128);KB[y0:y0+hh,x0:x0+ww]=cv2.resize(KB[2:2+w,2050:2050+w],(ww,hh),interpolation=cv2.INTER_AREA)
-    x0,y0,ww,hh=Y['sac'];yy,xx=np.mgrid[0:hh,0:ww].astype('f');o9=np.abs(((xx/ww*8)%1)-.5)*2;pr=sm(.25,.55,o9);oy=(1-pr);c=duz((112,120,118),hh,ww)*(1-.30*oy+.05*gp(hh,ww,50)+.03*gp(hh,ww,5))[...,None];vd=np.minimum((yy-60)%255,254-(yy-60)%255);c*=(1-.45*np.exp(-(vd/3.)**2)*(pr>.8))[...,None];ps=np.clip(gp(hh,ww,9)+.6*gp(hh,ww,2)-1.9,0,1)[...,None];c=c*(1-ps)+duz((92,66,48),hh,ww)*ps;koy('sac',x0,y0,c,138+60*ps[...,0],pr*30.,1.6)
+    x0,y0,ww,hh=Y['sac'];yy,xx=np.mgrid[0:hh,0:ww].astype('f');o9=np.abs(((xx/ww*8)%1)-.5)*2;pr=sm(.25,.55,o9);oy=(1-pr);c=duz((138,146,138),hh,ww)*(1-.30*oy+.05*gp(hh,ww,50)+.03*gp(hh,ww,5))[...,None];vd=np.minimum((yy-60)%255,254-(yy-60)%255);c*=(1-.45*np.exp(-(vd/3.)**2)*(pr>.8))[...,None];ps=np.clip(gp(hh,ww,9)+.6*gp(hh,ww,2)-1.9,0,1)[...,None];c=c*(1-ps)+duz((92,66,48),hh,ww)*ps;koy('sac',x0,y0,c,138+60*ps[...,0],pr*30.,1.6)
     # yeni kareler: benzincinin yağ kutularının yerine
     for k,ad in enumerate(('zeytin','limon','leke0','leke1','leke2','lastikiz')): Y[ad]=Y.pop('yag%d'%k)
     def yz9(ad,t,p,h=None): x9,y9,w9,h9=Y[ad];koy(ad,x9,y9,t,p,h,1.) if h is not None else koy(ad,x9,y9,t,p)
@@ -79,9 +79,9 @@ def dvr(o,u,L,D_=()):
     for a,b,t,bb in((0.,1.2,'blokt',2.),(1.2,2.4,'blok',2.)): duv(o,u,L,a,b,t,bb,D_)
     duv(o,u,L,2.4,BZ,'sac',1.6,D_)
 YP=[(y+.5,y+4.7) for y in YC[:-1]]
-dvr((BX0,BY1),(1,0),BX1-BX0);dvr((BX1,BY1),(0,-1),BY1-BY0,[(BY1-b,BY1-a,*CL) for a,b in YP]);dvr((BX1,BY0),(-1,0),BX1-BX0,[(BX1-KW/2,BX1+KW/2,0.,KHB),(BX1-KP[1],BX1-KP[0],0.,2.12)]);dvr((BX0,BY0),(0,1),BY1-BY0,[(a-BY0,b-BY0,*CL) for a,b in YP])
-for s in(-1,1):
-    for a,b in YP: x=s*12.05;[ku((x,u,sum(CL)/2),(.07,.05,1.65),'kursun',olc=1.) for u in np.linspace(a,b,6)];[ku((x,(a+b)/2,z),(.07,b-a+.05,.05),'kursun',olc=1.) for z in(CL[0],sum(CL)/2,CL[1])];P=[(x,a,CL[0]),(x,b,CL[0]),(x,b,CL[1]),(x,a,CL[1])];cam(P if s>0 else P[::-1])
+AB=(3.80,6.15);YS_=[(s,a,b,*CL) for s in(-1,1) for a,b in YP]+[(1,*YP[k],*AB) for k in(0,2,4)]+[(-1,*YP[k],*AB) for k in(2,4)]      # camlar: (yan, y0, y1, z0, z1). Alt şerit çaprazsız gözlerde; gün ışığı yere huzme düşürür (montaj_sahip/03)
+dvr((BX0,BY1),(1,0),BX1-BX0);dvr((BX1,BY1),(0,-1),BY1-BY0,[(BY1-b,BY1-a,c,d) for s,a,b,c,d in YS_ if s>0]);dvr((BX1,BY0),(-1,0),BX1-BX0,[(BX1-KW/2,BX1+KW/2,0.,KHB),(BX1-KP[1],BX1-KP[0],0.,2.12)]);dvr((BX0,BY0),(0,1),BY1-BY0,[(a-BY0,b-BY0,c,d) for s,a,b,c,d in YS_ if s<0])
+for s,a,b,c_,d_9 in YS_: x=s*12.05;[ku((x,u,(c_+d_9)/2),(.07,.05,d_9-c_+.05),'kursun',olc=1.) for u in np.linspace(a,b,6)];[ku((x,(a+b)/2,z),(.07,b-a+.05,.05),'kursun',olc=1.) for z in np.linspace(c_,d_9,3 if d_9-c_<2 else 4)];P=[(x,a,c_),(x,b,c_),(x,b,d_9),(x,a,d_9)];cam(P if s>0 else P[::-1]);ku((s*11.93,(a+b)/2,c_-.03),(.16,b-a+.10,.05),'kursun',olc=1.)
 # çelik: I kesitli kolon, vinç kirişi ve rayı, çapraz bağ, makas, aşık
 def ib(p,q_,h=.34,b=.26,t=.022,ad='kursun',up=(0,0,1)):      # p'den q'ya I profil
     p,q_=np.array(p,float),np.array(q_,float);d=q_-p;L=np.linalg.norm(d);d/=L;up=np.array(up,float)
@@ -110,6 +110,8 @@ for u in np.arange(-12.4,12.6,1.3): [boru([(s*0,u,TP(0)-.02),(s*SK,u,TP(SK)-.02)
 q([(-12.,-13.,12.),(12.,-13.,12.),(0,-13.,13.6)][::-1],[bol('sac',0,1),bol('sac',1,1),bol('sac',.5,0)][::-1]);q([(-12.,13.,12.),(12.,13.,12.),(0,13.,13.6)],[bol('sac',0,1),bol('sac',1,1),bol('sac',.5,0)])
 for x in(-7.2,0.,7.2):
     for y in(-7.8,0.,7.8): boru([(x,y,TP(x)-.2),(x,y,11.35)],.010,'siyah',5);tor((x,y,11.35),(0,0,-1),[(0,.05),(.12,.09),(.30,.30),(.305,.295),(.14,.10,'isik'),(.26,.08,'isik'),(.29,0,'isik')],'galvaniz',24);ISIK.append((x,y,10.95,3.2))
+# alçak asılı lambalar: her biri bir işin üstünde (tezgâh, gösterge panosu, çizim masası, pompa masası, beşik, raf); salonun geri kalanı loş kalır, derinlik buradan gelir
+for x,y,h9 in((1.9,11.9,3.3),(4.4,11.9,3.3),(-10.4,.6,3.4),(-9.7,-4.6,3.1),(-9.4,7.5,3.2),(-5.2,10.6,5.2),(9.9,.4,3.6),(-9.6,-10.6,3.2)): boru([(x,y,h9+.5),(x,y,TP(x)-.2)],.006,'siyah',4);tor((x,y,h9+.5),(0,0,-1),[(0,.03),(.10,.05),(.24,.22),(.245,.215),(.12,.06,'isik'),(.20,.05,'isik'),(.22,0,'isik')],'turkuaz',22);ISIK.append((x,y,h9+.18,1.15))
 # büyük kapı: iki sürgülü çelik kanat; dışarı kayar. Sağdaki küçük kapı dış cephenin kapısıdır
 for s in(-1,1):
     def kn(s=s):
@@ -285,6 +287,9 @@ for z,r9,ad in((3.05,.085,'beyaz'),(3.32,.05,'zeytin'),(3.50,.035,'mavi')):
     boru([(11.36,-12.9,z),(11.36,12.9,z)],r9,ad,14);[tor((11.36,y,z),(0,1,0),[(-.03,r9),(-.029,r9+.02),(.03,r9+.02),(.031,r9)],'galvaniz',14) for y in np.arange(-11.7,12.,2.6)]
 tor((11.36,-5.8,3.32),(0,1,0),[(-.10,.05),(-.09,.085),(.09,.085),(.10,.05)],'pirinc',14);tor((11.28,-5.8,3.32),(-1,0,0),[(0,.02),(.10,.02),(.101,.10),(.12,.10),(.121,0)],'kirmizi',16)
 for y in(-10.4,-2.0,7.2): boru([(11.36,y,3.50),(11.30,y,3.40),(11.30,y,1.25)],.018,'mavi',8);ku((11.27,y,1.18),(.08,.10,.16),'mavi',pah=.01);tor((11.27,y,1.08),(0,0,-1),[(0,.014),(.05,.012),(.051,.02),(.07,.02),(.071,0)],'pirinc',10)
+# arka duvarın üstü: iki havalandırma pervanesi (panjurun ardında), kablo tavası, ona inen borular, köşede yağmur borusu
+for x in(-6.4,6.6 if 0 else -2.6): tor((x,BY1-.04,8.9),(0,-1,0),[(0,.86),(.16,.86),(.18,.78),(.05,.76)],'galvaniz',36);disk((x,BY1-.050,8.9),(0,-1,0),.77,'siyah',36);[ku((x+.40*math.cos(a),BY1-.12,8.9+.40*math.sin(a)),(.62,.012,.20),'kursun',don(-a,1)@don(.5,0),olc=1.) for a in np.arange(5)*2*math.pi/5+.3];tor((x,BY1-.10,8.9),(0,-1,0),[(0,.13),(.08,.12),(.09,0)],'gri',18);[boru([(x+r9*math.cos(u),BY1-.20,8.9+r9*math.sin(u)) for u in np.linspace(0,2*math.pi,33)],.007,'krom',5,False) for r9 in(.28,.50,.72)];boru([(x,BY1-.06,8.04),(x,BY1-.06,4.52)],.020,'galvaniz',7)
+ku((-2.2,BY1-.16,4.46),(18.6,.26,.05),'galvaniz',olc=1.);[ku((-2.2,BY1-.16+s9*.13,4.50),(18.6,.012,.10),'galvaniz',olc=1.) for s9 in(-1,1)];[boru([(-11.4,BY1-.16+.05*k9,4.52+.02*k9),(7.,BY1-.16+.05*k9,4.52+.02*k9)],.018,('siyah','kursun','kirmizi','siyah')[k9+1],6) for k9 in(-1,0,1,2)];[boru([(x,BY1-.05,4.44),(x,BY1-.05,2.9 if x>0 else 2.85)],.020,'galvaniz',7) for x in(-3.6,-2.2,1.9,4.4)];boru([(11.5,BY1-.12,11.8),(11.5,BY1-.12,.10)],.06,'zeytin',10)
 # duvar saati (arka duvar), çerçeveli çizim, yangın dolabı
 tor((-.0,BY1-.03,6.6),(0,-1,0),[(0,.62),(.10,.62),(.12,.56)],'siyah',40);disk((0,BY1-.1535,6.6),(0,-1,0),.56,'saat9',40)
 for x in(-3.6,-2.2): ku((x,BY1-.035,2.05),(1.02,.03,1.42),'mese',olc=1.);ku((x,BY1-.053,2.05),(.94,.006,1.34),'mavi',pah=0.,olc=1.);[boru([(x+a0,BY1-.057,2.05+b0),(x+a1,BY1-.057,2.05+b1)],.0030,'beyaz',3) for a0,b0,a1,b1 in((-.10,-.50,-.10,.20),(.10,-.50,.10,.20),(-.10,.20,0,.52),(.10,.20,0,.52),(-.10,-.50,-.24,-.60),(.10,-.50,.24,-.60),(-.24,-.60,.24,-.60),(-.10,-.10,.10,-.10),(-.40,-.62,-.40,.60),(-.44,.52,-.36,.52),(-.44,-.60,-.36,-.60),(.28,-.62,.44,-.62),(.28,-.55,.44,-.55),(.28,-.48,.44,-.48),(-.10,.20,.10,.20))]

@@ -16,6 +16,7 @@ koy('yazihane',1290,1030,ciz(508,120,(236,232,216),lambda d:(d.text((254,42),'RI
 for n_,s in enumerate(('3','15')): koy('no'+s,1290+256*n_,1154,ciz(252,252,(206,168,52) if n_ else (236,232,216),lambda d,s=s:d.text((126,126),s,font=fo(200),fill=(40,40,42),anchor='mm')),150)
 i=h_.index("t=cv2.resize(cv2.imread(KS+'06_beton");exec(h_[i:h_.index('X0,X1,Y0,Y1=')]);w_=252;koy('sari',1290,2+256*4 if 0 else 1786,duz((206,164,52),w_,w_)*(1+.05*gr(w_,w_,30)-.25*np.clip(gr(w_,w_,5)-1.2,0,1))[...,None],150);cv2.imwrite(K+'T_FL_Ba.png',A,[cv2.IMWRITE_PNG_COMPRESSION,4])
 X0,X1,Y0,Y1=-12.25,12.25,-13.25,13.25;H=12.1;KW,KHB=8.4,8.2;KP=(-10.6,-9.6);CL=(9.9,11.5);YP=[(-13.+5.2*i+.5,-13.+5.2*i+4.7) for i in range(5)];TP=lambda x:13.85-abs(x)/12.25*1.7
+AB=(3.80,6.15);YS_=[(s,a,b,*CL) for s in(-1,1) for a,b in YP]+[(1,*YP[k],*AB) for k in(0,2,4)]+[(-1,*YP[k],*AB) for k in(2,4)]      # camlar: (yan, y0, y1, z0, z1). Alt şerit çaprazsız gözlerde; gün ışığı yere huzme düşürür (montaj_sahip/03)
 def dis(o,u,L,D_=(),ust=None):      # 1,2 m turkuaz betonarme etek, üstü sac; ust: alınlık yüksekliği
     o=np.array((*o,0.));u=np.array((*u,0.));XK=sorted({0.,L,*[v for d in D_ for v in d[:2]],*np.arange(1.6,L,1.6),*((L/2,) if ust else ())});ZK=sorted({0.,1.2,4.3,7.4,H,*[v for d in D_ for v in d[2:]]})
     for a,b in zip(XK,XK[1:]):
@@ -26,7 +27,7 @@ def dis(o,u,L,D_=(),ust=None):      # 1,2 m turkuaz betonarme etek, üstü sac; 
             else: zt=1.2 if z0<4.3 else 4.3 if z0<7.4 else 7.4; zh=3.1 if zt<7 else 4.7;q(P,[bol('blok%d'%(k%2),min(1,(x-k*1.6)/1.6),1-(z-zt)/zh) for x,z in((a,z0),(b,z0),(b,z1),(a,z1))])
         if ust: k=int((a+b)/2/1.6);za,zb=ust(a),ust(b);P=[o+u*x+np.array((0,0,z)) for x,z in((a,H),(b,H),(b,zb),(a,za))];q(P,[bol('blok%d'%(k%2),min(1,(x-k*1.6)/1.6),.5-(z-H)/4.) for x,z in((a,H),(b,H),(b,zb),(a,za))])
 W_=X1-X0;us=lambda x:TP(x-W_/2)-.02
-dis((X0,Y0),(1,0),W_,[(-KW/2-X0,KW/2-X0,0.,KHB),(KP[0]-X0,KP[1]-X0,0.,2.12)],us);dis((X1,Y0),(0,1),Y1-Y0,[(a-Y0,b-Y0,*CL) for a,b in YP]);dis((X1,Y1),(-1,0),W_,(),us);dis((X0,Y1),(0,-1),Y1-Y0,[(Y1-b,Y1-a,*CL) for a,b in YP])
+dis((X0,Y0),(1,0),W_,[(-KW/2-X0,KW/2-X0,0.,KHB),(KP[0]-X0,KP[1]-X0,0.,2.12)],us);dis((X1,Y0),(0,1),Y1-Y0,[(a-Y0,b-Y0,c,d) for s,a,b,c,d in YS_ if s>0]);dis((X1,Y1),(-1,0),W_,(),us);dis((X0,Y1),(0,-1),Y1-Y0,[(Y1-b,Y1-a,c,d) for s,a,b,c,d in YS_ if s<0])
 # çatı: iki eğim, ortada ışıklık boşluğu; saçak, mahya, oluk
 SK=1.5
 for s in(-1,1):
@@ -43,9 +44,9 @@ ku((0,Y0-.16,KHB+.42),(KW*2+.4,.30,.12),'turkuaz',olc=2.);ku((0,Y0-.28,KHB+.28),
 [tor((s*(KW/2+.62),Y0-.75,0),(0,0,1),[(0,.13),(1.05,.13),(1.12,.08),(1.14,0)],'sari',16) for s in(-1,1)];ku((0,Y0-.10,10.45),(6.6,.06,1.66),'turkuaz',olc=2.);ku((0,Y0-.14,10.45),(6.4,.04,1.54),'dograma',yuz={'-y':'tabela'},pah=0.)
 for x in KP: ku((x,Y0+.02,1.06),(.09,.24,2.16),'dograma',olc=1.)
 ku((sum(KP)/2,Y0+.02,2.15),(1.12,.24,.09),'dograma',olc=1.);ku((sum(KP)/2,Y0-.55,2.62),(1.7,1.1,.07),'turkuaz',olc=2.);[boru([(x,Y0,3.2),(x,Y0-1.02,2.66)],.012,'celik',6) for x in(-10.8,-9.4)];ku((sum(KP)/2,Y0-1.12,2.86),(1.7,.03,.40),'dograma',yuz={'-y':'yazihane'},pah=0.)
-def pnc(a,c,x):
+def pnc(a,c,x,CL):
     s=1 if x>0 else -1;[ku((x,u,sum(CL)/2),(.09,.05,CL[1]-CL[0]+.05),'celik',olc=1.) for u in np.linspace(a,c,6)];[ku((x,(a+c)/2,z),(.09,c-a+.06,.05),'celik',olc=1.) for z in(CL[0],sum(CL)/2,CL[1])];ku((x+s*.06,(a+c)/2,CL[0]-.05),(.22,c-a+.2,.06),'celik',olc=1.)
-for a,b in YP: pnc(a,b,X1-.04);pnc(a,b,X0+.04)
+for s_,a,b,c9,d9 in YS_: pnc(a,b,X1-.04 if s_>0 else X0+.04,(c9,d9))
 LM=[]
 for x in(-3.2,3.2): boru([(x,Y0-.1,9.35),(x,Y0-.80,9.60),(x,Y0-1.25,9.35)],.02,'koyu',6);tor((x,Y0-1.25,9.38),(0,.30,-1),[(0,.03),(.04,.10),(.16,.28),(.165,.275),(.10,.12,'ampul'),(.18,.08,'ampul'),(.19,0,'ampul')],'turkuaz',18);LM.append([x,Y0-1.3,9.1,2.2])
 tor((sum(KP)/2,Y0-.18,2.52),(0,0,-1),[(0,.02),(.02,.05),(.07,.13),(.075,.13),(.06,.09,'ampul'),(.075,.05,'ampul'),(.09,0,'ampul')],'koyu',18);LM.append([sum(KP)/2,Y0-.25,2.36,.7])
@@ -65,7 +66,7 @@ yaz('BaYol')
 for x in(.05,.95): ku((x,0,1.05),(.10,.05,2.08),'turkuaz')
 for z,hh in((.16,.28),(.98,.12),(2.03,.12)): ku((.50,0,z),(.82,.05,hh),'turkuaz')
 ku((.50,0,.55),(.75,.022,.54),'turkuaz',pah=.006);ku((.50,0,1.52),(.75,.022,.92),'turkuaz',pah=.006);[tor((.91,s*.03,1.0),(0,s,0),[(0,.026),(.03,.012),(.05,.026),(.07,0)],'celik',12) for s in(-1,1)];yaz('BaKapi')
-for a,b in YP: q([(X1-.02,a,CL[0]),(X1-.02,b,CL[0]),(X1-.02,b,CL[1]),(X1-.02,a,CL[1])],[(0,1),(1,1),(1,0),(0,0)]);q([(X0+.02,b,CL[0]),(X0+.02,a,CL[0]),(X0+.02,a,CL[1]),(X0+.02,b,CL[1])],[(0,1),(1,1),(1,0),(0,0)])
+for s_,a,b,c9,d9 in YS_: x9=X1-.02 if s_>0 else X0+.02;a,b=(a,b) if s_>0 else (b,a);q([(x9,a,c9),(x9,b,c9),(x9,b,d9),(x9,a,d9)],[(0,1),(1,1),(1,0),(0,0)])
 for s in(-1,1): P=[(0,-13.4,TP(0)),(s*SK,-13.4,TP(SK)),(s*SK,13.4,TP(SK)),(0,13.4,TP(0))];q(P if s>0 else P[::-1],[(0,1),(1,1),(1,0),(0,0)])
 yaz('BaCam');json.dump(LM,open(K+'lamba.json','w'));json.dump({'BaEv':['BaYol'],'BaYol':['BaEv'],'BaKapi':[]},open(K+'komsu.json','w'))
 json.dump({'Bay3':dict(klasor='Bay3',doku='T_FL_Ba',dis=['BaEv','BaYol','BaKapi'],ic='BA',sinif='A9Bay',kapi=dict(model='BaKapi',m=[KP[0],Y0+.10,0.],aci=-100.),x=YX,y=YY,z=YZ,yaw=0.,cam='BaCam',yansi=dict(kutu=[-12.,-13.,0.,12.,13.,12.],yer=[0.,-2.,2.2],kabart=.7,mat=.35,asin='vk.rgb*=1.;'))},open(K+'yer.json','w'),indent=1)
