@@ -6,10 +6,10 @@ from mathutils.bvhtree import BVHTree
 def duzelt(ob,n=48,yaz=True):
     me=ob.data;bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();T=BVHTree.FromBMesh(bm);r=np.random.default_rng(7);D=r.normal(size=(n,3));D/=np.linalg.norm(D,axis=1)[:,None]
     gor=set();cev=0;alan=0.;N=[0,0]
-    def acik(p,nn):                                                            # bu yandan 3 cm'den uzakta bir yüzeye çarpan ışınların payı; üstüne konmuş, aynı yana bakan resim ya da kapak da açık sayılır (BAY 3 ölçerinin üstü ters dönmüştü, 28 Aralık)
+    def acik(p,nn,us=False):                                                            # bu yandan 3 cm'den uzakta bir yüzeye çarpan ışınların payı; üstüne konmuş, aynı yana bakan resim ya da kapak da açık sayılır (BAY 3 ölçerinin üstü ters dönmüştü, 28 Aralık)
         k=0
         for d in D:
-            d=Vector(d);d=d if d.dot(nn)>0 else -d;h=T.ray_cast(p+nn*.002,d,60.);k+=1 if h[0] is not None and (h[3]>.03 or h[1].dot(nn)>.96) else 0
+            d=Vector(d);d=d if d.dot(nn)>0 else -d;h=T.ray_cast(p+nn*.002,d,60.);k+=1 if h[0] is not None and (h[3]>.03 or (us and h[1].dot(nn)>.96)) else 0
         return k/n
     for f0 in bm.faces:
         if f0.index in gor: continue
@@ -40,7 +40,8 @@ def duzelt(ob,n=48,yaz=True):
                 for g in G:
                     if g.normal.dot(nm)<0: g.normal_flip();cev+=1;alan+=g.calc_area()
                 B=sorted(G,key=lambda f:-f.calc_area())[:4];t=sum(f.calc_area() for f in B)
-                if sum((acik(f.calc_center_median(),f.normal)-acik(f.calc_center_median(),-f.normal))*f.calc_area() for f in B)<-.12*t: cev+=len(G);alan+=sum(f.calc_area() for f in G);[f.normal_flip() for f in G]
+                fk=lambda us:sum((acik(f.calc_center_median(),f.normal,us)-acik(f.calc_center_median(),-f.normal,us))*f.calc_area() for f in B)<-.12*t      # iki ölçü de ters derse çevrilir: çizildiği yön, şüphede kazanır
+                if fk(False) and fk(True): cev+=len(G);alan+=sum(f.calc_area() for f in G);[f.normal_flip() for f in G]
         if ters: cev+=len(A);alan+=sum(f.calc_area() for f in A);[f.normal_flip() for f in A]
     if yaz and cev: bm.to_mesh(me);me.update()
     bm.free();return dict(kapali=N[0],acik=N[1],cevrilen=cev,alan=round(alan,1))
