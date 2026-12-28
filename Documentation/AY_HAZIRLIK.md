@@ -10,3 +10,4 @@
 ## Kişiler arası sıçrama ve yeni beyaz harita (sahip, 28 Aralık 2026 20:58 ve 20:59)
 "Her karakterin bir görevi olacak oyunda, haritada karakterler arası sıçrama yapıp eksik görevleri tamamlayacağız." Panonun her satırının sahibi bir insandır. Kurallar: kişi gerçekten neredeyse oradan başlanır; görev ortasında sıçranmaz; ilk görevin beş kişisiyle başlanır, işleri birer birer yazılır. Dayanak: `ELDEN_ELE.md`, `YASAYAN_INSANLAR.md`.
 Yeni harita: arazi, yol ve bina kendi ölçümümüzden (`arazi_3km_rampa.r16`, yol modelleri) çizilir; sahibinden yalnız kâğıt, çizgi üslubu ve iğneler istendi. Var olan harita yenisi oyunda görülene kadar durur.
+**Onay (sahip, 21:01):** "Fikirlerin doğru hepsini istiyorum, senin dediğin şekilde pano ile..." Sıra: Earl, BAY 3, sonra pano ve montaj salonu.
