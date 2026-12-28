@@ -145,7 +145,7 @@ void UA9Ears::Later(USoundBase* S, const FVector& At, float Volume, float Pitch,
 		if (UAudioComponent* C = UGameplayStatics::SpawnSoundAtLocation(this, Snd.Get(), At, FRotator::ZeroRotator, Volume, Pitch, 0.f, Fall.Get())) { if (Cut > 0.f) { C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(Cut); } }
 	};
 	if (Wait < 0.012f) { Go(); return; }
-	FTimerHandle H; GetWorld()->GetTimerManager().SetTimer(H, FTimerDelegate::CreateWeakLambda(this, Go), Wait, false);
+	FTimerHandle H; GetWorld()->GetTimerManager().SetTimer(H, FTimerDelegate::CreateWeakLambda(this, MoveTemp(Go)), Wait, false);
 }
 
 void UA9Ears::Strike(USoundBase* S, const FVector& At, float Volume, float Pitch, float Loud, USoundAttenuation* Reach)
