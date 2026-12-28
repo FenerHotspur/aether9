@@ -3,9 +3,10 @@ import json
 def ot_kur():
     exec(compile(open(P+'Tools/a9_pcg_bitki.py',encoding='utf-8').read(),'a9_pcg_bitki','exec'),globals())
     globals()['KLB']='Bitki';globals()['DB']='/Game/Florida/Bitki/'
-    kod='float3 c=s.rgb;float l=dot(c,float3(.3,.59,.11));float r=frac(ra*5.13);c*=1.35;l*=1.35;return lerp(c,l*float3(1.30,1.10,.55),r*r*%g)*(.82+.36*ra);'
+    kod='float3 c=s.rgb;float l=dot(c,float3(.3,.59,.11));float r=frac(ra*5.13);c*=1.9;l*=1.9;return lerp(c,l*float3(1.30,1.10,.55),r*r*%g)*(.82+.36*ra);'
+    # yeni adla gelir: var olan modelin üstüne yeniden alınan fbx köşe rengini atıyordu ve otlar bembeyaz kalıyordu (28 Aralık 07:10, oyunda görüldü)
     y=sert('FlYulaf',None,puruz=.80,boy=100.,salla=12.,kod=kod%.35,yan='am*=lerp(.42,1.,smoothstep(0.,26.,lp.z));am+=ga.xyz*.30;')
-    for i in range(4): model_d('SM_FLD_KumOt%d'%(i+2),KF+'Pcg/SM_FL_Yulaf%d.fbx'%i,y,((1.,1.),(.45,.16),(.20,.07)),fbx=True,zorla=True)
+    for i in range(4): model_d('SM_FL_Yulaf%d'%i,KF+'Pcg/SM_FL_Yulaf%d.fbx'%i,y,((1.,1.),(.45,.16),(.20,.07)),fbx=True,zorla=True)
     c=sert('FlCim',None,puruz=.80,boy=60.,salla=6.,kod=kod%.60,yan='am*=lerp(.60,1.,smoothstep(0.,4.,lp.z));am+=ga.xyz*.35;')
     G_={}
     for k,f in(('SM_FL_Cim','SM_ES_Cimen'),('SM_FL_KirOt','SM_ES_UzunOt')): G_[k]=model_d(k,KF+'EskiSehir/'+f+'.fbx',c,((1.,1.),(.45,.10)),fbx=True,zorla=True)
@@ -17,7 +18,7 @@ def ot_ek(m,wp,w):
     cim=m.h(GUR+yok+'float g=q.b(float3(p*.05,3.));return saturate(a*(w.z*1.05+w.y*.60*smoothstep(.30,.60,g)+w.x*.12));',F1_,wp=wp,w=w)
     kir=m.h(GUR+yok+'float g=q.b(float3(p*.035,17.));float h=q.b(float3(p*.21,31.));return saturate(a*smoothstep(.36,.66,g*.7+h*.4)*(w.y*1.0+w.x*.75+w.z*.22));',F1_,wp=wp,w=w)
     o=m.n('LandscapeGrassOutput')
-    T=[unreal.A9PlantField.sow(o,cim,'/Game/Florida/UcKm/Zemin/GT_FL_Cim',[OTM['SM_FL_Cim']],[7.5],2600.,unreal.Vector2D(.75,1.35)),unreal.A9PlantField.sow(o,kir,'/Game/Florida/UcKm/Zemin/GT_FL_Kir',[OTM['SM_FL_KirOt'],eal.load_asset('/Game/Florida/Bitki/SM_FLD_KumOt5')],[2.2,.25],6500.,unreal.Vector2D(.65,1.30))]
+    T=[unreal.A9PlantField.sow(o,cim,'/Game/Florida/UcKm/Zemin/GT_FL_Cim',[OTM['SM_FL_Cim']],[17.],2800.,unreal.Vector2D(.75,1.35)),unreal.A9PlantField.sow(o,kir,'/Game/Florida/UcKm/Zemin/GT_FL_Kir',[OTM['SM_FL_KirOt'],eal.load_asset('/Game/Florida/Bitki/SM_FL_Yulaf3')],[4.2,.30],6500.,unreal.Vector2D(.65,1.30))]
     R['ot_turu']=[t.get_path_name() if t else None for t in T]
     for t in T: eal.save_loaded_asset(t,False)
     m.iz.append('ot 1')

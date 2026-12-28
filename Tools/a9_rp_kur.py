@@ -13,7 +13,7 @@ RM={}
 def _():
     B=GUR+'float2 p=wp.xy*.01;float g1=q.b(float3(p*.035,3.)),g2=q.b(float3(p*.31,7.)),g3=q.b(float3(p*2.3,11.));float uz=smoothstep(10.,120.,length(wp-cam)*.01);'
     def m_(ad,kod,pr,sp=.2):
-        m=MatF('M_'+ad,KRM);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');c=m.h(B+kod,wp=wp,cam=cam,nw=nw);m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=pr),'MP_ROUGHNESS');m.cik(m.n('Constant',r=sp),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);RM[ad]=m.m
+        m=MatF('M_'+ad,KRM,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');c=m.h(B+kod,wp=wp,cam=cam,nw=nw);m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=pr),'MP_ROUGHNESS');m.cik(m.n('Constant',r=sp),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);RM[ad]=m.m
     # döküm levhaları 6,1 m; derzler, su lekesi, kanalın çevresinde alev isi, paletin taşı
     m_('RP_Beton','''float2 r=p-float2(1020.,-900.);float2 h=frac(r/6.1)-.5;float2 i=floor(r/6.1);float d=min(.5-abs(h.x),.5-abs(h.y))*6.1;float rn=frac(sin(dot(i,float2(127.1,311.7)))*43758.5);
 float3 c=lerp(float3(.33,.315,.285),float3(.43,.41,.37),rn*.55+g2*.45)*(.80+.35*g1)*(.93+.14*g3);float der=smoothstep(.055,.015,d)*(1.-uz*.7);c*=1.-.62*der;c*=1.-.16*smoothstep(.5,.0,d)*g2;

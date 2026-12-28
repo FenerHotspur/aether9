@@ -66,8 +66,8 @@ def modeller_kur():
     for i in(1,2): PB['Palmetto%d'%i]=model_d('SM_FLD_Palmetto%d'%i,EM+'SM_FB_Yelpaze%d'%i,pm,((1.,1.),(.45,.30),(.18,.12)))
     cl=yaprak('Cali',CP+'Textures/Flora/Bushs/T_Bush05_D',ton=(.62,.74,.52),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.,gec=.30);PB['Cali']=model_d('SM_FLD_Cali',CP+'Meshes/Flora/Bushs/SM_Bush5_01',cl)
     c2=yaprak('Cali2',CP+'Textures/Flora/Bushs/T_Bush01_D',ton=(.60,.74,.52),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.,gec=.30);PB['Cali2']=model_d('SM_FLD_Cali2',CP+'Meshes/Flora/Bushs/SM_Bush1_03',c2)
-    for i in(2,3,4,5): PB['KumOt%d'%i]=yk_('/Game/Florida/Bitki/SM_FLD_KumOt%d'%i)      # kumul otu: kendi deniz yulafımız (a9_fl_ot_ek.py ot_kur; 28 Aralık'a kadar paketin kaktüse benzeyen otuydu)
-    for k in('Ot','Egrelti'): PB[k]=model_d('SM_FLD_'+k,EM+'SM_KB_'+k,mb)
+    for i in(2,3,4,5): PB['KumOt%d'%i]=yk_('/Game/Florida/Bitki/SM_FL_Yulaf%d'%(i-2))      # kumul otu: kendi deniz yulafımız (a9_fl_ot_ek.py ot_kur; 28 Aralık'a kadar paketin kaktüse benzeyen otuydu)
+    PB['Egrelti']=model_d('SM_FLD_Egrelti',EM+'SM_KB_Egrelti',mb);PB['Ot']=yk_('/Game/Florida/Bitki/SM_FL_KirOt')      # 'Ot' eski haritanın sarı püskül kartıydı, yakından kaktüse benziyordu; kendi kır otumuz
     tas=sert('Cakil',CP+'Textures/Ground/T_Rock01_D2',puruz=.88,kod='float l=dot(s.rgb,float3(.3,.59,.11));float3 a=lerp(float3(1.02,.96,.86),float3(.80,.80,.82),step(.6,frac(ra*7.3)));return lerp(l.xxx,s.rgb,.35)*a*(.95+.75*ra)*1.35;')
     for i in(1,3): PB['Tas%d'%i]=model_d('SM_FLD_Tas%d'%i,CP+'Meshes/Ground/SM_Rock0%d'%i,tas)
     dl=yaprak('Dal',CP+'Textures/Ground/T_DryLeaves_D',ton=(1.1,1.02,.92),ic='1.',boy=100000.,salla=0.,gec=0.)
