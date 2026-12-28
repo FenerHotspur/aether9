@@ -6327,3 +6327,6 @@ You have the rope. Set the cone in the ring, then let go.	Halat sende. Koniyi ha
 The cone came down and nobody felt it.	Koni indi, kimse duymadı.
 The cone came down hard. The ring has a new shape.	Koni sert indi. Halkanın yeni bir şekli var.
 Delivered by five people who never met in one place.	Hiç aynı yerde buluşmamış beş insan teslim etti.
+Dot	Dot
+HEAVY RECOVERY    WEATHER	AĞIR KURTARMA    HAVA
+Fill the balloon, let it go, and follow it through the glass.	Balonu doldur, bırak, sonra mercekten izle.

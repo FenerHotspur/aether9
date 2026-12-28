@@ -1,0 +1,144 @@
+{
+"Ayak": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 848,
+"mal": [
+"CK_Mese",
+"MP_Pirinc"
+]
+},
+"Tabla": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 744,
+"mal": [
+"MP_Pirinc",
+"MP_Demir",
+"VH_Koyu"
+]
+},
+"Govde": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 836,
+"mal": [
+"VH_Koyu",
+"MP_Pirinc",
+"MP_Bakalit",
+"MP_Su"
+]
+},
+"Durbun": {
+"pv": [
+0.0,
+-0.0,
+153.5
+],
+"ust": "",
+"ucgen": 1100,
+"mal": [
+"VH_Koyu",
+"MP_FarCam",
+"MP_Bakalit",
+"MP_Pirinc"
+]
+},
+"Tup": {
+"pv": [
+-115.0,
+-75.0,
+0.0
+],
+"ust": "",
+"ucgen": 1188,
+"mal": [
+"VH_Koyu",
+"VH_Turuncu",
+"CK_Mese",
+"MP_Pirinc",
+"VH_Kirmizi",
+"VH_Beyaz"
+]
+},
+"Cark": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 504,
+"mal": [
+"VH_Kirmizi"
+]
+},
+"Ibre": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 2,
+"mal": [
+"VH_Koyu"
+]
+},
+"Balon": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 1104,
+"mal": [
+"MT_Balon"
+]
+},
+"Masa": {
+"pv": [
+-95.0,
+75.0,
+0.0
+],
+"ust": "",
+"ucgen": 448,
+"mal": [
+"CK_Mese",
+"MP_Demir",
+"VH_Beyaz",
+"MP_Pirinc",
+"VH_Sari"
+]
+},
+"_": {
+"mal": [
+"CK_Mese",
+"MP_Bakalit",
+"MP_Demir",
+"MP_FarCam",
+"MP_Pirinc",
+"MP_Su",
+"MT_Balon",
+"VH_Beyaz",
+"VH_Kirmizi",
+"VH_Koyu",
+"VH_Sari",
+"VH_Turuncu"
+]
+}
+}

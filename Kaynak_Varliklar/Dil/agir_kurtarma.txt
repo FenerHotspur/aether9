@@ -27,3 +27,6 @@ You have the rope. Set the cone in the ring, then let go.|Du har wiren. Sæt keg
 The cone came down and nobody felt it.|Keglen landede, og ingen mærkede det.|Koni indi, kimse duymadı.
 The cone came down hard. The ring has a new shape.|Keglen landede hårdt. Ringen har fået ny form.|Koni sert indi. Halkanın yeni bir şekli var.
 Delivered by five people who never met in one place.|Leveret af fem mennesker, der aldrig mødtes samme sted.|Hiç aynı yerde buluşmamış beş insan teslim etti.
+Dot|Dot|Dot
+HEAVY RECOVERY    WEATHER|TUNG BJÆRGNING    VEJRET|AĞIR KURTARMA    HAVA
+Fill the balloon, let it go, and follow it through the glass.|Fyld ballonen, slip den, og følg den gennem glasset.|Balonu doldur, bırak, sonra mercekten izle.

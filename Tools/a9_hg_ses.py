@@ -21,6 +21,11 @@ for c in range(3):
     yaz(n('KepenkDur'),oda(kat(1.3,(0,.9,lp(oku(OG('metal_slam_01.ogg'),.58*p),1500)),(.003,1.,alt(.40,52,34)),(.02,.55,lp(oku(OG('metal_sheet_0%d.ogg'%(6,1,3)[c]),.5*p),1900)),(.14,.25,lp(oku(OG('metal_spring_0%d.ogg'%(1+c%2)),.5*p,0,.5),2600))),.34,.34),.85)
     yaz(n('Kapak'),oda(kat(.35,(0,.5,oku(ME('light',c),1.15*p)),(.02,.2,oku(ME('light',c+2),1.3*p)),(.0,.12,alt(.1,160,120)))),.45)
     yaz(n('Dugme'),kat(.14,(0,.6,bp(oku(WO('light',c),1.5*p,0,.06),400,5000)),(.0,.1,alt(.06,180,140))),.32)
+for c in range(3):      # meteorologun takımı: vana, ipin çözülüşü, okuma zili
+    p=(1.,.95,1.05)[c];n=lambda ad:'%s_%d'%(ad,c+1)
+    yaz(n('Vana'),oda(kat(.55,(0,.5,lp(oku(OG('gear%02d.flac'%(3,4,2)[c]),1.1*p,0,.3),4200)),(.02,.3,oku(ME('light',c),1.0*p)),(.0,.2,alt(.12,120,90)))),.45)
+    yaz(n('Birak'),oda(kat(.7,(0,.5,bp(oku(OG('wood_misc_0%d.ogg'%(3,4,6)[c]),1.6*p,0,.3),500,6000)),(.05,.8,hava(.5,.10*p,500,3200,.02)))),.40)
+    u=np.arange(int(1.6*SR))/SR;yaz(n('Zil'),kat(1.6,(0,.8,sum(np.sin(2*np.pi*f*p*u)*np.exp(-u/t_)*g for f,t_,g in((2210,.55,1.),(5120,.22,.4),(8640,.10,.2)))),(0,.35,oku(ME('light',c+1),1.9*p,0,.05))),.42)
 # kepenk yürürken: zincirin baklaları kasnağa oturur (sn'de 7), makaralar rayda döner, sac titrer
 L=4.;N=int(L*SR);t=np.arange(N)/SR;x=.55*gur(L,lambda q:tepe(q,170,.6)+.6*tepe(q,620,.5)+.12*tepe(q,2600,.5),11)*(1+.35*np.sin(2*np.pi*2.25*t))
 for i in range(28): c=lp(oku(ME('light',i%5),.8+.05*(i%3),0,.10),4200);j=int((i/7.+r.uniform(-.012,.012))*SR)%N;ix=(j+np.arange(len(c)))%N;x[ix]+=c*2.6*(1+.25*r.normal())

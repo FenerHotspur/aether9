@@ -8,7 +8,7 @@ exec(BAS);O=K0;from scipy.io import wavfile
 def yaz(ad,x,tepe): x=np.asarray(x,float);x=x/np.abs(x).max()*tepe;wavfile.write(O+'SW_AK_%s.wav'%ad,SR,(x*32767).astype('int16'))
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');v=K.get_voice_style
-KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97))
+KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Dot=(v('af_sarah')*.35+v('bf_emma')*.65,.96),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97))
 # (kim, yol, söz): yol r telsiz, d yüz yüze; '|' kesme anı: iki yanı ayrı yoldan duyulur
 S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
  KancaIpucu=('Gus','r',"Bring the hook over the ring. Small moves. She swings slower than you think."),
@@ -45,6 +45,13 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  BeyazCizgi=('Ruth','r',"I see you, Walt. Through the gate, then left. Stop on the white line. Pull the brake, and breathe."),
  Imza=('Ruth','d',"Sign here. And here. ... And here, for the fisherman. He wants it known that he saw it first."),
  Dinle=('Ruth','d',"Listen. ... Hear that? That is the other half of your day."),
+ # 4b: meteorolog Dot. Balon, açıölçer, dört okuma.
+ DotGiris=('Dot','k',"Everybody asks the sky for favours. ... I ask it for numbers."),
+ DotDolum=('Dot','k',"Gas on, until she lifts the little weight. Then off. More is not better. More is only sooner."),
+ DotBirak=('Dot','k',"There. Now she wants to leave. Everybody does, in July."),
+ DotDurbun=('Dot','k',"Into the glass, Dot. Keep the cross on her. Write it down at every bell."),
+ DotIyi=('Dot','r',"Crane One, this is weather. I had her all the way up. Light on the ground, stronger above the trees, and it turns right as you climb. Come in with your nose to it."),
+ DotKotu=('Dot','r',"Crane One, this is weather. I lost her in the glass. ... Call it windy, from somewhere. Come in slow, and mind my trees."),
  # 5. ve 6. sahne: vinç helikopteri. h: kulaklıktaki iç hat.
  HalGeldi=('Hal','r',"Halcyon gate, Crane One. I have one very large, very empty cone. Where would you like it?"),
  RuthKoni=('Ruth','r',"Crane One, Ruth. Yellow ring, west of the white line. ... Please miss my car."),

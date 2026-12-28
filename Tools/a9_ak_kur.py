@@ -5,7 +5,7 @@ _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=ope
 exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_AK'))
 import json as j_,shutil
 exec(compile(open(P+'Tools/a9_arac_malzeme.py',encoding='utf-8').read(),'a9_arac_malzeme','exec'),globals())
-KT=KF+'AgirKurtarma/';KU='AgirKurtarma';MM={};import sys as sy_;EKLER=[a for a in sy_.argv[1:] if a.isupper() and len(a)==2];TAK={k:v for k,v in dict(CK='cekici',DS='dorse',F1='f1',VN='vinc',VH='helikopter',KN='koni').items() if not EKLER or k in EKLER};JS={k:j_.load(open(KT+'%s/A9_%s.json'%(v,k))) for k,v in TAK.items()}
+KT=KF+'AgirKurtarma/';KU='AgirKurtarma';MM={};import sys as sy_;EKLER=[a for a in sy_.argv[1:] if a.isupper() and len(a)==2];TAK={k:v for k,v in dict(CK='cekici',DS='dorse',F1='f1',VN='vinc',VH='helikopter',KN='koni',MT='meteo').items() if not EKLER or k in EKLER};JS={k:j_.load(open(KT+'%s/A9_%s.json'%(v,k))) for k,v in TAK.items()}
 @adim('Malzemeler')
 def _():
     TC=unreal.TextureCompressionSettings
@@ -15,7 +15,7 @@ def _():
         eal.save_loaded_asset(t,False);return t
     KAD,YZ,LV=dk('T_CK_Kadran',True,2048),dk('T_CK_Yazi',False,2048),dk('T_CK_Levha',True,2048);SI=(.055,.055,.050)
     for n in sorted({m for J in JS.values() for m in J['_']['mal']}):
-        a={'CK_':'Ck','F1_':'F1','MP_':'','VN_':'Vn','VH_':'Vh'}[n[:3]]+n[3:]
+        a={'CK_':'Ck','F1_':'F1','MP_':'','VN_':'Vn','VH_':'Vh','MT_':'Mt'}[n[:3]]+n[3:]
         if a in('Cam','FarCam','GostergeCam','CkKadran','VnKadran','VhKadran','VhYazi'): continue
         y_=G+KU+'/Malzeme/M_AK_'+a      # yalnız bir araç kurulurken ortak malzeme yeniden derlenmez
         if EKLER and eal.does_asset_exist(y_): MM[n]=eal.load_asset(y_);continue
