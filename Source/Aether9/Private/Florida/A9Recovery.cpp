@@ -245,7 +245,7 @@ bool UA9Recovery::Site()
 namespace A9Dawn
 {
 	/** Bisikletin yolu, metre: çiftliğin yolu, bağlantı yolu, kuzeye inen yol, sahil yolu, rıhtım. Hep sağ şerit; şeridin yeri yolun kendi modelinden ölçüldü (orta çizgi: y -930,65; x -352,25; y -1282). */
-	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -920 }, { -555, -928.6 }, { -360, -928.6 }, { -352.4, -930.6 }, { -350.4, -938 }, { -350.4, -1272 }, { -352.0, -1281.0 }, { -358, -1284.2 }, { -561, -1284.2 }, { -568, -1290 }, { -570, -1298 } };
+	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -925.4 }, { -556, -928.6 }, { -360, -928.6 }, { -352.4, -930.6 }, { -350.4, -938 }, { -350.4, -1272 }, { -352.0, -1281.0 }, { -358, -1284.2 }, { -561, -1284.2 }, { -568, -1290 }, { -570, -1298 } };
 	const FVector Rack(-570.0, -1299.6, 0.0);
 	struct FLine { uint32 Bit; const TCHAR* Id; };
 	const FLine Lines[] = { { AA9Farmhouse::Woke, TEXT("EarlSaat") }, { AA9Farmhouse::Coffee, TEXT("EarlKahve") }, { AA9Farmhouse::Pumped, TEXT("EarlTulumba") }, { AA9Farmhouse::Fed, TEXT("EarlTavuk") }, { AA9Farmhouse::Watered, TEXT("EarlBostan") }, { AA9Farmhouse::Read, TEXT("EarlGazete") } };

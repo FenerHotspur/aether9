@@ -1,5 +1,8 @@
 # Aether9 Game Dev Agent Rules
 
+## THIS IS AN OPEN WORLD GAME (owner, 2026-12-28 21:13: "Bu oyun Open World bir oyun, artık bunu kafana yaz")
+Every decision is measured against this first. A mission never holds the player: he can walk away at any moment, take another vehicle, swim, sleep; the job waits where he left it and nothing punishes him. No invisible walls, no forced teleports, no locked movement outside a seat he took himself, no blocked doors (`Tools/a9_yuru_sina.py`). The world goes on without him. Test every job by leaving it in the middle.
+
 ## Hardware & Rendering Constraints
 - Target GPU: AMD RX 560X (4 GB VRAM). Keep VRAM low (~450 MB baseline) and FPS in 47–60 FPS band.
 - Keep Lumen and Nanite disabled unless explicitly instructed otherwise.
