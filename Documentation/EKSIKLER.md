@@ -61,4 +61,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 23 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
 | Sevdiği araçlar (sahip 29 Aralık 00:40: "fırsat buldukça mükemmelleştir") | var | var | sürekli iş: her boşlukta bir araç, bir parça |
 | Evin önündeki kamyonet (sahip 29 Aralık 00:38: "en son ürettiğimiz truck neden orada değil") | yeni model var | eski model duruyordu | düzeltildi, oyunda görülecek (`a9_mp_ev.py`; `a9_fl_kur.py` de artık yenisini koyar) |
-| İstenen resimler: dondurma 3, okul 4, karakol 4, SILO-4 3, posta 4, durak 1, su kulesi 1, liman 2, itfaiye 1 | yok | geldi, 29 Aralık 00:34-00:50 | dondurma kullanıldı; ötekiler sırasını bekler. Yalnız posta kutuları resmi gelmedi |
+| İstenen resimler: dondurma 3, okul 4, karakol 4, SILO-4 3, posta 4, durak 1, su kulesi 1, liman 2, itfaiye 1 | yok | geldi, 29 Aralık 00:34-00:50 | dondurma kullanıldı; ötekiler sırasını bekler. Posta kutuları da geldi (00:55): 23 resmin hepsi tamam |
