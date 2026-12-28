@@ -796,3 +796,46 @@ void AA9Walker::Give(AA9Loose* L)
 	if (InHand.IsValid()) { InHand->Drop(); }
 	InHand = L; Press = -1.f; if (L) { L->Grab(Eye->GetComponentLocation(), GetControlRotation()); }
 }
+
+/** Görünmez duvar taraması (Documentation/HAREKET_KITABI.md): oyuncunun gövdesi çevrede adım adım yürütülür; çarptığı yerde 12 cm içinde görünen bir yüzey yoksa yazılır. a9.Duvar [yarıçap m] */
+static FAutoConsoleCommandWithWorldAndArgs GWallScan(TEXT("a9.Duvar"), TEXT("Gorunmez duvar taramasi: a9.Duvar [yaricap m]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+{
+	const APawn* Me = W ? UGameplayStatics::GetPlayerPawn(W, 0) : nullptr; if (!Me) { return; }
+	const double R = A.Num() ? FMath::Clamp(FCString::Atod(*A[0]), 4.0, 150.0) * 100.0 : 4000.0, Pitch = 150.0; const FVector C = Me->GetActorLocation(); const int32 N = FMath::FloorToInt32(R / Pitch);
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Duvar), false, Me), Qc(SCENE_QUERY_STAT(A9DuvarC), true, Me); const FCollisionShape Body = FCollisionShape::MakeCapsule(28.f, 66.f);      // 42 cm'ye kadar basamak sayılır, engel değildir
+	TMap<FString, int32> Bad; TMap<FString, FVector> Where; int32 Walks = 0, Hits = 0;
+	auto Floor = [&](double X, double Y, FVector& P)
+	{
+		FHitResult H; if (!W->LineTraceSingleByChannel(H, FVector(X, Y, C.Z + 60.0), FVector(X, Y, C.Z - 900.0), ECC_Visibility, Qc) || H.bStartPenetrating || H.ImpactNormal.Z < 0.68) { return false; }
+		P = H.ImpactPoint + FVector(0, 0, 112.0); return true;
+	};
+	auto Seen = [&](const FHitResult& H)
+	{
+		UPrimitiveComponent* K = H.GetComponent(); const AActor* O = H.GetActor(); if (!K || !O || K->GetClass()->GetName().Contains(TEXT("Landscape"))) { return true; }
+		TInlineComponentArray<UPrimitiveComponent*> All(O);
+		for (UPrimitiveComponent* P : All)
+		{
+			if (!P || !P->IsVisible() || P->bHiddenInGame || O->IsHidden() || !P->Bounds.GetBox().ExpandBy(12.0).IsInsideOrOn(H.ImpactPoint)) { continue; }
+			if (P->GetCollisionEnabled() == ECollisionEnabled::NoCollision) { return true; }      // çizilen gövde ayrı, çarpışma kutusu ayrı (araçlar)
+			const FVector U = FVector::CrossProduct(H.ImpactNormal, FMath::Abs(H.ImpactNormal.Z) > 0.95 ? FVector::ForwardVector : FVector::UpVector).GetSafeNormal(), V = FVector::CrossProduct(H.ImpactNormal, U);
+			for (int32 k = 0; k < 9; ++k) { const FVector S = H.ImpactPoint + U * ((k % 3) - 1) * 9.0 + V * ((k / 3) - 1) * 9.0; FHitResult T; if (P->LineTraceComponent(T, S + H.ImpactNormal * 14.0, S - H.ImpactNormal * 14.0, Qc)) { return true; } }
+		}
+		return false;
+	};
+	for (int32 i = -N; i <= N; ++i)
+	{
+		for (int32 j = -N; j <= N; ++j)
+		{
+			FVector P0; if (i * i + j * j > N * N || !Floor(C.X + i * Pitch, C.Y + j * Pitch, P0) || W->OverlapBlockingTestByChannel(P0, FQuat::Identity, ECC_Pawn, Body, Q)) { continue; }
+			for (int32 d = 0; d < 2; ++d)
+			{
+				FVector P1; if (!Floor(P0.X + (d ? 0.0 : Pitch), P0.Y + (d ? Pitch : 0.0), P1) || FMath::Abs(P1.Z - P0.Z) > 90.0) { continue; }
+				++Walks; const double Up = FMath::Max(P0.Z, P1.Z); FHitResult H; if (!W->SweepSingleByChannel(H, FVector(P0.X, P0.Y, Up), FVector(P1.X, P1.Y, Up), FQuat::Identity, ECC_Pawn, Body, Q) || H.bStartPenetrating) { continue; }
+				++Hits; if (Seen(H)) { continue; }
+				const UStaticMeshComponent* M = Cast<UStaticMeshComponent>(H.GetComponent()); const FString Name = GetNameSafe(H.GetActor()) + TEXT(" / ") + (M && M->GetStaticMesh() ? M->GetStaticMesh()->GetName() : GetNameSafe(H.GetComponent())); Bad.FindOrAdd(Name)++; Where.FindOrAdd(Name, H.ImpactPoint);
+			}
+		}
+	}
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] DUVAR taramasi %.0f %.0f, yaricap %.0f m: %d adim, %d carpisma, %d gorunmeyen engel"), C.X * 0.01, C.Y * 0.01, R * 0.01, Walks, Hits, Bad.Num());
+	for (const TPair<FString, int32>& B : Bad) { const FVector& P = Where[B.Key]; UE_LOG(LogA9Florida, Warning, TEXT("[A9] DUVAR GORUNMEZ: %s, %d kez, ilk %.2f %.2f %.2f"), *B.Key, B.Value, P.X * 0.01, P.Y * 0.01, P.Z * 0.01); }
+}));

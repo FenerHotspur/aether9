@@ -70,7 +70,7 @@ private:
 	bool bRun = false, bRunHeld = false;
 	int32 Seat = 0;                 // 0 ayakta, 1 oturuyor, 2 uzandı, 3 uyuyor, 4 uyanıyor
 	FVector SeatEye = FVector::ZeroVector, SeatFrom = FVector::ZeroVector;
-	FVector RiseFrom = FVector::ZeroVector; float RiseT = 1.f, RiseLong = 1.15f, SettleT = 9.f; FVector SettleAt = FVector::ZeroVector; int32 SettleN = 0;
+	FVector RiseFrom = FVector::ZeroVector; float RiseT = 1.f, RiseLong = 1.15f, Tread = 1.f, SettleT = 9.f; FVector SettleAt = FVector::ZeroVector; int32 SettleN = 0;
 	float SeatAt = 0.f, SeatYaw = 0.f, Asleep = 0.f;
 	double SleepLeft = 0.0;
 };
