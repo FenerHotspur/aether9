@@ -42,3 +42,6 @@ Nasıl uygulanıyor:
 - 15:51: "Tamam, çalışma düzenini onaylıyorum." Her bina tamamen biter, ışığı pişer, etkileşimi ve performansı sınanır; sınama bitmeden başka binaya geçilmez. Bütün paketler denetlenir. "Sonraki aşamaya ancak test edilmiş sonuçlarla geçelim."
 - 15:56: tam metin `gorev_en_iyi_acik_dunya_2026-12-27.txt`. Yeni vurgular: yalnız elle etkileşim düzeni korunur; üç MAY garajı; geç gelen doku, siyah yükleme ekranı ve gölgelendirici takılmaları araştırılıp düzeltilir.
 - 15:59: gece boyu kendi başıma çalışılır, soru sorulmaz, ilerleme mesajıyla vakit harcanmaz; riskli ya da izin isteyen iş yapılmaz, yazılır. Durmadan önce ayrıntılı sabah raporu: bitenler, konan varlıklar, çalışan sistemler, sınamalar ve gerçek sonuçları, hatalar, kalanlar, yedek ve Git, tam başlangıç noktası.
+
+## Gece yetkisi (sahip, 2026-12-28 06:10)
+"Ben uyurken aralıksız, ciddi ve profesyonel şekilde çalışmaya devam et." Soru yok, rutin onay yok; boşta kalınmaz. Rastgele içerik yok, çalışan sistem bozulmaz, kritik değişiklikten önce yedek ve git kaydı, sınanmayan iş bitti sayılmaz. Riskli ya da geri alınamaz işte durulur ve raporlanır (satın alma, indirme, Ay/Mars, main dalı, yayın bu yetkiye girmez).
