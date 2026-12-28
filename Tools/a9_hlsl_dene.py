@@ -19,7 +19,7 @@ class MatF:
     def h(s,kod,tur=3,**g): KOD.append((kod,tur if isinstance(tur,int) else 3,{k:(4 if v[1]=='RGBA' else 3 if v[1]=='RGB' else 1 if v[1] else v[0].b) if isinstance(v,tuple) else v.b for k,v in g.items()}));return Dug(tur if isinstance(tur,int) else 3)
     def cik(s,*a): pass
     def bit(s): pass
-b=dict(unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
+b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
 exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
 def isikla(*a,**k): pass      # ortak ışık kodu Florida'da zaten derleniyor
 b['isikla']=isikla;import ast

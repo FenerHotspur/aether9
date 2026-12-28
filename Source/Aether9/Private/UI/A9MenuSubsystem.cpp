@@ -65,6 +65,7 @@ namespace
 	// Pilot başının menü kadrajı (koltuğa göre): yaw pitch fov
 	TAutoConsoleVariable<FString> CVarLook(TEXT("a9.MenuBakis"), TEXT("-16 0 62"), TEXT("Menü kadrajı: yaw pitch fov"));
 	// Dünya: kadraj eksenine göre yaw pitch, görünür çap (derece), mesafe (m)
+	TAutoConsoleVariable<int32> CVarWorld(TEXT("a9.MenuYer"), -1, TEXT("Ana ekranin dunyasi: -1 karakterin yeri, 0 Dunya, 1 Ay, 2 Mars (sinama)"));
 	TAutoConsoleVariable<FString> CVarEarth(TEXT("a9.MenuDunya"), TEXT("18 6 5 3000"), TEXT("Dünya: yaw pitch cap_derece mesafe_m"));
 	// Ön plan (kadraj uzayında cm): ileri sağ yukarı + araç yönüne göre yaw
 	TAutoConsoleVariable<FString> CVarMug(TEXT("a9.MenuKupa"), TEXT("46 21 -15 0 90"), TEXT("Kupa: ileri sag yukari yaw duzeltme_roll"));
@@ -1202,6 +1203,7 @@ void UA9MenuSubsystem::UpdateScene()
 
 int32 UA9MenuSubsystem::PlayerWorld()
 {
+	if (const int32 Told = CVarWorld.GetValueOnGameThread(); Told >= 0) { return FMath::Min(Told, 2); }
 	if (const float Kept = A9FlightLog::GetStat(TEXT("World")); Kept >= 1.f) { return FMath::Clamp(FMath::RoundToInt32(Kept) - 1, 0, 2); }
 	FA9ExpeditionRecord Saved; if (!A9ExpeditionSave::Read(Saved)) { return 0; }      // oyun evde başlar
 	return Saved.Phase >= EA9ExPhase::OrbitInsertion && Saved.Phase <= EA9ExPhase::Docking ? 1 : 0;

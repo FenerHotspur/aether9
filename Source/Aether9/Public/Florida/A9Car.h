@@ -123,7 +123,7 @@ protected:
 	FOrder Order;
 	double Steer = 0.0;
 	std::atomic<double> SeenV{ 0.0 }, SeenRpm{ 0.0 }, SeenSteer{ 0.0 };
-	std::atomic<int32> SeenGear{ 1 }, SeenDown{ 0 };
+	std::atomic<int32> SeenGear{ 1 }, SeenDown{ 0 }, PutGear{ -1 };
 	int32 Gear = 1;
 	double Cut = 0.0;
 	// Gövdenin altındaki koyuluk: göğün ve lambaların giremediği yer. Bu olmadan gece araç havada duruyor gibi görünüyordu (28 Aralık, mp4).

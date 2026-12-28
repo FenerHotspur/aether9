@@ -64,3 +64,10 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 5,Meşe Yolu: lagün ve üç tarama adacığı,,,,Florida kıyı kanalında tarama toprağından adacıklar bulunur; buradaki yerleri kurgudur,genel bilgi; tarihli kaynak henüz aranmadı,KURGU
 5,Meşe Yolu: lagün cebi (mola yeri),"630,8","334,4",,Ömeriye burada yol soracak; o zamana kadar boş mola yeri,Documentation/OMERIYE.md,TASARIM
 5,"Eski şehir: emniyet tabelası, kaza tutanağı, meşe fidanı",,,,uçan vincin hatırası; garajın yükleme sahasına bakan duvarı,"sahip, 28 Aralık 04:09-04:11",TASARIM
+6,"Fırlatma rampası 9 (kopya): set, döşeme, alev kanalı, kule, roket",1020,-900,kanal doğuya,"Sahibin isteği 28 Aralık 06:19; denize 250 m, kasabaya 1,1 km; alev denize döner",biçim LC-39 oranları; modeller eski üsten (a9_ks_mesh, a9_hal_mesh),KURGU: set ölçülmüş araziye eklendi (arazi_3km_rampa.r16)
+6,Paletli taşıyıcının yolu ve taşıyıcı,645..916,-900,doğu,Montaj binası batıda kurulacak; %5 eğim gerçek rampanınki,LC-39 paletli yolu (ırmak taşı iki şerit),KURGU
+6,Sıvı oksijen küresi ve boru köprüsü,770,-1006,,Setin kuzeybatısı; pompa ve boru tek hatta. Gerçekte yaklaşık 440 m uzaktadır; burada 270 m (yer dar),LC-39 yakıt sahası,KURGU: uzaklık kısaltıldı
+6,Sıvı hidrojen küresi ve boru köprüsü,1216,-826,,Setin güneydoğusu; oksijenden uzak tutulur,LC-39 yakıt sahası,KURGU: uzaklık kısaltıldı
+6,Su kulesi,1140,-1030,,Ateşlemede kanala ve döşemeye su basar,LC-39 su kulesi,KURGU
+6,Işık kuleleri (8),1020 ± 84,-900 ± 84,rokete,Gece çalışması; projektörler rokete bakar,sahibin 25 Aralık referans kareleri,KURGU
+6,"Çit, kapı ve LC-9 tabelası",703..1262,-1052..-760,,Güneydeki gerçek toprak yoldan tek giriş,emniyet sınırı,KURGU

@@ -207,6 +207,11 @@ void AA9Car::Arrive(AA9Walker* Who, const FVector& Ground, const FRotator& Face,
 	bRolling = true; const float Was = DoorNow; DoorNow = 1.f; AA9Car::Enter(Who); DoorNow = Was; DoorWant = 0.f; ShutIn = EnterIn = -1.f; bRolling = false;
 	if (!Driver) { return; }
 	Since = 2.f; Body->WakeAllRigidBodies(); Body->SetPhysicsLinearVelocity(Face.Vector() * Pace * 100.0); Rolling();
+	if (Box.bBox)      // yolda giderken gelir: hıza uyan vites takılıdır. Birincide kalıyor, otomatik onu ikinciye hiç almıyordu (28 Aralık, my1: 23 km/sa, 4700 devir)
+	{
+		int32 Fit = Box.Start; for (int32 i = Box.Start; i <= Box.Top; ++i) { if (FMath::Abs(Pace) / Box.Tyre * Box.Ratio[i] * Box.Final * 9.5493 > Box.DownAt + 0.5 * Box.DownGas) { Fit = i; } }
+		PutGear.store(Fit);
+	}
 }
 
 void AA9Car::TrueMass(double Kg, const FVector& Com)
@@ -420,6 +425,7 @@ void AA9Car::Sound(float Dt)
 double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
 {
 	auto Curve = [this](double Rpm) { const double (&X)[10] = Box.CurveX, (&Y)[10] = Box.CurveY; for (int32 i = 1; i < 10; ++i) { if (Rpm < X[i]) { return Y[i - 1] + (Y[i] - Y[i - 1]) * (Rpm - X[i - 1]) / (X[i] - X[i - 1]); } } return 0.0; };
+	if (const int32 Put = PutGear.exchange(-1); Put >= 0) { Gear = NextGear = Put; ShiftT = -1.0; Hold = 1.0; bStall = false; Spin = FMath::Max(Box.Idle, FMath::Abs(Speed) / Box.Tyre * FMath::Abs(Box.Ratio[Put]) * Box.Final); }
 	const double Rpm = Spin * 9.5493, Foot2 = FMath::Abs(O.Gas);
 	if (!O.bOn || !O.bKey) { bStall = false; Hold = FMath::Max(Hold - Dt * 6.0, 0.0); Spin = FMath::Max(Spin - (Spin * 0.9 + 6.0) * Dt * 3.0, 0.0); if (!O.bManual) { Gear = NextGear = Box.Start; } SeenClutch.store(1.0); return 0.0; }
 	if (Spin < 10.0 && !bStall) { Spin = Box.Idle + 2.0; }      // marş bitti, motor tuttu
@@ -431,7 +437,7 @@ double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
 	{
 		int32 To = Gear;
 		if (Speed < 0.4 && O.Gas < -0.05f) { To = 0; } else if (Gear == 0 && O.Gas > 0.05f && Speed > -0.4) { To = Box.Start; }
-		else if (Gear >= Box.Start) { const double Up = Box.UpAt + Box.UpGas * Foot2, Dn = Box.DownAt + Box.DownGas * Foot2; if (Rpm > Up && Gear < Box.Top && Hold > 0.95) { To = Gear + 1; } else if (Rpm < Dn && Gear > Box.Start && Speed < 14.0) { To = Gear - 1; } }
+		else if (Gear < Box.Start && Gear > 0 && (Speed > 1.5 || O.Gas > 0.05f)) { To = Box.Start; } else if (Gear >= Box.Start) { const double Up = Box.UpAt + Box.UpGas * Foot2, Dn = Box.DownAt + Box.DownGas * Foot2; if (Rpm > Up && Gear < Box.Top && Hold > 0.95) { To = Gear + 1; } else if (Rpm < Dn && Gear > Box.Start && Speed < 14.0) { To = Gear - 1; } }
 		if (To != Gear) { NextGear = To; ShiftT = 0.0; }
 	}
 	double Press = 0.0;      // pedal: 1 basılı

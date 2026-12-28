@@ -6,8 +6,8 @@
 import cv2,numpy as np,json,os
 K='/home/claude/aether9/Kaynak_Varliklar/Florida/';N=3025
 im=lambda f:cv2.resize(cv2.imread(K+f,-1).astype('f')/255,(N,N),interpolation=cv2.INTER_AREA)
-Z=im('T_FL3_Zemin.png');Y=im('T_FL3_Zemin_Yollu.png');wet,veg,sand,ot=Z[...,0],Z[...,1],Z[...,2],Z[...,3]
-h=(np.fromfile(K+'arazi_3km_yollu.r16','<u2').reshape(N,N).astype('f')-32768)/128*.15
+Z=im('T_FL3_Zemin.png');Y=im('T_FL3_Zemin_Rampa.png');wet,veg,sand,ot=Z[...,0],Z[...,1],Z[...,2],Z[...,3]
+h=(np.fromfile(K+'arazi_3km_rampa.r16','<u2').reshape(N,N).astype('f')-32768)/128*.15
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1));yy,xx=np.mgrid[0:N,0:N].astype('f');X=xx-1150;V=yy-1700
 kara=(h>-.4).astype('uint8');_,lb=cv2.connectedComponents(1-kara);k=lb[1600,2980];deniz=(lb==k).astype('uint8') if k else 1-kara;deniz[:425,:2760]=0      # okyanus: doğu kenarına değen su
 du=cv2.distanceTransform(1-deniz,cv2.DIST_L2,5);su=cv2.distanceTransform(kara,cv2.DIST_L2,5)
@@ -16,6 +16,7 @@ yap=np.ones((N,N),'uint8')
 E=json.load(open(K+'ev_yer.json'));cv2.circle(yap,(int(E['x']+1150),int(E['y']+1700)),30,0,-1)
 for x0,x1,y0,y1 in((38,66,76,100),(112,128,70,101),(-2,26,-6,24),(-28,4,-126,-96),(30,190,165,228),(5,106,478,506),(88,104,404,430),(548,578,60,98),(560,640,410,470),(240,270,312,340),(-56,-26,425,452)): cv2.rectangle(yap,(x0+1150-6,y0+1700-6),(x1+1150+6,y1+1700+6),0,-1)      # KASABA_YERLESIM.md'deki 12 parsel ve payı
 dp=cv2.distanceTransform(yap,cv2.DIST_L2,5);bos=sm(3.,7.,dy)*sm(0.,3.,dp)*sm(.2,.7,h)*sm(1.,5.,su)
+rX,rV=X-1020.,V+900.;bos*=sm(0.,14.,np.maximum(abs(rX+38)-245,abs(rV)-152))      # fırlatma rampasının çiti içinde ağaç, çalı ve palmiye yoktur (yangın emniyeti)
 g=np.random.default_rng(1976);gur=lambda s:(lambda a:(a-a.mean())/a.std())(cv2.GaussianBlur(g.normal(0,1,(N,N)).astype('f'),(0,0),s))
 cg=cv2.blur(h,(61,61))-h;cuk=np.clip(sm(.10,.45,cg)+wet+sm(1.3,.8,h),0,1)      # çukur: çevresinden alçak, ıslak ya da denizden 1,3 m'den az yüksek
 veg=cv2.GaussianBlur(veg,(0,0),2.);ic=sm(90.,260.,du)      # tuz rüzgârının etkisi azalır

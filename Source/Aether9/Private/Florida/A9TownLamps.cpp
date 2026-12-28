@@ -27,7 +27,9 @@ void AA9TownLamps::BeginPlay()
 		L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(RootComponent); L->SetWorldRotation(FRotator(-90.f, 0.f, 0.f));
 		L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetLightColor(FLinearColor(1.f, 0.70f, 0.38f));
 		L->SetAttenuationRadius(2600.f); L->SetInnerConeAngle(30.f); L->SetOuterConeAngle(74.f); L->SetSourceRadius(12.f);
-		L->SetCastShadows(false); L->SetVisibility(false); L->RegisterComponent(); Lights.Add(L);
+		L->SetCastShadows(false); L->SetVisibility(false);
+		if (!Aim.IsZero()) { L->SetLightColor(FLinearColor(0.92f, 0.97f, 1.f)); L->SetAttenuationRadius(22000.f); L->SetInnerConeAngle(16.f); L->SetOuterConeAngle(34.f); L->SetSourceRadius(60.f); }
+		L->RegisterComponent(); Lights.Add(L);
 	}
 }
 
@@ -47,8 +49,9 @@ void AA9TownLamps::Tick(float Dt)
 		Order.Sort([&](int32 A, int32 B) { return FVector::DistSquared(Heads[A], Eye) < FVector::DistSquared(Heads[B], Eye); });
 		Order.SetNum(FMath::Min(Pool, Order.Num()));
 		TArray<int32> Free; for (int32 I = 0; I < Pool; ++I) { if (Held[I] >= 0 && Order.Contains(Held[I])) { Order.Remove(Held[I]); } else { Free.Add(I); } }
-		for (int32 I : Free) { if (Now[I] <= 0.01f && Order.Num() > 0) { Held[I] = Order[0]; Order.RemoveAt(0); Lights[I]->SetWorldLocation(Heads[Held[I]]); } else if (Held[I] >= 0) { Held[I] = -2 - FMath::Max(Held[I], 0); } }
+		for (int32 I : Free) { if (Now[I] <= 0.01f && Order.Num() > 0) { Held[I] = Order[0]; Order.RemoveAt(0); Lights[I]->SetWorldLocation(Heads[Held[I]]); if (!Aim.IsZero()) { Lights[I]->SetWorldRotation((Aim - Heads[Held[I]]).Rotation()); } } else if (Held[I] >= 0) { Held[I] = -2 - FMath::Max(Held[I], 0); } }
 	}
+	if (Aim.IsZero())
 	{	// En yakın iki lamba gerçek gölge verir; ötekilerin gölgesi uzaktan seçilmez, ekran kartı da küçüktür.
 		const FVector Eye = GetWorld()->GetFirstPlayerController() && GetWorld()->GetFirstPlayerController()->PlayerCameraManager ? GetWorld()->GetFirstPlayerController()->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
 		int32 A = -1, B = -1; double Da = 1e18, Db = 1e18;

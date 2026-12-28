@@ -23,6 +23,9 @@ public:
 	/** Kandela; gece pozlamasına göre ayarlanır. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") float Power = 3600000.f;
 
+	/** Sıfır değilse sokak lambası değil projektördür: her baş bu noktaya bakar, uzağa erişir, gölge vermez (fırlatma rampası). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FVector Aim = FVector::ZeroVector;
+
 private:
 	static constexpr int32 Pool = 8;
 	UPROPERTY(Transient) TArray<TObjectPtr<USpotLightComponent>> Lights;
