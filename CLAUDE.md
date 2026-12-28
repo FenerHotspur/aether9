@@ -202,3 +202,6 @@ The optimization bible, 21 pages, is read in full: `Documentation/HIZ_KITABI.md`
 
 ## Where the lessons live
 Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, never pushed). What was learned, used, refused and why: one `*_KITABI.md` / `*_DERSI.md` per subject. Rules and his own words: this file. Jobs and their real state: `YIRMIYEDI_IS.md`, `DENETIM.md`. Automatic gates: `Tools/a9_standart.py`, `a9_basliklar.py`, `a9_titresim_test.cpp`. After every new manual the PDF and the book are copied to his laptop the same evening.
+
+## Music fits the period (owner, 2026-12-28 23:57)
+"Şarkıları sil, oyunun teması ve döneme uygun değil." The two "Beyond the Infinite" tracks are rejected and used nowhere. The first question for any music: does it belong to the theme of the game and to its years? `Documentation/MUZIK_KITABI.md`.
