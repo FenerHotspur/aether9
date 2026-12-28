@@ -27,7 +27,7 @@ double AA9Passer::Floor(const FVector2D& P, double From) const
 
 void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 {
-	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { bDone = true; return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
+	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { Destroy(); return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
 	if (!M) { UE_LOG(LogA9Pass, Error, TEXT("[A9] EKSIK MODEL: %s"), *R.Mesh); bDone = true; return; }
 	Skin->SetStaticMesh(M); Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
 	auto Loop = [this](const FString& N, float Full, float Fall) -> UAudioComponent*
@@ -41,9 +41,9 @@ void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 
 void AA9Passer::Tick(float Dt)
 {
-	Super::Tick(Dt); if (bDone || Way.Num() < 2) { if (bDone) { Destroy(); } return; } Dt = FMath::Min(Dt, 0.05f); Age += Dt; HornIn -= Dt;
+	Super::Tick(Dt); if (Way.Num() < 2) { Destroy(); return; } if (bDone) { SetActorTickEnabled(false); if (Hum) { Hum->FadeOut(0.8f, 0.f); } if (Tyre) { Tyre->FadeOut(0.3f, 0.f); } return; } Dt = FMath::Min(Dt, 0.05f); Age += Dt; HornIn -= Dt;
 	FVector2D Here = FVector2D(GetActorLocation()) * 0.01; const FVector2D Nose(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
-	while (At < Way.Num() - 1 && FVector2D::Distance(Here, Way[At]) < 5.0 + V * 0.35) { ++At; } const FVector2D To = Way[At] - Here; const double Left = To.Size(); if (At == Way.Num() - 1 && Left < 6.0) { bDone = true; return; }
+	while (At < Way.Num() - 1 && FVector2D::Distance(Here, Way[At]) < 5.0 + V * 0.35) { ++At; } const FVector2D To = Way[At] - Here; const double Left = To.Size(); if (At == Way.Num() - 1) { Top = FMath::Min(Top, FMath::Max(FMath::Sqrt(2.0 * 1.3 * FMath::Max(Left - 0.8, 0.0)), 0.5)); if (Left < 1.6) { bDone = true; UE_LOG(LogA9Pass, Display, TEXT("[A9] GECEN evine vardi")); return; } }
 	const double Err = FMath::FindDeltaAngleDegrees(Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
 	// Dönüşe yaklaşırken yavaşlar.
 	double Want = Top; if (At < Way.Num() - 1) { const FVector2D N = (Way[At + 1] - Way[At]).GetSafeNormal(); const double Bend = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector2D::DotProduct(N, To.GetSafeNormal()), -1.0, 1.0))); if (Bend > 12.0) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Square(FMath::Lerp(9.0, 4.5, FMath::Min(Bend / 90.0, 1.0))) + 2.0 * 1.6 * FMath::Max(Left - 7.0, 0.0))); } }

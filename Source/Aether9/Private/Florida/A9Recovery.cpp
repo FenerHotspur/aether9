@@ -27,6 +27,7 @@
 #include "Florida/A9HeavyTruck.h"
 #include "Florida/A9Lowboy.h"
 #include "Florida/A9Sky.h"
+#include "Florida/A9Passer.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9Walker.h"
 #include "Framework/Application/SlateApplication.h"
@@ -266,6 +267,9 @@ void UA9Recovery::Dawn_(float Dt)
 	if (Sub == 1) { if (bOn) { Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklette, isler %u"), H->Did()); } else { Hint(Dt, 170.f, TEXT("EarlBisiklet")); } return; }
 	if (Sub == 2)
 	{
+		// Yoldan geçenler: gece balığından dönen komşu (sahilden eve, kamyonetle) ve fidelikten portakal almaya giden minibüs. İkisi de kendi evinin ağzında durur ve orada kalır.
+		if (Rode > 22.f && !(Told & 1024)) { Told |= 1024; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(3, { { -470.0, -1282.2 }, { -356.5, -1282.2 }, { -354.8, -1276.0 }, { -354.8, -940.0 }, { -359.0, -933.8 }, { -468.0, -933.8 }, { -477.0, -928.0 }, { -477.6, -911.0 } }, 52.0); } }
+		if (Far < 330.0 && !(Told & 2048)) { Told |= 2048; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(0, { { -580.0, -1282.4 }, { -356.5, -1282.4 }, { -354.8, -1276.0 }, { -354.8, -1060.0 }, { -350.0, -1053.0 }, { -334.0, -1052.0 } }, 46.0); } }
 		if (Far < 400.0 && !(Told & 256)) { Told |= 256; Say(TEXT("EarlYol")); }
 		if (bOn || Far > 70.0) { return; }
 		// Bisikletten indi: kilit kadronun yanındadır. Kilitlemeden de gidebilir; o zaman kendi kendine söylenir.
