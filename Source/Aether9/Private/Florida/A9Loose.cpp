@@ -55,7 +55,7 @@ AA9Loose* AA9Loose::Put(AA9House* In, const FString& Folder, const TCHAR* Model,
 	if (!M->GetBodySetup() || M->GetBodySetup()->AggGeom.GetElementCount() == 0) { UE_LOG(LogA9Loose, Error, TEXT("[A9] ESYA carpismasi yok: %s"), Model); }
 	const FTransform T = FTransform(Turn, Local) * In->GetActorTransform();
 	AA9Loose* L = In->GetWorld()->SpawnActor<AA9Loose>(T.GetLocation(), T.Rotator()); if (!L) { return nullptr; }
-	L->Kind = K; L->Home = In; L->Born = T; L->Mesh->SetStaticMesh(M); L->Name_ = FName(*FString::Printf(TEXT("Esya/%s_%d_%d"), Model + 5, FMath::RoundToInt32(Local.X), FMath::RoundToInt32(Local.Y)));
+	L->Kind = K; L->Home = In; L->Born = T; L->Mesh->SetStaticMesh(M); L->Name_ = FName(*FString::Printf(TEXT("Esya/%s_%d_%d"), Model + 8, FMath::RoundToInt32(Local.X), FMath::RoundToInt32(Local.Y)));
 	In->Dress(L->Mesh); L->Mesh->OnComponentHit.AddDynamic(L, &AA9Loose::OnHit);
 	UPhysicalMaterial* P = NewObject<UPhysicalMaterial>(L); P->Friction = K->Rub; P->Restitution = K->Bounce; L->Mesh->SetPhysMaterialOverride(P);
 	if (UStaticMesh* Flat = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"))) { L->Shade->SetStaticMesh(Flat); }
