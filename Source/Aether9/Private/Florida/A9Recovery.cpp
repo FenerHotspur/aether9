@@ -1,6 +1,7 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Garage.h"
+#include "Camera/CameraComponent.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"

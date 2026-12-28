@@ -7,6 +7,7 @@
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
 #include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Garage, Log, All);
@@ -114,6 +115,7 @@ void AA9Garage::Tick(float Dt)
 		if (FMath::Abs(DoorTo[b] - Door[b]) < 0.004f || (Gap > 0.f) != (DoorTo[b] - Door[b] > 0.f)) { Door[b] = DoorTo[b]; DoorV[b] = 0.f; Hear(TEXT("KepenkDur"), At, 1.f, Door[b] > 0.5f ? 1.1f : 0.9f, 0.4f); }
 		Panels(b); Most = FMath::Max(Most, FMath::Abs(DoorV[b]) / 0.185f);
 	}
+	if (Skin) { Skin->SetVectorParameterValue(TEXT("Ic"), FLinearColor(FMath::Clamp(0.62f * Door[0] + 0.62f * Door[1], 0.f, 1.f), 0.f, 0.f, 0.f)); }      // kepenk açıldıkça göğün pişmiş payı içeri girer; kapalıyken yalnız pencereler vardır
 	if (Most > 0.01f && !Roller) { Roller = Voice(TEXT("Kepenk"), Body, FVector(230.0, 760.0, 420.0), 0.001f); }
 	if (Roller) { Roller->SetVolumeMultiplier(FMath::Max(0.001f, 0.9f * Most)); Roller->SetPitchMultiplier(0.82f + 0.24f * Most); }
 	// Demlik: kapağı buharla tıkırdar.
