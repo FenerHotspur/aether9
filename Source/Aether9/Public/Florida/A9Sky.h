@@ -45,6 +45,8 @@ public:
 private:
 	void Apply(bool bAll);
 	void Turn();
+	void Eye(float Dt);
+	float Wide = 0.f;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Air_;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Old;

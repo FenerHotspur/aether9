@@ -35,6 +35,7 @@ public:
 	bool Mapped() const { return Ground.Num() > 0; }
 	/** 0 kapalı yer, 1 açık gökyüzü. */
 	float Open() const { return bOff ? 1.f : OpenNow; }
+	float Sky01() const { return OpenNow; }
 	/** 0 canlılar sustu, 1 her şey olağan. */
 	float Calm() const { return bOff ? 1.f : CalmNow; }
 	/** Kapalı araçtaysa dışarıdan gelen yansıma boğulur (0 kapalı, 1 açık). */

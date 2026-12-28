@@ -12,3 +12,6 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 | Yardımcı çarpışma kutuları kendi ağırlığını ekliyordu | çekici 925 kg fazla ağır | 1 kg | düzeltildi |
 | Eski şehrin HLOD katman dosyasında kayıp ayar | açılışta üç uyarı; uzak binalar | | açık |
 | Karakter ilk karede uzun süre ilerliyor (8 adım sınırı) | açılışta bir uyarı | | açık |
+| Pozlama gece de gündüz değerine (14,2) kilitliydi | gece sokak kapkara, kabinden yol görünmüyor | gözün alışması tek yerde: `AA9Sky::Eye` | düzeltildi |
+| Test yerleştirmesi 15 m yukarıdan ışın atıyordu, elektrik teline konuyordu | römork devriliyordu | 3,5 m | düzeltildi |
+| Vinç ve motor tepenin 9 m altına yerleştirilmişti (zemin sıfır varsayıldı) | vinç haritadan düşüyordu | gerçek arazi yüksekliği okunuyor | düzeltildi |

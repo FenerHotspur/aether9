@@ -2,7 +2,9 @@
 
 #include "Florida/A9Sky.h"
 #include "Florida/A9SkyState.h"
+#include "Florida/A9Ears.h"
 
+#include "Camera/CameraComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
@@ -10,6 +12,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetRenderingLibrary.h"
@@ -75,6 +78,17 @@ void AA9Sky::Tick(float Dt)
 	Drift += Air * FMath::Min(Dt, 0.25f) * 3.0;      // bulut gerçek rüzgârın üç katıyla sürüklenir: saat on iki kat hızlıdır, göz dörtte birini görür
 	Apply(false);
 	if (const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0)) { Dome->SetWorldLocation(C->GetCameraLocation()); }
+	Eye(Dt);
+}
+
+/** Göz karanlığa yavaş (saniyeler), aydınlığa çabuk alışır. Pozlama gün ışığına kilitliydi: gece sokak lambalar arasında kapkaraydı (28 Aralık, mp4). Işığı yanan odada göz açılmaz. */
+void AA9Sky::Eye(float Dt)
+{
+	const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); UCameraComponent* C = P ? P->FindComponentByClass<UCameraComponent>() : nullptr; if (!C) { return; }
+	const UA9Ears* Ears = UA9Ears::Get(this);
+	const float Out = Ears ? FMath::SmoothStep(0.15f, 0.55f, Ears->Sky01()) : 1.f, Want = 1.9f * FMath::SmoothStep(0.35f, 0.95f, NightNow) * Out;
+	Wide = FMath::FInterpTo(Wide, Want, Dt, Want > Wide ? 0.55f : 2.2f);
+	C->PostProcessSettings.AutoExposureMinBrightness = C->PostProcessSettings.AutoExposureMaxBrightness = 14.2f - Wide;
 }
 
 void AA9Sky::Apply(bool bAll)
