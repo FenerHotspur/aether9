@@ -11,3 +11,6 @@ CC0 atıf istemez; adlar yine de yapım yazılarına konur.
 
 ## Freesound/ (sahibin indirip verdiği dosya, 28 Aralık 2026 02:52)
 - `487161_eski_buyuk_kamyon.flac`: "R19-48-Old Large Truck Start Idle Out", craigsmith, freesound.org/people/craigsmith/sounds/487161 (CC0; USC Sinema Okulu'nun "Red Library" kopyası). Gerçek büyük eski kamyon: marş, uzun rölanti, dişli, kalkış, vites. 24 bit WAV'dan 16 bit FLAC'a çevrildi, başka değişiklik yok. MAY ve ağır çekicinin motoru bundan.
+
+## VSCO 2 Community Edition (Versilian Studios; Sam Gossner, Simon Dalzell), CC0 1.0
+github.com/sgossner/VSCO-2-CE (SFZ dalı, LICENSE dosyası okundu 28 Aralık 2026). Yalnız çalınan 270 nota indirildi, depoya konmadı. Meşe Yolu müziği (`Florida/MeseYolu/ses/SW_MY_Muzik.wav`) bu kayıtlarla `Tools/a9_my_muzik.py` ile çalındı; beste bizimdir.
