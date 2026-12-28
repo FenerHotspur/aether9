@@ -11,6 +11,9 @@ Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi 
 | 05_hekim | üs hekimi | üs |
 | 06_ucus_yoneticisi_beyaz_yelek | beklemede | |
 
+## Sıra (sahip, 28 Aralık 14:56)
+Önce bir kadın (Connie) ve bir erkek (Eddie) kusursuz olur ve sahip ikisini oyunda onaylar; Fab varlıklarıyla. O güne kadar öteki levhalardan kimse yapılmaz.
+
 ## Kararlar
 - 05: göğüsteki kurum amblemi bu kopyada silindi; oyunda kurgusal Cape Halcyon kartı olur. Kartlardaki yazılar okunmaz, kendi kartımız yapılır.
 - 06: beyaz yelek ve kulaklık, Apollo döneminin tanınmış bir gerçek uçuş yöneticisini çağrıştırır. Gerçek kişi canlandırılmaz: yelek lacivert hırkaya döner ya da yelek başka bir kişiye verilir. Yüz kullanılmadan önce sahibe sorulur.

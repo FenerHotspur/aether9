@@ -145,3 +145,6 @@ Read in full; what is used, what is not and why: living world, people and animal
 
 ## Evi Alia (owner, 2026-12-28 14:20)
 "Bu kadını Connie gibi özenli istiyorum adı Evi Alia": the measuring technician. Same care and same test as Connie, built second, never a twin of her. `Documentation/EVI_ALIA.md`. Other people sheets and casting: `Kaynak_Varliklar/Florida/Insanlar/sahip/NOT.md`.
+
+## One man and one woman first (owner, 2026-12-28 14:56)
+"Bu tüm karakterleri yapmadan önce UE5 FAB assetleri ile bir erkek ve bir kadın NPC kusursuz hale gelene kadar seri üretime geçme." No series production of people. First one woman (Connie) and one man (Eddie, first mission) are made flawless with the Fab assets already downloaded; he approves both in the game; only then the 28 sheets are used.
