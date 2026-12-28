@@ -1,0 +1,13 @@
+﻿AETHER9 v45, deneme paketi (28 Aralık 2026)
+
+OYNA.bat        ana menü
+ILK_GOREV.bat   yeni dünya, ilk görev (Ağır Kurtarma) ile başlar
+KONTROLLER.txt  tuşlar
+
+Windows 10 ya da 11 (64 bit) gerekir. Zip'i önce bir klasöre çıkar, zip'in içinden çalıştırma.
+Oyun açılmazsa: Windows\Engine\Extras\Redist\en-us\vc_redist.x64.exe dosyasını bir kez kur.
+İlk açılışta kısa takılmalar olur; ekran kartı gölgelendiricileri o sırada hazırlar.
+Windows "bilinmeyen yayıncı" diye uyarabilir; paket imzalı değildir.
+
+Bilinen eksikler: ilk görev baştan sona kesintisiz henüz sınanmadı; BAY 3'ün ışığı ve duvarları bitmedi;
+insanlar bitmedi; motosiklet sınaması henüz geçmedi.
