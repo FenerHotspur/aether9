@@ -43,7 +43,10 @@ private:
 	void Part_();
 	void Weigh();
 	void Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const;
+public:
+	/** Pimin yeri (dünya, cm): geri yanaşan sürücü ve sınama oyuncusu buna bakar. */
 	FVector Pin() const;
+private:
 
 	UPROPERTY() TMap<FName, TObjectPtr<UStaticMeshComponent>> Part;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Wheel;
