@@ -15,7 +15,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogA9Cross, Log, All);
 
 static TAutoConsoleVariable<int32> CVarNewEarth(TEXT("a9.YeniDunya"), 1, TEXT("1: Yeni sefer ve eve dönüş yeni Dünya haritasında açılır. 0: eski üs."));
-static TAutoConsoleVariable<int32> CVarBig(TEXT("a9.UcKm"), 0, TEXT("1: yeni şehrin 3 x 3 km hâli (sahip, 28 Aralık 04:00). Sınanana kadar 0: 2 x 2 km."));
+static TAutoConsoleVariable<int32> CVarBig(TEXT("a9.UcKm"), 1, TEXT("1: yeni şehrin 3 x 3 km hâli (sahip, 28 Aralık 04:00); harita yoksa ya da 0 ise 2 x 2 km."));
 const TCHAR* UA9Crossing::EarthMap()
 {
 	static const TCHAR* const Big = TEXT("/Game/Florida/UcKm/Harita/L_A9_Florida_3km");

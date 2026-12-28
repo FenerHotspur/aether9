@@ -4,6 +4,7 @@
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Materials/Material.h"
 #include "Materials/MaterialInterface.h"
 #if WITH_EDITOR
 #include "AssetRegistry/AssetRegistryModule.h"
@@ -135,6 +136,13 @@ UObject* AA9PlantField::Sow(UMaterialExpression* Out, UMaterialExpression* Weigh
 #if WITH_EDITOR
 	UMaterialExpressionLandscapeGrassOutput* G = Cast<UMaterialExpressionLandscapeGrassOutput>(Out);
 	if (!G || !Weight || !Meshes.Num() || Per.Num() != Meshes.Num()) { return nullptr; }
+	// Malzeme yeniden kurulurken eski ot düğümü kalıyordu; iki ot düğümü olan malzeme derlenmez ve zemin dama desenine döner (28 Aralık 07:57, oyunda görüldü).
+	if (UMaterial* Mat = G->Material)
+	{
+		TArray<UMaterialExpression*> Old;
+		for (UMaterialExpression* E : Mat->GetExpressions()) { if (E != G && Cast<UMaterialExpressionLandscapeGrassOutput>(E)) { Old.Add(E); } }
+		for (UMaterialExpression* E : Old) { Mat->GetExpressionCollection().RemoveExpression(E); E->MarkAsGarbage(); }
+	}
 	const FString Name = FPackageName::GetShortName(Path);
 	ULandscapeGrassType* Kind = LoadObject<ULandscapeGrassType>(nullptr, *(Path + TEXT(".") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (!Kind)

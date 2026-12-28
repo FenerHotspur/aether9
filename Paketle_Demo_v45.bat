@@ -9,7 +9,7 @@ if not exist "%P%Aether9_Windows_Demo_v45" mklink /J "%P%Aether9_Windows_Demo_v4
 rem Yalniz bu projenin editoru kapanir; baska Unreal projelerine dokunulmaz.
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"name='UnrealEditor.exe'\" | Where-Object { $_.CommandLine -like '*Aether9.uproject*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
 timeout /t 3 /nobreak >NUL
-call "%UE%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%P%Aether9.uproject" -noP4 -platform=Win64 -clientconfig=Development -build -cook -map=/Game/Florida/Maps/L_A9_Florida+/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir+/Game/Florida/MeseYolu/Harita/L_A9_FL_MeseYolu+/Game/_Project/Maps/A9_Demo_Kokpit+/Game/_Project/Maps/L_Test -stage -pak -compressed -prereqs -archive -archivedirectory="%P%Aether9_Windows_Demo_v45" -utf8output -unattended > "%P%PaketLog_Demo_v45.txt" 2>&1
+call "%UE%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%P%Aether9.uproject" -noP4 -platform=Win64 -clientconfig=Development -build -cook -map=/Game/Florida/UcKm/Harita/L_A9_Florida_3km+/Game/Florida/Maps/L_A9_Florida+/Game/Florida/EskiSehir/Harita/L_A9_FL_EskiSehir+/Game/Florida/MeseYolu/Harita/L_A9_FL_MeseYolu+/Game/_Project/Maps/A9_Demo_Kokpit+/Game/_Project/Maps/L_Test -stage -pak -compressed -prereqs -archive -archivedirectory="%P%Aether9_Windows_Demo_v45" -utf8output -unattended > "%P%PaketLog_Demo_v45.txt" 2>&1
 if errorlevel 1 (
   echo PAKET HATASI>> "%P%PaketLog_Demo_v45.txt"
 ) else (
