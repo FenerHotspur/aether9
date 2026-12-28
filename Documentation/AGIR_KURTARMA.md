@@ -78,3 +78,11 @@ Alınmayan: gerçek Apollo 11 yayını; "Impact-O-Graph" adı (kaynak bugünkü 
 ## 28 Aralık 18:49: vinççinin sabahı için resimler
 Sahip "Eksikleri promtla Asset vereyim sana" dedi. On istem gönderildi: evin dışı, yatak odası, mutfak, kulübe ve kümes, tulumba ve aletler, tavuklar, bostan, posta kutusu ve yol kenarı, limandaki işbaşı kulübesi, hayalî aile fotoğrafı. Resimler beklenmez; gelince yüzeye giydirilir.
 
+## Açılış: gazeteci çocuk (sahip, 29 Aralık 2026 01:46)
+"Gazeteci çocuğu oyunun ilk sahnesi yapsak pahalıya patlar mı bize. Bisiklette başlasın, oyun, gazete dağıtalım, sonra motor ile limana gidelim Ed.. ile?" ("Ed.." Earl diye anlaşıldı.)
+- En çok 3 dakika. Şafak, çocuğun göz yüksekliği (yaklaşık 1,35 m ayakta), bisiklet, çantada katlı gazeteler.
+- Tek tuş: gazete kavisle fırlar (AA9Loose fiziği, hız bisikletin hızına eklenir). Isıtılan şey hız değil isabet: sundurma, kutu ya da çimen. Nereye düştüyse orada kalır; sahibi gün içinde ona göre konuşur (Earl, lokanta, Walt).
+- Yol: sonraki oynanacak insanların kapıları. Kaçırmak ceza değildir; çocuk bırakıp gidebilir, iş bekler (AÇIK DÜNYA).
+- Geçiş: son gazete Earl'ün kapısına çarpar, aynı ses Earl'ün yatağında duyulur; bakış geçer. Karartma yok.
+- Earl limana bisiklet yerine motosikletiyle iner. Yazılmış bisiklet sabahı silinmez, `-A9` anahtarıyla durur.
+- Çocuğun bedeni ve elleri görünmez (kişiler onay bekliyor). Adı ve yüzü yok, sesi ileride.

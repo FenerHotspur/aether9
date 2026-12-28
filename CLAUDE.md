@@ -220,3 +220,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## Every object at the level of Evi's instruments (owner, 2026-12-29 01:29)
 "Oyunda ki her alet Evi'nin aletleri standartlarında olmalı ... sürükle bırak Asset gibi [duranların] hepsini düzelt. Tüm Assetleri." Six tests per object and the state of each: `Documentation/ESYA_STANDARDI.md`. Telephones first, then room by room. No boxes standing in for objects. Pictures that no pack covers: `Documentation/EKSIK_RESIMLER_2.txt`.
+
+## The paper boy opens the game (owner, 2026-12-29 01:46)
+"Bisiklette başlasın, oyun, gazete dağıtalım, sonra motor ile limana gidelim." Heavy Recovery opens on the paper boy's bicycle at dawn (3 minutes at most); the last paper hits Earl's door and Earl wakes from that sound. Earl rides his motorcycle to the harbor; the finished bicycle morning is kept behind a switch. Design: `Documentation/AGIR_KURTARMA.md`, last section.
