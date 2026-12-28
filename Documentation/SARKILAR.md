@@ -126,3 +126,5 @@ Yayından önce: yapay zekâ ile yapıldığı mağaza sayfasında yazılır ve 
 ## Wes Holloway (kurgusal; sahip 05:43 bir liste verdi, "Beyaz müzisyen seç. Radyo için")
 Seçim: Tim Hardin'in geleneği (kırılgan tenor, parmakla çalınan gitar, 1966-1967). Gerçek kayıt oyuna girmez, isteme sanatçı adı yazılmaz. 28 yaşında, gündüz rampada elektrikçi, sabah yayını.
 Şarkılar (söz bizim, istemler sahibe verildi): **Low Tide at Halcyon** (şafak, vardiya dönüşü), **The Far Side** (Ay'ın arkasında yalnız kalan pilot). Ses bekleniyor.
+
+Hareketli iki şarkı (sahip 05:45: "hareketli şarkı var mı"): Wes Holloway **Causeway Road** (yol, 148), Calvin Monroe **Get Up, Morning** (hızlı gospel, 168). Sözler ve istemler verildi, ses bekleniyor.
