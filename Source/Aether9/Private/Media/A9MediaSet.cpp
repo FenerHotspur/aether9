@@ -33,7 +33,7 @@ namespace
 		const A9Media::FShow& W = S.Shows[i];
 		if (W.Kind == TEXT('H')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_Haber_%d.SW_FR_Haber_%d"), GNews, GNews); }
 		if (W.Kind == TEXT('M') && W.Asset.StartsWith(TEXT("/"))) { return W.Asset + TEXT(".") + FPaths::GetBaseFilename(W.Asset); }      // yeni üssün parçaları kendi klasöründe
-		if (S.Id == TEXT("Calvin") && W.Kind == TEXT('S')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_%s_%d.SW_FR_%s_%d"), *S.Id, i, *S.Id, i); }
+		if ((S.Id == TEXT("Calvin") || S.Id == TEXT("Wes")) && W.Kind == TEXT('S')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_%s_%d.SW_FR_%s_%d"), *S.Id, i, *S.Id, i); }
 		const FString N = W.Kind == TEXT('M') ? W.Asset : W.Kind == TEXT('P') ? FString(TEXT("SW_MD_Saat")) : FString::Printf(TEXT("SW_MD_%s_%d"), *S.Id, i);
 		return (W.Kind == TEXT('M') ? FString(TEXT("/Game/Aether9/Radio/")) : FString(TEXT("/Game/Aether9/Expedition/Audio/"))) + N + TEXT(".") + N;
 	}
