@@ -299,7 +299,9 @@ def kabin_ic():
     # ---- gösterge panosu: kemerli, hafif yatık
     PX0,e_=6.98,math.radians(12);nn=np.array((-math.cos(e_),0,math.sin(e_)));uu=np.array((math.sin(e_),0,math.cos(e_)));O=np.array((PX0,0,1.62));W3=lambda y,v,h=0.:tuple(O+np.array((0,y,0))+uu*v+nn*h)
     cz=[(-.80,-.20),(.80,-.20),(.82,.10),(.72,.27),(.40,.345),(-.40,.345),(-.72,.27),(-.82,.10)];ck=[tuple(p) for p in kavis(cz,[.04,.04,.10,.12,.15,.15,.12,.10],5)];n=len(ck);bit('Gg_Pano',[W3(a,b,0) for a,b in ck]+[W3(a,b,-.10) for a,b in ck],[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(n)],PN)
-    ust=[p for p in ck if p[1]>.02];ust=sorted(ust,key=lambda p:-math.atan2(p[1]+.6,p[0]));m=len(ust);bit('Gg_Siperlik',[W3(a*1.02,b+.012,h) for h in(.0,.085) for a,b in ust]+[W3(a*1.02,b+.026,h) for h in(-.12,.088) for a,b in ust],[(i,i+1,m+i+1,m+i) for i in range(m-1)]+[(2*m+i,3*m+i,3*m+i+1,2*m+i+1) for i in range(m-1)]+[(m+i,m+i+1,3*m+i+1,3*m+i) for i in range(m-1)],'MP_Bakalit',aci=50)
+    ust=[p for p in ck if p[1]>.02];ust=sorted(ust,key=lambda p:-math.atan2(p[1]+.6,p[0]));m=len(ust);bit('Gg_Siperlik',[W3(a*.995,b-.006,h) for h in(-.02,.085) for a,b in ust]+[W3(a*1.02,b+.022,h) for h in(-.12,.088) for a,b in ust],[(i,i+1,m+i+1,m+i) for i in range(m-1)]+[(2*m+i,3*m+i,3*m+i+1,2*m+i+1) for i in range(m-1)]+[(m+i,m+i+1,3*m+i+1,3*m+i) for i in range(m-1)],'MP_Bakalit',aci=50)
+    # panonun arkasından buruna uzanan siyah örtü: camda yansıma yapmaz, pano ile cam arasını kapatır
+    A=[W3(a*1.02,b+.012,0) for a,b in ust];yb=np.linspace(-1.55,1.55,len(ust));B=[tuple(kab([-u_],[1.93+.10*(1-(u_/1.55)**2)],.05)[0]) for u_ in(yb if ust[0][0]>0 else -yb)];B=[min([tuple(kab([k],[a_[2]-.04],.05)[0]) for k in np.linspace(-1.75,1.75,71)],key=lambda q:abs(q[1]-a_[1]*1.12)) for a_ in A];bit('Gg_Ortu',A+B,[(i,i+1,m+i+1,m+i) for i in range(m-1)],'MP_Kara',aci=60)
     L=[];S_=lambda ad,y,v,r,yv,ib=None:L.extend(saat('g'+ad,W3(y,v),nn,uu,r,yv,ib))
     for s,T in((-1,'R'),(1,'L')):      # iki uçuş takımı
         q=lambda a:s*.55+a*-1.      # okuyanın solu +y
@@ -310,12 +312,14 @@ def kabin_ic():
     for j,(yv,ad) in enumerate(((5,'Tork'),(6,'Isi'),(7,'Gaz'),(8,'YagB'),(9,'YagI'))):      # motor sütunları: 1 sol, 2 sağ
         for k,y in((1,.060),(2,-.060)): S_('%s%d'%(ad,k),y+.09,.245-.098*j,.040,yv,[('Ibre_%s%d'%(ad,k),.0026,.80)])
     S_('yak',-.115,.245,.040,10,[('Ibre_Yakit',.0026,.80)]);S_('hd1',-.115,.147,.036,11,[('Ibre_Hid1',.0024,.80)]);S_('hd2',-.115,.055,.036,11,[('Ibre_Hid2',.0024,.80)])
-    birles('Gg_Saatler',L);L=[]
+    birles('Gg_Saatler',L);L=[];E_=[]
+    for k_,y,v,w in((36,-.55,.275,.10),(37,.55,.275,.10),(32,-.30,-.165,.13),(33,.30,-.165,.14),(34,.02,-.180,.13),(31,-.112,-.020,.09),(20,-.16,.147,.045),(21,-.16,.055,.045)): E_.append(etiket('pe%d'%k_,W3(y,v),nn,uu,w,w*.20,k_))
+    E0=list(E_)
     for i in range(5):      # uyarı lambaları: iki yangın kolu, on lamba
         for k in range(2): p=W3(-.090-.045*k,-.040-.030*i,.0);L.append(kutu('uy',(p[0]-.012,p[1]-.019,p[2]-.012),(p[0]+.004,p[1]+.019,p[2]+.012),'VH_IsikT',.003))
     birles('Uyari',L);birles('Gg_Yangin',[q for k,y in((0,.055),(1,-.02)) for q in(boru('yk0',[W3(y+.02,.300,0),W3(y+.02,.300,.030)],.008,'MP_Celik',10),kutu('yk1',(W3(y+.02,.3,.030)[0]-.012,y-.012,W3(0,.3,.03)[2]-.010),(W3(y+.02,.3,.03)[0]+.008,y+.052,W3(0,.3,.03)[2]+.010),'VH_Kirmizi',.004))])
     # ---- orta konsol: eğik telsiz tepsileri, şalterler
-    kn=[(6.92,1.42),(6.62,1.40),(6.20,1.36),(5.72,1.36),(5.72,DZ),(6.92,DZ)];bit('Gg_Konsol',[(a,s*.17,b) for s in(1,-1) for a,b in kn],[tuple(range(6)),tuple(range(6,12))[::-1]]+[(i,6+i,6+(i+1)%6,(i+1)%6) for i in range(6)],PN,duz=True);L=[];E_=[]
+    kn=[(6.92,1.42),(6.62,1.40),(6.20,1.36),(5.72,1.36),(5.72,DZ),(6.92,DZ)];bit('Gg_Konsol',[(a,s*.17,b) for s in(1,-1) for a,b in kn],[tuple(range(6)),tuple(range(6,12))[::-1]]+[(i,6+i,6+(i+1)%6,(i+1)%6) for i in range(6)],PN,duz=True);L=[];E_=E0
     yz=lambda x:float(np.interp(x,[5.72,6.20,6.62,6.92],[1.36,1.36,1.40,1.42]));k=0
     for x in(6.80,6.66,6.50,6.34,6.18,6.02,5.86):
         z=yz(x);L.append(kutu('tp',(x-.065,-.155,z-.004),(x+.065,.155,z+.006),PN,.003));L+=[civata('tv',[((x+a,b,z+.006),(0,0,1)) for a in(-.055,.055) for b in(-.145,.145)],.005,.002,'MP_Celik')]
@@ -361,6 +365,23 @@ omurga();kuyruk();takim();motor(1,'L');motor(-1,'R');disli();rotor();krotor();vi
 print('parça',len(PAR),'üçgen',sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in PAR.values()))
 REN=dict(VH_Ic=((.105,.120,.062),.55,0),VH_Pano=((.022,.023,.024),.55,0),VH_Zemin=((.095,.105,.060),.6,0),VH_Doseme=((.085,.090,.055),.92,0),VH_Kemer=((.17,.16,.115),.9,0),VH_IbreB=((.85,.83,.76),.5,0),VH_IsikT=((.35,.12,.01),.25,0),VH_Kadran=((.02,.02,.02),.5,0),VH_Yazi=((.6,.6,.55),.5,0),MP_Bakalit=((.013,.013,.013),.3,0),MP_Celik=((.42,.42,.42),.34,1),MP_Kara=((.012,.012,.012),.6,0),VH_Zeytin=((.150,.155,.118),.50,0),VH_Beyaz=((.60,.59,.55),.40,0),VH_Turuncu=((.55,.115,.025),.42,0),VH_Titan=((.42,.41,.39),.34,1),VH_Yanik=((.22,.155,.135),.36,1),VH_Koyu=((.050,.052,.046),.52,.2),VH_Pal=((.030,.031,.032),.55,0),VH_Sari=((.60,.38,.03),.45,0),VH_Kirmizi=((.42,.028,.018),.45,0),VH_Hortum=((.03,.045,.09),.5,0),VH_IsikK=((.7,.02,.01),.2,0),VH_IsikY=((.02,.5,.08),.2,0),MP_Demir=((.17,.165,.155),.45,.8),MP_Krom=((.50,.49,.47),.28,1),MP_Pas=((.20,.18,.155),.5,.7),MP_Lastik=((.022,.022,.021),.85,0),MP_Kaucuk=((.018,.018,.018),.7,0),CK_Halat=((.14,.135,.125),.5,.7),MP_Cam=((.45,.55,.52),.05,0),MP_FarCam=((.8,.8,.76),.05,0))
 def kopya(k,M): q=PAR[k].copy();q.matrix_world=M;q.hide_render=False;bpy.context.collection.objects.link(q);return q
+if 'cik' in sys.argv:
+    from a9_cikis import cikar
+    CK=_d+'/../../Kaynak_Varliklar/Florida/AgirKurtarma/helikopter/';os.makedirs(CK,exist_ok=True);G={};kul=set()
+    def ekle(ad,L,pv,ust=''):
+        L=[k for k in L if k in PAR and k not in kul]
+        if L: G[ad]=(L,pv,ust);kul.update(L)
+    for ad in('Pala','Kuyruk_Rotor','Teker_Ana','Teker_Burun','Vinc_Tambur','Kanca_Blok','Halat'): ekle(ad,[ad],(0,0,0))
+    ekle('Rotor',['Rotor'],(0,0,HZ));ekle('Tabla_Doner',['Tabla_Doner'],(0,0,5.02));ekle('Tabla_Duran',['Tabla_Duran'],(0,0,4.95))
+    for ad,(L,pv) in LV.items(): ekle(ad,L,pv)
+    for ad,c,n in GZ: ekle(ad,[ad],c)
+    for s_,S in((1,'L'),(-1,'R')): a=kab([s_*1.985],[2.1])[0];ekle('Kapi_'+S,[k for k in PAR if k.startswith(('KpS_','KpF_','KpIc_','Kapi_Ic_')) and k.endswith('_'+S)],tuple(a));ekle('Kapi_Cam_'+S,[k for k in PAR if k.startswith('Kp_Cam') and k.endswith('_'+S)],tuple(a),'Kapi_'+S)
+    ekle('Uyari',['Uyari'],(0,0,0));ekle('Isiklar',[k for k in PAR if k.startswith(('Kb_Isik','Kq_Isik'))],(0,0,0));ekle('Far_Cam',[k for k in PAR if k.startswith('Kb_FarCam')],(0,0,0));ekle('Camlar',[k for k in PAR if '_Cam_' in k],(0,0,0))
+    ekle('Kabin',[k for k in PAR if k.startswith(('Ic_','Gg_','Ks_','Koltuk','Yan_Ic','Arka_Ic','Tavan_Ic','Doseme'))],(0,0,0));ekle('Takim',[k for k in PAR if k.startswith('Tk_')],(0,0,0));ekle('Motorlar',[k for k in PAR if k.startswith(('Motor_','Disli_','Tirabzan','Kuyruk_Mili'))],(0,0,0));ekle('Govde',list(PAR),(0,0,0))
+    TEK=[('Teker_Ana',AW[0],AW[1],AW[2],0),('Teker_Ana',AW[0],-AW[1],AW[2],1),('Teker_Burun',NW[0],0,NW[2],0),('Vinc_Tambur',WX,0,WZ,0)]
+    for k in('Pala','Kuyruk_Rotor','Kanca_Blok','Halat'): TEK.append((k,0,0,-9,0))
+    ek=dict(ibre={a:[round(v,4) for v in(n[0],-n[1],n[2])] for a,c,n in GZ},gobek=[0,0,HZ*100],kuyruk=[KZ_[0]*100,-42,KZ_[1]*100],teker=[AW[0]*100,AW[1]*100,AW[2]*100,NW[0]*100,NW[2]*100],vinc=[WX*100,0,WZ*100],goz={'R':[593,50,220],'L':[593,-50,220],'A':[512,0,216]})
+    cikar(PAR,G,TEK,'VH',CK,'A9_VH.json',ek,('MP_Cam','MP_FarCam'),14);print({k:len(v[0]) for k,v in G.items() if k in('Kabin','Govde','Camlar','Motorlar')})
 if 'bak' in sys.argv:
     from mathutils import Matrix as Mx
     s=bpy.context.scene;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.60,.65,.72,1)
