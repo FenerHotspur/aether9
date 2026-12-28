@@ -90,6 +90,8 @@ protected:
 	virtual void Cabin(float Dt);
 	void Leaves(float Dt);
 	virtual void OnHorn();
+	/** Korna tuşu: aracın kendi kornası ve onu duyan kuşlar. */
+	void Honk();
 	void Play(const TCHAR* Name, float Volume, float Pitch = 1.f) const;
 	UAudioComponent* Loop(const FString& Name);
 

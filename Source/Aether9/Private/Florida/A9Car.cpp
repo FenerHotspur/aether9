@@ -1,6 +1,7 @@
 // A9Car.cpp : bkz. A9Car.h. Kütle, çekiş, vites ve tutunma eski aracın sayılarıdır; yer teması, yalpa, yokuş, çukur ve çarpışma artık fizikten gelir.
 
 #include "Florida/A9Car.h"
+#include "Florida/A9Birds.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -116,6 +117,7 @@ void AA9Car::Play(const TCHAR* Name, float Volume, float Pitch) const
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); if (UA9Ears* E = UA9Ears::Get(this)) { E->Echo(S, GetActorLocation(), Volume, Pitch, FCString::Strstr(Name, TEXT("Korna")) ? 1.f : FCString::Strstr(Name, TEXT("Kapa")) ? 0.55f : 0.f); } }
 }
 
+void AA9Car::Honk() { OnHorn(); AA9Birds::Scare(this, GetActorLocation(), 9000.f); }
 void AA9Car::OnHorn()
 {
 	Play(R.Motor == 6 ? TEXT("SW_MY_Korna") : *FString::Printf(TEXT("SW_DV_Korna_%d"), FMath::Clamp(R.Motor, 0, 1)), 0.9f);
@@ -291,7 +293,7 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 	E->BindAction(Acts[3], ETriggerEvent::Triggered, this, &AA9Car::OnLook);
 	E->BindAction(Acts[4], ETriggerEvent::Triggered, this, &AA9Car::OnStick);
 	E->BindAction(Acts[5], ETriggerEvent::Started, this, &AA9Car::OnLeave);
-	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9Car::OnHorn);
+	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9Car::Honk);
 	E->BindAction(Acts[7], ETriggerEvent::Started, this, &AA9Car::OnGearUp); E->BindAction(Acts[8], ETriggerEvent::Started, this, &AA9Car::OnGearDown);
 	E->BindAction(Acts[9], ETriggerEvent::Started, this, &AA9Car::OnClutch); E->BindAction(Acts[9], ETriggerEvent::Completed, this, &AA9Car::OnClutch);
 }

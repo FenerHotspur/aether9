@@ -1,4 +1,5 @@
 #include "Florida/A9Siren.h"
+#include "Florida/A9Birds.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -62,6 +63,7 @@ void AA9Siren::Tick(float Dt)
 	const APlayerController* P = GetWorld()->GetFirstPlayerController(); if (!Voice || !P || !P->PlayerCameraManager) { return; }
 	const FVector To = P->PlayerCameraManager->GetCameraLocation() - Head->GetComponentLocation();
 	const FPast& Heard = Past[(Now - FMath::Clamp(FMath::RoundToInt32(To.Size() / 34300.0 / A9Siren::Step), 0, Keep - 2) + Keep) % Keep];
+	if (const bool bLoud = W > 0.35; bLoud != bScared) { bScared = bLoud; if (bLoud) { AA9Birds::Scare(this, GetActorLocation(), 250000.f); } }      // siren bütün kıyıyı kaldırır
 	if (Heard.W < 0.04f) { if (Voice->IsPlaying() && W < 0.04) { Voice->Stop(); } else { Voice->SetVolumeMultiplier(0.0001f); } return; }
 	const double Face = FMath::Cos(FMath::DegreesToRadians(FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw + Heard.Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)))));
 	const float Beam = static_cast<float>(0.32 + 0.68 * FMath::Pow(0.5 + 0.5 * Face, 1.6));      // huninin önü yüksek, arkası kısık: baş dönerken ses dalgalanır
