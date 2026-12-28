@@ -120,6 +120,7 @@ I bow my head for the workers' sake.  (row by row)
 | My Name Ain't on the Wall | sahip Gemini ile yaptı, 2026-12-28 (171 sn) | **sahip onayladı (05:08: "Bu şarkı muhteşem")**; yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
 | When the River Runs to Stars | sahip Gemini ile yaptı, 2026-12-28 (163 sn) | yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
 | Leave the Porch Light On | sahip Gemini ile yaptı, 2026-12-28 (177 sn) | yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
+| Get Up, Morning | sahip Gemini ile yaptı, 2026-12-28 05:55 | yapay zekâ kaydı; Calvin'in programının sonunda, oyunda henüz denenmedi |
 
 Yayından önce: yapay zekâ ile yapıldığı mağaza sayfasında yazılır ve Gemini'nin ticari kullanım şartı okunur.
 

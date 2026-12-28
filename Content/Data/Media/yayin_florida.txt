@@ -22,6 +22,8 @@ M|/Game/Florida/Radyo/SW_FR_Tarla
 H
 S|19570101|19781231|0|For everybody who is waiting on somebody tonight. I will play it slow.|
 M|/Game/Florida/Radyo/SW_FR_Nehir
+S|19570101|19781231|0|Now stand up. I know you are driving. Stand up on the inside.|
+M|/Game/Florida/Radyo/SW_FR_Sabah
 @Wes|R|0|1400|MORNING TIDE
 S|19570101|19781231|0|Morning. This is Wes. I just came off the night shift, so if I stop talking, I have not finished. I have fallen asleep.|
 M|/Game/Florida/Radyo/SW_FR_Yol
