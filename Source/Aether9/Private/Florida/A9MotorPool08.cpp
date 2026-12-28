@@ -1,6 +1,7 @@
 // A9MotorPool08.cpp : bkz. A9MotorPool08.h. Parçaların yeri Content/Data/A9_MP08.json (Tools/blender/a9_mp08.py cik). Eksen: +X ön, +Y sağ, cm, ön dingilin altı sıfır.
 
 #include "Florida/A9MotorPool08.h"
+#include "Florida/A9Mirror.h"
 
 #include "Core/Aether9CVars.h"
 #include "Florida/A9Ears.h"
@@ -104,6 +105,9 @@ void AA9MotorPool08::Parts()
 		}
 	}
 	for (const TCHAR* N : { TEXT("Motor"), TEXT("Alt"), TEXT("Kabin"), TEXT("Pervane"), TEXT("Krank") }) { if (UStaticMeshComponent* C = P(N)) { C->SetCullDistance(N[0] == 'A' ? 2500.f : 3500.f); C->SetCastShadow(N[0] == 'A' || N[0] == 'K'); } }
+	// aynalar: içeride dikiz aynası (kamyonet), dışarıda iki yan. Yerler Blender betiğinden (a9_mp08.py, a9_ck.py)
+	if (Kit.Tag == TEXT("MP")) { UA9Mirror::Fix(this, Skin, FVector(-90.4, 0, 152.2), FVector2D(10.7, 2.1), false, Eye, 1.8f); }
+	for (const double Sd : { -1.0, 1.0 }) { if (Kit.Tag == TEXT("CK")) { UA9Mirror::Fix(this, Skin, FVector(-106.3, Sd * 116.5, 227.5), FVector2D(6.7, 18.6), false, Eye, 1.7f); } else { UA9Mirror::Fix(this, Skin, FVector(-101.7, Sd * 109.7, 125.7), FVector2D(6.1, 6.1), true, Eye, 1.9f); } }
 	for (int32 i = 0; i < Kit.Tyres.Num(); ++i)
 	{
 		const FVector At(Kit.Tyres[i].X, Kit.Tyres[i].Y, Kit.TyreR);

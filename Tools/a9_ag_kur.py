@@ -29,6 +29,12 @@ float iz=smoothstep(.36,.12,abs(abs(p.y)-1.02));c=lerp(c,float3(.080,.075,.066),
     m=MatF('M_AK_Buhar',KU+'/Malzeme',blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);uv=m.n('TextureCoordinate');pg=lambda ad,i,v:m.n('ScalarParameter',parameter_name=ad,default_value=v,use_custom_primitive_data=True,primitive_data_index=i);op,to=pg('Dolu',1,0.),pg('Tohum',2,0.);tm=m.n('Time');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
     m.cik(m.h('return (float3(ga.x,ga.y,ga.z)*.95+ir.xyz*max(iy.z,0.)*.55)*float3(.90,.92,.94)*17000.;',tm=tm),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+'float2 c=uv-.5;float r=length(c)*2.;float3 a=float3(uv*2.6+to*7.3,tm*.35+to*3.1);float n=q.b(a)*.65+q.b(a*2.7+3.1)*.35;float e=smoothstep(1.,.12,r+(.5-n)*.95);return saturate(e*(.35+.95*n)*op*.60)*smoothstep(25.,120.,length(wp-cam));',AF1,uv=uv,op=op,to=to,tm=tm,wp=wp,cam=cam),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False);GM['AK_Buhar']=m.m
+@adim('Araçların canlı aynası')
+def _():
+    m=MatF('M_AR_AynaCanli','Kamyonet/Malzeme',blend_mode=unreal.BlendMode.BLEND_MASKED,shading_model=unreal.MaterialShadingModel.MSM_UNLIT);uv=m.n('TextureCoordinate');g_=m.n('TextureObjectParameter',parameter_name='Goruntu',texture=INCE_,sampler_type=ALIN);t=m.n('TextureSample',texture=INCE_,sampler_type=ALIN);yv=m.n('ScalarParameter',parameter_name='Yuvarlak',default_value=0.)
+    # resim aynadır: yatay ters okunur; kenarda gümüş kararır, camda ince toz
+    m.cik(m.h('float2 u=float2(1.-uv.x,uv.y);float3 c=g.SampleLevel(gSampler,u,0.).rgb;float2 k=abs(uv-.5)*2.;float r=lerp(max(k.x,k.y),length(k),yv);float leke=smoothstep(.62,.86,d.b*.7+d.a*.3)*.10;c*=float3(.80,.83,.82)*(1.-.45*smoothstep(.86,1.,r));return c+(float3(ga.x,ga.y,ga.z)*.7+ir.xyz*max(iy.z,0.)*.2)*17000.*leke*.35;',uv=uv,g=g_,d=(t,'RGBA'),yv=yv),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float2 k=abs(uv-.5)*2.;return yv>.5?step(length(k),1.):1.;',AF1,uv=uv,yv=yv),'MP_OPACITY_MASK');m.bit();eal.save_loaded_asset(m.m,False)
 @adim('Görevin modelleri')
 def _():
     for ad in JG:
@@ -55,6 +61,7 @@ def kur():
     def diz(yol,mats,Tr,golge=True,gor=0,kat=True):
         o=eal.load_asset(kati(yol) if '/Florida/' not in yol else yol)
         if not o: R['hata'].append('model yok '+yol);return
+        if not mats: mats=[kopya(q_.get_editor_property('material_interface').get_path_name().split('.')[0]) if q_.get_editor_property('material_interface') else None for q_ in o.get_editor_property('static_materials')]
         R['konan'][yol.split('/')[-1]]=K.lay(o,mats,Tr,kat,golge,gor)
     # beton: üstü, altındaki en yüksek zeminin 5 cm üstünde
     ust=lambda c,a,b:max(zem(c[0]+x,c[1]+y) for x in range(-int(a),int(a)+1,2) for y in range(-int(b),int(b)+1,2))+.05
