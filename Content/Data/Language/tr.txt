@@ -6318,3 +6318,12 @@ Four chains held all the way.	Dört zincir yol boyunca dayandı.
 One chain came loose on the road.	Bir zincir yolda gevşedi.
 Tractor Four stopped in time. She will drive again.	Çekici Dört zamanında durdu. Yine yola çıkacak.
 Tractor Four boiled dry. She needs a new engine.	Çekici Dört susuz kaldı. Yeni motor istiyor.
+Hal	Hal
+Nora	Nora
+HEAVY RECOVERY    CRANE ONE	AĞIR KURTARMA    VİNÇ BİR
+HEAVY RECOVERY    AFT SEAT	AĞIR KURTARMA    ARKA KOLTUK
+Bring the cone to the yellow ring. Slow down early, and hold still above it.	Koniyi sarı halkaya getir. Erken yavaşla, üstünde kıpırdamadan dur.
+You have the rope. Set the cone in the ring, then let go.	Halat sende. Koniyi halkaya oturt, sonra bırak.
+The cone came down and nobody felt it.	Koni indi, kimse duymadı.
+The cone came down hard. The ring has a new shape.	Koni sert indi. Halkanın yeni bir şekli var.
+Delivered by five people who never met in one place.	Hiç aynı yerde buluşmamış beş insan teslim etti.

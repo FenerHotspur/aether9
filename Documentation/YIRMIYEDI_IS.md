@@ -4,16 +4,16 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 
 | # | İş | Durum | Not |
 |---|---|---|---|
-| 1 | Kamyonun mekanik sesleri | IMPLEMENTED | 20 çeşit ses, `A9HeavyTruck::Machine`; oyunda denenmedi |
-| 2 | Dorsenin pimi | IMPLEMENTED | her çekicinin kendi kaydı, V ağzı 40 cm; denenmedi |
-| 3 | Görevin iki müziği | IMPLEMENTED | MuzikYol, MuzikSicak; denenmedi |
-| 4 | Ruth'un yol tarifi, Eddie ve Walt | IMPLEMENTED | 14 yeni söz, `UA9Recovery::Alive`; denenmedi |
-| 5 | Geyik | IMPLEMENTED | `A9Deer`, model ve malzeme; denenmedi |
+| 1 | Kamyonun mekanik sesleri | TESTED | 20 çeşit ses; ak4 ve ak1 (28 Aralık 16:35, 16:49); kulak onayı sahibin |
+| 2 | Dorsenin pimi | TESTED | ikinci çekicide kilitlendi (ak1, 16:46). Sınama oyuncusu geri yanaşmada kestirme kullanır: elle geri yanaşma denenmedi |
+| 3 | Görevin iki müziği | TESTED | ak1: yol, sıcak, son tema sırayla girdi |
+| 4 | Ruth'un yol tarifi, Eddie ve Walt | TESTED | ak1; garaj ve telefon sahnesi eklendi, o kısım denenmedi |
+| 5 | Geyik | IN PROGRESS | davranışı ve sert freni çalıştı; modeli ilk denemede görünmedi (malzeme hatası düzeltildi, 103. işte bakılacak) |
 | 6 | Görev yazıları (EN, DA, TR) | IMPLEMENTED | A9Moment "Started" stili; denenmedi |
 | 7 | Doğa sesleri, su izi, son tema | IMPLEMENTED | denenmedi |
-| 8 | Birinci yarı baştan sona | IN PROGRESS | vinçten yolu açmaya kadar geçti; pimde takıldı (28 Aralık 16:16) |
+| 8 | Birinci yarı baştan sona | TESTED | ak1, 28 Aralık 16:49: vinçten teslime ilk kez tamamlandı (editör -game; paketli değil) |
 | 9 | Servis yolu, karanlık kabin, bariyer bekçisi | NOT STARTED |  |
-| 10 | Vinç helikopteri | NOT STARTED | resimler ve ölçüler hazır |
+| 10 | Vinç helikopteri | IMPLEMENTED | model, kokpit, iki koltuk, uçuş, sarkan koni, ses, 5. ve 6. sahne; oyunda denenmedi |
 | 11 | Meteorologun balonu | NOT STARTED |  |
 | 12 | BAY 3 atölyesi | NOT STARTED |  |
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
@@ -39,6 +39,7 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 |---|---|---|
 | 9 | **Farlar:** ağır çekici ve kamyonette iki gerçek ışık demeti, düğmesi var; gece oyunda görülüp denenecek (uzun/kısa far, stop, sinyal, dorsenin lambaları) | IMPLEMENTED |
 | 22 | **Öteki araçların farları:** sedan, steyşın, polis, minibüs, otobüs, motosiklet: far, stop, sinyal; karanlıkta kasabalı yakar | NOT STARTED |
+| 8 | **Walt'ın garajı:** ikinci kamyon garajdan çıkar; ofiste telefon çalar, ahizeyi kaldıran işi kabul eder (sahip, 28 Aralık 16:45-16:46) | IMPLEMENTED |
 | 9 | Kapıda bariyeri kaldıran bekçi: önce kusursuz erkek (15) | NOT STARTED |
 | 15-17 | **NPC, kapsamlı sistem:** göz-baş-gövde sırası, nefes, ağırlık değiştirme, araçtan kaçma ve farı izleme, yanından geçerken kısa söz, 8 olaylık bellek (YASAYAN_DUNYA 1-4, 6); kendi günü olan kişi: ev, iş, yemek, uyku, 80 m'de beden (8); hava ve sirene tepki (9, 24); saç paketleri; 28 levhanın kişileri; kimse ikiz değil | IN PROGRESS |
 | 19 | Öteki kuş ve hayvan sesleri, gerçek martı çığlığı (CC0) | NOT STARTED |

@@ -8,7 +8,7 @@ exec(BAS);O=K0;from scipy.io import wavfile
 def yaz(ad,x,tepe): x=np.asarray(x,float);x=x/np.abs(x).max()*tepe;wavfile.write(O+'SW_AK_%s.wav'%ad,SR,(x*32767).astype('int16'))
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');v=K.get_voice_style
-KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88))
+KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97))
 # (kim, yol, söz): yol r telsiz, d yüz yüze; '|' kesme anı: iki yanı ayrı yoldan duyulur
 S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
  KancaIpucu=('Gus','r',"Bring the hook over the ring. Small moves. She swings slower than you think."),
@@ -45,6 +45,18 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  BeyazCizgi=('Ruth','r',"I see you, Walt. Through the gate, then left. Stop on the white line. Pull the brake, and breathe."),
  Imza=('Ruth','d',"Sign here. And here. ... And here, for the fisherman. He wants it known that he saw it first."),
  Dinle=('Ruth','d',"Listen. ... Hear that? That is the other half of your day."),
+ # 5. ve 6. sahne: vinç helikopteri. h: kulaklıktaki iç hat.
+ HalGeldi=('Hal','r',"Halcyon gate, Crane One. I have one very large, very empty cone. Where would you like it?"),
+ RuthKoni=('Ruth','r',"Crane One, Ruth. Yellow ring, west of the white line. ... Please miss my car."),
+ HalKendi=('Hal','h',"Thirty feet of nothing on a rope. My wife says I should have been a dentist."),
+ HalIpucu=('Hal','h',"Slow down early. She keeps going after we stop. Everything I have ever hung under here does."),
+ HalAsili=('Hal','h',"That is as good as my end gets. Nora, she is yours. Talk to me."),
+ NoraAldi=('Nora','h',"I have the load. ... Hold still up there, dentist."),
+ NoraIpucu=('Nora','h',"Down easy. Wait for the swing, then let her sit in the middle of it."),
+ NoraKacti=('Nora','h',"That is grass, not a ring. Up a little. We try again, and nobody writes it down."),
+ NoraOturdu=('Nora','h',"She is on the ring. Rope is slack. ... Let her go."),
+ NoraYumusak=('Nora','h',"Did you feel that? ... No. That is how you know."),
+ RuthSon=('Ruth','r',"Two pieces in one morning, and both of them still in one piece. ... Coffee is on me. Bring the form."),
  # 28 Aralık 16:07, sahip: "radyo direktifleri, şoförün kendi kendine konuşması, birden bir geyiğin geçmesi". k: kabinde, kendi kendine.
  Yol1=('Ruth','r',"Halcyon Four, Ruth. Quay to the end, then left, and follow the water. If you are driving in the water, you have gone too far."),
  Yol2=('Ruth','r',"Left again now, Four, onto the causeway road. After that it is straight. Even you cannot get lost on straight."),
@@ -73,6 +85,8 @@ def yol(x,y,bas=True,son=True):
         x=sosfilt(butter(2,95,'high',fs=SR,output='sos'),x);z=np.concatenate([x,np.zeros(1200)]);w=sosfilt(butter(1,2600,'low',fs=SR,output='sos'),x)
         for d,g in((.0031,.24),(.0052,-.17),(.0083,.12),(.0127,.07)): k=int(d*SR);z[k:k+len(w)]+=g*w
         return z
+    if y=='h':      # pilot kulaklığının iç hattı: dudak mikrofonu, dar bant, altta kabinin uğultusu
+        x=sosfilt(butter(3,[260,4300],'band',fs=SR,output='sos'),x);x=np.tanh(x*2.6)*.33;q=int(.05*SR);h=f_(rg.normal(0,1,n+2*q),180,1400);o=np.zeros(n+2*q);o[q:q+n]=x;return o+h/h.std()*.006
     if y=='t':      # karbon mikrofonlu masa telefonu: 300-3400 Hz, hafif bozulma, hattın uğultusu; telsiz tıkırtısı yoktur
         x=sosfilt(butter(4,[320,3300],'band',fs=SR,output='sos'),x);x=np.tanh(x*2.2)*.34;t=np.arange(n)/SR;h=f_(rg.normal(0,1,n),500,3000);return x+h/h.std()*.0022+.0016*np.sin(2*np.pi*120*t)
     if y=='d':      # açık havada bir iki metre: yakın, tok; çok kısa yer yansıması

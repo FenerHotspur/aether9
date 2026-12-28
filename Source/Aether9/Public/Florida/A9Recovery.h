@@ -60,7 +60,7 @@ private:
 };
 
 UENUM()
-enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Done };
+enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Sky, Cone, Done };
 
 UCLASS()
 class AETHER9_API UA9Recovery : public UA9FloridaSystem
@@ -87,6 +87,9 @@ public:
 	double AutoKmh = 0.0;
 private:
 	void Go(EA9Haul To);
+	/** 5. sahne: helikopter önce duyulur, bakış ona gider, oyuncu pilot olur. 6. sahne: arkaya bakan yük sorumlusu koniyi beşiğe indirir. */
+	void Sky_(float Dt); void Cone_(float Dt); void Lift_();
+	UPROPERTY() TObjectPtr<class AA9SkyCrane> Bird; UPROPERTY() TObjectPtr<AA9Cargo> Shell; UPROPERTY() TObjectPtr<class ACameraActor> Gaze; float Still = 0.f, SwayMost = 0.f, ConeOff = 0.f, ConeHit = 0.f;
 	void Office(float Dt, class AA9Garage* Bay); float OutFor = 0.f, Quiet3 = 0.f;
 	void Say(const TCHAR* Id, const FVector* From = nullptr);
 	bool Talking() const;

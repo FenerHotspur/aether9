@@ -17,3 +17,13 @@ Four chains held all the way.|Fire kæder holdt hele vejen.|Dört zincir yol boy
 One chain came loose on the road.|En kæde gik løs undervejs.|Bir zincir yolda gevşedi.
 Tractor Four stopped in time. She will drive again.|Trækker fire standsede i tide. Den kommer til at køre igen.|Çekici Dört zamanında durdu. Yine yola çıkacak.
 Tractor Four boiled dry. She needs a new engine.|Trækker fire kogte tør. Den skal have ny motor.|Çekici Dört susuz kaldı. Yeni motor istiyor.
+
+Hal|Hal|Hal
+Nora|Nora|Nora
+HEAVY RECOVERY    CRANE ONE|TUNG BJÆRGNING    CRANE ONE|AĞIR KURTARMA    VİNÇ BİR
+HEAVY RECOVERY    AFT SEAT|TUNG BJÆRGNING    BAGERSTE SÆDE|AĞIR KURTARMA    ARKA KOLTUK
+Bring the cone to the yellow ring. Slow down early, and hold still above it.|Flyv keglen hen til den gule ring. Brems i god tid, og hold stille over den.|Koniyi sarı halkaya getir. Erken yavaşla, üstünde kıpırdamadan dur.
+You have the rope. Set the cone in the ring, then let go.|Du har wiren. Sæt keglen i ringen, og giv slip.|Halat sende. Koniyi halkaya oturt, sonra bırak.
+The cone came down and nobody felt it.|Keglen landede, og ingen mærkede det.|Koni indi, kimse duymadı.
+The cone came down hard. The ring has a new shape.|Keglen landede hårdt. Ringen har fået ny form.|Koni sert indi. Halkanın yeni bir şekli var.
+Delivered by five people who never met in one place.|Leveret af fem mennesker, der aldrig mødtes samme sted.|Hiç aynı yerde buluşmamış beş insan teslim etti.

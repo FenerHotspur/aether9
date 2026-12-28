@@ -19,12 +19,16 @@ def kur():
     n=0
     for a in ea.get_all_level_actors():
         if str(a.get_actor_label()).startswith('AgirGaraj'): ea.destroy_actor(a);n+=1
-    R['eski']=n;kasaba_koy();X0,X1,Y0,Y1=-90900.,-86750.,-104200.,-101800.;say={}
+    R['eski']=n;kasaba_koy();say={}
+    for a in ea.get_all_level_actors():
+        if a.get_actor_label()=='KN_Besik': ea.destroy_actor(a)
+    b=koy(G+'AgirKurtarma/SM_KN_Besik',690.,-772.,2.33,0.,ad='KN_Besik');b.set_editor_property('is_spatially_loaded',False)
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
         if not isinstance(a,unreal.A9PlantField): continue
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
-            L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
-            if L: a.modify();m.modify();m.remove_instances(L);say[a.get_actor_label()]=say.get(a.get_actor_label(),0)+len(L)
+            for X0,X1,Y0,Y1 in((-90900.,-86750.,-104200.,-101800.),(66650.,71350.,-79550.,-74850.)):      # garajın parseli; koninin indiği daire (rotor 22 m)
+                L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
+                if L: a.modify();m.modify();m.remove_instances(L);say[a.get_actor_label()]=say.get(a.get_actor_label(),0)+len(L)
     R['silinen_bitki']=say
     for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages():
         if '/Florida/' not in p.get_path_name(): R.setdefault('dokunulmayan',[]).append(p.get_name())
