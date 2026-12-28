@@ -54,7 +54,7 @@ def son():
     if 'kur' in EK:
         @adim('kurulum')
         def _():
-            q = unreal.MetaHumanCharacterEditorBuildParameters(); q.pipeline_type = unreal.MetaHumanDefaultPipelineType.OPTIMIZED; q.pipeline_quality = unreal.MetaHumanQualityLevel.MEDIUM; q.absolute_build_path = '/Game/MHM'; q.common_folder_path = '/Game/MHM/Ortak'; q.enable_wardrobe_item_validation = False
+            q = unreal.MetaHumanCharacterEditorBuildParameters(); q.pipeline_type = unreal.MetaHumanDefaultPipelineType.OPTIMIZED; q.pipeline_quality = unreal.MetaHumanQualityLevel.HIGH; q.absolute_build_path = '/Game/MHM'; q.common_folder_path = '/Game/MHM/Ortak'; q.enable_wardrobe_item_validation = False
             assert MS.can_build_meta_human(c, True), 'kurulamaz: iskelet ya da doku yok'
             try: MS.build_meta_human(character=c, params=q)
             except RuntimeError as e: R['kurulum_uyari'] = str(e)[:300]
