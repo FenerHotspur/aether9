@@ -34,6 +34,7 @@ public:
 	void Enter(AA9Walker* Who);
 	bool Leave();
 	void Put(const FTransform& T);
+	void Arrive(AA9Walker* Who, const FTransform& At, double Pace);
 	FString Report() const;
 	FVector Born = FVector::ZeroVector;
 

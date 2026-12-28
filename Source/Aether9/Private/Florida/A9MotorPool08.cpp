@@ -129,6 +129,11 @@ void AA9MotorPool08::BeginPlay()
 	if (bReady) { Parts(); Pose(0.f); }
 }
 
+void AA9MotorPool08::Rolling()
+{
+	bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; Move[TEXT("Kapi_L")].To = 0.f; bManual = false; WantGear = Box.Start;
+}
+
 void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
 {
 	// Aynı ses iki kez üst üste gelmesin: üç çekim (ad, ad_2, ad_3) ve küçük perde oynaması (sahibin ses dersi, 28 Aralık 02:30).

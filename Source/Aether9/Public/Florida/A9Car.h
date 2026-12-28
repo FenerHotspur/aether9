@@ -44,6 +44,8 @@ public:
 	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 	virtual void PawnClientRestart() override;
 	virtual void Enter(AA9Walker* Who);
+	/** Öteki haritadan bu yola giren araç: kapı ve marş yok, zaten gidiyordu. */
+	void Arrive(AA9Walker* Who, const FVector& Ground, const FRotator& Face, double Pace);
 	/** Dışarıdan bir parçaya dokunma (kaput, kapak, yolcu kapısı). Göz ve bakış yönü dünya ölçüsünde. true: iş görüldü, binilmez. */
 	virtual bool Touch(AA9Walker* Who, const FVector& From, const FVector& Dir) { return false; }
 	virtual bool Leave();
@@ -126,6 +128,8 @@ protected:
 	double Cut = 0.0;
 	// Gövdenin altındaki koyuluk: göğün ve lambaların giremediği yer. Bu olmadan gece araç havada duruyor gibi görünüyordu (28 Aralık, mp4).
 	void Under(const FGround* G);
+	bool bRolling = false;
+	virtual void Rolling() {}
 	float Walls(float Dt); float NearWall = 0.f;
 	void Road(float Dt, float Soil);
 	virtual bool OwnRattle() const { return false; }

@@ -162,11 +162,18 @@ void AA9TwoWheel::Play(const TCHAR* Name, float Volume, float Pitch) const
 
 UAudioComponent* AA9TwoWheel::Loop(const TCHAR* Name)
 {
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	USoundBase* S = FCString::Strstr(Name, TEXT("SW_DV_M5")) ? LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Araclar/Ses/")) + FString(Name).Replace(TEXT("SW_DV_"), TEXT("SW_FL_"))), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;      // motosikletin motoru da gerçek kayıttan
+	if (!S) { S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 	if (!S) { UE_LOG(LogA9Two, Warning, TEXT("[A9] EKSIK SES %s"), Name); return nullptr; }
 	UAudioComponent* C = NewObject<UAudioComponent>(this);
 	C->SetSound(S); C->bAllowSpatialization = false; C->SetupAttachment(RootComponent); C->RegisterComponent(); C->SetVolumeMultiplier(0.001f); C->Play();
 	return C;
+}
+
+void AA9TwoWheel::Arrive(AA9Walker* Who, const FTransform& At, double Pace)
+{
+	Put(At); Enter(Who); if (!Driver) { return; }
+	Since = 2.f; if (bMotor) { M.U = Pace; M.Lean = 0.0; M.bRun = true; } else { B.V = Pace; }
 }
 
 void AA9TwoWheel::Enter(AA9Walker* Who)

@@ -100,6 +100,8 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Why) override;
 	bool Keep(bool bWait);
 	void Recall();
+	/** Kayıt yerine kondu, oyuncu ayakta. */
+	bool Settled() const { return Phase == 0; }
 private:
 	void Settle(float Dt);
 	/** Beyaz harita: M ya da yön tuşunun aşağısı. true: harita açık ya da yolculuk başladı. */

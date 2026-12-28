@@ -3,6 +3,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
@@ -25,11 +26,13 @@ UA9Crossing* UA9Crossing::Get(const UWorld* World)
 
 bool UA9Crossing::Ready() { return CVarNewEarth.GetValueOnGameThread() != 0 && FPackageName::DoesPackageExist(EarthMap); }
 
-bool UA9Crossing::Open(const TCHAR* Map)
+bool UA9Crossing::ByRoad(const TCHAR* Map, const FA9Ride& InRide) { Then = nullptr; Pin.Reset(); Ride = InRide; if (Open(Map, false)) { return true; } Ride = FA9Ride(); return false; }
+
+bool UA9Crossing::Open(const TCHAR* Map, bool bBlack)
 {
 	UWorld* W = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
 	if (!W || !FPackageName::DoesPackageExist(Map)) { UE_LOG(LogA9Cross, Error, TEXT("[A9] GECIS: harita yok %s"), Map); return false; }
-	if (APlayerController* PC = W->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.05f, FLinearColor::Black, true, true); }
+	if (APlayerController* PC = W->GetFirstPlayerController(); bBlack && PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.05f, FLinearColor::Black, true, true); }
 	UGameplayStatics::SetGamePaused(W, false);
 	UE_LOG(LogA9Cross, Display, TEXT("[A9] GECIS: %s"), Map);
 	const FName Name(Map);

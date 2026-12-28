@@ -175,7 +175,7 @@ void AA9Car::Enter(AA9Walker* Who)
 		if (EnterIn < 0.f) { Waiting = Who; EnterIn = 0.62f; ShutIn = -1.f; DoorWant = 1.f; DoorSpeed = 0.f; Play(TEXT("SW_MY_KapiAc"), 0.8f); }
 		return;
 	}
-	if (!Leaf.Num() && !OwnCabin()) { Play(*FString::Printf(TEXT("SW_DV_KapiAc_%d"), R.Motor == 1 ? 1 : 0), 0.7f); }
+	if (!Leaf.Num() && !OwnCabin() && !bRolling) { Play(*FString::Printf(TEXT("SW_DV_KapiAc_%d"), R.Motor == 1 ? 1 : 0), 0.7f); }
 	for (int32 i = 0; i < 8 && !OwnCabin(); ++i)
 	{
 		const FString N = i < 3 ? R.Cab[i] : FString(TEXT("Ibre"));
@@ -195,8 +195,17 @@ void AA9Car::Enter(AA9Walker* Who)
 	Who->AttachToComponent(Body, FAttachmentTransformRules::KeepWorldTransform);
 	for (int32 i = 0; i < 8; ++i) { Motor.Add(Loop(FString::Printf(TEXT("SW_DV_M%d_%d_%s"), R.Motor, i / 2, i % 2 ? TEXT("Y") : TEXT("B")))); }
 	Motor.Add(Loop(TEXT("SW_DV_Yol")));
-	if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Mars") : TEXT("/Game/Florida/Araclar/Ses/SW_FL_M6_Mars"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+	if (USoundBase* S = OwnCabin() || bRolling ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Mars") : TEXT("/Game/Florida/Araclar/Ses/SW_FL_M6_Mars"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 	UE_LOG(LogA9Car, Display, TEXT("[A9] ARAC %d bindi"), Ride);
+}
+
+void AA9Car::Arrive(AA9Walker* Who, const FVector& Ground, const FRotator& Face, double Pace)
+{
+	if (!bReady || Driver) { return; }
+	SetActorLocationAndRotation(Ground - Face.RotateVector(Skin->GetRelativeLocation()) + FVector(0, 0, 3), Face, false, nullptr, ETeleportType::ResetPhysics);
+	bRolling = true; const float Was = DoorNow; DoorNow = 1.f; AA9Car::Enter(Who); DoorNow = Was; DoorWant = 0.f; ShutIn = EnterIn = -1.f; bRolling = false;
+	if (!Driver) { return; }
+	Since = 2.f; Body->WakeAllRigidBodies(); Body->SetPhysicsLinearVelocity(Face.Vector() * Pace * 100.0); Rolling();
 }
 
 /** İnilecek yer gerçek boşluktur: sürücü kapısı, öteki kapı, arka, ön; kapsül sığmıyorsa inilmez. */

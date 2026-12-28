@@ -410,6 +410,7 @@ void AA9FloridaMode::BeginPlay()
 	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }
 	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld())) { GoPin = Crossing->TakePin(); }
 	if (!GoPin.IsEmpty()) { Book->Driving.Reset(); }
+	if (const UA9Crossing* Road = UA9Crossing::Get(GetWorld()); Road && Road->Ride.bOn) { Book->Driving.Reset(); GoPin.Reset(); bShown = true; }      // yoldan gelen karanlıktan gelmez
 }
 
 void AA9FloridaMode::EndPlay(const EEndPlayReason::Type Why)
