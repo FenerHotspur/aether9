@@ -38,14 +38,14 @@ AA9Mailbox::AA9Mailbox()
 	PrimaryActorTick.bCanEverTick = true;
 	auto Make = [this](const TCHAR* N) { UStaticMeshComponent* C = CreateDefaultSubobject<UStaticMeshComponent>(N); C->SetMobility(EComponentMobility::Movable); C->SetCachedMaxDrawDistance(9000.f); return C; };
 	Shell = Make(TEXT("Govde")); RootComponent = Shell; Shell->SetCollisionProfileName(TEXT("BlockAll"));
-	Door = Make(TEXT("Kapak")); Arm = Make(TEXT("Bayrak")); Post = Make(TEXT("Mektup"));
+	Door = Make(TEXT("Kapak")); Arm = Make(TEXT("Bayrak")); Post = Make(TEXT("Mektup")); Stake = Make(TEXT("Direk")); Stake->SetupAttachment(Shell); Stake->SetRelativeLocation(FVector(-24.0, 0.0, -104.0)); Stake->SetCollisionProfileName(TEXT("BlockAll"));
 	for (UStaticMeshComponent* C : { Door.Get(), Arm.Get(), Post.Get() }) { C->SetupAttachment(Shell); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
 	Arm->SetRelativeLocation(A9Mail::Pivot); Arm->SetRelativeRotation(FRotator(90.0, 0.0, 0.0)); Post->SetVisibility(false);
 }
 
 void AA9Mailbox::BeginPlay()
 {
-	Super::BeginPlay(); Shell->SetStaticMesh(A9Mail::Mesh(TEXT("Govde"))); Door->SetStaticMesh(A9Mail::Mesh(TEXT("Kapak"))); Arm->SetStaticMesh(A9Mail::Mesh(TEXT("Bayrak")));
+	Super::BeginPlay(); Shell->SetStaticMesh(A9Mail::Mesh(TEXT("Govde"))); Door->SetStaticMesh(A9Mail::Mesh(TEXT("Kapak"))); Arm->SetStaticMesh(A9Mail::Mesh(TEXT("Bayrak"))); if (bStake) { Stake->SetStaticMesh(A9Mail::Mesh(TEXT("Direk"))); }
 	auto Spot = [this](const FVector& L, const FVector& Half, TFunction<void(AA9Handy*)> Fn) { if (AA9Handy* H = GetWorld()->SpawnActor<AA9Handy>()) { H->Box->SetBoxExtent(Half); H->Do = MoveTemp(Fn); H->SetActorLocationAndRotation(GetActorTransform().TransformPosition(L), GetActorRotation()); Spots.Add(H); } };
 	Spot(FVector(4.0, 1.5, 11.0), FVector(9.0, 8.5, 12.5), [this](AA9Handy*) { Work(); });
 	Spot(FVector(-12.0, -14.0, 17.0), FVector(11.0, 4.5, 14.0), [this](AA9Handy*) { Flag(); });

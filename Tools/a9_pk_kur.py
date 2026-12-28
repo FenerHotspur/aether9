@@ -26,6 +26,9 @@ def _():
     eal.save_loaded_asset(t,False);t=iceri(KF+'Ciftlik/T_FL_CvBahce_Isik.png','Kasaba/Ciftlik','T_FL_CvBahce_Isik')
     for k,v in dict(srgb=False,compression_settings=TC.TC_BC7,compression_no_alpha=False,max_texture_size=2048,address_x=TA.TA_CLAMP,address_y=TA.TA_CLAMP).items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t,False);x=iceri(KF+'Ciftlik/SM_FL_CvBahce.fbx','Kasaba/Ciftlik','SM_FL_CvBahce');z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,unreal.load_asset(G+'Kasaba/Ciftlik/M_FL_CvBahce'));x.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(x,False)
+@adim('Evin önündeki sokak')
+def _():      # yalnız Florida'nın kendi kopyası (Modeller/SM_KB_FcYol) yenilenir; malzemesi aynı kalır
+    y=G+'Modeller/SM_KB_FcYol';x=unreal.load_asset(y);mt=x.get_material(0);x=iceri(KF+'Posta/SM_KB_FcYol.fbx','Modeller','SM_KB_FcYol');z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,mt);x.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(x,False);R['sokak']=[mt.get_path_name() if mt else None,x.get_num_triangles(0)]
 @adim('Sesler')
 def _():
     for f in sorted(glob.glob(KF+'Posta/ses/SW_PK_*.wav')): w=iceri(f,'Posta',os.path.basename(f)[:-4]);eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(w.get_name())

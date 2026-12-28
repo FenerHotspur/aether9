@@ -5,6 +5,7 @@
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9House.h"
+#include "Florida/A9Mailbox.h"
 #include "Florida/A9Paper.h"
 #include "Florida/A9Sky.h"
 #include "GameFramework/PlayerController.h"
@@ -47,10 +48,21 @@ bool UA9Rounds::Seen(const FVector& At) const
 	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9GazeteGor), true, PC->GetPawn()); return !GetWorld()->LineTraceSingleByChannel(H, E, At + FVector(0, 0, 12.0), ECC_Visibility, Q);
 }
 
+/** Oyuncunun evinin posta kutusu: bordürün arkasında, ağzı sokağa bakar. Yalnız 3 km'lik haritada: eski kutu orada sokak parçasından çıkarıldı (Tools/a9_pk_sokak.py). Yer ölçülür. */
+void UA9Rounds::Box()
+{
+	UWorld* W = GetWorld(); if (!W->GetOutermost()->GetName().Contains(TEXT("3km"))) { bBox = true; return; }
+	const AA9House* H = nullptr; for (TActorIterator<AA9House> It(W); It; ++It) { if (It->Place == TEXT("Ev") && It->Find(TEXT("Uyku")) != INDEX_NONE) { H = *It; break; } } if (!H) { return; }
+	const FTransform T = H->GetActorTransform(); const FVector P = T.TransformPosition(FVector(335.0, 878.0, 160.0)); FHitResult D; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9KutuYer), true); if (const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0)) { Q.AddIgnoredActor(Me); }
+	if (!W->LineTraceSingleByChannel(D, P, P - FVector(0, 0, 320.0), ECC_Visibility, Q) || D.ImpactNormal.Z < 0.95) { return; }      // sokak henüz yüklenmedi
+	const FTransform At(FRotator(0.0, T.Rotator().Yaw + 90.0, 0.0), D.ImpactPoint + T.TransformVectorNoScale(FVector(0.0, 24.0, 0.0)) + FVector(0, 0, 104.0));
+	if (AA9Mailbox* B = W->SpawnActorDeferred<AA9Mailbox>(AA9Mailbox::StaticClass(), At)) { B->Whose = TEXT("Ev"); B->bStake = true; B->FinishSpawning(At); bBox = true; UE_LOG(LogA9Rounds, Display, TEXT("[A9] POSTA kutusu evin onunde: %.2f %.2f, yer %.2f"), At.GetLocation().X * 0.01, At.GetLocation().Y * 0.01, D.ImpactPoint.Z * 0.01); }
+}
+
 void UA9Rounds::Tick(float Dt)
 {
 	Super::Tick(Dt); if ((LookIn -= Dt) > 0.f) { return; } LookIn = 2.f;
-	const UWorld* W = GetWorld(); const AA9Sky* S = AA9Sky::Get(W); if (!S || S->Hour < A9RoundsAt::Hour) { return; }
+	const UWorld* W = GetWorld(); if (!bBox) { Box(); } const AA9Sky* S = AA9Sky::Get(W); if (!S || S->Hour < A9RoundsAt::Hour) { return; }
 	const int32 Day = S->Year * 372 + S->Month * 31 + S->Day; if (Day == Last) { return; }
 	if (S->Year != 1969 || S->Month != 7) { Last = Day; return; }
 	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Florida/Gazete/M_GZ_%d.M_GZ_%d"), S->Day, S->Day), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { Last = Day; UE_LOG(LogA9Rounds, Display, TEXT("[A9] GAZETE: %d temmuz sayisi yazilmadi, bugun gazete yok"), S->Day); return; }

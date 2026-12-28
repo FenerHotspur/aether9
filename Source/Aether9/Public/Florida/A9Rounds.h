@@ -23,6 +23,8 @@ private:
 	/** Evin ön kapısının dışında, eşikten bir adım ötede boş döşeme (dünya, cm). Ölçülür, ezberlenmez. */
 	bool Porch(const AA9House* H, FTransform& Out) const;
 	bool Seen(const FVector& At) const;
+	void Box();
+	bool bBox = false;
 	TWeakObjectPtr<AA9Paper> Now, Old;
 	int32 Last = 0, Lost = 0; float LookIn = 2.f; bool bFresh = true;
 };

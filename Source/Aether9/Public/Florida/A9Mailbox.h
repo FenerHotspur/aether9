@@ -20,6 +20,8 @@ public:
 	virtual void Tick(float Dt) override;
 	/** Kimin kutusu: Earl ya da Ev. Gelen mektuplar buna göredir. */
 	FName Whose = TEXT("Earl");
+	/** Kendi direği var (Earl'ünkü çitin direğindedir). */
+	bool bStake = false;
 	void Work();
 	void Flag();
 	FString Report() const;
@@ -31,6 +33,7 @@ public:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Door;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Arm;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Post;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Stake;
 
 private:
 	void Hear(const TCHAR* Name, float Volume) const;

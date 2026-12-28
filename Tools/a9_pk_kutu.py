@@ -19,6 +19,7 @@ for s in(3,9,30): bo=cv2.GaussianBlur(f,(0,0),s);bw=cv2.GaussianBlur(ww,(0,0),s)
 f[ww<.5]=(40,36,176);A[2:2+f.shape[0],860:860+min(f.shape[1],162)]=f[:,:162]
 A[722:1022,2:302]=np.float32((62,60,56))*(1+.10*gr(300,300,20)+.05*gr(300,300,2))[...,None]      # iç yüz: loş, matlaşmış sac
 A[722:1022,322:622]=np.float32((118,116,110))*(1+.07*gr(300,300,9)+.05*gr(300,300,1.5))[...,None]      # mandal, perçin, bayrak ayağı
+A[722:1022,642:842]=np.vstack([cv2.resize(S[545:715,398:528],(200,300),interpolation=cv2.INTER_CUBIC)])*.92      # direğin tahtası
 cv2.imwrite(K+'T_PK_Kutu.png',A.clip(0,255))
 uv=lambda x,y:(x/1024,1-y/1024)
 # ---- zarflar ve mektuplar
@@ -98,12 +99,16 @@ def bayrak():      # resmin kendi biçimi; mil sıfırda, kol +Z, levha geriye (
     g.q([(-a,-.14,b) for a,b in Q],T);g.q([(-a,.14,b) for a,b in Q][::-1],T[::-1])
     for i in range(len(Q)): (a0,b0),(a1,b1)=Q[i],Q[(i+1)%len(Q)];g.q([(-a0,-.14,b0),(-a0,.14,b0),(-a1,.14,b1),(-a1,-.14,b1)],[T[i]]*2+[T[(i+1)%len(Q)]]*2)
     g.silin((0,-.14,0),(0,-1,0),.6,.35,m=12);return g
+def direk():      # 9 x 9 cm tahta direk, üstünde tabla; yer sıfırda, tablanın üstü 104 cm (kapak arabanın penceresinden açılır)
+    g=B();b=4.5
+    for (p,q_) in(((-b,-b),(b,-b)),((b,-b),(b,b)),((b,b),(-b,b)),((-b,b),(-b,-b))): [g.q([(*p,z0),(*q_,z0),(*q_,z1),(*p,z1)],[uv(646,1018),uv(740,1018),uv(740,726),uv(646,726)]) for z0,z1 in((-45.,25.),(25.,102.))]
+    g.ku((0,0,103.),(44.,15.,2.),(646,730,190,60));return g
 def zarf(i):
     g=B();x0,y0=(i%2)*512+3,(i//2)*288+3;t=lambda x,y:(x/1024,1-y/1152);a,b,h=8.25,4.65,.16;g.q([(-b,-a,h),(b,-a,h),(b,a,h),(-b,a,h)],[t(x0,y0+282),t(x0,y0),t(x0+506,y0),t(x0+506,y0+282)]);w=t(x0+60,y0+200)
     g.q([(-b,a,-h),(b,a,-h),(b,-a,-h),(-b,-a,-h)],[w]*4)
     for (p,q_) in(((-b,-a),(b,-a)),((b,-a),(b,a)),((b,a),(-b,a)),((-b,a),(-b,-a))): g.q([(*p,-h),(*q_,-h),(*q_,h),(*p,h)],[w]*4)
     return g
-M=dict(Govde=govde(),Kapak=kapak(),Bayrak=bayrak(),**{'Zarf%d'%i:zarf(i) for i in range(7)})
+M=dict(Govde=govde(),Kapak=kapak(),Bayrak=bayrak(),Direk=direk(),**{'Zarf%d'%i:zarf(i) for i in range(7)})
 import bpy,bmesh
 def orgu(ad,g,kay=(0,0,0)):      # Unreal'in y'si Blender'ın -y'sidir
     me=bpy.data.meshes.new(ad);me.from_pydata([((x+kay[0])*.01,-(y+kay[1])*.01,(z+kay[2])*.01) for x,y,z in g.V],[],[f[::-1] for f in g.F]);u=me.uv_layers.new(name='UV0');u.data.foreach_set('uv',np.float32([c for T in g.U for c in T[::-1]]).ravel());b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=.00004);b.to_mesh(me);b.free();me.shade_smooth();me.set_sharp_from_angle(angle=math.radians(32));return me

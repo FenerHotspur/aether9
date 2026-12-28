@@ -16,3 +16,5 @@ Durum: **SIRADA, hiçbir parçası yapılmadı.** Gönderdiği bağlantı açıl
 
 **Sınırlar:** göl çevresindeki evler gerçek insanların evidir: biçim ve yer kalır; ad, kapı numarası, bahçedeki kişisel eşya, içerisi yapılmaz. Café'nin adı ve levhası, satıştan önce işletmenin yazılı izni olmadan kullanılmaz. Bugünkü hâli mi 1969 hâli mi: sahip birebir dediği için bugünkü ölçüler, dönem eşyasıyla; 1969'da olmayan yapılar bulunursa listelenir.
 **Sıra:** Earl'ün evi, BAY 3, ilk görevin paketi, İsmænd, okul, karakol, SILO-4, sonra burası. Veri toplama öne alınabilir.
+
+**Google Haritalar (sahip, 01:05):** yalnız bilgi ve yön için; görüntüsünden ya da üç boyutundan model çıkarılmaz (Google şartları). Geometri DHM ve açık harita verisinden, görünüm sahibin fotoğraflarından gelir.
