@@ -144,10 +144,11 @@ void AA9TwoWheel::Put(const FTransform& T)
 FVector AA9TwoWheel::GetVelocity() const { return Driver ? GetActorForwardVector() * (bMotor ? M.U : B.V) * 100.0 : FVector::ZeroVector; }
 
 /** Tekerin altındaki gerçek zemin. Arazi çimdir, kıyıda kum; üstüne konmuş yol ve döşeme serttir. */
+/** Tekerin altı. Yol modellerinin basit çarpışması yoktur: basit ışın asfaltın içinden geçip toprağa değiyordu, bisiklet yolda çimen direnciyle 3 m/sn gidiyordu (28 Aralık 21:40). */
 double AA9TwoWheel::Road(double X, double Y, int& Kind) const
 {
 	const double Near = GetActorLocation().Z;
-	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiTeker), false, this); if (Driver) { Q.AddIgnoredActor(Driver); }
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiTeker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); }
 	FHitResult H; const FVector P(X * 100.0, -Y * 100.0, 0.0);
 	if (!GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, Near + 75.0), FVector(P.X, P.Y, Near - 700.0), ECC_Visibility, Q)) { Kind = A9Bike::Grass; return Near * 0.01; }
 	const bool bLand = H.GetComponent() && H.GetComponent()->IsA<ULandscapeHeightfieldCollisionComponent>();
