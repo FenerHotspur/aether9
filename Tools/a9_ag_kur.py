@@ -33,7 +33,7 @@ float iz=smoothstep(.36,.12,abs(abs(p.y)-1.02));c=lerp(c,float3(.080,.075,.066),
 def _():
     m=MatF('M_AR_AynaCanli','Kamyonet/Malzeme',blend_mode=unreal.BlendMode.BLEND_MASKED,shading_model=unreal.MaterialShadingModel.MSM_UNLIT);uv=m.n('TextureCoordinate');g_=m.n('TextureObjectParameter',parameter_name='Goruntu',texture=INCE_,sampler_type=ALIN);t=m.n('TextureSample',texture=INCE_,sampler_type=ALIN);yv=m.n('ScalarParameter',parameter_name='Yuvarlak',default_value=0.)
     # resim aynadır: yatay ters okunur; kenarda gümüş kararır, camda ince toz
-    m.cik(m.h('float2 u=float2(1.-uv.x,uv.y);float3 c=g.SampleLevel(gSampler,u,0.).rgb;float2 k=abs(uv-.5)*2.;float r=lerp(max(k.x,k.y),length(k),yv);float leke=smoothstep(.62,.86,d.b*.7+d.a*.3)*.10;c*=float3(.80,.83,.82)*(1.-.45*smoothstep(.86,1.,r));return c+(float3(ga.x,ga.y,ga.z)*.7+ir.xyz*max(iy.z,0.)*.2)*17000.*leke*.35;',uv=uv,g=g_,d=(t,'RGBA'),yv=yv),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float2 u=float2(1.-uv.x,uv.y);float gw,gh;g.GetDimensions(gw,gh);float2 tx=1./float2(gw,gh);float3 c=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)c+=g.SampleLevel(gSampler,u+tx*float2(i,j)*1.2,0.).rgb/9.;float2 k=abs(uv-.5)*2.;float r=lerp(max(k.x,k.y),length(k),yv);float leke=smoothstep(.62,.86,d.b*.7+d.a*.3)*.10;c*=float3(.80,.83,.82)*(1.-.45*smoothstep(.86,1.,r));return c+(float3(ga.x,ga.y,ga.z)*.7+ir.xyz*max(iy.z,0.)*.2)*17000.*leke*.35;',uv=uv,g=g_,d=(t,'RGBA'),yv=yv),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float2 k=abs(uv-.5)*2.;return yv>.5?step(length(k),1.):1.;',AF1,uv=uv,yv=yv),'MP_OPACITY_MASK');m.bit();eal.save_loaded_asset(m.m,False)
 @adim('Görevin modelleri')
 def _():
