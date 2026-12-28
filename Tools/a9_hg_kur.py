@@ -24,7 +24,7 @@ def kur():
         if a.get_actor_label()=='KN_Besik': ea.destroy_actor(a)
     b=koy(G+'AgirKurtarma/SM_KN_Besik',690.,-772.,2.33,0.,ad='KN_Besik');b.set_editor_property('is_spatially_loaded',False)
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
-        if not isinstance(a,unreal.A9PlantField): continue
+        if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
             for X0,X1,Y0,Y1 in((-90900.,-86750.,-104200.,-101800.),(66650.,71350.,-79550.,-74850.)):      # garajın parseli; koninin indiği daire (rotor 22 m)
                 L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))

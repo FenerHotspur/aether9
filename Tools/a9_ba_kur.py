@@ -21,7 +21,7 @@ def kur():
         if str(a.get_actor_label()).startswith('Bay3'): ea.destroy_actor(a);n+=1
     R['eski']=n;kasaba_koy();say={}
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
-        if not isinstance(a,unreal.A9PlantField): continue
+        if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
             for X0,X1,Y0,Y1 in((73050.,75950.,-85300.,-82200.),):      # atölyenin parseli
                 L=list(m.get_instances_overlapping_box(unreal.Box(V(X0,Y0,-2000.),V(X1,Y1,4000.)),True))
