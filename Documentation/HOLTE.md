@@ -18,3 +18,10 @@ Durum: **SIRADA, hiçbir parçası yapılmadı.** Gönderdiği bağlantı açıl
 **Sıra:** Earl'ün evi, BAY 3, ilk görevin paketi, İsmænd, okul, karakol, SILO-4, sonra burası. Veri toplama öne alınabilir.
 
 **Google Haritalar (sahip, 01:05):** yalnız bilgi ve yön için; görüntüsünden ya da üç boyutundan model çıkarılmaz (Google şartları). Geometri DHM ve açık harita verisinden, görünüm sahibin fotoğraflarından gelir.
+
+## 29 Aralık 01:18: resimler ve rapor geldi; "Bu göl için kuralları esnet"
+Dosyalar `Kaynak_Varliklar/Holte/sahip/` (01-06 resim, `rapor_gemini.txt`); iki Google ekran görüntüsü yalnız yerelde durur, depoya gitmez.
+**Esnetildi:** dönem şartı (göl bugünkü hâliyle yapılır), gerçek ad geliştirme sırasında kalır, eksik yerde Gemini resmi kullanılır (tahmin diye yazılır).
+**Esnetilmedi, çünkü başkasının hakkı:** Google görüntüsünün üstünden çizim ya da model çıkarılmaz (yalnız yön bulmaya); kıyı, yol ve bina izi OpenStreetMap'ten (ODbL, kaynağı yazılır), yükseklik DHM'den. Café'nin adı satıştan önce izin ister.
+**Rapordan alınan:** café 1 katlı, kiremit beşik çatı, siyah dikey ahşap, göle (batıya) bakar; kanal 1895-96'da genişletildi, Dronninggårds Allé taş köprüsünün altından geçer; kayık kiralama 1896'dan beri. Göl alanı raporda 16 ha, belediyede 16,7 ha: belediyenin sayısı kullanılır. Raporun "bilinmiyor" dedikleri bilinmiyor kalır.
+**Eksik:** café'nin arkası ve iki yanı, içi.
