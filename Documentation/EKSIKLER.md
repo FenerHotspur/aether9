@@ -19,7 +19,7 @@
 ## Harita
 | # | Eksik | Kanıt | Durum |
 |---|---|---|---|
-| H1 | **34,2 km yolun 31,0 km'sinde 120 m içinde hiçbir bina ya da iş yok.** Güney mahallesinin bütün sokakları evsiz | a9_bosluk.py | açık; önce ilk görevin yolu, sonra kasaba, birer birer |
+| H1 | **34,2 km yolun 31,0 km'sinde 120 m içinde hiçbir bina ya da iş yok.** Güney mahallesinin bütün sokakları evsiz | a9_bosluk.py | kusur değil: sahip boşluğu seviyor (29 Aralık 00:28); yalnız gerekli binalar gelir |
 | H2 | İlk görevin yolunda (A1A kuzey) 910 m'lik boşluk | a9_bosluk.py | açık |
 | H3 | BAY 3: düz ve fazla parlak ışık, boş duvar; ibreli ölçü aletinin yüzü görünmüyor | ba1 (28 Aralık 23:32) | ölçü aleti: yüzü ters pişmişti, bakış noktaları düzeltildi, yeniden pişiyor. Işığa karşıtlık verildi, sınanacak. İlk teşhis (zemin lekeleri ve duvar çizimleri ters) yanlıştı: ters görünenler ince parçaların altıydı |
 | H4 | Yol çizgisi yer yer siliniyor, desen yürüdükçe kayıyordu | cz1 | düzeltildi, v45'te |
@@ -57,3 +57,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | SILO-4'ün yeni haritadaki yeri | eski üste | yok | açık: rampanın yanında, tel örgü içinde. KURGU yer: gerçek silolar LC-31/32 28,4525 K, haritanın yaklaşık 6 km kuzeyinde (dtic.mil ADA526603) |
 | Su kulesi | yok | yok | açık (Ada'nın önerisi): yön bulmak için uzaktan görünen işaret |
 | Görünmez duvarlar | vardı | `a9.Duvar` ile taranır | sürekli kural: her yeni binada denenir (sahip, 29 Aralık 00:28) |
+| Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 21 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
