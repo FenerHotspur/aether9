@@ -6356,3 +6356,24 @@ Mark it with the pencil	Kalemle işaretle
 Rub out the pencil mark	Kalem işaretini sil
 BEYOND THIS SHEET	BU KÂĞIDIN DIŞINDA
 THE JOB WAITS HERE	İŞ BURADA BEKLİYOR
+Main engine	Ana motor
+On the road. Ask for Eddie.	Yolda. Eddie'ye sor.
+Received, opened, read.	Alındı, açıldı, okundu.
+On hold. One more day.	Bekletiliyor. Bir gün daha.
+Winds aloft	Yukarıdaki rüzgâr
+No balloon, no wind, no launch.	Balon yoksa rüzgâr yok, rüzgâr yoksa kalkış yok.
+Read all the way up.	Tepeye kadar okundu.
+Two readings is a rumor. Fly another.	İki okuma söylentidir. Bir balon daha uçur.
+Crew medical	Mürettebat muayenesi
+The doctor is hired. His chair is not here yet.	Doktor işe alındı. Sandalyesi daha gelmedi.
+Landing practice	İniş çalışması
+Simulator on order since March.	Simülatör marttan beri siparişte.
+Nose cone	Burun konisi
+Last seen under a helicopter.	En son bir helikopterin altında görüldü.
+In the ring. Nobody felt it.	Halkada. Kimse hissetmedi.
+In the ring. The ring felt it.	Halkada. Halka hissetti.
+Warning siren	Uyarı sireni
+Not tested. The dogs are grateful.	Denenmedi. Köpekler minnettar.
+Heard in three counties.	Üç ilçeden duyuldu.
+Countdown rehearsal	Geri sayım provası
+Needs the six above.	Yukarıdaki altısını bekliyor.

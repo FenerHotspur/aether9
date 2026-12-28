@@ -364,8 +364,13 @@ void AA9House::Disc(int32 i)
 	Record = (Record + 1) % 3; DropIn = 3.05f; M.bOn = true;
 }
 
-void AA9House::Dress(UStaticMeshComponent* C)
+void AA9House::Dress(UStaticMeshComponent* C, bool bOwn)
 {
+	if (bOwn)
+	{
+		UMaterialInstanceDynamic* M = C->CreateDynamicMaterialInstance(0); if (!M) { return; } const FVector O = GetActorLocation(); const double Yaw = FMath::DegreesToRadians(GetActorRotation().Yaw);
+		M->SetVectorParameterValue(TEXT("EvYer"), FLinearColor(O.X, O.Y, O.Z, 0.f)); M->SetVectorParameterValue(TEXT("EvYon"), FLinearColor(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.f, 0.f)); SkinOwn.Add(M); bLampDirty = true; return;
+	}
 	if (!SkinLoose)
 	{
 		// Eşya hangi odadaysa onun ışığını alır: M_BA_Esya'nın yanındaki M_BA_El (Tools/a9_el_ortak.py).
@@ -395,6 +400,7 @@ void AA9House::Lamps(float Dt)
 	Skin->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3]));
 	Skin->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]);
 	Skin->SetVectorParameterValue(TEXT("Ic"), FLinearColor(In[0], In[1], In[2], 0.f));
+	for (UMaterialInstanceDynamic* M : SkinOwn) { if (M) { M->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3])); M->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]); } }
 	if (SkinLoose) { SkinLoose->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3])); SkinLoose->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]); }
 	bLampDirty = bMoving;
 }

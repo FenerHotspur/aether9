@@ -5,6 +5,7 @@
 #include "Florida/A9Loose.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9House.h"
+#include "Florida/A9Ready.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
@@ -51,6 +52,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	for (TActorIterator<AA9Loose> It(W); It; ++It) { if (It->Moved() && !It->IsHeld()) { Cars.Add(It->Key().ToString(), It->GetActorTransform()); } }
 	if (const UA9Recovery* Haul = UA9Recovery::Get(W)) { Haul->Remember(*this); }
+	if (const UA9Ready* Ready = UA9Ready::Get(W)) { Ready->Remember(*this); }
 	return true;
 }
 
@@ -59,6 +61,7 @@ void UA9FloridaSave::Write(UWorld* W)
 {
 	if (AA9Sky* Sky = AA9Sky::Get(W)) { Sky->Year = Year; Sky->Month = Month; Sky->Day = Day; Sky->Hour = Hour; Sky->Pass(0.0); }
 	for (TActorIterator<AA9House> It(W); It; ++It) { It->Restore(Parts); }
+	if (UA9Ready* Ready = UA9Ready::Get(W)) { Ready->Restore(*this); }
 	for (TActorIterator<AA9Door> It(W); It; ++It) { if (Doors.Contains(Key(It->GetActorLocation())) != It->IsOpen()) { It->Use(nullptr); } }
 	for (TActorIterator<AA9Car> It(W); It; ++It)
 	{

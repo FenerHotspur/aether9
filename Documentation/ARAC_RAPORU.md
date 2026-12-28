@@ -9,8 +9,8 @@ Kaynak: `El_Kitaplari/AI_Skills_Research_Report.pdf`, 11 sayfa okundu. Rapordaki
 | Sır taraması (anahtar, parola) | 28 Aralık 21:55: depodaki metin dosyalarında bilinen anahtar kalıbı bulunmadı |
 | Sınırlı döngü: derle, oyunda dene, ölç, düzelt | zaten böyle çalışılıyor (`FSR_IsNNN.bat`) |
 
-## Sahibin kararını bekleyen
-- **Epic'in kendi editör köprüsü (UE 5.8, deneysel, ücretsiz):** açık editörde nesneyi doğrudan taşımak ve bakmak; küçük düzeltmeler için dakikalarca derleme beklenmez. Bilgisayara eklenti açılır ve yalnız yerelde dinleyen bir kapı çalışır.
+## Karar (sahip 21:58: "Karar senin")
+- **Epic'in kendi editör köprüsü (UE 5.8, deneysel, ücretsiz):** açık editörde nesneyi doğrudan taşımak ve bakmak; küçük düzeltmeler için dakikalarca derleme beklenmez. Kurulmadı: yalnız o bilgisayarın içinden dinler, Ada uzaktan bağlandığı için ulaşamaz.
 
 ## Alınmadı
 - Üçüncü tarafın editör köprüleri: bilgisayarda tam yetki isterler, Epic'inki varken gereksiz.

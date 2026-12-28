@@ -1,5 +1,6 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
+#include "Florida/A9Ready.h"
 #include "Core/Aether9CVars.h"
 #include "Florida/A9Bay.h"
 #include "Language/A9Language.h"
@@ -322,7 +323,7 @@ bool UA9Recovery::Ride(float Dt)
 	const FVector2D T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, A9Dawn::Way[RideAt]), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
 	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f, vurus %d"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V, Bike->Knocks); }
 	const bool bLast = RideAt == N - 1; double Want = FMath::Abs(Turn) > 0.35 ? 2.6 : 6.2; if (bLast) { Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.6 * FMath::Max(Left - 1.5, 0.0))); } else if (Left < 14.0) { Want = FMath::Min(Want, 3.4); }
-	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 0.9, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
+	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 1.2, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
 }
 
 void UA9Recovery::End()
@@ -728,7 +729,7 @@ void UA9Recovery::Wind_(float Dt)
 	}
 	const int32 St = Post->Stage(); if (St == 0 || (St == 1 && Post->LiftGrams() < 8.0)) { Hint(Dt, 16.f, TEXT("DotDolum")); } if (St == 3 && !Post->Looking()) { Hint(Dt, 7.f, TEXT("DotDurbun")); }
 	if (St == 3 && Post->Rungs() >= 3) { Lift_(); }      // helikopter son okumadan önce yola çıkar: ses, söz bitince gelmiş olur
-	if (Sub == 1 && St == 4) { Post->Look(false); Say(Post->Marks() >= 3 ? TEXT("DotIyi") : TEXT("DotKotu")); Say(TEXT("Dinle")); Sub = 2; In = 0.f; }
+	if (Sub == 1 && St == 4) { if (UA9Ready* Q = UA9Ready::Get(this)) { Q->Note(TEXT("Ruzgar"), Post->Marks() >= 3 ? 1 : 2); } Post->Look(false); Say(Post->Marks() >= 3 ? TEXT("DotIyi") : TEXT("DotKotu")); Say(TEXT("Dinle")); Sub = 2; In = 0.f; }
 	if (Sub == 2 && In > 3.f && Line.Num() == 0) { Lift_(); if (!Talking() && In > 6.f) { Go(EA9Haul::Sky); } }      // "Listen." : ses o anda uzaktan gelmeye başlar
 }
 
@@ -783,7 +784,7 @@ void UA9Recovery::Cone_(float Dt)
 	if (Sub == 1) { Hint(Dt, 45.f, TEXT("NoraIpucu")); if (bIn) { Say(TEXT("NoraOturdu")); Sub = 2; In = 0.f; } else if (Bird->Rested() && Off > 0.75 && Bird->RopeTons() < 1.0 && !Talking() && (Still += Dt) > 2.f) { Still = -30.f; Say(TEXT("NoraKacti")); } }
 	if (Sub == 2 && !Bird->Load_() && Bird->Rested())
 	{
-		ConeOff = static_cast<float>(Off); ConeHit = static_cast<float>(Shell->Knock); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV koni besikte: sapma %.2f m, degis %.2f m/s, en buyuk salinim %.1f m"), ConeOff, ConeHit, SwayMost); if (ConeHit < 0.40f) { Say(TEXT("NoraYumusak")); } Say(TEXT("RuthSon")); Bird->Reel(4.0); Sub = 3; In = 0.f;
+		ConeOff = static_cast<float>(Off); ConeHit = static_cast<float>(Shell->Knock); if (UA9Ready* Q = UA9Ready::Get(this)) { Q->Note(TEXT("Koni"), ConeHit < 0.40f ? 1 : 2); } UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV koni besikte: sapma %.2f m, degis %.2f m/s, en buyuk salinim %.1f m"), ConeOff, ConeHit, SwayMost); if (ConeHit < 0.40f) { Say(TEXT("NoraYumusak")); } Say(TEXT("RuthSon")); Bird->Reel(4.0); Sub = 3; In = 0.f;
 	}
 	if (Sub == 3 && In > 4.f && !Talking() && !Line.Num())
 	{
@@ -823,7 +824,7 @@ void UA9Recovery::Bay_(float Dt)
 		if (N < 3) { Hint(Dt, 24.f, TEXT("EviIpucu")); } else if (!Talking() && !Line.Num() && In > 1.f) { Say(TEXT("EviFis")); Sub = 3; In = 0.f; HintIn = 0.f; }
 		if (B->Verdict()) { Sub = 3; } return;
 	}
-	if (Sub == 3) { if (!B->Verdict()) { Hint(Dt, 40.f, TEXT("EviFis")); return; } if (B->Verdict() == 1) { Say(TEXT("EviBeyaz")); } else { Say(TEXT("EviPembe")); } Sub = 4; In = 0.f; return; }
+	if (Sub == 3) { if (!B->Verdict()) { Hint(Dt, 40.f, TEXT("EviFis")); return; } if (UA9Ready* Q = UA9Ready::Get(this)) { Q->Note(TEXT("Motor"), B->Verdict()); } if (B->Verdict() == 1) { Say(TEXT("EviBeyaz")); } else { Say(TEXT("EviPembe")); } Sub = 4; In = 0.f; return; }
 	if (Sub == 4 && In > 6.5f && !Talking() && !Line.Num()) { Say(TEXT("EviSoru")); Sub = 5; In = 0.f; return; }      // kalem durduktan sonra; ona kimse cevap vermez
 	if (Sub == 5 && In > 6.f && !Talking() && !Line.Num()) { UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV %s"), *B->Report()); Finish(); }
 }

@@ -61,10 +61,11 @@ public:
 	void Restore(const TMap<FString, int32>& In);
 
 	/** Elde tutulan eşya odanın lambasını ve gününü okur (A9Loose). */
-	void Dress(UStaticMeshComponent* C);
+	void Dress(UStaticMeshComponent* C, bool bOwn = false);      // bOwn: modelin kendi malzemesi kalır, yalnız odanın yerini ve lambalarını öğrenir
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> SkinLoose;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> SkinOwn;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
 	/** Hangi yer: Ev (oyuncunun evi) ya da Lokanta (Countdown Diner). Odaların sınırı, sesi ve dış lambası buna göredir. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Place = TEXT("Ev");

@@ -6356,3 +6356,24 @@ Mark it with the pencil	Sæt en ring med blyanten
 Rub out the pencil mark	Visk ringen ud
 BEYOND THIS SHEET	UDEN FOR DETTE KORT
 THE JOB WAITS HERE	ARBEJDET VENTER HER
+Main engine	Hovedmotor
+On the road. Ask for Eddie.	På vej. Spørg efter Eddie.
+Received, opened, read.	Modtaget, åbnet, aflæst.
+On hold. One more day.	Sat på hold. En dag mere.
+Winds aloft	Vinden i højden
+No balloon, no wind, no launch.	Ingen ballon, ingen vind, ingen opsendelse.
+Read all the way up.	Aflæst hele vejen op.
+Two readings is a rumor. Fly another.	To aflæsninger er et rygte. Send en til op.
+Crew medical	Besætningens helbred
+The doctor is hired. His chair is not here yet.	Lægen er ansat. Hans stol er ikke kommet endnu.
+Landing practice	Landingsøvelse
+Simulator on order since March.	Simulatoren har været bestilt siden marts.
+Nose cone	Næsekegle
+Last seen under a helicopter.	Sidst set under en helikopter.
+In the ring. Nobody felt it.	I ringen. Ingen mærkede det.
+In the ring. The ring felt it.	I ringen. Ringen mærkede det.
+Warning siren	Varselssirene
+Not tested. The dogs are grateful.	Ikke afprøvet. Hundene er taknemmelige.
+Heard in three counties.	Hørt i tre amter.
+Countdown rehearsal	Prøve på nedtællingen
+Needs the six above.	Venter på de seks ovenfor.

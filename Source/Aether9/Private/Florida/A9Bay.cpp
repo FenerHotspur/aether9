@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Ready.h"
 #include "Florida/A9Sky.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -43,6 +44,7 @@ void AA9Bay::BeginPlay()
 	Leaf[0] = Find(TEXT("Kanat0")); Leaf[1] = Find(TEXT("Kanat1")); PLid = Find(TEXT("Kaydedici")); PRec = Find(TEXT("KayIbre")); POhm = Find(TEXT("OlcIbre")); PLead = Find(TEXT("Uclar"));
 	PBridge = Find(TEXT("Kopru")); PTrolley = Find(TEXT("Araba")); PPend = Find(TEXT("Kumanda")); PRing = Find(TEXT("Halka")); PStamp = Find(TEXT("Damga")); PSlip[0] = Find(TEXT("FisBeyaz")); PSlip[1] = Find(TEXT("FisPembe"));
 	for (int32 k = 0; k < 3; ++k) { Plug[k] = Find(*FString::Printf(TEXT("Kf%d"), k)); }
+	AA9ReadyBoard::Hang(this, FVector(-610.0, 1293.4, 162.0), 180.0);      // ön duvarda, küçük kapı ile büyük kapının arası: içeri giren görür
 	for (int32 i = 0; i < Parts.Num(); ++i)
 	{
 		if (Parts[i].Kind == TEXT("Rakam")) { Comps[i]->SetVisibility(false); Comps[i]->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
