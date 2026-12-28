@@ -47,6 +47,7 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Hangar, SILO-4, yemekhane, görev kontrol | var | yok | iş 21 |
 | Demiryolu, istasyon, havaalanı | kısmen | yok | iş 23 |
 | İtfaiye, ambulans | araç resimleri var | yok | itfaiyenin resmi geldi (29 Aralık 00:50); karakoldan sonra |
+| Evi Alia'nın aletleri ve düğmeleri çok jenerik (sahip, 29 Aralık 00:54) | BAY 3 arabası, ölçü aleti, kutu, damga masası | basit kutular | 9 istem yazıldı (EVI_ALET_ISTEMLERI.txt); resimler gelince yeniden modellenir |
 | MAY yakıt şirketi: garajlar, tankerler, gerçek teslimat | var | yok | açık; MAY için söz sahibindir |
 | Halcyon Park, çeşme, kafe, sinema | park ve kabuklar | yalnız yollar | bekler: sahip boşluğu seviyor (29 Aralık 00:28), yalnız gerekli binalar |
 | Kasabalılar: Morty, Ömeriye, Sunny, Calvin, Noel Baba, kaslı adam | yazıldı | yok | iş 17; önce Connie ve Eddie |
