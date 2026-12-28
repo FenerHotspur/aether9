@@ -946,6 +946,11 @@ bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 	}
 	const FVector2D T = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); const bool bStop = Left < 0.6;
 	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 && V > 1.2 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
+	// Sınama şoförü takıldı mı: neden günlüğe yazılır (29 Aralık 01:09: ikinci çekici 69 m kala durdu, pencere odağı mı yol mu bilinmiyor).
+	{
+		static double Since = -1.0; const double Now = GetWorld()->GetTimeSeconds(); if (bStop || V > 0.4 || Now < Since) { Since = Now; }
+		if (Now - Since > 6.0) { Since = Now; UE_LOG(LogA9Haul, Warning, TEXT("[A9] SOFOR TAKILDI: yer %.1f %.1f, yol %.1f, kalan %.1f, istenen %.1f, hiz %.2f, donus %.2f, odak %d | %s"), At.X, At.Y, S, Left, Want, V, Turn, FSlateApplication::Get().IsActive() ? 1 : 0, *Car->Report()); }
+	}
 	return bStop && FMath::Abs(V) < 0.3;
 }
 /** Sınama oyuncusu. Vinç kolları konsoldaki aynı komutlarla, yol kumandayla, eller Help ile yapılır. Dorseye de geri geri kendisi yanaşır (kestirme 28 Aralık 18:05'te kalktı). */
