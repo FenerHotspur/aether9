@@ -25,6 +25,9 @@ def _():
     m=MatF('M_CV_Tavuk',FY,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');s=m.n('TextureSample',texture=unreal.load_asset(G+'Kasaba/Ciftlik/T_CV_Tavuk'));c=m.h('return max(s.rgb*1.04,0.);',s=(s,'RGB'))
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.62),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.28),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False)
     for ad in('Tavuk','TavukBoyun','TavukBacak','Horoz','HorozBoyun','HorozBacak'): model(KSO+'SM_CV_%s.fbx'%ad,'SM_CV_'+ad,FY,m.m,False)
+    # sineklik teli: ışığın üçte birini tutar; eğik bakınca koyulaşır
+    m=MatF('M_CV_Tel',FY,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS')
+    m.cik(m.h('return float3(0.,0.,0.);'),'MP_EMISSIVE_COLOR');m.cik(m.h('float nv=abs(dot(normalize(wp-cam),normalize(vn)));return 1.-pow(.80,1./max(nv,.12));',F1,wp=wp,cam=cam,vn=vn),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False);model(KSO+'SM_FL_CvTel.fbx','SM_FL_CvTel',FY,m.m,False)
     t=eal.load_asset('/Game/Florida/UcKm/Zemin/T_FL3_Zemin');O={k:t.get_editor_property(k) for k in('srgb','compression_settings','max_texture_size','address_x','address_y','mip_gen_settings','lod_group','filter')}
     t=iceri(KF+'T_FL3_Zemin_Ciftlik.png','UcKm/Zemin','T_FL3_Zemin')
     for k,v in O.items(): t.set_editor_property(k,v)
@@ -39,7 +42,7 @@ def kur():
     n=0
     for a in ea.get_all_level_actors():
         if str(a.get_actor_label()).startswith('Ciftlik'): ea.destroy_actor(a);n+=1
-    R['eski']=n;kasaba_koy();Y9=BY_AYRI['Ciftlik'];koy(G+'Kasaba/Ciftlik/SM_CV_Bostan',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Bostan',carp=False);say={}
+    R['eski']=n;kasaba_koy();Y9=BY_AYRI['Ciftlik'];koy(G+'Kasaba/Ciftlik/SM_CV_Bostan',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Bostan',carp=False);a9=koy(G+'Kasaba/Ciftlik/SM_FL_CvTel',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Tel',carp=False);a9.static_mesh_component.set_cast_shadow(False);say={}
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
         if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):

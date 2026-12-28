@@ -64,5 +64,15 @@ def ag():      # ağ askısı: iki direk, bir sırık, sarkan ağ
     for j in range(9): boru([(-1.9+3.8*t,.08*math.sin(9*t+j),2.0-.17*j-.10*math.sin(5*t+j)) for t in np.linspace(0,1,14)],.003,'koyu',3)
     [tor((-1.7+.55*k,.1,.42),(1,0,0),[(0,0),(.01,.05),(.09,.05),(.10,0)],'kum',8) for k in range(7)]
 koyev('C',-391.,-1170.,0.,lambda:ev9('C',5.2,4.6,'boz'));yer(sandal,*L(-380.,-1182.),kot(*L(-380.,-1182.)),.7);yer(ag,*L(-378.,-1157.),kot(*L(-378.,-1157.)),1.2);yaz('CvKomsuC')
+# ---- verandanın sineklik teli: çerçevelerin arası; ince tel, uzaktan yalnız bir gölgedir
+T1=[(0,1),(1,1),(1,0),(0,0)]
+for a,b in zip(DX,DX[1:]):
+    for z0,z1 in((.06,.79),(.85,2.12)):
+        if a<0<b: continue
+        q([(a+.04,PYD+.05,z0),(b-.04,PYD+.05,z0),(b-.04,PYD+.05,z1),(a+.04,PYD+.05,z1)],T1)
+for s in(-1,1):
+    x=s*(PX-.05)
+    for y0_,y1_ in((PYD+.09,-4.89),(-4.81,Y0-.02)): [q([(x,y0_,z0),(x,y1_,z0),(x,y1_,z1),(x,y0_,z1)],T1) for z0,z1 in((.06,.79),(.85,2.12))]
+yaz('CvTel')
 kmi={k:v for k,v in json.load(open(K+'komsu.json')).items()};[kmi.setdefault(k,[]) for k in('CvKomsuA','CvKomsuB','CvKomsuC','CvDirek')];json.dump(kmi,open(K+'komsu.json','w'))
 json.dump(dict(direk=[[x,y] for x,y,_ in DR],komsu=[[-478,-898],[-318,-1052],[-391,-1170]]),open(K+'yol.json','w'))
