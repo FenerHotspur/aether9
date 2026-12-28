@@ -34,7 +34,7 @@ AA9Bay* AA9Bay::Get(const UWorld* W) { if (W) { for (TActorIterator<AA9Bay> It(W
 
 bool AA9Bay::Keeps(FName K) const
 {
-	static const TSet<FName> Own = { TEXT("Kayan"), TEXT("Vinc"), TEXT("Kumanda"), TEXT("Halka"), TEXT("Damga"), TEXT("Fis"), TEXT("Rakam"), TEXT("Ibre"), TEXT("Kaydedici"), TEXT("Uc"), TEXT("Uc3") };
+	static const TSet<FName> Own = { TEXT("Kayan"), TEXT("Vinc"), TEXT("Kumanda"), TEXT("Halka"), TEXT("Damga"), TEXT("Fis"), TEXT("Rakam"), TEXT("Ibre"), TEXT("Kaydedici"), TEXT("Uc"), TEXT("Uc3"), TEXT("Cingirak") };
 	return AA9House::Keeps(K) && !Own.Contains(K);
 }
 
@@ -52,7 +52,7 @@ void AA9Bay::BeginPlay()
 	}
 	LampWant[0] = LampWant[1] = 1.f; bLampDirty = true;
 	if (const int32 S = Find(TEXT("LmbSalon")); S != INDEX_NONE) { Moves[S].bOn = true; Moves[S].At = Moves[S].Want = Parts[S].Amount; Pose(S); }
-	Lamps(0.f); Turn(PRec, -150.0); Turn(POhm, -60.0); Ohm = -60.0; Rec = -150.0;
+	Lamps(0.f); Turn(POhm, -60.0); Ohm = -60.0; Rec = 0.0;
 }
 
 void AA9Bay::Hear(const TCHAR* Name, const FVector& At, float Level, float Pitch, float Loud) const
@@ -102,10 +102,22 @@ void AA9Bay::Receive(double Crane, double Road)
 		}
 	}
 	for (UStaticMeshComponent* C : Trace) { if (C) { C->DestroyComponent(); } } Trace.Reset();
-	for (const double M : { Crane, Road })      // her darbenin izi kâğıtta kalır: ince, kısa çizgi
+	// Üç kalemin mürekkebi kâğıtta kalır: vinç, yol, yanal (yanal ölçülmez, yolun üçte biri sayılır). Tepe gerçek değerdir; sönüşün biçimi varsayımdır.
+	const int32 PInk = Find(TEXT("KayIz"));
+	if (Parts.IsValidIndex(PRec) && Parts.IsValidIndex(PInk) && Parts[PInk].Mesh)
 	{
-		if (M < 0.05 || !Parts.IsValidIndex(PRec) || !Parts[PRec].Mesh) { continue; } UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[PRec].Mesh); C->SetMaterial(0, Comps[PRec]->GetMaterial(0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->RegisterComponent();
-		const FVector Up = Parts[PRec].Axis.GetSafeNormal(); C->SetRelativeLocationAndRotation(Parts[PRec].At + Up * 0.4, FQuat(Up, -FMath::DegreesToRadians(-150.0 + 100.0 * FMath::Min(M, 3.0)))); C->SetRelativeScale3D(FVector(0.86)); Trace.Add(C);
+		auto Line = [&](const FVector2D& A, const FVector2D& B)
+		{
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[PInk].Mesh); C->SetMaterial(0, Comps[PInk]->GetMaterial(0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(350.f); C->LDMaxDrawDistance = 350.f; C->RegisterComponent();
+			const FVector2D D = B - A, M = (A + B) * 0.5; C->SetRelativeLocationAndRotation(FVector(M, Parts[PRec].At.Z - 0.62), FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)), 0.0)); C->SetRelativeScale3D(FVector(D.Size() + 0.03, 0.06, 1.0)); Trace.Add(C);
+		};
+		const double Tall[3] = { Crane, Road, Road * 0.35 }; static const double Swing[6] = { 1.0, -0.72, 0.46, -0.28, 0.15, 0.0 };
+		for (int32 k = 0; k < 3; ++k)      // kâğıt uçtan geriye akar: yakın uç yeni, uzak uç eski
+		{
+			const double X0 = Parts[PRec].At.X + 10.4, Y0 = Parts[PRec].At.Y - (k - 1) * 6.24, S0 = k == 0 ? 2.7 : 1.3; FVector2D Was(X0, Y0);
+			if (Tall[k] > 0.03) { FVector2D At(X0 - S0 + 0.72, Y0); Line(Was, At); Was = At; for (int32 n = 0; n < 6; ++n) { At = FVector2D(X0 - S0 + 0.6 - 0.12 * n, Y0 - FMath::Min(Tall[k] * 1.5, 2.6) * Swing[5 - n]); Line(Was, At); Was = At; } }
+			Line(Was, FVector2D(X0 - 4.1, Y0));
+		}
 	}
 	UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY motor iceride: en sert degis %.2f m/s, gevsek fis %s"), Peak, Loose[2] > 0.0 ? TEXT("var") : TEXT("yok"));
 }
@@ -125,7 +137,7 @@ void AA9Bay::Use(int32 i, const APawn* Who)
 	if (K == TEXT("Kaydedici"))
 	{
 		FMove& M = Moves[i]; M.bOn = !M.bOn; M.Want = M.bOn ? Parts[i].Amount : 0.f; Hear(TEXT("Kapak"), At, 0.8f, M.bOn ? 1.f : 0.9f);
-		if (M.bOn && !bRead) { bRead = true; UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY kaydedici okundu: %.2f m/s"), Peak); } return;
+		if (M.bOn && !bRead) { bRead = true; Rec = 1.6; RecV = 0.0; UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY kaydedici okundu: %.2f m/s"), Peak); } return;
 	}
 	if (K == TEXT("Uc")) { On = -1; HoldT = 0.f; Hear(TEXT("Dugme"), At, 0.4f, 1.3f); return; }      // uçlar yerine
 	if (K == TEXT("Uc3"))
@@ -135,6 +147,7 @@ void AA9Bay::Use(int32 i, const APawn* Who)
 		On = k; HoldT = 0.f; Hear(TEXT("UcDeger"), At, 0.6f); return;
 	}
 	if (K == TEXT("Fis") && Slip == 0) { Slip = i == PSlip[1] ? 2 : 1; StampT = 0.f; UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY karar: %s; saglam devre %d, onarilan %d"), Slip == 1 ? TEXT("beyaz") : TEXT("pembe"), Sound(), bMended ? 1 : 0); return; }
+	if (K == TEXT("Cingirak")) { Hear(TEXT("Cingirak"), At, 0.9f); return; }      // tezgâh zili: karşılık bekleyen yok, ses salonda söner
 	if (K == TEXT("Damga")) { if (StampT < 0.f) { Hear(TEXT("Damga"), At, 0.5f, 1.1f); } return; }
 	if (K == TEXT("Vinc") || K == TEXT("Fis") || K == TEXT("Ibre") || K == TEXT("Rakam")) { return; }
 	Super::Use(i, Who);
@@ -174,10 +187,10 @@ void AA9Bay::Tick(float Dt)
 	}
 	if (Motor) { const float M = static_cast<float>(FMath::Abs(BridgeV) / 42.0); Motor->SetVolumeMultiplier(FMath::Max(0.001f, 1.1f * M)); Motor->SetPitchMultiplier(0.55f + 0.45f * M); }
 	if (FMath::Abs(SpinV) > 0.05) { SpinV -= (FMath::Sign(SpinV) * 3.2 + SpinV * 0.22) * Dt; Spin += SpinV * Dt; Turn(PRing, Spin); if (FMath::Abs(SpinV) < 0.1) { SpinV = 0.0; } }
-	// Kaydedicinin ibresi en sert değişte durur; kapak açılınca kâğıttan kalkar, titrer. Ölçerin ibresi ikinci dereceden bir sarkaçtır (0,9 sn, sönüm 0,55).
-	const double WantR = -150.0 + 100.0 * FMath::Min(Peak, 3.0); if (bRead) { RecV += ((WantR - Rec) * 60.0 - RecV * 8.0) * Dt; Rec += RecV * Dt; Turn(PRec, Rec); } else { Turn(PRec, WantR); Rec = WantR + 4.0; RecV = 0.0; }
+	// Ölçerin ibresi ikinci dereceden bir sarkaçtır (0,9 sn, sönüm 0,55).
+	if (bRead && FMath::Abs(Rec) + FMath::Abs(RecV) > 0.01) { RecV += (-Rec * 900.0 - RecV * 9.0) * Dt; Rec += RecV * Dt; Turn(PRec, Rec); }      // kapak açılınca yay kola vurur, 5 Hz titrer, durur
 	Lead = FMath::FInterpTo(Lead, On >= 0 ? 1.0 : 0.0, Dt, 9.0); const double R = On >= 0 && Lead > 0.93 ? Ohms(On) : 1.0e9, Aim = -60.0 + 120.0 * (1.0 - R / (R + 10.0)); OhmV += ((Aim - Ohm) * 49.0 - OhmV * 7.7) * Dt; Ohm += OhmV * Dt; if (Ohm < -61.5) { Ohm = -61.5; OhmV = 0.0; } Turn(POhm, Ohm);
-	if (Comps.IsValidIndex(PLead)) { const FVector Home = Parts[PLead].At, To = On >= 0 ? Parts[Plug[On]].At + FVector(5.0, 1.5, 5.0) : Home; static FVector Was = Home; if (On >= 0) { Was = To; } Comps[PLead]->SetRelativeLocation(FMath::Lerp(Home, Was, Lead) + FVector(0.0, 0.0, 7.0 * FMath::Sin(UE_PI * Lead))); }
+	if (Comps.IsValidIndex(PLead)) { const FVector Home = Parts[PLead].At, To = On >= 0 ? Parts[Plug[On]].At + FVector(22.0, 0.0, 1.0) : Home; static FVector Was = Home; if (On >= 0) { Was = To; } Comps[PLead]->SetRelativeLocation(FMath::Lerp(Home, Was, Lead) + FVector(0.0, 0.0, 7.0 * FMath::Sin(UE_PI * Lead))); }
 	if (On >= 0 && Lead > 0.93) { HoldT += Dt; if (HoldT > 1.6f && Seen[On] == 0) { Seen[On] = R > 1.0e6 ? 2 : 1; UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY devre %d: %s"), On, Seen[On] == 1 ? TEXT("saglam") : TEXT("ACIK")); } }
 	// Damga: yerinden kalkar, seçilen fişe iner, döner. Sonra kalem deftere yazar.
 	if (StampT >= 0.f && Comps.IsValidIndex(PStamp) && Comps.IsValidIndex(PSlip[0]))

@@ -308,14 +308,16 @@ D9=np.stack([sg_,-up_,dik],1);D0=np.stack([sg_,e_((-1.,0,0)),e_((0,0,1.))],1);AZ
 o1=e_((AX+.215,AY-.03,AZ_+OD*up_[2]+.004));yer(olcer9,*o1,0.,D9);g1=lambda x,y,z:o1+D9@e_((x,y,z))
 [boru([tuple(g1(s9*.07,OD,OH*.86)),(g1(0,OD,OH*.86)[0]-.045,AY-.03+s9*.07,AZ_+.003)],.0028,'celik',7) for s9 in(-1,1)];boru([(g1(0,OD,OH*.86)[0]-.045,AY-.03-.07,AZ_+.003),(g1(0,OD,OH*.86)[0]-.045,AY-.03+.07,AZ_+.003)],.0028,'celik',7)
 pm=g1((370-112)/512.*OW-OW/2,0,OH-(702-418)/794.*OH);par('OlcIbre','Ibre',pm+up_*.0022,-up_,0,lambda:q([pm+up_*.0026+e_((0,sx,0))*.0011+dik*t for sx,t in((-1,.004),(1,.004),(.25,.068),(-.25,.068))],[bol('siyah',*t) for t in((0,1),(1,1),(1,0),(0,0))]));tor(pm+up_*.0004,up_,[(0,.009),(.0030,.009),(.0031,0)],'siyah',18)
+def yum(P,n=7):      # kablo: noktalardan geçen yumuşak eğri (Catmull-Rom)
+    P=[e_(p,float) for p in P];Q=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]];return [tuple(.5*((2*Q[i])+(Q[i+1]-Q[i-1])*s+(2*Q[i-1]-5*Q[i]+4*Q[i+1]-Q[i+2])*s*s+(3*Q[i]-Q[i-1]-3*Q[i+1]+Q[i+2])*s**3)) for i in range(1,len(Q)-2) for s in np.linspace(0,1,n,endpoint=False)]+[tuple(P[-1])]
 def uc_():      # kırmızı ve siyah uç (resim 02); kabloların başı onlarla gider
     for sy,c in((-1,'uc_siy'),(1,'uc_kir')):
-        o=e_((AX+.274,AY-.02+sy*.035,AZ_+.022));n9=e_((-1,0,.15));n9=n9/np.linalg.norm(n9);izt(o,n9,[(0,0),(.0001,.0072),(.012,.0078),(.0125,.0085),(.062,.0085),(.0625,.0072),(.076,.0072),(.0775,.0130),(.0835,.0130),(.0850,.0080),(.0980,.0062)],c,yuk=(0,0,1),m=20,u0=1.,u1=0.)
+        o=e_((AX+.185,AY+.155+sy*.030,AZ_+.016));n9=e_((-1,0,.15));n9=n9/np.linalg.norm(n9);izt(o,n9,[(0,0),(.0001,.0072),(.012,.0078),(.0125,.0085),(.062,.0085),(.0625,.0072),(.076,.0072),(.0775,.0130),(.0835,.0130),(.0850,.0080),(.0980,.0062)],c,yuk=(0,0,1),m=20,u0=1.,u1=0.)
         for k9 in range(10): a=2*math.pi*k9/10;w=e_((0,math.cos(a),0))+np.cross(n9,e_((0,1.,0)))*math.sin(a);boru([o+n9*.014+w*.0084,o+n9*.061+w*.0084],.0011,'kirmizi' if sy>0 else 'siyah',5)
-        tor(o+n9*.098,n9,[(0,.0028),(.062,.0028),(.066,.0018),(.080,.0014),(.092,0)],'celik',10);boru([o,o-n9*.02+e_((0,0,-.002)),o-n9*.05+e_((0,sy*.012,-.016)),o-n9*.055+e_((0,sy*.05,-.018)),o-n9*.02+e_((0,sy*.085,-.018)),o+n9*.02+e_((0,sy*.09,-.019))],.0030,'kirmizi' if sy>0 else 'siyah',8)
-par('Uclar','Uc',(AX+.24,AY-.02,AZ_+.02),(0,0,1),0,uc_)
+        tor(o+n9*.098,n9,[(0,.0028),(.062,.0028),(.066,.0018),(.080,.0014),(.092,0)],'celik',10);boru(yum([o,o-n9*.018+e_((0,0,-.002)),o-n9*.045+e_((0,-.006,-.004)),(AX+.247,AY+.135+sy*.026,AZ_+.0035)]),.0030,'kirmizi' if sy>0 else 'siyah',8)
+par('Uclar','Uc',(AX+.185,AY+.155,AZ_+.016),(0,0,1),0,uc_)
 for sy,c,px in((-1,'siyah',193),(1,'kirmizi',543)):      # aletin yuvasından çıkan kablo, arabanın üstünde kıvrılır
-    p=g1((px-112)/512.*OW-OW/2,-.012,OH-(1140-418)/794.*OH);tor(p,up_,[(-.004,.0050),(.012,.0050),(.014,.0032),(.020,.0030)],'pirinc',10);boru([p+up_*.014,p+up_*.035-dik*.010,(p[0]+.035,p[1]+sy*.02,AZ_+.030),(p[0]+.030,p[1]+sy*.045,AZ_+.004),(AX+.18,AY-.03+sy*.15,AZ_+.0035),(AX+.05,AY-.03+sy*.155,AZ_+.0035),(AX+.03,AY-.03+sy*.128,AZ_+.0035),(AX+.16,AY-.03+sy*.122,AZ_+.0075),(AX+.23,AY-.03+sy*.10,AZ_+.0035)],.0030,c,8)
+    p=g1((px-112)/512.*OW-OW/2,-.012,OH-(1140-418)/794.*OH);tor(p,up_,[(-.004,.0050),(.012,.0050),(.014,.0032),(.020,.0030)],'pirinc',10);boru(yum([p+up_*.014,p+up_*.034-dik*.006,(p[0]+.034,p[1]+.010,AZ_+.040),(AX+.262,p[1]+.030,AZ_+.0035),(AX+.268,AY+.045+sy*.012,AZ_+.0035),(AX+.250,AY+.085-sy*.020,AZ_+(.0100 if sy>0 else .0035)),(AX+.262,AY+.118+sy*.020,AZ_+.0035),(AX+.247,AY+.135+sy*.026,AZ_+.0035)]),.0030,c,8)
 # darbe kaydedici: açık, düz durur; üç ucun ortadaki oynar parçadır (kapak kalkınca titrer), izleri oyun çizer
 o2=e_((AX+.19,AY+.52,AZ_));yer(kay9,*o2,0.,D0);IYv=lambda py:.009+(1-(py-985)/370.)*(KD9-.018);par('KayIbre','Ibre',o2+D0@e_((((711-302)/686.-.5)*(KW9-.018),IYv(1062),.0855)),(0,0,1),0,lambda:yer(lambda:kol9(((711-302)/686.-.5)*(KW9-.018),IYv(1062),IYv(1258)),*o2,0.,D0))
 par('Kaydedici','Kaydedici',o2+D0@e_((0,KD9+.004,KH9+.002)),(0,1,0),-104,lambda:yer(kay9kapak,*o2,0.,D0))

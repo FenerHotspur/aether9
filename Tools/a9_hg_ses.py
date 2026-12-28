@@ -52,3 +52,5 @@ yaz('Kalem',x,.20)
 x=.9*gur(L,lambda q:tepe(q,120,.10)+.5*tepe(q,240,.10)+.25*tepe(q,480,.12),21)+.55*gur(L,lambda q:tepe(q,310,.5)+.35*tepe(q,900,.4),22)*(1+.25*np.sin(2*np.pi*3.*t))
 for i in range(16): c=lp(oku(ME('medium',i%4),.55,0,.2),1500);ix=(int((i/4.+r.uniform(-.02,.02))*SR)%N+np.arange(len(c)))%N;x[ix]+=c*1.2
 dz('BayMotor',x,.12)
+for c in range(3):      # BAY 3 tezgâhının resepsiyon zili: gerçek daktilo zili (ding1, _stubb, CC0) ve düğmenin tıkı
+    p=(1.,.985,1.012)[c];yaz('Cingirak_%d'%(c+1),oda(kat(1.6,(0,.35,oku(ME('light',c),1.5*p,0,.05)),(.006,.9,oku('ding1.wav',1.32*p,0,1.5))),.10,.16),.45)

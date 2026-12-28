@@ -29,7 +29,7 @@ def _():      # a9_hp_pano.py: yüzü sahibin resmi; ışığını BAY 3'ün yan
 def _():
     for f in sorted(glob.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.wav')):
         ad=os.path.basename(f)[:-4]
-        if any(k in ad for k in('_Evi','Damga','FisOtur','UcDeger','Kalem','BayMotor')): w=iceri(f,'AgirKurtarma/Ses',ad);w.set_editor_property('looping',ad=='SW_AK_BayMotor');eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(ad)
+        if any(k in ad for k in('_Evi','Damga','FisOtur','UcDeger','Kalem','BayMotor','Cingirak')): w=iceri(f,'AgirKurtarma/Ses',ad);w.set_editor_property('looping',ad=='SW_AK_BayMotor');eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(ad)
 def kur():
     if not le.load_level(HAR): R['hata'].append('harita acilmadi');return
     n=0

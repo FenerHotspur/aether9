@@ -1,7 +1,7 @@
 // A9Car.cpp : bkz. A9Car.h. Kütle, çekiş, vites ve tutunma eski aracın sayılarıdır; yer teması, yalpa, yokuş, çukur ve çarpışma artık fizikten gelir.
 
-#include "Haptics/A9Haptics.h"
 #include "Florida/A9Car.h"
+#include "Haptics/A9Haptics.h"
 #include "Florida/A9Birds.h"
 
 #include "Camera/CameraComponent.h"
