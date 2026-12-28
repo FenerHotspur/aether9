@@ -13,7 +13,7 @@ def yaprak(ad,renk,ton=(1.,1.,1.),kes='s.a*1.2',op=None,ic='saturate(.25+.75*lp.
     m=MatF('M_FLD_'+ad,KLB,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True,shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE,used_with_instanced_static_meshes=True,tangent_space_normal=False)
     t=yk_(renk);s=m.n('TextureSample',texture=t,sampler_type=orn(t));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');lp=m.n('LocalPosition');tm=m.n('Time');ra=m.n('PerInstanceRandom');g=dict(s=(s,'RGBA'))
     if op: o=yk_(op);q=m.n('TextureSample',texture=o,sampler_type=orn(o));g['o']=(q,'RGB')
-    c=m.h('float3 c=s.rgb*float3(%g,%g,%g);float l=dot(c,float3(.33,.45,.22));c=lerp(c,l*float3(1.10,1.02,.62),%g*(.5+ra));%sfloat r2=frac(ra*7.31);c*=lerp(float3(1.,1.,1.),r2<.33?float3(1.28,1.10,.62):(r2<.66?float3(1.02,1.16,.80):float3(.84,1.04,.92)),%g);return c*(.88+.26*ra);'%(*ton,sari,kod,cesit),s=(s,'RGBA'),ra=ra)
+    c=m.h('float3 c=s.rgb*float3(%g,%g,%g);float l=dot(c,float3(.33,.45,.22));c=lerp(c,l*float3(1.10,1.02,.62),%g*(.5+ra));%sfloat r2=frac(ra*7.31);c*=lerp(float3(1.,1.,1.),r2<.33?float3(1.28,1.10,.62):(r2<.66?float3(1.02,1.16,.80):float3(.84,1.04,.92)),%g);return c*(.88+.26*ra);'%(*ton,sari,kod,cesit),s=(s,'RGBA'),ra=ra,**(dict(uv=m.n('TextureCoordinate')) if 'uv.' in kod else {}))
     m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.16),'MP_SPECULAR');m.cik(m.h('return %s;'%kes,F1,**g),'MP_OPACITY_MASK')
     m.cik(m.h('return c*float3(1.05,1.08,.45)*%g*exp(-length(wp-cam)/bl2.z);'%gec,c=c,wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
     isikla(m,c,wp,cam,m.h('return float3(0.,0.,.8);'),yan='am*=lerp(.34,1.,%s);'%ic,lp=lp)
@@ -51,8 +51,9 @@ def palm_mal(n):
 def modeller_kur():
     mb=yk_('/Game/Florida/Bitki/M_FL_Bitki');EM='/Game/Aether9/EarthSide/Meshes/';ET='/Game/Aether9/EarthSide/Textures/'
     AG=((1.,1.),(.45,.42),(.18,.20),(.06,.09),(.007,.035))
+    # yo: İspanyol yosunu kendi kül rengi kalır (28 Aralık: açık yeşil isteği onu da neon yeşile boyuyordu)
     # sahibin isteği (27 Aralık 22:08): daha renkli, açık yeşil ağaçlar. Meşe aynı modelle açık yeşil; karaağaç ve kızıl akçaağaç (ikisi de Florida'da doğal yetişir) City Park paketinden
-    ms=yaprak('MeseAcik',ET+'T_KB_Bitki',ton=(1.,1.,1.),kes='s.a*1.25',ic='saturate(.42+length(lp-float3(0.,0.,480.))/1100.)',boy=1000.,salla=7.,gec=.9,cesit=.8,kod='float ye=saturate((s.g/max(max(s.r*.94,s.b),.001)-1.)*8.);c=lerp(c,l*float3(0.73,1.33,0.26),ye);')
+    ms=yaprak('MeseAcik',ET+'T_KB_Bitki',ton=(1.,1.,1.),kes='s.a*1.25',ic='saturate(.42+length(lp-float3(0.,0.,480.))/1100.)',boy=1000.,salla=7.,gec=.9,cesit=.8,kod='float yo=step(.39,uv.x)*step(uv.x,.597)*step(.745,uv.y);float ye=saturate((s.g/max(max(s.r*.94,s.b),.001)-1.)*8.)*(1.-yo);c=lerp(c,l*float3(0.73,1.33,0.26),ye);c=lerp(c,l*float3(.96,1.,.80),yo);')
     for i in(0,1): PB['Mese%d'%i]=model_d('SM_FLD_Mese%d'%i,EM+'SM_KB_Mese%d'%i,ms,AG,carp=True)
     TT=CP+'Textures/Flora/Trees/';ek_=yaprak('Karaagac',TT+'T_ElmBranch01_D',ton=(2.7,3.3,1.35),ic='saturate(.35+length(lp.xy)/420.)',boy=1100.,salla=16.,gec=.9,cesit=1.);mk_=yaprak('Akcaagac',TT+'T_MapleBranch01_D',ton=(2.8,3.2,1.25),ic='saturate(.35+length(lp.xy)/420.)',boy=1300.,salla=16.,gec=.9,cesit=1.)
     k1,k2=sert('Kabuk1',TT+'T_TreeBark01_D',ton=(1.15,1.1,1.05)),sert('Kabuk2',TT+'T_TreeBark02_D',ton=(1.15,1.1,1.05))
