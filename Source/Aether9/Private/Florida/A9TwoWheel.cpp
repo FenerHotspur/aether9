@@ -153,7 +153,9 @@ double AA9TwoWheel::Road(double X, double Y, int& Kind) const
 	if (!GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, Near + 75.0), FVector(P.X, P.Y, Near - 700.0), ECC_Visibility, Q)) { Kind = A9Bike::Grass; return Near * 0.01; }
 	const bool bLand = H.GetComponent() && H.GetComponent()->IsA<ULandscapeHeightfieldCollisionComponent>();
 	Kind = !bLand ? A9Bike::Asphalt : (P.X > 90000.0 && H.ImpactPoint.Z < 260.0 ? A9Bike::Sand : A9Bike::Grass);
-	return H.ImpactPoint.Z * 0.01 + A9Bike::Texture(Kind, X, Y);
+	// Yalnız görünen pürüz sarsar. Eski üssün yolunda her 4,6 m'de çizilmiş bir çatlak vardı; bu haritanın asfaltında yok, o yüzden burada tekere de gelmez (sahip, 28 Aralık 21:41-21:43: "önünde çukur yok, niye zıplıyor").
+	const double Rough = Kind == A9Bike::Asphalt ? 0.0004 * A9Bike::Noise(X * 16.0, Y * 16.0) + 0.0012 * A9Bike::Noise(X * 0.5, Y * 0.5) : Kind == A9Bike::Grass ? 0.0060 * A9Bike::Noise(X * 1.1, Y * 1.1) + 0.0018 * A9Bike::Noise(X * 5.0, Y * 5.0) : 0.7 * A9Bike::Texture(Kind, X, Y);
+	return H.ImpactPoint.Z * 0.01 + Rough;
 }
 
 /** Gövdenin bir noktası engele değiyor mu; derin su da engeldir (deniz -1,20 m'dedir). */
