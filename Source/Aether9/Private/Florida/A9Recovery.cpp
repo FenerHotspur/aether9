@@ -750,13 +750,13 @@ void UA9Recovery::Play(float Dt)
 	{
 	case EA9Haul::Lift:
 	{
-		const bool Still = Crane && !Crane->Busy() && Crane->Sway() < 0.12;
+		const bool bStill = Crane && !Crane->Busy() && Crane->Sway() < 0.12;
 		if (AutoSub == 0 && Sub == 2 && AutoIn > 14.f) { Do(TEXT("a9.Vinc ustune")); Next(); }
-		else if (AutoSub == 1 && AutoIn > 3.f && (Still || AutoIn > 90.f)) { Do(TEXT("a9.Vinc bagla")); Next(); if (!Crane->Load_()) { Do(TEXT("a9.Vinc ustune")); AutoSub = 1; } }
+		else if (AutoSub == 1 && AutoIn > 3.f && (bStill || AutoIn > 90.f)) { Do(TEXT("a9.Vinc bagla")); Next(); if (!Crane->Load_()) { Do(TEXT("a9.Vinc ustune")); AutoSub = 1; } }
 		else if (AutoSub == 2 && AutoIn > 3.f) { Do(TEXT("a9.Vinc dorseye 220")); Next(); }
-		else if (AutoSub == 3 && AutoIn > 3.f && (Still || AutoIn > 150.f)) { Do(TEXT("a9.Vinc dorseye 40")); Next(); }
-		else if (AutoSub == 4 && AutoIn > 3.f && (Still || AutoIn > 60.f)) { Do(TEXT("a9.Vinc dorseye -14")); Next(); }
-		else if (AutoSub == 5 && AutoIn > 3.f && (Still || AutoIn > 40.f)) { Do(TEXT("a9.Vinc birak")); Next(); }
+		else if (AutoSub == 3 && AutoIn > 3.f && (bStill || AutoIn > 150.f)) { Do(TEXT("a9.Vinc dorseye 40")); Next(); }
+		else if (AutoSub == 4 && AutoIn > 3.f && (bStill || AutoIn > 60.f)) { Do(TEXT("a9.Vinc dorseye -14")); Next(); }
+		else if (AutoSub == 5 && AutoIn > 3.f && (bStill || AutoIn > 40.f)) { Do(TEXT("a9.Vinc birak")); Next(); }
 		else if (AutoSub == 6 && AutoIn > 14.f && Sub == 3) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: yuk oturmadi, yeniden")); AutoSub = 4; AutoIn = 0.f; }
 		return;
 	}

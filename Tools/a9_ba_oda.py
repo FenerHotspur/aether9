@@ -118,10 +118,10 @@ for z in(3.3,3.42,3.54): boru([(-11.45,-9.8,z),(-11.45,11.8,z)],.030,'galvaniz',
 res('y_wc',(BX0+.30+.0,-2.2,2.0),(0,1,0),(0,0,1),1.6,.32) if 0 else None
 # kabul masası: defter, iki fiş kutusu, damga, telefon, lamba; duvarda saat ve harita yok, takvim var
 MX,MY,MH=-9.6,-10.6,.78;ku((MX,MY,MH-.02),(1.7,.80,.05),'mese',olc=1.5);[ku((MX+s*.62,MY,.36),(.40,.70,.72),'gri',pah=.008,olc=1.) for s in(-1,1)]
-res('defter',(MX-.05,MY+.04,MH+.012),(1,0,0),(0,1,0),.40,.264);ku((MX-.05,MY+.04,MH+.008),(.44,.30,.012),'supurge')
-for dx,c,ad,t_ in((.42,'kagit','FisBeyaz','fbeyaz'),(.62,'mercan','FisPembe','fpembe')): ku((MX+dx,MY+.05,MH+.028),(.15,.21,.046),c,pah=.002);par(ad,'Fis',(MX+dx,MY+.05,MH+.053),(0,0,1),0,lambda dx=dx,t_=t_:res(t_,(MX+dx,MY+.05,MH+.053),(1,0,0),(0,1,0),.146,.206))
-for k in range(10): par('R%d'%k,'Rakam',(0,0,0),(0,0,1),0,lambda k=k:res('r%d'%k,(0,0,0),(1,0,0),(0,1,0),.024,.036))
-par('Rn','Rakam',(0,0,0),(0,0,1),0,lambda:res('rn',(0,0,0),(1,0,0),(0,1,0),.0144,.0216))
+res('defter',(MX-.05,MY+.04,MH+.0155),(-1,0,0),(0,-1,0),.40,.264);ku((MX-.05,MY+.04,MH+.008),(.44,.30,.012),'supurge')
+for dx,c,ad,t_ in((.42,'kagit','FisBeyaz','fbeyaz'),(.62,'mercan','FisPembe','fpembe')): ku((MX+dx,MY+.05,MH+.028),(.15,.21,.046),c,pah=.002);par(ad,'Fis',(MX+dx,MY+.05,MH+.053),(0,0,1),0,lambda dx=dx,t_=t_:res(t_,(MX+dx,MY+.05,MH+.053),(-1,0,0),(0,-1,0),.146,.206))
+for k in range(10): par('R%d'%k,'Rakam',(.1*k,0,-.6),(0,0,1),0,lambda k=k:res('r%d'%k,(.1*k,0,-.6),(1,0,0),(0,1,0),.024,.036))
+par('Rn','Rakam',(1.0,0,-.6),(0,0,1),0,lambda:res('rn',(1.0,0,-.6),(1,0,0),(0,1,0),.0144,.0216))
 par('Damga','Damga',(MX+.52,MY-.24,MH+.05),(0,0,1),0,lambda:(tor((MX+.52,MY-.24,MH+.006),(0,0,1),[(0,0),(.001,.026),(.018,.026),(.022,.010),(.050,.010),(.060,.018),(.080,.020),(.092,.012),(.094,0)],'mese',16)));ku((MX+.36,MY-.25,MH+.012),(.12,.08,.018),'kirmizi')
 tor((MX-.62,MY+.22,MH),(0,0,1),[(0,.085),(.015,.085),(.02,.014),(.03,.012)],'siyah',18);boru([(MX-.62,MY+.22,MH+.02),(MX-.62,MY+.22,MH+.36),(MX-.36,MY+.10,MH+.44)],.009,'siyah',7);tor((MX-.33,MY+.09,MH+.45),(.3,-.1,-1),[(0,.02),(.02,.05),(.10,.10),(.1001,.092),(.03,.04,'isik'),(.06,0,'isik')],'turkuaz',18)
 ku((MX+.02,MY+.95,.46),(.42,.42,.05),'bez',pah=.02,olc=1.);[boru([(MX+.02+a*.17,MY+.95+b*.17,.44),(MX+.02+a*.20,MY+.95+b*.20,0)],.012,'krom',7) for a in(-1,1) for b in(-1,1)]

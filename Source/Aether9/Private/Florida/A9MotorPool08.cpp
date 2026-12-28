@@ -118,7 +118,7 @@ void AA9MotorPool08::Parts()
 	{
 		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
 		L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocationAndRotation(FVector(Kit.Beam.X, i ? Kit.Beam.Y : -Kit.Beam.Y, Kit.Beam.Z), FRotator(-3.2, i ? 1.5 : -1.5, 0));
-		L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(7500.f); L->SetInnerConeAngle(9.f); L->SetOuterConeAngle(31.f); L->SetLightColor(FLinearColor(1.f, .84f, .60f)); L->SetCastShadows(false); L->RegisterComponent(); L->SetVisibility(false); Beam.Add(L);
+		L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(13000.f); L->SetInnerConeAngle(9.f); L->SetOuterConeAngle(31.f); L->SetLightColor(FLinearColor(1.f, .84f, .60f)); L->SetCastShadows(false); L->RegisterComponent(); L->SetVisibility(false); Beam.Add(L);
 	}
 	auto Bulb = [this](const FVector& At, float Far, const FLinearColor& C) { UPointLightComponent* L = NewObject<UPointLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocation(At); L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(Far); L->SetLightColor(C); L->SetCastShadows(false); L->RegisterComponent(); L->SetVisibility(false); return L; };
 	Dome = Bulb(Kit.Dome, 230.f, FLinearColor(1.f, .80f, .52f)); Glow = Bulb(Kit.Glow, 70.f, FLinearColor(1.f, .86f, .55f));
@@ -293,7 +293,7 @@ void AA9MotorPool08::Lamps(float Dt)
 	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Night = Sky ? FMath::Clamp(static_cast<float>(1.0 - (Sky->SunHeight() + 2.0) / 10.0), 0.f, 1.f) : 0.f;
 	const bool bOn = Head > 0; const float F = bOn ? 1.f : 0.f;
 	Lit(TEXT("Far_Cam_L"), F); Lit(TEXT("Far_Cam_R"), F);
-	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(Kit.Power); } }
+	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(Kit.Power * FMath::Pow(140.f, Night)); } }      // oyunun gece pozlaması (12,3 EV) gerçek karanlığa uymuş gözden 2^12 kat dardır; 30 bin kandelalık gerçek far aynı oranda büyütülür, yoksa yol karanlık kalır (28 Aralık, fa1)
 	const bool bBrake = Pedal[1] > 0.1f;
 	if (Signal) { Blink += Dt / 0.70f; if (Blink >= 1.f) { Blink -= 1.f; } } else { Blink = 0.f; }
 	const bool bFlash = Signal && Blink < 0.5f;

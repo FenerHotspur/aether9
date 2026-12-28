@@ -123,12 +123,12 @@ void AA9Bay::Use(int32 i, const APawn* Who)
 /** Deftere kurşun kalemle tek sayı: yolda yükün gördüğü en sert değiş. */
 void AA9Bay::Write()
 {
-	const FString T = FString::Printf(TEXT("%.2f"), FMath::Min(Peak, 9.99)); double X = -971.0;
+	const FString T = FString::Printf(TEXT("%.2f"), FMath::Min(Peak, 9.99)); double X = -950.0;      // defter +Y'den okunur: satır -X'e gider
 	for (int32 k = 0; k < T.Len(); ++k)
 	{
 		const bool bDot = T[k] == TEXT('.'); const int32 i = Find(bDot ? FName(TEXT("Rn")) : FName(*FString::Printf(TEXT("R%c"), T[k]))); if (i == INDEX_NONE || !Parts[i].Mesh) { continue; }
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[i].Mesh); for (int32 m = 0; m < Comps[i]->GetNumMaterials(); ++m) { C->SetMaterial(m, Comps[i]->GetMaterial(m)); }
-		C->SetRelativeLocationAndRotation(FVector(X, 1053.0, 79.45), FRotator(0.0, 180.0 * 0.0, 0.0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetVisibility(false); C->RegisterComponent(); Ink.Add(C); X += bDot ? 1.3 : 2.3;
+		C->SetRelativeLocationAndRotation(FVector(X, 1053.0, 79.7), FRotator(0.0, 180.0, 0.0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetVisibility(false); C->RegisterComponent(); Ink.Add(C); X -= bDot ? 1.3 : 2.3;
 	}
 	WriteIn = 0.f; Wrote = 0;
 }
