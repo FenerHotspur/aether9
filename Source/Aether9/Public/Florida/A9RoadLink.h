@@ -26,6 +26,7 @@ public:
 private:
 	void Trees();
 	void Chauffeur(const APawn* P);
+	bool bHands = false;      // sınama şoförü direksiyonda mı
 	TArray<FVector2D> Axis;
 	bool Land(float Dt);
 	void Go(APawn* P, int32 e);

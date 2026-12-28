@@ -194,7 +194,7 @@ void UA9RoadLink::Tick(float Dt)
 	// Haber: fırlatmadan önceki gece ve fırlatma sabahı saatle gelir; ötekileri görevler söyler (A9Media::Tell). 16 Temmuz 1969, 09.32.
 	if (const AA9Sky* Sky = AA9Sky::Get(GetWorld())) { const double Day = Sky->Day + Sky->Hour / 24.0; if (Sky->Year == 1969 && Sky->Month == 7) { if (Day >= 16.40 && Day < 17.0 && A9Media::Told() < 9) { A9Media::Tell(8); } else if (Day >= 15.94 && Day < 16.25 && A9Media::Told() < 8) { A9Media::Tell(7); } } }
 	APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!P) { return; }
-	if (!P->IsA<AA9Walker>()) { Chauffeur(P); }
+	Chauffeur(P);
 	double Near = 1e9;
 	for (int32 e = 0; e < 4; ++e)
 	{
@@ -221,7 +221,14 @@ void UA9RoadLink::Tick(float Dt)
 /** Sınama şoförü (a9.Sofor km/sa): yolu gerçek kumanda girdisiyle sürer; direksiyonu kumandanın girdi yolundan çevirir, araca dokunmaz. Meşe Yolu'nda eksen Content/Data/A9_MeseYolu.bin, şehirlerde yolun son düzlüğü. */
 void UA9RoadLink::Chauffeur(const APawn* P)
 {
-	if (Pilot() <= 0.0 || !FSlateApplication::IsInitialized()) { return; }
+	if (!FSlateApplication::IsInitialized()) { return; }
+	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
+	if (Pilot() <= 0.0 || P->IsA<AA9Walker>())      // iş bitince çubuk ve tetik bırakılır: basılı kalan son değer, düşen sürücüyü kendi kendine kaydırıyordu (sahip gördü, 28 Aralık 06:15)
+	{
+		if (bHands) { bHands = false; Send(EKeys::Gamepad_LeftX, 0.0); Send(EKeys::Gamepad_RightTriggerAxis, 0.0); Send(EKeys::Gamepad_LeftTriggerAxis, 0.0); }
+		return;
+	}
+	bHands = true; double Want = Pilot() / 3.6; const bool bTwo = P->IsA<AA9TwoWheel>();
 	const FVector2D At = FVector2D(P->GetActorLocation()) * 0.01, Nose = FVector2D(P->GetActorForwardVector()).GetSafeNormal(); const double V = P->GetVelocity().Size2D() * 0.01;
 	FVector2D Aim; const double Look = 7.0 + 0.75 * V;
 	if (Here == A9Link::Road)
@@ -230,12 +237,18 @@ void UA9RoadLink::Chauffeur(const APawn* P)
 		int32 n = 0; double Best = 1e18; for (int32 i = 0; i < Axis.Num(); ++i) { const double D = FVector2D::DistSquared(Axis[i], At); if (D < Best) { Best = D; n = i; } }
 		const int32 a = FMath::Clamp(n, 0, Axis.Num() - 2); const bool bOn = FVector2D::DotProduct((Axis[a + 1] - Axis[a]).GetSafeNormal(), Nose) > 0.0;
 		const double S = FMath::Clamp(n + (bOn ? 1.0 : -1.0) * Look / 10.0, 0.0, Axis.Num() - 1.001); const int32 k = FMath::FloorToInt32(S); const FVector2D Dir = (Axis[k + 1] - Axis[k]).GetSafeNormal() * (bOn ? 1.0 : -1.0);
+		const int32 Way = bOn ? 1 : -1;      // dönüşe girmeden yavaşlar: yarıçap yol ekseninden, yan ivme 2,4 m/s2, yavaşlama 1,8 m/s2
+		for (int32 j = n; Axis.IsValidIndex(j - 2 * Way) && Axis.IsValidIndex(j + 2 * Way) && FMath::Abs(j - n) < 12; j += Way)
+		{
+			const FVector2D U = Axis[j] - Axis[j - 2 * Way], W = Axis[j + 2 * Way] - Axis[j]; const double Bend = FMath::Abs(FMath::Atan2(U.X * W.Y - U.Y * W.X, FVector2D::DotProduct(U, W))) / FMath::Max(1.0, 0.5 * (U.Size() + W.Size()));
+			Want = FMath::Min(Want, FMath::Sqrt(2.4 / FMath::Max(Bend, 1e-4) + 2.0 * 1.8 * FMath::Max(0, FMath::Abs(j - n) - 1) * 10.0));
+		}
 		Aim = FMath::Lerp(Axis[k], Axis[k + 1], S - k) + FVector2D(-Dir.Y, Dir.X) * 2.4;      // sağ şerit
 	}
 	else { const A9Link::FEnd E = A9Link::End(Here, GetWorld()); const double S = FMath::Max(0.0, FVector2D::DotProduct(E.Edge - At, E.Out)); Aim = E.Edge - E.Out * (S - Look) + FVector2D(-E.Out.Y, E.Out.X) * 1.4; }
-	const FVector2D To = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * To.Y - Nose.Y * To.X, FVector2D::DotProduct(Nose, To)), Want = Pilot() / 3.6;
-	const bool bTwo = P->IsA<AA9TwoWheel>(); const double Wheel = bTwo ? FMath::Clamp(Turn * 0.75, -0.22, 0.22) : FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 3.0 ? 0.35 : 0.0;
-	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
+	const FVector2D To = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * To.Y - Nose.Y * To.X, FVector2D::DotProduct(Nose, To));
+	const double Lean = FMath::Atan(V * V * 2.0 * FMath::Sin(Turn) / FMath::Max(3.0, FVector2D::Distance(Aim, At)) / 9.81);      // iki teker yatarak döner: hedefe giden yayın istediği yatış
+	const double Wheel = bTwo ? FMath::Clamp(V > 3.0 ? Lean / 0.55 : Turn * 0.5, -0.75, 0.75) : FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 0.8 ? FMath::Min(0.45, 0.10 + 0.10 * (V - Want)) : 0.0;
 	Send(EKeys::Gamepad_LeftX, FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Gas); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);      // 0,1: arabanın kendi ölü bölgesi
 }
 double& UA9RoadLink::Pilot() { static double Kmh = 0.0; return Kmh; }
