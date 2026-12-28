@@ -48,4 +48,5 @@ def kulak(P):
     if not bol_.any(): return P
     P[:, 0] = np.sign(P[:, 0])*(ax-k_*np.maximum(ax-X0, 0)*.46); mz = GZ0-1.4; P[:, 2] = P[:, 2]-k_*(P[:, 2]-mz)*np.where(P[:, 2] < mz, .24, .06); rapor['kulak'] = [int(bol_.sum()), float(ax[bol_].max()), float(np.abs(P[bol_, 0]).max())]; return P
 yuz['P'] = kulak(yuz['P'])''')
+d('ir*2.1+8', 'ir*1.55+6')
 sys.argv[0] = 'ed_3'; exec(compile(s, 'ed_3_model', 'exec'), globals())
