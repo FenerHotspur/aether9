@@ -94,9 +94,10 @@ def kur2():
     a=ea.spawn_actor_from_class(unreal.A9MotorPool08,V(7900.,4960.,125.),unreal.Rotator(0.,0.,90.));a.set_editor_property('ride',3);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_MotorPool08')
     if hasattr(unreal,'A9HeavyTruck'): a=ea.spawn_actor_from_class(unreal.A9HeavyTruck,V(9760.,4700.,125.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_AgirCekici')
     if hasattr(unreal,'A9Lowboy'): a=ea.spawn_actor_from_class(unreal.A9Lowboy,V(9760.,3800.-602.5,90.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_AlcakDorse')
-    if hasattr(unreal,'A9Crane'):      # yükleme alanı: garajla rampa arasındaki boş düzlük
-        a=ea.spawn_actor_from_class(unreal.A9Crane,V(20000.,4000.-295.,130.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_Vinc')
-        a=ea.spawn_actor_from_class(unreal.A9Cargo,V(20800.,3645.,260.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Yuk_F1')
+    import struct;ham=open(KE+'arazi_es.r16','rb').read();yer=lambda x,y:(struct.unpack_from('<H',ham,2*(int(round(y+1316))*2017+int(round(x+700))))[0]-32768)/128.*15.      # o noktanın gerçek yüksekliği, cm: vinç 28 Aralık'ta tepenin 9 metre altına doğmuştu
+    if hasattr(unreal,'A9Crane'):      # yükleme alanı: garajın arkasındaki düz saha (yükseklik farkı 10 cm)
+        a=ea.spawn_actor_from_class(unreal.A9Crane,V(10200.,8400.-295.,yer(102.,81.)+130.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_Vinc')
+        a=ea.spawn_actor_from_class(unreal.A9Cargo,V(11000.,8045.,yer(110.,80.45)+265.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Yuk_F1')
     # sokak lambaları: direğin camı neredeyse ışık oradadır (a9_kb_sokak.py lamba, a9_kb_kose.py kobra, SM_DV_Lamba)
     BAS=[(47.25-5.7,-354.5-x,7.2) for x in(2,42.4,64,96,124)]+[(47.25+5.7,-354.5-x,7.2) for x in(16,49,80,110)]+[(47.25+5.53,-354.5-x,7.6) for x in(95.5,123.4)]
     for g in L:
