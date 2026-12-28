@@ -107,7 +107,7 @@ sal('LmbSalon',.62,Y0,1.25,(0,1,0),0);sal('LmbMutfak',.72,Y1,1.25,(0,-1,0),1);sa
 def tvn(x,y,oda9,g=1.): tor((x,y,H),(0,0,-1),[(0,.07),(.02,.065),(.03,.035),(.06,.032)],'beyaz',20);tor((x,y,H-.055),(0,0,-1),[(0,.075),(.03,.125),(.08,.135),(.12,.10),(.14,0)],'isik',22);ISIK.append((x,y,H-.24,g))
 tvn(-2.2,-1.9,0,1.2);tvn(.35,1.6,1,1.);tvn(-3.5,1.6,2,.8);tvn(3.8,2.2,3,.6)
 # ================ yatak odası (02): demir karyola, yama yorgan, komodin, çalar saat, lamba, şifonyer, sandalyede iş giysisi, botlar
-BX_,BB=-3.10,Y1-.10;YW,YL=1.32,1.98      # başucu arka duvarda
+BX_,BB=-3.45,Y1-.10;YW,YL=1.32,1.98      # başucu arka duvarda
 def karyola():
     for y,h9,zu in((0.,1.16,.62),(-YL,.80,.40)):
         L=[(-YW/2,y,0),(-YW/2,y,h9-.16)]+yay((-YW/2,y,h9-.16),(-YW/2,y,h9),(-YW/2+.18,y,h9),6)[1:]+[(YW/2-.18,y,h9)]+yay((YW/2-.18,y,h9),(YW/2,y,h9),(YW/2,y,h9-.16),6)[1:]+[(YW/2,y,0)];boru(L,.017,'siyah',9);boru([(-YW/2,y,zu),(YW/2,y,zu)],.011,'siyah',7) if y==0 else boru([(-YW/2,y,.30),(YW/2,y,.30)],.011,'siyah',7);boru([(-YW/2,y,h9-.20),(YW/2,y,h9-.20)],.011,'siyah',7)
@@ -162,18 +162,18 @@ def sandalye9(x,y,a):
         for s in(-1,1): boru([(s*.17,-.16,.45),(s*.185,-.18,0)],.016,'mese',8);boru([(s*.17,.17,0),(s*.165,.165,.46),(s*.170,.235,.95)],.016,'mese',8);[boru([(s*.178,-.17,z),(s*.168,.17,z)],.008,'mese',6) for z in(.16,.28)]
         [boru([(-.178,-.172,z),(.178,-.172,z)],.008,'mese',6) for z in(.20,.31)];[ku((0,.178+.075*(z-.46)/.5,z),(.33,.016,h9),'mese',don(-.14,0),.004,olc=1.) for z,h9 in((.62,.045),(.76,.045),(.90,.075))]
     yer(f,x,y,0.,a)
-SN=(-2.15,.72);sandalye9(*SN,-math.pi/2)
+SN=(-4.80,1.02);sandalye9(*SN,math.pi/2)      # sol duvarda: kapının önünde yolu kesiyordu (sahip, 28 Aralık 21:02)
 def giysi(): [ku((0,-.01,.475+.034*k),(.30-.012*k,.26,.034),ad,don(.06*(k-1)),.012,olc=.6) for k,ad in enumerate(('mavi','mavi','bez'))];ku((0,-.10,.585),(.12,.05,.014),'bez',pah=.005)
-par('Giysi','Giysi',(SN[0],SN[1],.52),(0,0,1),0,lambda:yer(giysi,*SN,0.,-math.pi/2))
+par('Giysi','Giysi',(SN[0],SN[1],.52),(0,0,1),0,lambda:yer(giysi,*SN,0.,math.pi/2))
 def bot():
     for s in(-1,1):
         n=len(V);ku((0,0,.012),(.095,.29,.024),'siyah',pah=.006);boru([(0,-.115,.045),(0,-.06,.055),(0,.0,.075),(0,.075,.105),(0,.085,.19)],.046,'kutu',12);tor((0,.085,.13),(0,0,1),[(0,.052),(.06,.052),(.08,.056),(.0801,.046),(.03,.040),(.0301,0,'siyah')],'kutu',16);[boru([(-.03,.03-.022*k,.112-.008*k),(.03,.03-.022*k,.112-.008*k)],.003,'kagit',5) for k in range(4)]
         M=don(s*.10);V[n:]=[tuple(M@np.array(p)+np.array((s*.075,0,0))) for p in V[n:]]
-par('Botlar','Giysi',(-2.28,1.42,.1),(0,0,1),0,lambda:yer(bot,-2.28,1.42,0.,math.pi/2+.2))
+par('Botlar','Giysi',(-4.42,.80,.1),(0,0,1),0,lambda:yer(bot,-4.42,.80,0.,-math.pi/2+.2))
 def kilim(x,y,w9,d9,a): 
     def f(): [ku((0,-d9/2+d9*(k+.5)/9,.006),(w9,d9/9-.002,.010),('mavi','kagit','bez','kagit','mavi','kutu','bez','kagit','mavi')[k],pah=.003,olc=.8) for k in range(9)]
     yer(f,x,y,0.,a)
-kilim(-3.95+.0,1.55,.62,1.3,.02);kilim(-2.9,-1.95,2.4,1.5,0.);kilim(0.,Y0+.50,.86,.55,0.)
+kilim(-4.50,1.95,.62,1.3,.02);kilim(-2.9,-1.95,2.4,1.5,0.);kilim(0.,Y0+.50,.86,.55,0.)
 # ================ mutfak (03)
 KZ_=.90
 def ocak9(x,y):      # gazlı ocak: dört göz, fırın camı, saatli arkalık
