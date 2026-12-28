@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Subsystems/WorldSubsystem.h"
+#include "Florida/A9FloridaSystem.h"
 #include "A9Recovery.generated.h"
 
 class AA9Car;
@@ -60,7 +60,7 @@ UENUM()
 enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Done };
 
 UCLASS()
-class AETHER9_API UA9Recovery : public UTickableWorldSubsystem
+class AETHER9_API UA9Recovery : public UA9FloridaSystem
 {
 	GENERATED_BODY()
 public:

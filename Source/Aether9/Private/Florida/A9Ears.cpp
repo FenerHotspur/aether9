@@ -1,4 +1,5 @@
 #include "Florida/A9Ears.h"
+#include "Florida/A9Birds.h"
 
 #include "AudioMixerBlueprintLibrary.h"
 #include "Camera/PlayerCameraManager.h"
@@ -184,6 +185,7 @@ void UA9Ears::Echo(USoundBase* S, const FVector& At, float Volume, float Pitch, 
 	if (!S || Loud <= 0.f || bOff) { return; }
 	Make();
 	const FVector E = Ear(); const float D = static_cast<float>(FVector::Dist(At, E));
+	if (Loud > 0.35f) { AA9Birds::Scare(this, At, 2500.f + 16000.f * Loud * Loud); }      // kuşlar da duyar
 	if (Loud > 0.4f && D < 6000.f) { CalmNow = FMath::Min(CalmNow, 1.f - Loud * FMath::Clamp(1.f - D / 6000.f, 0.f, 1.f)); Quiet = FMath::Max(Quiet, 2.f + 5.f * Loud); }
 	if (OpenNow < 0.25f) { return; }      // kapalı yerde yansımaları odanın yankısı taşır
 	struct FBack { float Wait, Gain, Cut; int32 i; }; TArray<FBack, TInlineAllocator<8>> Back;

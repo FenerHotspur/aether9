@@ -25,7 +25,7 @@ def isikla(*a,**k): pass      # ortak ışık kodu Florida'da zaten derleniyor
 b['isikla']=isikla;b.update(JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1);import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
-    if isinstance(d,ast.Assign) and t.startswith('ES='): exec(t,b)
+    if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=')): exec(t,b)
     if isinstance(d,ast.FunctionDef) and d.name=='es_doku': exec(t,b)
     if isinstance(d,ast.FunctionDef) and any(ad in (ast.get_source_segment(kay,q) or '') for q in d.decorator_list): exec(t+'\n_()',b)
 YASAKLI='gy ay iy ir gr ga za kat bl bl2 yz ev'.split()      # MatF bu adları gökten bağlar: yerel değişken olamaz (28 Aralık: 'bl' zemini derletmedi)

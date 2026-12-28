@@ -79,3 +79,5 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Rıhtım: dört duba, iki palet, bir sandık, iki varil",-600,-1306,,"Dubalar vincin dönüş alanını ayırır; palet ve sandık motorun takozları, variller vincin yağı","işin gereği",KURGU yer
 6,"Teslim betonu (62 x 33 m) ve beyaz çizgi",745,-806,,"Kapıdan sonraki ilk düz yer: yük burada imzayla el değiştirir","AGIR_KURTARMA.md",KURGU yer
 6,"Teslim: iki ışık direği, iki duba, bir palet, bir bariyer",745,-812,,"Dorsenin duracağı yer gece de görünür","işin gereği",KURGU yer
+6,"Rıhtım: dört çift bağlama kazığı",-606,-1319,,"Mavnanın halatı bağlanır; betonun deniz kenarı boyunca","işin gereği",KURGU yer
+9,"Rıhtım kuşları: 4 kahverengi pelikan, 7 kara başlı martı",-606,-1330,,"Kazık ve rıhtım kenarı konacak yerdir; gürültüde suya kaçarlar","tür: Florida kıyısının yerlisi; davranış Reynolds 1987",tür gerçek; yer KURGU

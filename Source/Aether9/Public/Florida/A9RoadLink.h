@@ -4,13 +4,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Subsystems/WorldSubsystem.h"
+#include "Florida/A9FloridaSystem.h"
 #include "A9RoadLink.generated.h"
 
 class APawn;
 
 UCLASS()
-class AETHER9_API UA9RoadLink : public UTickableWorldSubsystem
+class AETHER9_API UA9RoadLink : public UA9FloridaSystem
 {
 	GENERATED_BODY()
 public:

@@ -5,7 +5,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Subsystems/WorldSubsystem.h"
+#include "Florida/A9FloridaSystem.h"
 #include "A9Ears.generated.h"
 
 class UPrimitiveComponent;
@@ -14,7 +14,7 @@ class USoundAttenuation;
 class USoundBase;
 
 UCLASS()
-class AETHER9_API UA9Ears : public UTickableWorldSubsystem
+class AETHER9_API UA9Ears : public UA9FloridaSystem
 {
 	GENERATED_BODY()
 public:
