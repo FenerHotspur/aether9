@@ -2,7 +2,8 @@
 
 Şarkıların sözü ve müziği bizimdir; hiçbir gerçek şarkıdan söz ya da ezgi alınmadı. Calvin Monroe kurgusal bir
 gece radyocusudur. Şarkılarda şaka yoktur; uçan vinç esprisi yalnız garajdaki tabelada kalır.
-Durum: sözler ve eşlikler yapıldı (`Tools/a9_sarki.py`, çalgı kayıtları VSCO 2 CE, CC0; şarkıcının ezgisini şimdilik trombon tutuyor). Şarkı sesi yok; o gelince
+Durum: sözler ve eşlikler yapıldı (`Tools/a9_sarki.py`, çalgı kayıtları VSCO 2 CE, CC0; şarkıcının ezgisini şimdilik trombon tutuyor). Şarkı sesi yok; oyuna girmedi.
+
 
 ## 1. Leave the Porch Light On
 Ağır gospel, 12/8, Fa majör, dakikada 58 vuruş. Piyano, org, kontrbas. Fırlatmaya giden kocasını bekleyen kadın.
