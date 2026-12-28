@@ -919,6 +919,9 @@ void UA9MainMenuWidget::BuildRows()
 	case EA9MenuPanel::Gamepad:
 		AddRow(I::PadNames, K::Stepper, TEXT("Button Names"), TEXT("Automatic Follows the Controller That Is Plugged In"));
 		AddRow(I::PadRumble, K::Stepper, TEXT("Vibration"), TEXT("Engine, Touchdown, Docking and Alarms"));
+		AddRow(I::PadMotor, K::Stepper, TEXT("Engine Vibration"), TEXT("How Much of the Engine Reaches Your Hands"));
+		AddRow(I::PadRoad, K::Stepper, TEXT("Road Vibration"), TEXT("How Much of the Road Reaches Your Hands"));
+		AddRow(I::PadTrigger, K::Stepper, TEXT("Trigger Resistance"), TEXT("Pedals Push Back. DualSense With a Cable Only"));
 		AddRow(I::PadSwap, K::Stepper, TEXT("Sticks"), TEXT("Swapped: Look With the Left Stick, Fly and Walk With the Right"));
 		AddRow(I::PadInner, K::Stepper, TEXT("Dead Zone"), TEXT("Raise This If the View Moves by Itself"));
 		AddRow(I::PadOuter, K::Stepper, TEXT("Outer Dead Zone"), TEXT("Raise This If Full Stick Never Gives Full Speed"));
@@ -1176,7 +1179,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	}
 	if (Item >= EA9MenuItem::SubSize && Item <= EA9MenuItem::SubArrow) { return A9Subs::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::SubSize)); }
 	if (Item >= EA9MenuItem::TalkMic && Item <= EA9MenuItem::TalkSpeed) { return A9Talk::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::TalkMic)); }
-	if (Item >= EA9MenuItem::PadNames && Item <= EA9MenuItem::Thruster) { return A9Gamepad::Label(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::PadNames)); }
+	if (Item >= EA9MenuItem::PadNames && Item <= EA9MenuItem::PadTrigger) { return A9Gamepad::Label(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::PadNames)); }
 	{
 		return FString();
 	}
@@ -1489,7 +1492,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	default:
 		if (Rows[Index].Item >= EA9MenuItem::SubSize && Rows[Index].Item <= EA9MenuItem::SubArrow) { A9Subs::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::SubSize), Direction); break; }
 		if (Rows[Index].Item >= EA9MenuItem::TalkMic && Rows[Index].Item <= EA9MenuItem::TalkSpeed) { A9Talk::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::TalkMic), Direction); break; }
-		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::Thruster) { return; }
+		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::PadTrigger) { return; }
 		A9Gamepad::Cycle(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::PadNames), Direction);
 		if (Rows[Index].Item == EA9MenuItem::PadRumble) { A9Gamepad::Kick(this, 0.7f, 0.35f, true); }      // seçilen gücü elde hisset
 		break;

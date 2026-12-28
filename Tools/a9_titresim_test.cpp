@@ -1,0 +1,23 @@
+// Dokunma motorunun sınavı, oyunsuz.  g++ -O2 -std=c++17 -ISource/Aether9/Public Tools/a9_titresim_test.cpp -o /tmp/tt && /tmp/tt
+#include "Haptics/A9HapticCore.h"
+#include <cstdio>
+#include <cstring>
+using namespace A9Haptic;
+static int Bad = 0; static void Ok(bool b, const char* N, float A = 0, float B = 0) { std::printf("%s %-58s %.3f %.3f\n", b ? "gecti " : "KALDI ", N, A, B); Bad += !b; }
+static FProfile Kamyon() { FProfile P; P.Engine=.44f;P.Road=.30f;P.RoadHeavy=.65f;P.RoadFull=2.6f;P.Bump=.75f;P.BumpFrom=.22f;P.BumpFull=1.5f;P.Shift=.42f;P.Spin=.42f;P.Skid=.5f;P.SkidHz=5;P.Strain=.22f;P.StrainFrom=.75f;P.Most=.42f;P.BrakeBase=2;P.BrakeGain=4.2f;P.BrakeLag=.28f;P.GasBase=1.6f;P.GasGain=2.2f;return P; }
+int main()
+{
+	const float Dt = 1.f / 50.f; FProfile P = Kamyon(); FGains G;
+	auto Run = [&](FMixer& M, FTelemetry T, float Sec, float& H, float& L) { FOut O; H = L = 0; int n = 0; for (float t = 0; t < Sec; t += Dt) { O = M.Step(Dt, &T, P, G); H += O.Heavy; L += O.Light; ++n; } H /= n; L /= n; return O; };
+	float H, L, H2, L2;
+	{ FMixer M; FTelemetry T; T.Rpm = 600; Run(M, T, 12, H, L); Run(M, T, 5, H, L); Ok(H < .08f && L < .05f, "rolantide duran kamyon elde vizildamaz", H, L); T.Torque = .9f; T.Rpm = 900; Run(M, T, .5f, H2, L2); Ok(H2 > H + .10f, "gaza basinca yuk duyulur", H2, L2); T.Rpm = 1600; Run(M, T, 12, H, L); Run(M, T, 3, H, L); Ok(H < H2 * .75f, "sabit yukte titresim soner", H, L); }
+	{ FMixer M; FTelemetry T; T.Rpm = 1200; T.Torque = .3f; Run(M, T, 8, H, L); T.Texture = .8f; Run(M, T, 2, H2, L2); Ok(L2 > L + .03f, "toprak yol asfalttan ayrilir", L, L2); T.bGround = false; T.Rough = 5; Run(M, T, 2, H2, L2); Ok(L2 <= L + .02f, "teker havadayken yol yok", L, L2); }
+	{ FMixer M; FTelemetry T; T.Rpm = 1200; Run(M, T, 6, H, L); T.Jolt = 1.4f; float Top = 0; FOut O; for (int i = 0; i < 4; ++i) { O = M.Step(Dt, &T, P, G); if (O.Heavy > Top) Top = O.Heavy; T.Jolt = 0; } Ok(Top > .5f, "cukur vurur", Top); for (int i = 0; i < 25; ++i) O = M.Step(Dt, &T, P, G); Ok(O.Heavy < .15f, "yarim saniye sonra vurus bitmistir", O.Heavy); }
+	{ FMixer M; FTelemetry T; T.Rpm = 1200; T.Brake = 1; FOut O = M.Step(Dt, &T, P, G); for (int i = 0; i < 6; ++i) O = M.Step(Dt, &T, P, G); const int A = O.L.Level; for (int i = 0; i < 60; ++i) O = M.Step(Dt, &T, P, G); Ok(O.L.Mode == Resist && O.L.Level >= 6 && A < O.L.Level, "havali fren gecikerek sertlesir", (float)A, O.L.Level); T.Air = 0; for (int i = 0; i < 30; ++i) O = M.Step(Dt, &T, P, G); Ok(O.L.Level <= 2, "hava yoksa pedal bosalir", O.L.Level); T.Air = 1; T.Skid = .5f; for (int i = 0; i < 30; ++i) O = M.Step(Dt, &T, P, G); Ok(O.L.Mode == Shake, "kilitlenen teker tetikte titrer", O.L.Hz); }
+	{ FMixer M; FTelemetry T; T.Rpm = 1500; T.Torque = .8f; FOut O; for (int i = 0; i < 40; ++i) O = M.Step(Dt, &T, P, G); const int A = O.R.Level; T.bShift = true; for (int i = 0; i < 8; ++i) O = M.Step(Dt, &T, P, G); Ok(A >= 2 && O.R.Mode == Free, "vites degisirken gaz tetigi bosalir", (float)A, O.R.Level); }
+	{ FMixer M; FProfile S; S.Thrust = .55f; S.Most = .6f; FTelemetry T; T.bGround = false; T.Rough = 9; T.Texture = 9; FOut O; float Top = 0; for (int i = 0; i < 200; ++i) { O = M.Step(Dt, &T, S, G); Top = O.Heavy + O.Light > Top ? O.Heavy + O.Light : Top; } Ok(Top == 0.f, "uzayda suzulurken tam sessizlik", Top); M.Strike(.5f, .06f, false, 1); O = M.Step(Dt, &T, S, G); Ok(O.Light > .4f, "itici tek kisa vurus", O.Light); for (int i = 0; i < 6; ++i) O = M.Step(Dt, &T, S, G); Ok(O.Light == 0.f, "ve hemen susar", O.Light); }
+	{ FMixer M; FTelemetry T; T.Rpm = 2000; T.Torque = 1; T.Rough = 6; T.Texture = 2; T.Spin = 1; T.Skid = 1; T.Strain = 1; Run(M, T, 4, H, L); Ok(H <= .43f && L <= .43f, "ust uste binen etkiler tavani asmaz", H, L); G.Master = 0; FOut O = M.Step(Dt, &T, P, G); Ok(O.Heavy + O.Light == 0.f, "kapali kapalidir"); G.Master = 1; G.Trigger = 0; O = M.Step(Dt, &T, P, G); Ok(O.L.Mode == Free && O.R.Mode == Free, "tetik ayari kapaliyken tetik bos"); G.Trigger = 1; O = M.Step(Dt, nullptr, P, G); Ok(O.L.Mode == Free && O.R.Mode == Free, "aractan inince tetikler bosalir"); }
+	{ FMixer M; for (int i = 0; i < 40; ++i) M.Strike(.2f, .3f, false, 0); M.Strike(1.f, .3f, true, 2); FOut O = M.Step(Dt, nullptr, P, G); Ok(O.Heavy > .95f, "kucuk dokunuslar carpmayi bastirmaz", O.Heavy); }
+	{ uint8_t B[11]; Encode({ Resist, 3, 8, 0 }, B); Ok(B[0] == 0x21 && B[1] == 0xF8 && B[2] == 0x03 && B[3] == 0x00 && B[4] == 0xFE && B[5] == 0xFF && B[6] == 0x3F, "direnc bayt duzeni"); Encode({ Shake, 0, 1, 24 }, B); Ok(B[0] == 0x26 && B[1] == 0xFF && B[2] == 0x03 && B[3] == 0 && B[9] == 24, "titresim bayt duzeni"); Encode({}, B); Ok(B[0] == 5 && B[1] == 0, "bos bayt duzeni"); }
+	std::printf("%s, %d kusur\n", Bad ? "KALDI" : "GECTI", Bad); return Bad;
+}

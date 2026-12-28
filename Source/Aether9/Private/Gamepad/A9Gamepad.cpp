@@ -1,6 +1,7 @@
 // A9Gamepad.cpp
 
 #include "Gamepad/A9Gamepad.h"
+#include "Haptics/A9Haptics.h"
 
 #include "A9SonyPad.h"
 #include "Components/PrimitiveComponent.h"
@@ -198,7 +199,7 @@ namespace A9Gamepad
 		APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
 		if (!PC || S < 0.01f || !GPad) { return; }
 		if (CVarTrace.GetValueOnGameThread()) { UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM %.2f %.2f sn %s"), S, Seconds, *GetNameSafe(Context)); }
-		if (UA9GamepadSubsystem* G = W->GetGameInstance() ? W->GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { ++G->NumKicks; G->LastKick = S; G->Knock(S, Seconds, bHeavy); }
+		if (UA9GamepadSubsystem* G = W->GetGameInstance() ? W->GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { ++G->NumKicks; G->LastKick = S; if (UA9Haptics* H = UA9Haptics::Get(Context)) { H->Strike(FMath::Clamp(Strength, 0.f, 1.f), Seconds, bHeavy, Strength > 0.5f ? 2 : 0); } }
 	}
 
 	void SetHum(const UObject* Context, float Level)
@@ -226,7 +227,10 @@ namespace A9Gamepad
 			{ TEXT("a9.PadTetikBas"), TEXT("TriggerStart"), 0, 40, 4, {} },
 			{ TEXT("a9.PadTetikSon"), TEXT("TriggerEnd"), 60, 100, 5, {} },
 			{ TEXT("a9.UcusKontrol"), TEXT("FlightControl"), 0, 3, 1, { TEXT("By Flight Model"), TEXT("Assisted"), TEXT("Realistic"), TEXT("Precision") } },
-			{ TEXT("a9.IticiTepki"), TEXT("ThrusterResponse"), 50, 150, 25, {} } };
+			{ TEXT("a9.IticiTepki"), TEXT("ThrusterResponse"), 50, 150, 25, {} },
+			{ TEXT("a9.PadTitresimMotor"), TEXT("EngineVibration"), 0, 100, 25, {} },
+			{ TEXT("a9.PadTitresimYol"), TEXT("RoadVibration"), 0, 100, 25, {} },
+			{ TEXT("a9.PadTetikGuc"), TEXT("TriggerResistance"), 0, 2, 1, { TEXT("Off"), TEXT("Weak"), TEXT("Strong") } } };
 		return List;
 	}
 
@@ -492,41 +496,27 @@ void UA9GamepadSubsystem::PadLost()
 	Menu->ShowMenu(true);
 }
 
-void UA9GamepadSubsystem::Knock(float Strength, float Seconds, bool bHeavy)
-{
-	if (Knocks.Num() > 11) { Knocks.RemoveAt(0); }
-	Knocks.Add({ Strength, FMath::Max(Seconds, 0.03f), FMath::Max(Seconds, 0.03f), bHeavy });
-}
+void UA9GamepadSubsystem::SetHum(float Level) { if (UA9Haptics* H = UA9Haptics::Get(this)) { H->Hum(Level); } }
 
 void UA9GamepadSubsystem::Mix(float Dt)
 {
-	// Eskiden her vuruş kumandaya kendisi yazıyordu: yenisi eskisini kesiyor, sürekli titreşim saniyede sekiz ayrı vuruşa bölünüyor ve en yüksek değerinde takılı kalıyordu (sahip, 28 Aralık 22:10).
 	UWorld* W = GetWorld(); const UA9MenuSubsystem* Menu = W && W->IsGameWorld() ? W->GetSubsystem<UA9MenuSubsystem>() : nullptr;
-	const bool bOff = !W || !W->IsGameWorld() || W->IsPaused() || !GPad || (Menu && Menu->IsMenuOpen());
-	HumFor -= Dt; if (HumFor <= 0.f || bOff) { HumWant = 0.f; }
-	Hum = FMath::FInterpTo(Hum, HumWant, Dt, HumWant > Hum ? 14.f : 9.f); if (Hum < 0.02f && HumWant <= 0.f) { Hum = 0.f; }
-	const float Scale = FMath::Clamp(Pct(CVarRumble), 0.f, 1.5f);
-	float Heavy = Scale * 0.42f * FMath::Max(Hum - 0.22f, 0.f), Light = Hum > 0.03f ? Scale * (0.03f + 0.34f * Hum) : 0.f;
-	for (int32 i = Knocks.Num() - 1; i >= 0; --i)
-	{
-		FKnock& K = Knocks[i]; const float E = K.Strength * FMath::Min(1.f, 1.6f * K.Left / K.Long);      // vuruş birden gelir, sonunda söner
-		if (K.bHeavy) { Heavy = FMath::Max(Heavy, E); Light = FMath::Max(Light, 0.45f * E); } else { Light = FMath::Max(Light, E); }
-		K.Left -= Dt; if (K.Left <= 0.f) { Knocks.RemoveAt(i); }
-	}
-	if (bOff) { Knocks.Reset(); Heavy = Light = 0.f; }
-	Heavy = Heavy < 0.03f ? 0.f : FMath::Min(Heavy, 1.f); Light = Light < 0.03f ? 0.f : FMath::Min(Light, 1.f);
+	const bool bOff = !W || !W->IsGameWorld() || !GPad || (W->IsPaused() && !(Menu && Menu->IsMenuOpen()));      // menüde yalnız seçilen gücün denemesi duyulur
+	UA9Haptics* Hap = UA9Haptics::Get(this); if (!Hap) { return; }
+	const A9Haptic::FOut O = Hap->Step(Dt, bOff);
 	SentFor += Dt;
-	const bool bStop = Heavy + Light <= 0.f && SentHeavy + SentLight > 0.f;
+	const uint8 Trig[8] = { O.L.Mode, O.L.From, O.L.Level, O.L.Hz, O.R.Mode, O.R.From, O.R.Level, O.R.Hz };
 	if (Processor && Processor->Sony.IsOpen())
 	{
-		if (bStop || FMath::Abs(Heavy - SentHeavy) > 0.012f || FMath::Abs(Light - SentLight) > 0.012f || (SentFor > 1.f && Heavy + Light > 0.f)) { if (Processor->Sony.Rumble(Heavy, Light)) { SentHeavy = Heavy; SentLight = Light; SentFor = 0.f; } }
+		const bool bStop = O.Heavy + O.Light <= 0.f && SentHeavy + SentLight > 0.f, bNew = bStop || FMath::Abs(O.Heavy - SentHeavy) > 0.012f || FMath::Abs(O.Light - SentLight) > 0.012f || (Processor->Sony.HasTriggers() && FMemory::Memcmp(Trig, SentTrig, 8) != 0) || (SentFor > 1.f && O.Heavy + O.Light > 0.f);
+		if (bNew && SentFor >= 1.f / 62.f && Processor->Sony.Send(O)) { SentHeavy = O.Heavy; SentLight = O.Light; SentFor = 0.f; FMemory::Memcpy(SentTrig, Trig, 8); ++NumSent; }      // yazılamadıysa bir sonraki karede yeniden denenir
 		return;
 	}
-	SentHeavy = Heavy; SentLight = Light;
+	SentHeavy = O.Heavy; SentLight = O.Light;
 	APlayerController* PC = !bOff && W ? W->GetFirstPlayerController() : nullptr; if (!PC) { return; }
 	const float Hold = Dt * 1.5f + 0.01f;      // bir sonraki kareye kadar; üst üste gelenlerin en güçlüsü duyulur
-	if (Heavy > 0.f) { PC->PlayDynamicForceFeedback(Heavy, Hold, true, false, true, false); }
-	if (Light > 0.f) { PC->PlayDynamicForceFeedback(Light, Hold, false, true, false, true); }
+	if (O.Heavy > 0.f) { PC->PlayDynamicForceFeedback(O.Heavy, Hold, true, false, true, false); }
+	if (O.Light > 0.f) { PC->PlayDynamicForceFeedback(O.Light, Hold, false, true, false, true); }
 }
 
 bool UA9GamepadSubsystem::TestSony(const uint8* Report, int32 Bytes, uint16 Product)
@@ -550,7 +540,7 @@ void UA9GamepadSubsystem::Tick(float)
 		if (bWas && !Processor->Sony.IsOpen()) { PadLost(); }
 	}
 	Feel(Dt); Mix(Dt);
-	if (CVarTrace.GetValueOnGameThread() && (TraceIn -= Dt) <= 0.f) { TraceIn = 0.25f; UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM cikis agir %.2f hafif %.2f surekli %.2f vurus %d"), SentHeavy, SentLight, Hum, Knocks.Num()); }
+	if (CVarTrace.GetValueOnGameThread() && (TraceIn -= Dt) <= 0.f) { TraceIn = 0.25f; UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM cikis agir %.2f hafif %.2f, kumandaya yazilan %d, dusus %d"), SentHeavy, SentLight, NumSent, NumKicks); }
 }
 
 void UA9GamepadSubsystem::Feel(float Dt)

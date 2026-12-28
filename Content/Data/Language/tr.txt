@@ -6377,3 +6377,10 @@ Not tested. The dogs are grateful.	Denenmedi. Köpekler minnettar.
 Heard in three counties.	Üç ilçeden duyuldu.
 Countdown rehearsal	Geri sayım provası
 Needs the six above.	Yukarıdaki altısını bekliyor.
+Engine Vibration	Motor titreşimi
+How Much of the Engine Reaches Your Hands	Motorun ne kadarı elinize ulaşsın
+Road Vibration	Yol titreşimi
+How Much of the Road Reaches Your Hands	Yolun ne kadarı elinize ulaşsın
+Trigger Resistance	Tetik direnci
+Pedals Push Back. DualSense With a Cable Only	Pedallar geri iter. Yalnız kabloyla bağlı DualSense
+Weak	Zayıf

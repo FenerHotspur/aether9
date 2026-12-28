@@ -56,6 +56,7 @@ private:
 	TWeakObjectPtr<AA9HeavyTruck> Truck, Freed;
 	TMap<FName, FVector> Pivot;
 	double LoadKg = 0.0; FVector LoadAt = FVector::ZeroVector, Gap = FVector::ZeroVector;
+	float TugKn = 0.f;
 	float Leg = 1.f, LegTo = 1.f, Turned = 0.f, Rise[4] = { 0.f, 0.f, 0.f, 0.f }, Settle = -1.f, Click = 0.f, Away = 0.f;
 	TMap<TWeakObjectPtr<AActor>, double> WasOff;
 	/** Sarsıntı sesi: dorsenin dingil üstündeki hızının değişimi. */

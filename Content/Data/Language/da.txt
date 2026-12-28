@@ -6377,3 +6377,10 @@ Not tested. The dogs are grateful.	Ikke afprøvet. Hundene er taknemmelige.
 Heard in three counties.	Hørt i tre amter.
 Countdown rehearsal	Prøve på nedtællingen
 Needs the six above.	Venter på de seks ovenfor.
+Engine Vibration	Motorvibration
+How Much of the Engine Reaches Your Hands	Hvor meget af motoren dine hænder mærker
+Road Vibration	Vejvibration
+How Much of the Road Reaches Your Hands	Hvor meget af vejen dine hænder mærker
+Trigger Resistance	Modstand i aftrækkerne
+Pedals Push Back. DualSense With a Cable Only	Pedalerne skubber igen. Kun DualSense med kabel
+Weak	Svag

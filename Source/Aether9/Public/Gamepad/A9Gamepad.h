@@ -90,8 +90,6 @@ public:
 	float CalibrationLeft() const;
 	/** Kumanda koptu: oyunu durdurur, menüyü açar. */
 	void PadLost();
-	/** Bir vuruşu karıştırıcıya ekler. */
-	void Knock(float Strength, float Seconds, bool bHeavy);
 	FString Report() const;
 	/** Test: Sony raporunu gerçek aygıttan gelmiş gibi aynı yoldan verir. */
 	bool TestSony(const uint8* Report, int32 Bytes, uint16 Product);
@@ -99,20 +97,18 @@ public:
 	/** Başka bir motorun sürekli titreşimi (fırlatma, yörünge ateşlemesi); her kare yenilenir. */
 	float RcsQuiet = 10.f;
 	bool bWasRcs = false;
-	void SetHum(float Level) { HumWant = HumFor > 0.09f ? FMath::Max(HumWant, Level) : Level; HumFor = 0.1f; }
-	int32 NumKicks = 0, NumLost = 0;
+	void SetHum(float Level);
+	int32 NumKicks = 0, NumLost = 0, NumSent = 0;
 	float LastKick = 0.f;
 
 private:
 	void Feel(float Dt);
-	/** Bütün vuruşlar ve sürekli titreşim tek yerde toplanır; kumandaya yalnız sonuç gider. */
+	/** Dokunma motorunun (UA9Haptics) çıktısını kumandaya yazar: saniyede en çok 60 kez, yalnız değişince. */
 	void Mix(float Dt);
-	struct FKnock { float Strength, Left, Long; bool bHeavy; };
-	TArray<FKnock> Knocks;
-	float HumWant = 0.f, SentHeavy = 0.f, SentLight = 0.f, SentFor = 0.f, TraceIn = 0.f;
+	float SentHeavy = 0.f, SentLight = 0.f, SentFor = 0.f, TraceIn = 0.f;
 	TSharedPtr<class FA9PadProcessor> Processor;
 	TWeakObjectPtr<ASpacecraftActor> Craft;
-	float Hum = 0.f, HumFor = 0.f;
+	uint8 SentTrig[8] = {};
 	float Rescan = 0.f, WasThrust = 0.f, WasSink = 0.f;
 	bool bWasLanded = true, bWasAlarm = false;
 	FDelegateHandle LostHandle, FrameHandle;

@@ -38,7 +38,9 @@ public:
 	FQuat Heading() const { return Skin->GetComponentQuat(); }
 	bool BeamsOn() const { return Head > 0; }
 	int32 Turning() const { return Signal != 0 && Blink < 0.5f ? Signal : 0; }
-	void Hitch(AActor* Trailer) { Mate = Trailer; }
+	void Hitch(AActor* Trailer) { Mate = Trailer; TugNow = 0.f; }
+	/** Beşinci tekerde pimin çektiği ya da ittiği kuvvet, kN: dorse her karede söyler. */
+	void Tugged(float Kn) { TugNow = Kn; }
 	void TakeAir(double Psi) { Air = FMath::Max(Air - Psi, 0.0); }
 
 protected:
@@ -48,9 +50,12 @@ protected:
 	virtual void Cabin(float Dt) override;
 	virtual void Sound(float Dt) override;
 	virtual bool OwnRattle() const override { return true; }
+	virtual A9Haptic::EMachine Machine_() const override { return A9Haptic::Truck; }
+	virtual void Feels(A9Haptic::FTelemetry& T) override;
 	virtual void OnHorn() override;
 
 private:
+	float TugNow = 0.f;
 	/** Hava (psi), su (C), motor suyu miktarı (0..1). */
 	double Air = 82.0, Water = 32.0, Coolant = 1.0, Outside = 29.0;
 	bool bSeized = false, bPump = true, bHeater = false, bPanel = false, bWasHand = true, bFastIdle = false;

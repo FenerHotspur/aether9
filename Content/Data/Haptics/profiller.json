@@ -1,0 +1,13 @@
+{
+  "_": "Dokunma profilleri (sahip, 28 Aralik 2026 22:20). Sayilar 0-1 motor gucu, tetikler 0-8 sertlik. Alanlar: Source/Aether9/Public/Haptics/A9HapticCore.h FProfile. Yazilmayan alan 0 ya da oradaki varsayilan.",
+  "Car":        { "Engine": 0.22, "Road": 0.26, "RoadHeavy": 0.25, "RoadFull": 3.0, "Bump": 0.55, "BumpFrom": 0.35, "BumpFull": 2.2, "Shift": 0.22, "Spin": 0.40, "Skid": 0.45, "SkidHz": 7, "Impact": 1.0, "Most": 0.38, "BrakeBase": 1.2, "BrakeGain": 3.0, "BrakeFrom": 2, "GasBase": 1.0, "GasGain": 1.0, "GasFrom": 1 },
+  "Bicycle":    { "Road": 0.30, "RoadHeavy": 0.05, "RoadFull": 6.0, "Bump": 0.50, "BumpFrom": 0.45, "BumpFull": 2.6, "Skid": 0.35, "SkidHz": 9, "Impact": 0.9, "Most": 0.34, "BrakeBase": 1.6, "BrakeGain": 2.2, "BrakeFrom": 2 },
+  "Truck":      { "Engine": 0.44, "Road": 0.30, "RoadHeavy": 0.65, "RoadFull": 2.6, "Bump": 0.75, "BumpFrom": 0.22, "BumpFull": 1.5, "Shift": 0.42, "Spin": 0.42, "Skid": 0.50, "SkidHz": 5, "Impact": 1.0, "Strain": 0.22, "StrainFrom": 0.75, "Most": 0.42, "BrakeBase": 2.0, "BrakeGain": 4.2, "BrakeLag": 0.28, "BrakeFrom": 2, "GasBase": 1.6, "GasGain": 2.2, "GasFrom": 1 },
+  "Trailer":    { "Road": 0.20, "RoadHeavy": 0.8, "Bump": 0.45, "Impact": 1.0, "Strain": 0.30, "Most": 0.35 },
+  "Crane":      { "Engine": 0.12, "Strain": 0.40, "StrainFrom": 0.45, "Flow": 0.22, "Bump": 0.6, "BumpFrom": 0.10, "BumpFull": 0.9, "Impact": 0.9, "Most": 0.36, "BrakeBase": 1.0, "GasBase": 1.0, "GasGain": 4.0 },
+  "Helicopter": { "Engine": 0.06, "Blade": 0.26, "Road": 0.40, "RoadHeavy": 0.8, "RoadFull": 3.5, "Bump": 0.7, "BumpFrom": 0.3, "Impact": 1.0, "Most": 0.42, "GasBase": 1.2, "GasGain": 1.8 },
+  "Aircraft":   { "Engine": 0.16, "Road": 0.45, "RoadHeavy": 0.7, "RoadFull": 3.0, "Bump": 0.8, "BumpFrom": 0.3, "Impact": 1.0, "Most": 0.42 },
+  "Spacecraft": { "Thrust": 0.55, "Impact": 1.0, "Most": 0.60, "GasBase": 1.0, "GasGain": 2.0 },
+  "Rover":      { "Road": 0.24, "RoadHeavy": 0.15, "RoadFull": 1.6, "Bump": 0.55, "BumpFrom": 0.15, "BumpFull": 1.0, "Spin": 0.25, "Impact": 0.9, "Most": 0.30, "GasBase": 0.8, "GasGain": 0.8 },
+  "Mars":       { "Road": 0.26, "RoadHeavy": 0.25, "RoadFull": 1.8, "Bump": 0.55, "BumpFrom": 0.12, "BumpFull": 0.9, "Spin": 0.30, "Impact": 0.9, "Strain": 0.2, "Most": 0.32, "GasBase": 1.2, "GasGain": 1.8 }
+}

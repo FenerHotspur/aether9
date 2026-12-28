@@ -1,5 +1,6 @@
 // A9Lowboy.cpp : alçak dorse, beşinci teker bağlantısı, ayaklar, hava hortumları.
 #include "Florida/A9Lowboy.h"
+#include "Haptics/A9Haptics.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9HeavyTruck.h"
 #include "Components/BoxComponent.h"
@@ -113,7 +114,7 @@ void AA9Lowboy::Couple(AA9HeavyTruck* T)
 }
 void AA9Lowboy::Join(AA9HeavyTruck* T)
 {
-	Truck = T; Mate = T; T->Hitch(this);
+	Truck = T; Mate = T; T->Hitch(this); if (UA9Haptics* H = UA9Haptics::Get(this); H && T->IsPlayerControlled()) { H->Strike(FMath::Clamp(0.45f + 0.5f * static_cast<float>(FMath::Abs(T->Pace())), 0.f, 1.f), 0.16f, true, 2); }      // çene pimi kapar: tok bir vuruş, giriş hızıyla
 	const FTransform A = T->Frame()->GetComponentTransform(), B = Body->GetComponentTransform();
 	Gap = A.InverseTransformPosition(Pin()) - A.InverseTransformPosition(T->Plate()); Settle = 0.f;
 	Hinge = NewObject<UPhysicsConstraintComponent>(this); Hinge->SetupAttachment(Body); Hinge->SetWorldLocationAndRotation(Pin(), T->Heading());
@@ -205,6 +206,7 @@ void AA9Lowboy::Tick(float Dt)
 	if (!bReady || !Part.Num()) { return; }
 	Rattle(Dt);
 	AA9HeavyTruck* T = Truck.Get();
+	if (T && Hinge && T->IsPlayerControlled()) { FVector Lin, Ang; Hinge->GetConstraintForce(Lin, Ang); TugKn = FMath::FInterpTo(TugKn, static_cast<float>(FVector::DotProduct(Lin, T->Heading().GetForwardVector()) * 1e-5), Dt, 10.f); T->Tugged(TugKn); }      // pimin çektiği: elde duyulur
 	Away = FMath::Max(Away - Dt, 0.f);
 	if (!T && Away <= 0.f)      // beşinci teker pimin altına geldi mi
 	{

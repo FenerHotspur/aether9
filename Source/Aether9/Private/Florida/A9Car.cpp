@@ -1,5 +1,6 @@
 // A9Car.cpp : bkz. A9Car.h. Kütle, çekiş, vites ve tutunma eski aracın sayılarıdır; yer teması, yalpa, yokuş, çukur ve çarpışma artık fizikten gelir.
 
+#include "Haptics/A9Haptics.h"
 #include "Florida/A9Car.h"
 #include "Florida/A9Birds.h"
 
@@ -411,9 +412,27 @@ void AA9Car::Tick(float Dt)
 		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -60.f, 60.f); Stick = FVector2D::ZeroVector; }
 		else if (FMath::Abs(SeenV.load()) > 3.0) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, -4.f, Dt, 1.1f); }      // giderken bakış yola döner
 		Eye->SetRelativeRotation(FRotator(LookPitch, LookYaw, 0.f));
-		Sound(Dt); Road(Dt, Soil); Cabin(Dt);
+		Sound(Dt); Road(Dt, Soil); Cabin(Dt); Feel(Dt, Soil);
 		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = OpenCab(); }
 	}
+}
+
+void AA9Car::Feel(float Dt, float Soil)
+{
+	UA9Haptics* H = UA9Haptics::Get(this); if (!H || Dt < 1e-4f) { return; }
+	A9Haptic::FTelemetry T; const float V = static_cast<float>(SeenV.load()), Fast = FMath::Abs(V);
+	const FVector Now = Body->GetPhysicsLinearVelocityAtPoint(Eye->GetComponentLocation()) * 0.01; const float Skid = SeenSkid.exchange(0.f), Spin_ = SeenSpin.exchange(0.f);
+	if (!bFelt || Since < 0.2f) { bFelt = true; FeltV = Now; FeltShake = 0.f; for (int32 i = 0; i < 4; ++i) { FeltPress[i] = SeenPress[i].load(); } }
+	const FVector Step = Now - FeltV; FeltV = Now; const float Bob = static_cast<float>(FVector::DotProduct(Step, Skin->GetUpVector())) / Dt;
+	FeltShake = FMath::FInterpTo(FeltShake, FMath::Min(Bob * Bob, 900.f), Dt, 7.f); T.Rough = FMath::Max(FMath::Sqrt(FeltShake) - 0.25f, 0.f) * FMath::Clamp(Fast / 2.f, 0.f, 1.f);
+	T.Texture = (0.10f + 1.10f * FMath::Clamp(Soil, 0.f, 1.f)) * FMath::Min(Fast / 12.f, 1.4f);
+	for (int32 i = 0; i < 4; ++i) { const float P = SeenPress[i].load(); T.Jolt = FMath::Max(T.Jolt, (P - FeltPress[i]) / Dt); FeltPress[i] = P; }
+	const float Lost = static_cast<float>(Step.Size()); if (Since > 1.5f && Lost < 40.f) { T.Impact = FMath::Max(Lost - 0.25f - 14.f * Dt, 0.f); }
+	const bool bStop = (Gas < 0.f && V > 0.3f) || (Gas > 0.f && V < -0.3f);
+	T.Rpm = static_cast<float>(SeenRpm.load()); T.Gas = bStop ? 0.f : FMath::Abs(Gas); T.Brake = bStop ? FMath::Abs(Gas) : 0.f; T.Torque = FMath::FInterpTo(FeltAir, T.Gas, Dt, 9.f); FeltAir = T.Torque;
+	T.Speed = V; T.Spin = Spin_; T.Skid = Skid; T.Gear = SeenGear.load(); T.bGround = SeenDown.load() > 0; T.bShift = Box.bBox && Fast > 0.8f && SeenClutch.load() > 0.45;
+	if (T.bShift) { T.Torque *= 1.f - static_cast<float>(SeenClutch.load()); }
+	Feels(T); H->Feed(Machine_(), T);
 }
 
 void AA9Car::Sound(float Dt)
@@ -542,7 +561,11 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 		if (bAnchor) { Side -= FVector::DotProduct(Slip, S) * Share * 40.0; }
 		if (O.bHand && Fast < 0.6) { Along = -Roll * Share * 9.0 - (bAnchor ? FVector::DotProduct(Slip, F) * Share * 40.0 : 0.0); }      // park: yokuşta kaymaz
 		const double All = FMath::Sqrt(Side * Side + Along * Along);
-		if (All > Limit) { Side *= Limit / All; Along *= Limit / All; }
+		if (All > Limit)
+		{
+			if (Fast > 1.0 && Limit > 1.0) { const float Over = static_cast<float>(FMath::Min(All / Limit - 1.0, 2.0)); std::atomic<float>& To = Stop > 0.0 || O.bHand ? SeenSkid : SeenSpin; if (Over > To.load()) { To.store(Over); } }      // yalnız okunur: ele ve kulağa gider
+			Side *= Limit / All; Along *= Limit / All;
+		}
 		Push(S * Side + F * Along, C + Up * 18.0);      // kuvvet biraz yukarıdan: gövde fazla yatmasın
 	}
 	Force -= V.GetSafeNormal() * R.Drag * FMath::Square(V.Size() * 0.01);

@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
 #include <atomic>
+#include "Haptics/A9HapticCore.h"
 #include "A9Car.generated.h"
 
 class AA9Walker;
@@ -145,6 +146,12 @@ protected:
 	virtual void Rolling() {}
 	float Walls(float Dt); float NearWall = 0.f;
 	void Road(float Dt, float Soil);
+	/** Dokunma motoruna aracın o anki fiziğini verir (sahip, 28 Aralık 22:20). Sayılar fizikten okunur; alt sınıf kendi parçalarını ekler. */
+	void Feel(float Dt, float Soil);
+	virtual A9Haptic::EMachine Machine_() const { return A9Haptic::Car; }
+	virtual void Feels(A9Haptic::FTelemetry& T) {}
+	std::atomic<float> SeenSpin{ 0.f }, SeenSkid{ 0.f };      // lastikten tuttuğundan ne kadar fazlası istendi (çekişte, frende)
+	float FeltPress[4] = { 0.f, 0.f, 0.f, 0.f }, FeltAir = 0.f, FeltShake = 0.f; FVector FeltV = FVector::ZeroVector; bool bFelt = false;
 	virtual bool OwnRattle() const { return false; }
 	UPROPERTY() TObjectPtr<UAudioComponent> Gravel;
 	float Dirt = 0.f, StoneIn = 1.f, Shiver = 0.f, RattleIn = 0.f; int32 Rattles = 0; bool bRollOff = false;      // sayaç ve susturma: yol sesini tek başına sınamak için (a9.Mp08 yolsus)

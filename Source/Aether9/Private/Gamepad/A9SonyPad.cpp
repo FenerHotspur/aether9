@@ -126,16 +126,16 @@ bool FA9SonyPad::Poll(FA9SonyState& Out)
 	return bNew;
 }
 
-bool FA9SonyPad::Rumble(float Heavy, float Light)
+bool FA9SonyPad::Send(const A9Haptic::FOut& Out)
 {
 	if (!Device || !bUsb) { return true; }   // Bluetooth raporu ek denetim kodu ister; desteklenmiyor
 	OVERLAPPED* O = static_cast<OVERLAPPED*>(WriteState);
 	DWORD Done = 0;
 	if (bWriting && !::GetOverlappedResult(static_cast<HANDLE>(Device), O, &Done, 0) && ::GetLastError() == ERROR_IO_INCOMPLETE) { return false; }
 	FMemory::Memzero(Out48);
-	const uint8 H = static_cast<uint8>(FMath::Clamp(Heavy, 0.f, 1.f) * 255.f), L = static_cast<uint8>(FMath::Clamp(Light, 0.f, 1.f) * 255.f);
+	const uint8 H = static_cast<uint8>(FMath::Clamp(Out.Heavy, 0.f, 1.f) * 255.f), L = static_cast<uint8>(FMath::Clamp(Out.Light, 0.f, 1.f) * 255.f);
 	DWORD Size = 48;
-	if (Product == 0x0CE6 || Product == 0x0DF2) { Out48[0] = 0x02; Out48[1] = 0x03; Out48[3] = L; Out48[4] = H; if (Product == 0x0DF2) { Size = 64; } }
+	if (Product == 0x0CE6 || Product == 0x0DF2) { Out48[0] = 0x02; Out48[1] = 0x03 | 0x04 | 0x08; Out48[3] = L; Out48[4] = H; A9Haptic::Encode(Out.R, Out48 + 11); A9Haptic::Encode(Out.L, Out48 + 22); if (Product == 0x0DF2) { Size = 64; } }
 	else { Out48[0] = 0x05; Out48[1] = 0x01; Out48[4] = L; Out48[5] = H; Size = 32; }
 	::ResetEvent(O->hEvent);
 	bWriting = ::WriteFile(static_cast<HANDLE>(Device), Out48, Size, nullptr, O) || ::GetLastError() == ERROR_IO_PENDING;
@@ -151,7 +151,7 @@ void FA9SonyPad::Close()
 	DWORD Done = 0;
 	if (bPending) { ::GetOverlappedResult(static_cast<HANDLE>(Device), R, &Done, 1); }
 	if (bWriting) { ::GetOverlappedResult(static_cast<HANDLE>(Device), W, &Done, 1); }
-	bWriting = false; Rumble(0.f, 0.f); if (bWriting && !::GetOverlappedResultEx(static_cast<HANDLE>(Device), W, &Done, 60, 0)) { ::CancelIoEx(static_cast<HANDLE>(Device), nullptr); ::GetOverlappedResult(static_cast<HANDLE>(Device), W, &Done, 1); }      // kumanda titrerken bırakılmaz
+	bWriting = false; Send(A9Haptic::FOut()); if (bWriting && !::GetOverlappedResultEx(static_cast<HANDLE>(Device), W, &Done, 60, 0)) { ::CancelIoEx(static_cast<HANDLE>(Device), nullptr); ::GetOverlappedResult(static_cast<HANDLE>(Device), W, &Done, 1); }      // kumanda titrerken bırakılmaz
 	::CloseHandle(static_cast<HANDLE>(Device));
 	::CloseHandle(R->hEvent); ::CloseHandle(W->hEvent);
 	delete R; delete W;
@@ -164,7 +164,7 @@ void FA9SonyPad::Close()
 bool FA9SonyPad::Scan() { return false; }
 bool FA9SonyPad::StartRead() { return false; }
 bool FA9SonyPad::Poll(FA9SonyState&) { return false; }
-bool FA9SonyPad::Rumble(float, float) { return true; }
+bool FA9SonyPad::Send(const A9Haptic::FOut&) { return true; }
 void FA9SonyPad::Close() {}
 
 #endif

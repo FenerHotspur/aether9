@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Gamepad/A9Gamepad.h"
+#include "Haptics/A9HapticCore.h"
 
 class FA9SonyPad
 {
@@ -14,7 +15,9 @@ public:
 	/** Yeni rapor geldiyse durumu doldurur. */
 	bool Poll(FA9SonyState& Out);
 	/** Yazıldıysa true. Önceki yazma sürüyorsa false: çağıran bir sonraki karede yeniden dener (dur komutu kaybolmaz). */
-	bool Rumble(float Heavy, float Light);
+	bool Send(const A9Haptic::FOut& Out);
+	/** Tetiklerinin direnci ayarlanabilen kumanda (DualSense, DualSense Edge) ve USB ile bağlı. */
+	bool HasTriggers() const { return Device && bUsb && (Product == 0x0CE6 || Product == 0x0DF2); }
 	bool IsOpen() const { return Device != nullptr; }
 	bool IsUsb() const { return bUsb; }
 	uint16 GetProduct() const { return Product; }

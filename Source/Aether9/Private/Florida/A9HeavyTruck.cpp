@@ -147,6 +147,13 @@ void AA9HeavyTruck::Cabin(float Dt)
 	NeedleNow[2] = !bKey ? NeedleNow[2] : static_cast<float>(FMath::Clamp(F < 180.0 ? -60.0 + 60.0 * (F - 100.0) / 80.0 : 60.0 * (F - 180.0) / 70.0, -62.0, 63.0));
 }
 
+/** Ağır çekicinin kendi parçaları: fren havası, suyun ısısı, beşinci tekerin yükü. */
+void AA9HeavyTruck::Feels(A9Haptic::FTelemetry& T)
+{
+	T.Brake = Pedal[1]; T.Air = static_cast<float>(FMath::Clamp(Air / 100.0, 0.0, 1.0)); T.Heat = static_cast<float>(FMath::Clamp((Water - 82.0) / 20.0, 0.0, 1.0)); T.Strain = FMath::Clamp(FMath::Abs(TugNow) / 95.f, 0.f, 1.5f);
+	if (T.Brake > 0.02f) { T.Gas = 0.f; }
+}
+
 void AA9HeavyTruck::Sound(float Dt)
 {
 	Super::Sound(Dt);
