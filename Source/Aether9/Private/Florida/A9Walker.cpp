@@ -159,9 +159,16 @@ void AA9Walker::Rest(const FVector& EyeAt, float Yaw, bool bBed)
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU %s"), bBed ? TEXT("uzandi") : TEXT("oturdu"));
 }
 
+void AA9Walker::Wake(const FVector& EyeAt, float Yaw, float Pitch)
+{
+	Seat = 1; SeatEye = SeatFrom = EyeAt; SeatYaw = Yaw; SeatAt = 1.f; Asleep = 0.f; GetCharacterMovement()->StopMovementImmediately(); GetCharacterMovement()->DisableMovement(); Eye->SetWorldLocation(EyeAt);
+	if (APlayerController* PC = Cast<APlayerController>(GetController())) { PC->SetControlRotation(FRotator(Pitch, Yaw, 0.0)); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 3.4f, FLinearColor::Black, true, false); } }
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU uyandi"));
+}
+
 void AA9Walker::Rise()
 {
-	Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	RiseFrom = Eye->GetComponentLocation(); RiseT = 0.f; Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti"));
 }
 
@@ -205,6 +212,10 @@ void AA9Walker::Tick(float Dt)
 	const float V = static_cast<float>(GetVelocity().Size2D());
 	const float High = (IsCrouched() ? 46.f : 76.f) - Dip + 0.9f * FMath::Sin(Bob * UE_TWO_PI) * FMath::Clamp(V / 540.f, 0.f, 1.f);
 	Eye->SetRelativeLocation(FVector(0.0, 0.0, FMath::FInterpTo(static_cast<float>(Eye->GetRelativeLocation().Z), High, Dt, IsCrouched() ? 10.f : 16.f)));
+	if (Seat == 0 && RiseT < 1.f)      // kalkış: göz yastıktan ya da koltuktan ayağa bir saniyede gelir, sıçramaz
+	{
+		RiseT = FMath::Min(1.f, RiseT + Dt / 1.15f); const float K = FMath::SmoothStep(0.f, 1.f, RiseT); FVector E = FMath::Lerp(RiseFrom, Eye->GetComponentLocation(), static_cast<double>(K)); E.Z -= 7.0 * FMath::Sin(UE_DOUBLE_PI * K) * (1.0 - K); Eye->SetWorldLocation(E);
+	}
 	if (Seat != 0)
 	{
 		SeatAt = FMath::Min(1.f, SeatAt + Dt / (Seat == 2 ? 1.6f : 0.9f));

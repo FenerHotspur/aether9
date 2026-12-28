@@ -34,6 +34,9 @@ public:
 	/** Oturur (koltuk, sandalye) ya da uzanır (yatak). Göz oraya yumuşakça gider; yürümek ya da aynı tuş kaldırır. Uzanınca göz kapanır ve saat akar: günün sıçradığı tek yer burasıdır, onu da oyuncu görmez. */
 	void Rest(const FVector& EyeAt, float Yaw, bool bBed);
 	void Rise();
+	/** Yatakta uyanır: gözler açılır, kalkmak için E / X. */
+	void Wake(const FVector& EyeAt, float Yaw, float Pitch);
+	bool Resting() const { return Seat != 0; }
 	bool Resting() const { return Seat != 0; }
 
 private:
@@ -61,6 +64,7 @@ private:
 	bool bRun = false, bRunHeld = false;
 	int32 Seat = 0;                 // 0 ayakta, 1 oturuyor, 2 uzandı, 3 uyuyor, 4 uyanıyor
 	FVector SeatEye = FVector::ZeroVector, SeatFrom = FVector::ZeroVector;
+	FVector RiseFrom = FVector::ZeroVector; float RiseT = 1.f;
 	float SeatAt = 0.f, SeatYaw = 0.f, Asleep = 0.f;
 	double SleepLeft = 0.0;
 };

@@ -257,7 +257,7 @@ void UA9Recovery::Dawn_(float Dt)
 	{
 		const FVector B = H->BikeAt().GetLocation() * 0.01; const double Z = Ground(B.X, B.Y); if (In < 1.f || Z < -9.0e5) { return; }
 		if (!Bike) { FTransform T = H->BikeAt(); T.SetLocation(FVector(B.X * 100.0, B.Y * 100.0, Z + 4.0)); Bike = GetWorld()->SpawnActorDeferred<AA9TwoWheel>(AA9TwoWheel::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); if (Bike) { Bike->bMotor = false; UGameplayStatics::FinishSpawningActor(Bike, T); } }
-		Stand(H->Bedside(), H->BedYaw(), -14.0); H->Ring(true); Card(TEXT("Earl"), TEXT("A SMALL FARM, PORT HALCYON    14 JULY 1969"), TEXT("Get up. The crane on the quay needs you at eight. The tomatoes need you now.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; return;
+		Stand(H->Bedside(), H->BedYaw(), -14.0); if (AA9Walker* W = Person(true)) { W->Wake(H->Pillow(), static_cast<float>(H->GetActorRotation().Yaw + 90.0), 34.f); } H->Ring(true); Card(TEXT("Earl"), TEXT("A SMALL FARM, PORT HALCYON    14 JULY 1969"), TEXT("Get up. The crane on the quay needs you at eight. The tomatoes need you now.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; return;
 	}
 	for (int32 k = 0; k < UE_ARRAY_COUNT(A9Dawn::Lines); ++k) { if ((H->Did() & A9Dawn::Lines[k].Bit) && !(Told & (1 << k))) { Told |= 1 << k; Say(A9Dawn::Lines[k].Id); HintIn = 0.f; } }      // söz işten sonra gelir, işi istemez
 	const bool bOn = Bike && Me == Bike; const FVector At = Me->GetActorLocation() * 0.01; const double Far = FVector2D::Distance(FVector2D(At), FVector2D(A9Dawn::Rack));
@@ -867,6 +867,7 @@ void UA9Recovery::Play(float Dt)
 		if (Sub == 1)
 		{
 			static const TCHAR* const Jobs[] = { TEXT("Tokmak"), TEXT("Giysi"), TEXT("Botlar"), TEXT("LmbMutfak"), TEXT("Gaz2"), TEXT("KapiKapali"), TEXT("SeferTasi"), TEXT("Kasket"), TEXT("Demlik"), TEXT("Kupa"), TEXT("Gaz2"), TEXT("KapiOn") }; const int32 N = UE_ARRAY_COUNT(Jobs);
+			if (AA9Walker* Who = Cast<AA9Walker>(Me)) { if (Who->Resting()) { if (AutoIn > 6.f) { Who->Rise(); AutoIn = 0.f; } return; } }
 			if (AutoSub < N) { if (AutoIn > (AutoSub == 8 ? 16.f : 4.f)) { Press(Jobs[AutoSub]); Next(); } }
 			else if (AutoSub < N + 10) { if (AutoIn > 1.6f) { H->Poke(AutoSub - N); Next(); } }
 			else if (AutoIn > 3.f && Bike) { if (AA9Walker* Who = Person(true)) { Who->GetCharacterMovement()->SetMovementMode(MOVE_Walking); Bike->Enter(Who); } AutoIn = 0.f; }

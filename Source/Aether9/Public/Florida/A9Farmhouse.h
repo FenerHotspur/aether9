@@ -32,6 +32,8 @@ public:
 	void Poke(int32 k);
 	/** Yatağın kenarı ve bakış yönü; bisikletin arka basamağın yanındaki yeri (dünya, cm). */
 	FVector Bedside() const { return GetActorTransform().TransformPosition(FVector(-215.0, -205.0, 0.0)); }
+	/** Yastıktaki göz (dünya, cm); ayakucuna bakar. */
+	FVector Pillow() const { return GetActorTransform().TransformPosition(FVector(-310.0, -300.0, 84.0)); }
 	double BedYaw() const { return GetActorRotation().Yaw + 180.0; }
 	FTransform BikeAt() const { return FTransform(FRotator(0.0, 90.0, 0.0), FVector(250.0, 760.0, -40.0)) * GetActorTransform(); }
 	static AA9Farmhouse* Get(const UWorld* World);
