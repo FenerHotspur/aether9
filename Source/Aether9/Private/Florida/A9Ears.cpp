@@ -106,7 +106,7 @@ void UA9Ears::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	Make();
-	if (!Reel.IsEmpty()) { const double T = FPlatformTime::Seconds() - ReelAt; if (T >= ReelNext && !FScreenshotRequest::IsScreenshotRequested()) { ReelNext = FMath::Max(ReelNext + 1.0 / 12.0, T); FScreenshotRequest::RequestScreenshot(TEXT("A9Film"), false, false); } }
+	if (!Reel.IsEmpty()) { const double T = FPlatformTime::Seconds() - ReelAt; if (T >= ReelNext && !FScreenshotRequest::IsScreenshotRequested()) { ReelNext = FMath::Max(ReelNext + 1.0 / 20.0, T); FScreenshotRequest::RequestScreenshot(TEXT("A9Film"), false, false); } }
 	if (Quiet > 0.f) { Quiet -= Dt; } else { CalmNow = FMath::Min(1.f, CalmNow + Dt / 14.f); }      // tehlike geçince önce biri, sonra hepsi
 	if ((Beat -= Dt) > 0.f) { return; }
 	Beat = 0.05f;
@@ -217,10 +217,10 @@ void UA9Ears::Film(const FString& Name)
 	if (Name.IsEmpty())
 	{
 		if (Reel.IsEmpty()) { return; }
-		UAudioMixerBlueprintLibrary::StopRecordingOutput(this, EAudioRecordingExportType::WavFile, Reel, Dir); FScreenshotRequest::OnScreenshotCaptured().Remove(Shutter); Reel.Reset(); return;
+		UAudioMixerBlueprintLibrary::StopRecordingOutput(this, EAudioRecordingExportType::WavFile, Reel, Dir); UGameViewportClient::OnScreenshotCaptured().Remove(Shutter); Reel.Reset(); return;
 	}
 	Reel = Name; ReelNext = 0.0;
-	Shutter = FScreenshotRequest::OnScreenshotCaptured().AddWeakLambda(this, [this, Dir](int32 X, int32 Y, const TArray<FColor>& C)
+	Shutter = UGameViewportClient::OnScreenshotCaptured().AddWeakLambda(this, [this, Dir](int32 X, int32 Y, const TArray<FColor>& C)
 	{
 		if (Reel.IsEmpty()) { return; }
 		const FString To = FString::Printf(TEXT("%s%s_%07d.jpg"), *Dir, *Reel, FMath::RoundToInt32((FPlatformTime::Seconds() - ReelAt) * 1000.0));

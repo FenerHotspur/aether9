@@ -13,11 +13,15 @@
 #include "Florida/A9Sky.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9Walker.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
 #include "UObject/Package.h"
 
@@ -161,6 +165,7 @@ void UA9RoadLink::Tick(float Dt)
 	if (bGone || Land(Dt)) { return; }
 	if (Here != A9Link::Road && Oaks == 0 && FPlatformTime::Seconds() - Born > 0.5) { Trees(); }
 	APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!P) { return; }
+	if (!P->IsA<AA9Walker>()) { Chauffeur(P); }
 	double Near = 1e9;
 	for (int32 e = 0; e < 4; ++e)
 	{
@@ -183,6 +188,29 @@ void UA9RoadLink::Tick(float Dt)
 	}
 	Music(Dt, P, Near);
 }
+
+/** Sınama şoförü (a9.Sofor km/sa): yolu gerçek kumanda girdisiyle sürer; direksiyonu kumandanın girdi yolundan çevirir, araca dokunmaz. Meşe Yolu'nda eksen Content/Data/A9_MeseYolu.bin, şehirlerde yolun son düzlüğü. */
+void UA9RoadLink::Chauffeur(const APawn* P)
+{
+	if (Pilot() <= 0.0 || !FSlateApplication::IsInitialized()) { return; }
+	const FVector2D At = FVector2D(P->GetActorLocation()) * 0.01, Nose = FVector2D(P->GetActorForwardVector()).GetSafeNormal(); const double V = P->GetVelocity().Size2D() * 0.01;
+	FVector2D Aim; const double Look = 7.0 + 0.75 * V;
+	if (Here == A9Link::Road)
+	{
+		if (!Axis.Num()) { TArray<uint8> B; FFileHelper::LoadFileToArray(B, *(FPaths::ProjectContentDir() + TEXT("Data/A9_MeseYolu.bin"))); const float* F = reinterpret_cast<const float*>(B.GetData()); for (int32 i = 0; i + 2 < B.Num() / 4; i += 3) { Axis.Add(FVector2D(F[i], F[i + 1])); } if (!Axis.Num()) { return; } }
+		int32 n = 0; double Best = 1e18; for (int32 i = 0; i < Axis.Num(); ++i) { const double D = FVector2D::DistSquared(Axis[i], At); if (D < Best) { Best = D; n = i; } }
+		const int32 a = FMath::Clamp(n, 0, Axis.Num() - 2); const bool bOn = FVector2D::DotProduct((Axis[a + 1] - Axis[a]).GetSafeNormal(), Nose) > 0.0;
+		const double S = FMath::Clamp(n + (bOn ? 1.0 : -1.0) * Look / 10.0, 0.0, Axis.Num() - 1.001); const int32 k = FMath::FloorToInt32(S); const FVector2D Dir = (Axis[k + 1] - Axis[k]).GetSafeNormal() * (bOn ? 1.0 : -1.0);
+		Aim = FMath::Lerp(Axis[k], Axis[k + 1], S - k) + FVector2D(-Dir.Y, Dir.X) * 2.4;      // sağ şerit
+	}
+	else { const A9Link::FEnd& E = A9Link::Ends[Here]; const double S = FMath::Max(0.0, FVector2D::DotProduct(E.Edge - At, E.Out)); Aim = E.Edge - E.Out * (S - Look) + FVector2D(-E.Out.Y, E.Out.X) * 1.4; }
+	const FVector2D To = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * To.Y - Nose.Y * To.X, FVector2D::DotProduct(Nose, To)), Want = Pilot() / 3.6;
+	const double Wheel = FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 3.0 ? 0.35 : 0.0;
+	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
+	Send(EKeys::Gamepad_LeftX, FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Gas); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);      // 0,1: arabanın kendi ölü bölgesi
+}
+double& UA9RoadLink::Pilot() { static double Kmh = 0.0; return Kmh; }
+static FAutoConsoleCommandWithWorldAndArgs GA9Sofor(TEXT("a9.Sofor"), TEXT("Sinama soforu: a9.Sofor <km/sa>, 0 birakir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld*) { UA9RoadLink::Pilot() = A.Num() ? FCString::Atod(*A[0]) : 0.0; }));
 
 FString UA9RoadLink::State() const { return FString::Printf(TEXT("YOL BAGI %s, %d mese, istendi %d, bellekte %d"), A9Link::Names[FMath::Clamp(Here, 0, 2)], Oaks, Asking, bLoaded ? 1 : 0); }
 

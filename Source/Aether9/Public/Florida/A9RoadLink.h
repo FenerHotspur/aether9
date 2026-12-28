@@ -19,9 +19,12 @@ public:
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
 	FString State() const;
+	static double& Pilot();
 
 private:
 	void Trees();
+	void Chauffeur(const APawn* P);
+	TArray<FVector2D> Axis;
 	bool Land(float Dt);
 	void Go(APawn* P, int32 e);
 	void Music(float Dt, const APawn* P, double Near);
