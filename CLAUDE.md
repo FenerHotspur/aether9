@@ -171,3 +171,6 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## Subtitles in every scene (owner, 2026-12-28 18:58)
 "Altyazı işine de dikkat et, herkes İngilizce bilmiyor sonuçta. Her sahnede altyazı olsun." Subtitles are on by default in every map, in English, Danish and Turkish; Options can still turn them off. Every spoken line of the mission is written in `Content/Data/Language/agir_sozler.txt`; the gate `Tools/a9_standart.py` refuses a line without all three.
+
+## The people of the first mission live on (owner, 2026-12-28 19:09)
+"Bu ilk mission'daki her karakterin oyun içinde yaşamasını istiyorum otonom, mission bitince herkes hayatına devam etsin, çiftçilik, tamir etc., herkes AI otonom NPC olsunlar." After Heavy Recovery everybody goes on with their own life: home, work, daily hours, reactions to weather and to what the player did in the mission. Runs locally by rules, no online service. Plan and state: `Documentation/YASAYAN_INSANLAR.md`. Order: first the daily order and its traces (lights, moved vehicles, watered garden), bodies only after Connie and Eddie are approved.
