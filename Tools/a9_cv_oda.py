@@ -30,6 +30,8 @@ def DOKU_():
     t=duz((232,226,212),250,1000);k9=(((np.mgrid[0:250,0:1000][1]//12)%2)+((np.mgrid[0:250,0:1000][0]//12)%2))/2.;kv=np.sin(np.mgrid[0:250,0:1000][1]/1000*math.pi*2*18);koy('panel',1030,1026,(t*(1-k9[...,None]*.5)+duz((150,132,112),250,1000)*k9[...,None]*.5)*(1+.10*kv)[...,None],226,kv*9.,.9);Y['perde']=Y['panel']
     # aile fotoğrafı (10): baba Earl'dür, on beş yıl önce; çocuk oğlu, kapalı oda onun. Oyunda açıklanmaz
     f=cv2.imread(CS+'10b_aile_fotografi_ayni_ev.jpg')[36:832,38:1116];koy('aile',3074,1120,cv2.resize(f,(700,517),interpolation=cv2.INTER_AREA).astype('f')*np.float32((.90,.97,1.)),110)
+    # ikinci resim: kuş kitabından kesilmiş baskı, kahverengi pelikan (sahibin resmi, Kuslar/sahip). Eskiden aile fotoğrafı iki kez asılıydı ve altında başka karenin şeridi görünüyordu
+    pl=cv2.imread(R0+'Kaynak_Varliklar/Florida/Kuslar/sahip/pelikan_ucan.jpg')[300:1130,40:1280];pl=cv2.resize(pl,(452,302),interpolation=cv2.INTER_AREA).astype('f')/225.;kg=duz((226,216,190),404,512)*(1+.02*gr(404,512,40))[...,None];kg[46:348,30:482]*=np.clip(pl,0,1.02);kg[[24,25,378,379],20:492]*=.45;kg[24:380,[20,21,490,491]]*=.45;koy('pelikan',2044,1032,kg,170)
     m=cv2.imread(CS+'03_mutfak.jpg').astype('f');y9=m[612:716,766:808];koy('ekose',1100,2540,cv2.resize(y9,(200,400),interpolation=cv2.INTER_CUBIC),96)
     def saat9(d):
         d.ellipse([0,0,255,255],fill=(238,232,212));[d.line([(128+(100 if i%5 else 92)*math.sin(i*math.pi/30),128-(100 if i%5 else 92)*math.cos(i*math.pi/30)),(128+116*math.sin(i*math.pi/30),128-116*math.cos(i*math.pi/30))],fill=(34,34,36),width=2 if i%5 else 5) for i in range(60)];[d.text((128+76*math.sin(k*math.pi/6),128-76*math.cos(k*math.pi/6)),str(k),font=fo(34),fill=(34,34,36),anchor='mm') for k in range(1,13)]
@@ -256,7 +258,7 @@ def kasket(): tor((0,0,0),(0,0,1),[(0,.088),(.03,.098),(.07,.085),(.095,.045),(.
 par('Kasket','Giysi',(.86,Y0+.13,1.70),(0,0,1),0,lambda:yer(kasket,.86,Y0+.135,1.655,math.pi))
 # duvarda çerçeveler: büyük aile fotoğrafı, iki küçük manzara
 def asili9(ad,o,sag,w9,h9,ic): o=np.array(o,float);s=np.array(sag,float);n=np.array(ic,float);yx=abs(n[0])>.5;ku(o+n*.012,((.024,w9+.06,h9+.06) if yx else (w9+.06,.024,h9+.06)),'mese',olc=1.);res(ad,o+n*.0245,s,(0,0,1),w9,h9)
-asili9('aile',(-4.0+.05,OY,1.62),(1,0,0),.46,.34,(0,-1,0));asili9('harita',(1.9,-2.72,1.62),(0,-1,0),.52,.41,(-1,0,0)) if 0 else asili9('harita',(-1.35,OY,1.58),(1,0,0),.52,.41,(0,-1,0))
+asili9('aile',(-4.0+.05,OY,1.62),(1,0,0),.46,.34,(0,-1,0));asili9('harita',(1.9,-2.72,1.62),(0,-1,0),.52,.41,(-1,0,0)) if 0 else asili9('pelikan',(-1.35,OY,1.58),(1,0,0),.52,.41,(0,-1,0))
 ku((-1.35,OY-.17,.44),(.86,.30,.86),'mese',pah=.006,olc=1.2);ku((-1.35,OY-.17,.88),(.90,.33,.022),'mese',pah=.005,olc=1.2);[ku((-1.35+s*.21,OY-.325,.44),(.40,.014,.76),'mese',pah=.005,olc=1.) for s in(-1,1)];[tor((-1.35+s*.04,OY-.332,.50),(0,-1,0),[(0,.006),(.012,.012),(.020,0)],'pirinc',10) for s in(-1,1)]
 cer9('aile',-1.62,OY-.15,.892,.15,.111,.2);tor((-1.12,OY-.15,.891),(0,0,1),[(0,0),(.001,.05),(.03,.065),(.10,.045),(.16,.022),(.19,.028),(.191,.02),(.02,.03),(.0201,0)],'mavi',18);[ (boru([(-1.12,OY-.15,1.05),(-1.12+.05*math.cos(a),OY-.15+.05*math.sin(a),1.20+.03*k)],.0028,'sise',5),tor((-1.12+.05*math.cos(a),OY-.15+.05*math.sin(a),1.20+.03*k),(math.cos(a)*.4,math.sin(a)*.4,1),[(0,.0),(.004,.022),(.012,.030),(.014,0)],('sari' if 'sari' in Y else 'kalem'),10)) for k,a in enumerate(np.linspace(0,5,5))]
 
