@@ -208,6 +208,7 @@ void AA9MotorPool08::RadioTick(float Dt)
 	const float Reach_ = FMath::Lerp(UA9RoadLink::AirReach(this), 1.f, Night * 0.65f);
 	Radio->Cab(static_cast<float>(SeenRpm.load()), Cranking > 0.f ? 1.f : 0.f, Driver ? 20000.f : FMath::Lerp(620.f, 5200.f, FMath::Clamp(Hole, 0.f, 1.f)), Driver ? 1.f : FMath::Lerp(0.42f, 0.8f, FMath::Clamp(Hole, 0.f, 1.f)), Reach_);
 	const FVector2D Band = A9Media::Range(0);
+	if (UStaticMeshComponent* C = P(TEXT("Radyo_Ayar"))) { C->SetRelativeRotation(FRotator(0.0, 0.0, 1500.0 * (Radio->Dial() - Band.X) / (Band.Y - Band.X))); }      // ayar düğmesi ibreyle döner
 	if (DialNeedle) { DialNeedle->SetRelativeLocation(FVector(-87.75, FMath::Lerp(-4.4, 5.4, FMath::Clamp((Radio->Dial() - Band.X) / (Band.Y - Band.X), 0.0, 1.0)), 101.7)); }
 	if (DialLamp) { const float W = Radio->Glow() * (Cranking > 0.f ? 0.25f : 1.f); DialLamp->SetVisibility(W > 0.02f); DialLamp->SetIntensity(9.f * W); }
 }
@@ -400,7 +401,7 @@ bool AA9MotorPool08::Work(const FString& N)
 	else if (N == TEXT("Dugme_Isik") || N == TEXT("Tavan_Lamba")) { bDome = !bDome; Move[TEXT("Dugme_Isik")].To = bDome; Say(TEXT("Tik"), 0.5f, 1.f, Seat); }
 	else if (N == TEXT("Anahtar")) { bKey = !bKey; Move[TEXT("Anahtar")].To = bKey; Say(bKey ? TEXT("Mars") : TEXT("Dur"), 0.9f, 1.f, Kit.Engine); if (bKey) { Cranking = 0.75f; } }
 	else if (N == TEXT("Radyo_Ses")) { RadioStep = (RadioStep + 1) % 4; Say(TEXT("Tik"), RadioStep < 2 ? 0.5f : 0.22f, RadioStep < 2 ? 1.1f : 1.5f, Seat); Tune(0); }      // aç kısık, orta, yüksek, kapat
-	else if (N == TEXT("Radyo_Ayar")) { Flip(TEXT("Radyo_Ayar")); Say(TEXT("Tik"), 0.3f, 1.3f, Seat); Tune(1); }
+	else if (N == TEXT("Radyo_Ayar")) { Say(TEXT("Tik"), 0.3f, 1.3f, Seat); Tune(1); }
 	else if (N == TEXT("Torpido")) { const bool b = Flip(TEXT("Torpido")); Say(b ? TEXT("TorpidoAc") : TEXT("TorpidoKapa"), 0.6f, 1.f, FVector(-87, 48, 105)); }
 	else if (N.StartsWith(TEXT("Guneslik_")) || N.StartsWith(TEXT("Kelebek_"))) { Flip(*N); Say(TEXT("Gicir"), 0.35f, 1.f, Pivot.FindRef(*N)); }
 	else if (N.StartsWith(TEXT("Cam_Kolu_"))) { Flip(N.EndsWith(TEXT("L")) ? TEXT("YanCam_L") : TEXT("YanCam_R")); }
