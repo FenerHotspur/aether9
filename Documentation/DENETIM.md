@@ -19,3 +19,8 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **28.12 04:07 Vinç uçtu.** Sebep: PCG vincin durduğu yere meşe dikmişti. Düzeltme: yükleme sahası bitkiye kapalı. Durum: vn1 koşusunda sınanıyor.
 - **28.12 04:04 Dorse kalktı.** Sebep: kilit çenesi hızlı girişte pimi tutmuyordu. Durum: ds1 koşusunda sınanıyor.
 - **28.12 Ses turu garajın çatısında çekilmişti** ve görüntü kaydı oyunu 5 kareye düşürüyordu. İkisi de düzeltildi ve ölçüldü (04:21).
+- **28.12 07:10 Bembeyaz otlar.** Sebep: var olan modelin üstüne yeniden alınan fbx, köşe rengini atıyor. Düzeltme: modeller yeni adla gelir (`SM_FL_Yulaf0-3`).
+- **28.12 07:10 Rampanın betonu dama desenli.** Sebep: malzemede "örneklenmiş model" izni yoktu; editör anında açıyor ama kaydetmiyordu. Düzeltme: izin baştan verilir.
+- **28.12 07:10 Kaktüse benzeyen püsküller.** Sebep: eski haritanın 'Ot' kartı. Düzeltme: kendi kır otumuz.
+- **28.12 06:15 Düşünce kendi kendine kayan karakter.** Sebep: sınama sürücüsü çubuğu basılı bırakıyordu (oyuncunun kumandası değil). Düzeltme: iner inmez bırakır.
+- **28.12 07:34 Menü:** Play Game'de iki dal (Continue, Choose a Mission); Dünya'dayken arkada Dünya. **geçti** (mn1, oyunun kendi görüntüsü).
