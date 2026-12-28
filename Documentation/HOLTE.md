@@ -31,7 +31,7 @@ Dosyalar `Kaynak_Varliklar/Holte/sahip/` (01-06 resim, `rapor_gemini.txt`); iki 
 | Şey | Karar |
 |---|---|
 | Göl, tepeler, kanal, taş köprü, ağaç, saz, ahşap kayık | kalır |
-| Café | siyah ahşap ve kiremit çatı kalır; çatı penceresi, modern tente, plastik eşya, bugünkü levhalar yok. Yapının 1960'larda bu biçimde durduğu DOĞRULANMADI |
+| Café | 1960'larda bugünkü uzun bina YOK: rapora göre küçük bir ishus (dondurma/buz kulübesi), sonra bugünkü binanın yalnız kuzey ucu. Küçük siyah ahşap yapı olarak yapılır; çatı penceresi, modern tente, plastik eşya, bugünkü levhalar yok. Tam ölçüsü ve hangi yıl hangisi: bilinmiyor |
 | Dronninggård Mejeri (kuzeyde) | geri gelir; rapora göre 1995'ten sonra yıkıldı. Görünüşü bilinmiyor, resim aranacak |
 | Bagbutik ve yeni tuvalet eki | konmaz (1995 sonrası) |
 | Tel kafesli taş bank, modern oyun parkı, metal bisiklet parkı, çöp kutusu, tabela | konmaz; dönem karşılığı yapılır |
