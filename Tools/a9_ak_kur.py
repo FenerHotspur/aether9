@@ -25,7 +25,7 @@ def _():
     for a,k in(('Cam',dict(toz=.12)),('FarCam',dict(ton=(.8,.8,.76),dolu=.10,toz=.12)),('GostergeCam',dict(toz=.03,dolu=.0))): MM['MP_'+a]=arac_cam(a,KU+'/Malzeme',on='M_AK_',**k)
     if 'VN' in TAK: VKA=dk('T_VN_Kadran',True,1024)
     for ka_,tx_ in (('CK_Kadran',KAD),)+((('VN_Kadran',VKA),) if 'VN' in TAK else ()):
-     m=MatF('M_AK_'+ka_[3:] if ka_=='CK_Kadran' else 'M_AK_VnKadran',KU+'/Malzeme');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=tx_);yk=m.n('ScalarParameter',parameter_name='Yanik',default_value=0.,use_custom_primitive_data=True,primitive_data_index=1);c=m.h('return s.rgb;',s=(s,'RGBA'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.6),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');isikla(m,c,wp,cam,nw,yan='am*=lerp(.30,1.,vc.g);yan_+=c*float3(1.15,.92,.50)*yk1*.9;',vc=vc,yk1=yk);m.bit();eal.save_loaded_asset(m.m,False);MM[ka_]=m.m
+     m=MatF('M_AK_'+ka_[3:] if ka_=='CK_Kadran' else 'M_AK_VnKadran',KU+'/Malzeme');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vc=m.n('VertexColor');s=m.n('TextureSample',texture=tx_);yk=m.n('ScalarParameter',parameter_name='Yanik',default_value=0.,use_custom_primitive_data=True,primitive_data_index=1);c=m.h('return s.rgb;',s=(s,'RGBA'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.6),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');isikla(m,c,wp,cam,nw,yan='am*=lerp(.45,1.,vc.g)*2.6;yan_+=c*float3(1.15,.92,.50)*yk1*.9;',vc=vc,yk1=yk);m.bit();eal.save_loaded_asset(m.m,False);MM[ka_]=m.m
 @adim('Modeller')
 def _():
     sm_=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['model']={}

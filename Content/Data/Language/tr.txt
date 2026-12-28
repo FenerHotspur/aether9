@@ -6309,3 +6309,12 @@ HEAVY RECOVERY    TRACTOR SEVEN	AĞIR KURTARMA    ÇEKİCİ YEDİ
 Lift a rocket engine onto a trailer. Eight tons, and no second one.	Bir roket motorunu dorseye indir. Sekiz ton, yedeği de yok.
 Chain the engine down. Then drive it to the pad, and keep an eye on the water.	Motoru zincirle. Sonra rampaya götür, gözün su göstergesinde olsun.
 Follow the steam. Move the dead truck, take the trailer, finish the drive.	Buharı takip et. Bozulan kamyonu çek, dorseyi al, yolu tamamla.
+Heavy Recovery	Ağır Kurtarma
+THE PAD    14 JULY 1969	RAMPA    14 TEMMUZ 1969
+Delivered by three people who never met in one place.	Hiç bir araya gelmeyen üç insan teslim etti.
+The engine was set down like an egg.	Motor yumurta gibi indirildi.
+The engine felt the landing. It is in the book.	Motor inişi hissetti. Deftere yazıldı.
+Four chains held all the way.	Dört zincir yol boyunca dayandı.
+One chain came loose on the road.	Bir zincir yolda gevşedi.
+Tractor Four stopped in time. She will drive again.	Çekici Dört zamanında durdu. Yine yola çıkacak.
+Tractor Four boiled dry. She needs a new engine.	Çekici Dört susuz kaldı. Yeni motor istiyor.

@@ -12,6 +12,7 @@
 #include "Florida/A9Crane.h"
 #include "Florida/A9Deer.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9FloridaCard.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9HeavyTruck.h"
 #include "Florida/A9Lowboy.h"
@@ -23,7 +24,6 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
-#include "Presentation/A9PresentationSubsystem.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Haul, Log, All);
@@ -337,7 +337,7 @@ void UA9Recovery::Score(float Dt)
 	for (int32 i = 0; i < 2; ++i) { if (!Tune_[i]) { continue; } TuneGain[i] = FMath::FInterpConstantTo(TuneGain[i], TuneTo[i], Dt, TuneRate); Tune_[i]->SetVolumeMultiplier(FMath::Max(0.001f, Loud * Duck * Hush * FMath::Sqrt(TuneGain[i]))); if (TuneGain[i] <= 0.f && TuneTo[i] <= 0.f && Tune_[i]->IsPlaying()) { Tune_[i]->Stop(); } }
 }
 
-void UA9Recovery::Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const { UA9PresentationSubsystem::Tell(this, EA9Moment::Started, FString::Printf(TEXT("agir%s%.0f"), Who, Began), Who, Where, Job); }
+void UA9Recovery::Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const { UA9FloridaCard::Tell(this, EA9Moment::Started, FString::Printf(TEXT("agir%s%.0f"), Who, Began), Who, Where, Job); }
 
 bool UA9Recovery::Beast(double Within) const
 {
@@ -556,7 +556,12 @@ void UA9Recovery::Tick(float Dt)
 	{
 		const double D = FVector2D::Distance(FVector2D(Bed->GetActorLocation()) * 0.01, A9Haul::Drop); if (Sub == 0 && D < 150.0) { Say(TEXT("BeyazCizgi")); Sub = 1; }
 		if (Sub == 1 && D < 24.0 && FMath::Abs(Two->Pace()) < 0.1 && Two->Parked()) { Say(TEXT("Imza")); Say(TEXT("Dinle")); Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV teslim: degis %.2f m/s, en gevsek zincir %.1f, sarsinti %.2f, motor kurtuldu %d, sure %.0f sn"), Knock, Tight, Shaken, bSaved ? 1 : 0, FPlatformTime::Seconds() - Began); }
-		if (Sub == 2 && In > 4.f && !Talking() && !Line.Num()) { Go(EA9Haul::Done); }
+		if (Sub == 2 && In > 4.f && !Talking() && !Line.Num())
+		{
+			// Bitiş yazısı ölçülenden gelir: iniş hızı, en gevşek zincir, motorun hâli.
+			TArray<FString> Rows; Rows.Add(Knock < 0.35 ? TEXT("The engine was set down like an egg.") : TEXT("The engine felt the landing. It is in the book.")); Rows.Add(Tight >= 3.0 ? TEXT("Four chains held all the way.") : TEXT("One chain came loose on the road.")); Rows.Add(bSaved ? TEXT("Tractor Four stopped in time. She will drive again.") : TEXT("Tractor Four boiled dry. She needs a new engine."));
+			UA9FloridaCard::Tell(this, EA9Moment::Complete, FString::Printf(TEXT("agirbitti%.0f"), Began), TEXT("Heavy Recovery"), TEXT("THE PAD    14 JULY 1969"), TEXT("Delivered by three people who never met in one place."), Rows); Go(EA9Haul::Done);
+		}
 	}
 }
 

@@ -8,3 +8,12 @@ HEAVY RECOVERY    TRACTOR SEVEN|TUNG BJÆRGNING    TRÆKKER SYV|AĞIR KURTARMA  
 Lift a rocket engine onto a trailer. Eight tons, and no second one.|Løft en raketmotor op på en trailer. Otte ton, og der findes ikke én til.|Bir roket motorunu dorseye indir. Sekiz ton, yedeği de yok.
 Chain the engine down. Then drive it to the pad, and keep an eye on the water.|Spænd motoren fast. Kør den så til rampen, og hold øje med kølevandet.|Motoru zincirle. Sonra rampaya götür, gözün su göstergesinde olsun.
 Follow the steam. Move the dead truck, take the trailer, finish the drive.|Følg dampen. Flyt den døde lastbil, overtag traileren, og kør turen færdig.|Buharı takip et. Bozulan kamyonu çek, dorseyi al, yolu tamamla.
+Heavy Recovery|Tung bjærgning|Ağır Kurtarma
+THE PAD    14 JULY 1969|RAMPEN    14. JULI 1969|RAMPA    14 TEMMUZ 1969
+Delivered by three people who never met in one place.|Leveret af tre mennesker, der aldrig var samme sted på én gang.|Hiç bir araya gelmeyen üç insan teslim etti.
+The engine was set down like an egg.|Motoren blev sat ned som et æg.|Motor yumurta gibi indirildi.
+The engine felt the landing. It is in the book.|Motoren mærkede landingen. Det står i bogen.|Motor inişi hissetti. Deftere yazıldı.
+Four chains held all the way.|Fire kæder holdt hele vejen.|Dört zincir yol boyunca dayandı.
+One chain came loose on the road.|En kæde gik løs undervejs.|Bir zincir yolda gevşedi.
+Tractor Four stopped in time. She will drive again.|Trækker fire standsede i tide. Den kommer til at køre igen.|Çekici Dört zamanında durdu. Yine yola çıkacak.
+Tractor Four boiled dry. She needs a new engine.|Trækker fire kogte tør. Den skal have ny motor.|Çekici Dört susuz kaldı. Yeni motor istiyor.

@@ -6309,3 +6309,12 @@ HEAVY RECOVERY    TRACTOR SEVEN	TUNG BJÆRGNING    TRÆKKER SYV
 Lift a rocket engine onto a trailer. Eight tons, and no second one.	Løft en raketmotor op på en trailer. Otte ton, og der findes ikke én til.
 Chain the engine down. Then drive it to the pad, and keep an eye on the water.	Spænd motoren fast. Kør den så til rampen, og hold øje med kølevandet.
 Follow the steam. Move the dead truck, take the trailer, finish the drive.	Følg dampen. Flyt den døde lastbil, overtag traileren, og kør turen færdig.
+Heavy Recovery	Tung bjærgning
+THE PAD    14 JULY 1969	RAMPEN    14. JULI 1969
+Delivered by three people who never met in one place.	Leveret af tre mennesker, der aldrig var samme sted på én gang.
+The engine was set down like an egg.	Motoren blev sat ned som et æg.
+The engine felt the landing. It is in the book.	Motoren mærkede landingen. Det står i bogen.
+Four chains held all the way.	Fire kæder holdt hele vejen.
+One chain came loose on the road.	En kæde gik løs undervejs.
+Tractor Four stopped in time. She will drive again.	Trækker fire standsede i tide. Den kommer til at køre igen.
+Tractor Four boiled dry. She needs a new engine.	Trækker fire kogte tør. Den skal have ny motor.

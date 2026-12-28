@@ -32,4 +32,10 @@ def _():
     for f in sorted(g2.glob(KF+'AgirKurtarma/ses/SW_CK_*.wav')): a=os.path.basename(f)[:-4];w=iceri(f,'AgirKurtarma/Ses',a);w.set_editor_property('looping',a[6:] in DON);eal.save_loaded_asset(w,False);R['kamyon']=R.get('kamyon',0)+1
     for f in sorted(g2.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.*')): a=os.path.basename(f).split('.')[0];w=iceri(f,'AgirKurtarma/Ses',a);w.set_editor_property('looping',a.endswith('Buhar'));eal.save_loaded_asset(w,False);R['gorev']=R.get('gorev',0)+1
     for f in sorted(g2.glob(KF+'Doga/ses/SW_*.*')): a=os.path.basename(f).split('.')[0];w=iceri(f,'Doga/Ses',a);w.set_editor_property('looping',a.endswith('Circir'));eal.save_loaded_asset(w,False);R['doga']=R.get('doga',0)+1
+@adim('Servis yolu')
+def _():      # kapıdan teslim yerine giden kum yol; yalnız zemin maskesi değişir, yükseklik aynı kalır
+    t=eal.load_asset('/Game/Florida/UcKm/Zemin/T_FL3_Zemin');E={k:t.get_editor_property(k) for k in('srgb','compression_settings','max_texture_size','address_x','address_y','mip_gen_settings','lod_group','filter')}
+    t=iceri(KF+'T_FL3_Zemin_Servis.png','UcKm/Zemin','T_FL3_Zemin')
+    for k,v in E.items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t,False);R['servis']=str(E['max_texture_size'])
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
