@@ -25,3 +25,5 @@ Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi 
 | 10_temiz_oda | modülün temiz odasındaki teknisyen | montaj |
 | 12_ucucu | uçucu, yer kıyafetiyle | üs; Ay'a gitmesi korunan dünyaya aittir |
 Kurum amblemleri ve bayrak kopyalardan silindi (depo herkese açık). Karttaki çubuk kod 1960'larda yoktur: yapılmaz. 14:27'de gelen kaynakçı istemi montaj binasının çelik işçisi içindir; resmi daha gelmedi.
+
+28 Aralık 14:32: **13_walt** = Walt, ikinci çekicinin yaşlı şoförü (Ağır Kurtarma). **14_kaynakci** = montaj binasının çelik kaynakçısı. İkisinde de amblem yok. Kuş levhaları: `../../Kuslar/sahip/` (pelikan üreme tüyünde: ensesi kestane). Elektrikçi istemi geldi, resmi bekleniyor; işi siren odasının sigortası ve rıhtımın jeneratörü.
