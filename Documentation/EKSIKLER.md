@@ -5,14 +5,14 @@
 ## Oynanış
 | # | Eksik | Kanıt | Durum |
 |---|---|---|---|
-| O1 | İlk görev paketlenmiş oyunda baştan sona hiç oynanmadı; ikinci yarı (balon, helikopter, koni, BAY 3) tek koşuda hiç birleşmedi | YIRMIYEDI_IS 8, 10-12, 14 | açık |
+| O1 | İlk görev paketlenmiş oyunda baştan sona hiç oynanmadı; ikinci yarı (balon, helikopter, koni, BAY 3) tek koşuda hiç birleşmedi | YIRMIYEDI_IS 8, 10-12, 14 | ikinci yarı tek koşuda bitti (ik1, 29 Aralık 00:35: balon, helikopter, koni, BAY 3); baştan sona koşu sırada |
 | O2 | Oyun sırasında eşzamanlı yükleme ve donma: 10 saniyede 14'e kadar geç yükleme, bir kez 1,1 sn donma | v45, ppk1 | adıyla yazan kayıt eklendi, ölçülecek |
 | O3 | Haritada insan yok: hiçbir iş arkadaşı bedeniyle görünmüyor | bütün kareler | Connie ve Eddie sahibin onayını bekler |
 | O4 | Teslimden sonra oyun durur: uyanış, telefon, montaj salonu ve laboratuvar yok | iş 13 | açık |
 | O5 | Yazılmış ama oyunda hiç denenmemiş mekanikler: tulumba, bostan, tavuklar, işbaşı kartı, eldiven, zil, elde tutulan eşya, yüzme derinliği, zemin etkisi | ESYA_MEKANIKLERI, HAREKET_KITABI | tek tek sınanacak |
-| O6 | Motosikletin sürülebildiği oyunda kanıtlanmadı | mt1 direğe çarptı | yeni sınama hazır |
+| O6 | Motosikletin sürülebildiği oyunda kanıtlanmadı | mt1 (29 Aralık 00:24) | sürüldü, frenledi, indi: geçti |
 | O7 | Frenler (ısınma, gecikme) ve vincin titreşimi oyunda ölçülmedi | fr1 koşmadı; tc1'de kumanda takılı sayılmadı | sıradaki iş |
-| O8 | Görevin ortasında bırakıp gitme (açık dünya kuralı) sınanmadı | ad1 koşmadı | sıradaki iş |
+| O8 | Görevin ortasında bırakıp gitme (açık dünya kuralı) sınanmadı | ad1 (29 Aralık 00:29) | geçti: oyuncu 850 m uzağa gitti, iş olduğu yerde bekledi. Kusur: el freni çekilmemiş çekici 100 saniyede 1,6 m kaydı |
 | O9 | Kolay düzeyde vincin salınımına yardım yok | OYUN_KITABI | açık |
 | O10 | Öteki araçların farı, stopu, sinyali yok | iş 22 | açık |
 
@@ -58,3 +58,5 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Su kulesi | yok | yok | açık (Ada'nın önerisi): yön bulmak için uzaktan görünen işaret |
 | Görünmez duvarlar | vardı | `a9.Duvar` ile taranır | sürekli kural: her yeni binada denenir (sahip, 29 Aralık 00:28) |
 | Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 23 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
+| Evin önündeki kamyonet (sahip 29 Aralık 00:38: "en son ürettiğimiz truck neden orada değil") | yeni model var | eski model duruyordu | düzeltildi, oyunda görülecek (`a9_mp_ev.py`; `a9_fl_kur.py` de artık yenisini koyar) |
+| Dondurma (3) ve okul (4) resimleri | yok | geldi, 29 Aralık 00:34 ve 00:36 | `Florida/Ismaend/sahip`, `Florida/Okul/sahip`; sırası gelince kullanılır |
