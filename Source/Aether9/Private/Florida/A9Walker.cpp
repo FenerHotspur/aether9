@@ -73,7 +73,7 @@ AA9Walker::AA9Walker()
 	M->MaxWalkSpeed = 220.f; M->MaxWalkSpeedCrouched = 110.f;
 	M->MaxAcceleration = 2600.f; M->BrakingDecelerationWalking = 2600.f; M->GroundFriction = 9.f; M->BrakingFrictionFactor = 1.f;
 	M->JumpZVelocity = 400.f; M->AirControl = 0.35f; M->GravityScale = 1.f;
-	M->MaxStepHeight = 42.f; M->SetWalkableFloorAngle(47.f); M->PerchRadiusThreshold = 10.f;
+	M->MaxStepHeight = 42.f; M->SetWalkableFloorAngle(47.f); M->PerchRadiusThreshold = 10.f; M->bUseFlatBaseForFloorChecks = true;      // basamak ve iskele kenarında ayak yavaş yavaş batmaz
 	M->SetCrouchedHalfHeight(56.f); M->NavAgentProps.bCanCrouch = true; M->bCanWalkOffLedgesWhenCrouching = true;
 	M->bPushForceScaledToMass = true; M->PushForceFactor = 6000.f;      // sandık itilir, araç itilmez
 }
@@ -232,7 +232,7 @@ void AA9Walker::Tick(float Dt)
 		Stick = FVector2D::ZeroVector;
 	}
 	UCharacterMovementComponent* M = GetCharacterMovement();
-	M->MaxWalkSpeed = FMath::FInterpConstantTo(M->MaxWalkSpeed, bRun ? 540.f : 220.f, Dt, 1600.f);
+	M->MaxWalkSpeed = FMath::FInterpConstantTo(M->MaxWalkSpeed, (bRun ? 540.f : 220.f) * Tread, Dt, 1600.f);
 	// İniş ve adım: baş çok az oynar; mide bulandırmaz.
 	DipV += (-Dip * 210.f - DipV * 22.f) * Dt; Dip = FMath::Clamp(Dip + DipV * Dt, -3.f, 12.f);
 	const float V = static_cast<float>(GetVelocity().Size2D());
@@ -325,14 +325,14 @@ void AA9Walker::Swim(float Dt)
 	const double Z = GetActorLocation().Z, Feet = Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	if (M->MovementMode != MOVE_Flying)
 	{
-		if (Feet > Sea - 135.0) { if (Feet < Sea - 45.0) { M->MaxWalkSpeed = FMath::Min(M->MaxWalkSpeed, 130.f); } return; }
+		if (Feet > Sea - 135.0) { if (Feet < Sea - 15.0) { const float Deep = FMath::SmoothStep(15.f, 125.f, static_cast<float>(Sea - Feet)); M->MaxWalkSpeed = FMath::Min(M->MaxWalkSpeed, FMath::Lerp(300.f, 85.f, Deep)); } return; }      // bilekte su koşuyu, belde su yürüyüşü keser; ara basamak yok
 		if (IsCrouched()) { UnCrouch(); }
 		M->SetMovementMode(MOVE_Flying); M->BrakingDecelerationFlying = 220.f;
 	}
 	M->MaxFlySpeed = bRun ? 170.f : 110.f;
 	M->Velocity.Z = FMath::Clamp((Sea - 58.0 + 4.0 * FMath::Sin(GetWorld()->GetTimeSeconds() * 1.4) - Z) * 2.4, -160.0, 160.0);
 	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Yuz), false, this);
-	if (GetWorld()->LineTraceSingleByChannel(H, GetActorLocation(), GetActorLocation() - FVector(0.0, 0.0, 135.0), ECC_Visibility, Q) && H.ImpactPoint.Z > Sea - 128.0) { M->SetMovementMode(MOVE_Falling); }
+	if (GetWorld()->LineTraceSingleByChannel(H, GetActorLocation(), GetActorLocation() - FVector(0.0, 0.0, 135.0), ECC_Visibility, Q) && H.ImpactPoint.Z > Sea - 116.0) { M->SetMovementMode(MOVE_Falling); }      // 19 cm pay: dalgalı dipte yüzme ile yürüme arasında gidip gelmez
 }
 
 void AA9Walker::Step(float Dt)
@@ -358,6 +358,9 @@ void AA9Walker::Step(float Dt)
 		else if (!N.IsEmpty()) { Floor = TEXT("Asfalt"); }
 		else if (UA9Ears* Ears = UA9Ears::Get(this)) { Earth = Ears->Soil(H.ImpactPoint); if (!Ears->Mapped() && H.ImpactPoint.Z < 90.0) { Earth.X = 0.6f; } }      // kıyıda kum
 	}
+	// Zeminin ayağa verdiği (Documentation/HAREKET_KITABI.md): çakıl ve ot biraz, kuru kum çok yavaşlatır; tutunma da azalır, durmak uzar.
+	const float Sand = FString(Floor) == TEXT("Cim") ? FMath::Clamp(Earth.X, 0.f, 1.f) : 0.f; const bool bGravel = FString(Floor) == TEXT("Cakil"), bGrass = FString(Floor) == TEXT("Cim");
+	Tread = bGravel ? 0.95f : bGrass ? FMath::Lerp(0.94f, 0.82f, Sand) : 1.f; GetCharacterMovement()->GroundFriction = bGravel ? 7.6f : bGrass ? FMath::Lerp(8.2f, 6.2f, Sand) : 9.f; GetCharacterMovement()->BrakingDecelerationWalking = bGravel ? 2200.f : bGrass ? FMath::Lerp(2400.f, 1900.f, Sand) : 2600.f;
 	const bool bFast = V > 2.6f;
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_%s_%s_%d"), Floor, bFast ? TEXT("k") : TEXT("y"), 1 + LastFoot), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
