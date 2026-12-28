@@ -38,6 +38,7 @@ void AA9Birds::BeginPlay()
 		auto Make = [this](UStaticMesh* M) { UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetUsingAbsoluteLocation(true); C->SetUsingAbsoluteRotation(true); C->SetUsingAbsoluteScale(true); C->SetupAttachment(RootComponent); C->SetCullDistance(60000.f); C->RegisterComponent(); const double S = FMath::FRandRange(0.94, 1.05); C->SetWorldScale3D(FVector(S)); return C; };
 		B.Sit = Make(Shape[B.Kind * 2]); B.Fly = Make(Shape[B.Kind * 2 + 1]);
 		if (B.Perch >= 0) { B.P = FVector(Perches[B.Perch]); B.State = 0; } else { B.P = Water + FVector(FMath::FRandRange(-3000.f, 3000.f), FMath::FRandRange(-3000.f, 3000.f), 900.0); B.V = FMath::VRand().GetSafeNormal2D() * 900.0; B.State = 1; B.Air = FMath::FRandRange(10.f, 60.f); }
+		B.Sit->SetVisibility(B.State == 0); B.Fly->SetVisibility(B.State != 0);
 		Flock.Add(B);
 	}
 	UE_LOG(LogA9Birds, Display, TEXT("[A9] KUSLAR %d, konacak yer %d"), Flock.Num(), Perches.Num());
