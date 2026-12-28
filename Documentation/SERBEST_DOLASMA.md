@@ -19,3 +19,17 @@ Eski kayıt: SILO-4'te E de kokpite atıyordu (sahip 01:52); sebep aynı, her y�
 Adım 2 (27 Aralık, oyunda 02:13'te denendi: minibüsle üsten kasabaya kararmadan girildi, kasabadan ev yoluna yürünerek geçildi): kasaba üssün kuzey kapısına, ev yolu kasabanın ucuna bitişti (TownC 47,25/354,5; HomeC 47,25/2318,5). Aralarında kararma yok; kasaba kapıya 75 m kala kurulur. Güneş yeni yerine bir dakikada kayar.
 Oyunda denendi (02:03): harita açılır, yön tuşuyla gezilir, seçim gider; SILO-4'te gerçek E tuşu yürüyüşü bitirmez; lagün ve silo varış yeri doğru; ormanın 24 m içinde yürünür (%1 düşük 86,6, 1280x720 editör).
 Açık: tarlaların ve kasaba arkasının görünmez duvarları, orman ve demiryoluna kararmasız geçiş, FUTURE CITY.
+
+## Açık dünya denetimi, ilk görev (28 Aralık 2026, 21:13'teki kuraldan sonra)
+Kural: görev oyuncuyu hiçbir yerde tutmaz; iş, bırakıldığı yerde bekler.
+
+| Bulunan | Düzeltme | Durum |
+|---|---|---|
+| Sabah yalnız bisiklete binilirse ilerliyordu; yürüyerek ya da başka araçla gelen oyuncuyu rıhtım tanımıyordu | Rıhtıma nasıl gelindiği önemsiz | kodda, denenmedi |
+| Oyuncu uzaklaşınca telsiz her kırk saniyede bir söyleniyordu | 90 m'den uzaktaki oyuncuya kimse söylenmez | kodda, denenmedi |
+| Uzakta bırakılan aracın altındaki arazi bellekten çıkınca araç düşebilirdi | Duran araç yerinde bekler, zemin geri gelince bırakılır | kodda, denenmedi |
+| Haritadan aynı göreve basmak işi baştan başlatıyordu | İğne işin beklediği yere taşınır, basınca kalemle işaretlenir | kodda, denenmedi |
+| Beyaz haritada bir yeri seçmek oraya ışınlıyordu | Yalnız kalem halkası; yol oyuncunundur | kodda, denenmedi |
+| El değişiminde (telsiz, telefon) oyuncu yeni kişinin yerine geçer | Oyunun kararı (ELDEN ELE), yalnız iş bitince ve oyuncu işin başındayken olur | kalır |
+
+Sınama: `A9S_ad1` (işi zincirin ortasında bırak, 1,7 km uzaklaş, geri dön, araçların yerini ölç).

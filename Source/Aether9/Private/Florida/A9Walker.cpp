@@ -183,11 +183,12 @@ void AA9Walker::Wake(const FVector& EyeAt, float Yaw, float Pitch)
 void AA9Walker::Rise()
 {
 	RiseFrom = Eye->GetComponentLocation(); RiseT = 0.f; RiseLong = FMath::Abs(RiseFrom.Z - GetActorLocation().Z - 76.0) > 60.0 ? 2.6f : 1.15f; Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti"));
+	SettleT = 0.f; SettleN = 0; SettleAt = GetActorLocation(); UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti, ayak %.2f m"), (GetActorLocation().Z - 88.0) * 0.01);
 }
 
 void AA9Walker::Settle()
 {
+	if (APlayerController* PC = Cast<APlayerController>(GetController())) { PC->FlushPressedKeys(); }      // direksiyonu tutan parmak inen adamı yürütmesin: basılı tuş ve itili çubuk sıfırlanır
 	UCharacterMovementComponent* M = GetCharacterMovement(); M->StopMovementImmediately(); M->ClearAccumulatedForces(); M->SetBase(static_cast<UPrimitiveComponent*>(nullptr)); ConsumeMovementInputVector(); M->Velocity = FVector::ZeroVector;
 	if (IsCrouched()) { UnCrouch(); } Stick = FVector2D::ZeroVector; bRun = bRunHeld = false; M->SetMovementMode(MOVE_Walking); M->bForceNextFloorCheck = true; SettleT = 0.f; SettleN = 0; SettleAt = GetActorLocation();
 }

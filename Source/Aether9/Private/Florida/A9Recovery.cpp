@@ -224,7 +224,8 @@ void UA9Recovery::Start(EA9Haul First, double Hour)
 void UA9Recovery::Begin()
 {
 	const AA9Farmhouse* H = AA9Farmhouse::Get(GetWorld()); if (!H) { BeginCrane(); return; }
-	Start(EA9Haul::Dawn, 6.62); if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(H->Bedside() + FVector(0, 0, 200.0), false, nullptr, ETeleportType::TeleportPhysics); }
+	Start(EA9Haul::Dawn, 6.62); if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 1.f, 0.1f, FLinearColor::Black, true, true); }      // uyanana kadar göz kapalıdır
+	if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(H->Bedside() + FVector(0, 0, 200.0), false, nullptr, ETeleportType::TeleportPhysics); }
 }
 void UA9Recovery::BeginCrane()
 {
@@ -281,7 +282,7 @@ void UA9Recovery::Dawn_(float Dt)
 	{
 		const FVector B = H->BikeAt().GetLocation() * 0.01; const double Z = Ground(B.X, B.Y); if (In < 1.f || Z < -9.0e5) { return; }
 		if (!Bike) { FTransform T = H->BikeAt(); T.SetLocation(FVector(B.X * 100.0, B.Y * 100.0, Z + 4.0)); Bike = GetWorld()->SpawnActorDeferred<AA9TwoWheel>(AA9TwoWheel::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); if (Bike) { Bike->bMotor = false; UGameplayStatics::FinishSpawningActor(Bike, T); } }
-		Stand(H->Bedside(), H->BedYaw(), -14.0); if (AA9Walker* W = Person(true)) { W->Wake(H->Pillow(), static_cast<float>(H->GetActorRotation().Yaw + 90.0), 34.f); } H->Ring(true); Card(TEXT("Earl"), TEXT("A SMALL FARM, PORT HALCYON    14 JULY 1969"), TEXT("Get up. The crane on the quay needs you at eight. The tomatoes need you now.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; return;
+		FVector Foot, Head; H->Morning(Foot, Head, Me); Stand(Foot, H->BedYaw(), -14.0); if (AA9Walker* W = Person(true)) { W->Wake(Head, static_cast<float>(H->GetActorRotation().Yaw + 90.0), 34.f); } H->Ring(true); Card(TEXT("Earl"), TEXT("A SMALL FARM, PORT HALCYON    14 JULY 1969"), TEXT("Get up. The crane on the quay needs you at eight. The tomatoes need you now.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; return;
 	}
 	for (int32 k = 0; k < UE_ARRAY_COUNT(A9Dawn::Lines); ++k) { if ((H->Did() & A9Dawn::Lines[k].Bit) && !(Told & (1 << k))) { Told |= 1 << k; Say(A9Dawn::Lines[k].Id); HintIn = 0.f; } }      // söz işten sonra gelir, işi istemez
 	const bool bOn = Bike && Me == Bike; const FVector At = Me->GetActorLocation() * 0.01; const double Far = FVector2D::Distance(FVector2D(At), FVector2D(A9Dawn::Rack));
@@ -905,6 +906,7 @@ void UA9Recovery::Play(float Dt)
 			else if (AutoIn > 3.f && Bike) { if (AA9Walker* Who = Person(true)) { Who->GetCharacterMovement()->SetMovementMode(MOVE_Walking); Bike->Enter(Who); } AutoIn = 0.f; }
 			return;
 		}
+		if (Me != Bike && bAutoHand) { Hands(0.0, 0.0, 0.0); }      // sanal el, bisikletten inilince çubuğu bırakır
 		if (Sub == 2) { if (Me == Bike && Ride(Dt)) { Hands(0.0, 0.0, 0.0); Bike->Leave(); } return; }
 		if (Sub == 3 && AutoIn > 4.f) { AutoIn = 0.f; if (Knob.Num() > 0 && !bLocked) { Knob[0]->Take(nullptr); } else if (Knob.Num() > 1) { AA9DockHut* Hut = AA9DockHut::Get(W); if (Hut && !(Hut->Did() & AA9DockHut::Gloved)) { static const TCHAR* const Chore[] = { TEXT("KapiOn"), TEXT("Kart"), TEXT("YukKagidi"), TEXT("Baret"), TEXT("Eldiven") }; Hut->Use(Hut->Find(Chore[FMath::Min(AutoSub, 4)]), Me); Next(); } else { Knob[1]->Take(nullptr); } } } return;
 	}

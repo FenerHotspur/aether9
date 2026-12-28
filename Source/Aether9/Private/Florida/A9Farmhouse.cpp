@@ -37,6 +37,26 @@ namespace A9Farm
 	}
 }
 
+void AA9Farmhouse::Morning(FVector& Foot, FVector& Head, const AActor* Who) const
+{
+	const FTransform T = GetActorTransform(); FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Sabah), true, Who); FHitResult H; Foot = Bedside(); Head = Pillow();
+	const FVector P = T.InverseTransformPosition(Pillow()), B = T.InverseTransformPosition(Bedside());
+	double Top = 0.0; if (GetWorld()->LineTraceSingleByChannel(H, T.TransformPosition(FVector(P.X, P.Y, 150.0)), T.TransformPosition(FVector(P.X, P.Y, -20.0)), ECC_Visibility, Q)) { Top = T.InverseTransformPosition(H.ImpactPoint).Z; if (Top > 35.0 && Top < 100.0) { Head = T.TransformPosition(FVector(P.X, P.Y, Top + 16.0)); } }
+	double Best = 1.0e9, Low = 0.0; FCollisionQueryParams Qc(SCENE_QUERY_STAT(A9SabahYer), false, Who);
+	for (double X = -470.0; X <= -220.0; X += 10.0)
+	{
+		for (double Y = -320.0; Y <= -50.0; Y += 10.0)
+		{
+			const double D = FMath::Square(X - B.X) + FMath::Square(Y - B.Y); if (D >= Best) { continue; }
+			if (!GetWorld()->LineTraceSingleByChannel(H, T.TransformPosition(FVector(X, Y, 150.0)), T.TransformPosition(FVector(X, Y, -30.0)), ECC_Visibility, Q)) { continue; }
+			const double Z = T.InverseTransformPosition(H.ImpactPoint).Z; if (FMath::Abs(Z) > 6.0) { continue; }      // döşeme değil: yatak, komodin, sandalye
+			const FVector Mid = T.TransformPosition(FVector(X, Y, Z + 95.0)); if (GetWorld()->OverlapBlockingTestByChannel(Mid, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(31.f, 88.f), Qc)) { continue; }
+			Best = D; Low = Z; Foot = T.TransformPosition(FVector(X, Y, Z));
+		}
+	}
+	const FVector A = T.InverseTransformPosition(Foot); UE_LOG(LogTemp, Display, TEXT("[A9] CIFTLIK uyanis: yatagin yuzu %.0f cm, ayak %.0f %.0f %.0f, beklenen yerden %.0f cm%s"), Top, A.X, A.Y, Low, Best < 1.0e8 ? FMath::Sqrt(Best) : -1.0, Best < 1.0e8 ? TEXT("") : TEXT(" (BOS YER YOK)"));
+}
+
 AA9Farmhouse* AA9Farmhouse::Get(const UWorld* W) { if (W) { for (TActorIterator<AA9Farmhouse> It(W); It; ++It) { return *It; } } return nullptr; }
 
 bool AA9Farmhouse::Keeps(FName K) const
