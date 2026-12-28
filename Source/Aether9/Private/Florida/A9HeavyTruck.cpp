@@ -16,6 +16,7 @@ namespace
 /** Ölçüler modelden (a9_ck.py). Kabul edilen sayılar: kütle 8.200 kg, 164 kW ve 820 Nm sınıfı sıralı altı dizel, on ileri vites (basamak 1,30), arka dingil 4,11; dönemin çekici sınıfından yuvarlaktır, belirli bir araç değildir. */
 void AA9HeavyTruck::Fit()
 {
+	Shoe.Top = 4.8; Shoe.Lag = 0.28;      // havalı fren: basınç 0,28 sn'de kurulur (FMVSS 121 dönemindeki ölçü; sahibin kitabı 7.3)
 	R.Base = 4.265; R.Mass = 8200.0; R.Nose = 0.95; R.Tail = 5.75; R.Half = 1.22; R.Eye = FVector(-1.68, 0.42, 2.21); R.Top = 80.0; R.Lock = 34.0; R.Drag = 3.4; R.Grip = 3.9; R.Door = 1.0;
 	Kit.Root = TEXT("/Game/Florida/AgirKurtarma/"); Kit.Tag = TEXT("CK"); Kit.Json = TEXT("A9_CK.json");
 	Kit.TyreR = 54.25; Kit.Wheel = 15.0; Kit.DialTop = 70.0; Kit.DoorOpen = 68.0; Kit.Tall = 1.20; Kit.Low = 0.42; Kit.ComBack = 0.42; Kit.ComUp = 0.92;

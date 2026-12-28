@@ -134,6 +134,9 @@ protected:
 	FCriticalSection Gate;
 	FOrder Order;
 	double Steer = 0.0;
+	/** Kampana fren (1960'lar: ABS yok). Pedal bir gecikmeyle basar, kampana ısındıkça tutuşu azalır, yolun rüzgârıyla soğur (sahibin araç kitabı 2.5 ve 7.1, 28 Aralık 22:20). MAY'de kapalıdır: onun sürüşü onaylıdır. */
+	struct FDrum { double Top = 6.8, Lag = 0.06, Heat = 32.0, Press = 0.0; } Shoe;      // en büyük yavaşlama m/s2; sn; C; fizik iş parçacığının o anki basıncı
+	std::atomic<float> SeenDrum{ 32.f };
 	std::atomic<double> SeenV{ 0.0 }, SeenRpm{ 0.0 }, SeenSteer{ 0.0 };
 	std::atomic<int32> SeenGear{ 1 }, SeenDown{ 0 }, PutGear{ -1 };
 	int32 Gear = 1;

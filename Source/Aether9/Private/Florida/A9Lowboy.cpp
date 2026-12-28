@@ -232,7 +232,7 @@ void AA9Lowboy::Tick(float Dt)
 	WantLeg.store(Leg);
 	for (const TCHAR* N : { TEXT("Ayak_L"), TEXT("Ayak_R") }) { if (UStaticMeshComponent* C = Part.FindRef(N)) { C->SetRelativeLocation(Pivot.FindRef(N) - FVector(0, 0, 16.5 * Leg)); } }
 	// Fren: hortum bağlıysa çekicinin pedalını izler; hava yoksa acil fren kendi tutar.
-	const bool bAir = T && bHose && T->AirPsi() > 45.0; const double B = !bAir ? 1.0 : FMath::Max(static_cast<double>(T->Brake()), T->Parked() ? 1.0 : 0.0);
+	const bool bAir = T && bHose && T->AirPsi() > 45.0; TrailB = FMath::FInterpTo(TrailB, T ? T->Brake() : 0.f, Dt, 1.f / 0.42f); const double B = !bAir ? 1.0 : FMath::Max(static_cast<double>(TrailB), T->Parked() ? 1.0 : 0.0);      // hava dorseye daha geç varır: önce çekici tutar, dorse arkadan iter
 	WantBrake.store(B);
 	const double V = SeenV.load(); Turned = FMath::Fmod(Turned + static_cast<float>(V * Dt / 0.42), UE_TWO_PI);
 	for (int32 i = 2; i < 4; ++i) { Rise[i] = FMath::FInterpTo(Rise[i], FMath::Clamp(SeenPress[i].load() - static_cast<float>(Sink), -0.12f, 0.08f) * 100.f, Dt, 26.f); }

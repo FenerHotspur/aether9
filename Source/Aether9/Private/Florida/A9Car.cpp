@@ -526,7 +526,13 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	Cut = FMath::Max(Cut - Dt, 0.0);
 	const bool bBrake = (O.Gas < 0.f && (Speed > 0.3 || (Box.bBox && O.bManual && Gear != 0))) || (O.Gas > 0.f && Speed < -0.3 && !(Box.bBox && O.bManual));
 	const double Pull = Box.bBox ? Drive(Dt, O, Speed) : !O.bOn || bBrake || Cut > 0.0 || O.bHand ? 0.0 : O.Gas * FMath::Min(R.Pull[FMath::Clamp(Gear, 0, 3)], R.Power * 0.8 / FMath::Max(Fast, 1.0));
-	const double Stop = bBrake ? 6.8 * FMath::Abs(O.Gas) * R.Mass : 0.0;
+	const double Foot = bBrake ? FMath::Abs(O.Gas) : 0.0; double Stop = 6.8 * Foot * R.Mass;
+	if (Ride != 8)
+	{
+		Shoe.Press += (Foot - Shoe.Press) * (1.0 - FMath::Exp(-static_cast<double>(Dt) / Shoe.Lag)); if (Shoe.Press < 0.004 && Foot <= 0.0) { Shoe.Press = 0.0; }
+		const double Fade = 1.0 - 0.55 * FMath::SmoothStep(260.0, 520.0, Shoe.Heat); Stop = Shoe.Top * Shoe.Press * Fade * R.Mass;
+		Shoe.Heat += (0.9 * FMath::Min(Stop, R.Mass * 9.81 * 0.9) * Fast / (10.5 * R.Mass) - (Shoe.Heat - 32.0) / 290.0 * (1.0 + Fast / 14.0)) * Dt; SeenDrum.store(static_cast<float>(Shoe.Heat));      // sürtünmenin işi kampananın demirine gider
+	}
 
 	FVector Force = FVector::ZeroVector, Torque = FVector::ZeroVector;
 	auto Push = [&](const FVector& F, const FVector& At) { Force += F; Torque += FVector::CrossProduct((At - Com) * 0.01, F); };
@@ -579,5 +585,5 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 FString AA9Car::Report() const
 {
 	const FVector P = Skin->GetComponentLocation() * 0.01; const FRotator Q = GetActorRotation();
-	return FString::Printf(TEXT("ARAC %d yer %.2f %.2f %.2f yon %.1f egim %.1f yalpa %.1f hiz %.2f vites %d devir %.0f teker %d"), Ride, P.X, P.Y, P.Z, Q.Yaw, Q.Pitch, Q.Roll, SeenV.load(), SeenGear.load(), SeenRpm.load(), SeenDown.load());
+	return FString::Printf(TEXT("ARAC %d yer %.2f %.2f %.2f yon %.1f egim %.1f yalpa %.1f hiz %.2f vites %d devir %.0f teker %d kampana %.0f C"), Ride, P.X, P.Y, P.Z, Q.Yaw, Q.Pitch, Q.Roll, SeenV.load(), SeenGear.load(), SeenRpm.load(), SeenDown.load(), SeenDrum.load());
 }
