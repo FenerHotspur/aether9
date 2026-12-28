@@ -521,7 +521,7 @@ void UA9Recovery::Jump(int32 To)
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
 	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S == EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
 	const FVector Ileri = S >= EA9Haul::Hitch ? X * 2900.0 + Y * 420.0 : FVector::ZeroVector;
-	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : Bir + X * 1350.0)); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk)); Resume(*K);
+	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : Bir + X * 1350.0)); const FVector Geri = X * (S == EA9Haul::Hitch ? 0.0 : -110.0); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse + Geri)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk + Geri)); Resume(*K);
 }
 
 /** Sınama eli. Dünyadaki işi oyuncunun kullandığı aynı işlevlerle yapar; adımı kendisi geçirmez. */

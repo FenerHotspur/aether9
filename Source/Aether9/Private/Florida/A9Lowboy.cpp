@@ -125,7 +125,7 @@ void AA9Lowboy::Join(AA9HeavyTruck* T)
 void AA9Lowboy::Part_()
 {
 	if (Hinge) { Hinge->BreakConstraint(); Hinge->DestroyComponent(); Hinge = nullptr; }
-	if (AA9HeavyTruck* T = Truck.Get()) { T->Hitch(nullptr); }
+	if (AA9HeavyTruck* T = Truck.Get()) { T->Hitch(nullptr); Freed = T; }
 	Truck.Reset(); Mate = nullptr; Settle = -1.f; Away = 4.f;
 	Say(TEXT("KapakVur"), 0.9f, 0.75f, FVector(0, 0, PinUp));
 	UE_LOG(LogA9Lowboy, Display, TEXT("[A9] DORSE pim acildi"));
@@ -190,7 +190,8 @@ void AA9Lowboy::Tick(float Dt)
 		for (TActorIterator<AA9HeavyTruck> It(GetWorld()); It; ++It)
 		{
 			const FVector Off = It->Heading().UnrotateVector(Pin() - It->Plate()); const double Yaw = FMath::Abs(FMath::FindDeltaAngleDegrees(It->Heading().Rotator().Yaw, Skin->GetComponentRotation().Yaw));
-const double Was = WasOff; WasOff = Off.X;
+			if (*It == Freed.Get()) { if (Off.Size() < 60.0) { continue; } Freed.Reset(); }      // açılan pim, çekici altından çıkmadan yeniden kilitlenmez
+			const double Was = WasOff; WasOff = Off.X;
 			// Çene pimi hangi hızda gelirse gelsin tutar: iki kare arasında pimin öbür yanına geçtiyse de (28 Aralık, ds1: çekici hızlı girince kabin boynun altına kadar kaymıştı)
 			const bool bAt = FMath::Abs(Off.X) < 9.0 || (Was > -900.0 && Was * Off.X < 0.0 && FMath::Abs(Was - Off.X) < 120.0);
 			if (bAt && FMath::Abs(Off.Y) < 24.0 && FMath::Abs(Off.Z) < 20.0 && Yaw < 50.0) { UE_LOG(LogA9Lowboy, Display, TEXT("[A9] DORSE pim yuvada, hiz %.2f m/s"), It->Pace()); WasOff = -1000.0; Join(*It); break; }      // tablanın ağzı pimi ortaya alır
