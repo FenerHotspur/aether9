@@ -8,13 +8,13 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 2 | Dorsenin pimi | TESTED | ikinci çekicide kilitlendi (ak1, 16:46). Sınama oyuncusu geri yanaşmada kestirme kullanır: elle geri yanaşma denenmedi |
 | 3 | Görevin iki müziği | TESTED | ak1: yol, sıcak, son tema sırayla girdi |
 | 4 | Ruth'un yol tarifi, Eddie ve Walt | TESTED | ak1; garaj ve telefon sahnesi eklendi, o kısım denenmedi |
-| 5 | Geyik | IN PROGRESS | ak4 (17:40): ikisi de yola çıktı, kamyon durdu, Eddie konuştu; çekim 8 sn erken bitti, görüntüsü yok |
+| 5 | Geyik | TESTED | ak4 (18:08): anne ve yavru yolda göründü, durup kamyona baktı, sonra kaçtı; kamyon durdu |
 | 6 | Görev yazıları (EN, DA, TR) | IMPLEMENTED | A9Moment "Started" stili; denenmedi |
 | 7 | Doğa sesleri, su izi, son tema | IMPLEMENTED | denenmedi |
 | 8 | Birinci yarı baştan sona | TESTED | ak1, 28 Aralık 16:49: vinçten teslime ilk kez tamamlandı (editör -game; paketli değil) |
 | 9 | Servis yolu, karanlık kabin, bariyer bekçisi | NOT STARTED |  |
 | 10 | Vinç helikopteri | IN PROGRESS | vh1 (17:38): oyunda uçtu, koni kancada; havada sallanma ve arka koltuk görüşü düzeltildi, ufuk ve pusula eklendi, yeniden denenecek |
-| 11 | Meteorologun balonu | IMPLEMENTED | denenmedi |
+| 11 | Meteorologun balonu | TESTED | he1 (18:00): doldu, bırakıldı, mercekten izlendi, 4/4 okuma; sınama oyuncusu açıölçeri kendi çevirir, gamepad ile kc1 denenecek |
 | 12 | BAY 3 atölyesi | IMPLEMENTED | bina, muayene sahnesi ve sesler yazıldı; oyuncu Evi'dir; denenmedi |
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
 | 14 | Görevin tamamı pakette, oyunun açılışı | NOT STARTED | `a9.AcilisGorevi` 0 |
@@ -37,9 +37,9 @@ Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
 
 | Nereye | İstek | Durum |
 |---|---|---|
-| 9 | **Farlar:** ağır çekici ve kamyonette iki gerçek ışık demeti, düğmesi var; gece oyunda görülüp denenecek (uzun/kısa far, stop, sinyal, dorsenin lambaları) | IMPLEMENTED |
+| 9 | **Farlar:** ağır çekici ve kamyonette iki gerçek ışık demeti, düğmesi var; gece oyunda görülüp denenecek (uzun/kısa far, stop, sinyal, dorsenin lambaları) | TESTED (ağır çekici, fa1 18:05: yol aydınlanıyor; kamyonet ve dorse lambaları denenmedi) |
 | 22 | **Öteki araçların farları:** sedan, steyşın, polis, minibüs, otobüs, motosiklet: far, stop, sinyal; karanlıkta kasabalı yakar | NOT STARTED |
-| 8 | **Walt'ın garajı:** ikinci kamyon garajdan çıkar; ofiste telefon çalar, ahizeyi kaldıran işi kabul eder (sahip, 28 Aralık 16:45-16:46) | IMPLEMENTED |
+| 8 | **Walt'ın garajı:** ikinci kamyon garajdan çıkar; ofiste telefon çalar, ahizeyi kaldıran işi kabul eder (sahip, 28 Aralık 16:45-16:46) | TESTED (ga1 17:58: telefon, kabul, kepenk, yola çıkış); kusur: ofis duvarında kara yamalar, düzeltmesi pişiyor |
 | 9 | Kapıda bariyeri kaldıran bekçi: önce kusursuz erkek (15) | NOT STARTED |
 | 15-17 | **NPC, kapsamlı sistem:** göz-baş-gövde sırası, nefes, ağırlık değiştirme, araçtan kaçma ve farı izleme, yanından geçerken kısa söz, 8 olaylık bellek (YASAYAN_DUNYA 1-4, 6); kendi günü olan kişi: ev, iş, yemek, uyku, 80 m'de beden (8); hava ve sirene tepki (9, 24); saç paketleri; 28 levhanın kişileri; kimse ikiz değil | IN PROGRESS |
 | 19 | Öteki kuş ve hayvan sesleri, gerçek martı çığlığı (CC0) | NOT STARTED |
