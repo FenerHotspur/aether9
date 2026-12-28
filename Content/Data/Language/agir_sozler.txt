@@ -94,3 +94,14 @@ WaltKendi1|Walt|Lunch, she says. Nobody ever calls Walt because the day went wel
 WaltKendi2|Walt|Thirty one years I have been driving toward smoke. Nice morning for it.|Enogtredive år har jeg kørt mod røg. Dejlig morgen til det.|Otuz bir yıldır dumana doğru sürüyorum. Güzel bir sabah bunun için.
 WaltKendi3|Walt|Sleep well back there, big fella. Walt has got you.|Sov godt derbagi, store ven. Walt passer på dig.|İyi uyu arkada, koca oğlan. Walt yanında.
 Yol4|Ruth|All the way down this road, Walt. The gate is open. The coffee is almost still warm.|Hele vejen ned, Walt. Porten er åben. Kaffen er næsten stadig varm.|Bu yolun sonuna kadar, Walt. Kapı açık. Kahve hâlâ neredeyse sıcak.
+EarlSaat|Earl|I was up. I was only letting you finish.|Jeg var vågen. Jeg lod dig bare tale ud.|Uyanıktım. Sözünü bitirmeni bekliyordum.
+EarlKahve|Earl|First cup. The rest of the day is negotiable.|Første kop. Resten af dagen kan vi forhandle om.|İlk fincan. Günün gerisi pazarlığa açık.
+EarlTulumba|Earl|Come on. You are older than me, and you complain less.|Kom nu. Du er ældre end mig, og du brokker dig mindre.|Hadi. Benden yaşlısın, benden az şikâyet ediyorsun.
+EarlTavuk|Earl|Ladies. One at a time. Nobody listens to me before seven.|De damer. En ad gangen. Ingen hører på mig før klokken syv.|Hanımlar. Sırayla. Yediden önce beni kimse dinlemiyor.
+EarlBostan|Earl|Tomatoes. Do not do anything until I am back.|Tomater. Lad være med at gøre noget, før jeg er tilbage.|Domatesler. Ben dönene kadar bir şey yapmayın.
+EarlGazete|Earl|Rain on Tuesday. Rocket on Wednesday. I know which one the corn is reading about.|Regn tirsdag. Raket onsdag. Jeg ved godt, hvad majsen læser om.|Salı yağmur. Çarşamba roket. Mısırın hangisini okuduğunu biliyorum.
+EarlBisiklet|Earl|Gus wants me at eight. The bicycle does not ride itself. I have asked.|Gus vil have mig klokken otte. Cyklen kører ikke af sig selv. Jeg har spurgt.|Gus beni sekizde bekliyor. Bisiklet kendi kendine gitmiyor. Sordum.
+EarlYol|Earl|There she is. Tallest thing on the coast, and they let a farmer drive it.|Der er hun. Det højeste på hele kysten, og de lader en landmand køre den.|İşte orada. Kıyının en uzun şeyi, onu da bir çiftçiye veriyorlar.
+EarlPark|Earl|Stay. Good girl.|Bliv. Dygtig pige.|Dur orada. Aferin kızıma.
+EarlKilit|Earl|Lock it, Earl. It is a harbor, not a church.|Lås den, Earl. Det er en havn, ikke en kirke.|Kilitle, Earl. Burası liman, kilise değil.
+EarlVinc|Earl|Gloves, then the ladder. In that order. Every morning since fifty one.|Handskerne, så stigen. I den rækkefølge. Hver morgen siden enoghalvtreds.|Önce eldiven, sonra merdiven. Bu sırayla. Elli birden beri her sabah.

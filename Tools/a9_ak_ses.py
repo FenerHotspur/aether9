@@ -8,9 +8,20 @@ exec(BAS);O=K0;from scipy.io import wavfile
 def yaz(ad,x,tepe): x=np.asarray(x,float);x=x/np.abs(x).max()*tepe;wavfile.write(O+'SW_AK_%s.wav'%ad,SR,(x*32767).astype('int16'))
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');v=K.get_voice_style
-KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Dot=(v('af_sarah')*.35+v('bf_emma')*.65,.96),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97),Evi=(v('af_aoede')*.55+v('bf_isabella')*.45,.90))
+KIM=dict(Earl=(v('am_onyx')*.40+v('am_adam')*.35+v('am_santa')*.25,.87),Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88),Hal=(v('am_echo')*.55+v('am_eric')*.45,.98),Dot=(v('af_sarah')*.35+v('bf_emma')*.65,.96),Nora=(v('af_bella')*.5+v('af_nicole')*.5,.97),Evi=(v('af_aoede')*.55+v('bf_isabella')*.45,.90))
 # (kim, yol, söz): yol r telsiz, d yüz yüze; '|' kesme anı: iki yanı ayrı yoldan duyulur
-S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
+S=dict(EarlSaat=('Earl','d',"I was up. ... I was only letting you finish."),
+ EarlKahve=('Earl','d',"First cup. ... The rest of the day is negotiable."),
+ EarlTulumba=('Earl','d',"Come on. You are older than me, and you complain less."),
+ EarlTavuk=('Earl','d',"Ladies. One at a time. ... Nobody listens to me before seven."),
+ EarlBostan=('Earl','d',"Tomatoes. ... Do not do anything until I am back."),
+ EarlGazete=('Earl','d',"Rain on Tuesday. Rocket on Wednesday. ... I know which one the corn is reading about."),
+ EarlBisiklet=('Earl','d',"Gus wants me at eight. The bicycle does not ride itself. ... I have asked."),
+ EarlYol=('Earl','d',"There she is. Tallest thing on the coast, and they let a farmer drive it."),
+ EarlPark=('Earl','d',"Stay. ... Good girl."),
+ EarlKilit=('Earl','d',"Lock it, Earl. It is a harbor, not a church."),
+ EarlVinc=('Earl','d',"Gloves, then the ladder. In that order. Every morning since fifty one."),
+ Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
  KancaIpucu=('Gus','r',"Bring the hook over the ring. Small moves. She swings slower than you think."),
  Kancada=('Gus','r',"Hooked. Straight up. Nice and easy."),
  DorseIpucu=('Gus','r',"Over the trailer now. Let her stop swinging before you set her down."),

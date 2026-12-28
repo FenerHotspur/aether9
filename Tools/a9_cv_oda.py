@@ -35,7 +35,7 @@ def DOKU_():
         d.ellipse([0,0,255,255],fill=(238,232,212));[d.line([(128+(100 if i%5 else 92)*math.sin(i*math.pi/30),128-(100 if i%5 else 92)*math.cos(i*math.pi/30)),(128+116*math.sin(i*math.pi/30),128-116*math.cos(i*math.pi/30))],fill=(34,34,36),width=2 if i%5 else 5) for i in range(60)];[d.text((128+76*math.sin(k*math.pi/6),128-76*math.cos(k*math.pi/6)),str(k),font=fo(34),fill=(34,34,36),anchor='mm') for k in range(1,13)]
     koy('kadran',2656,2540,ciz(256,256,(30,30,30),saat9),110)
     def not9(d): d.text((150,46),'Rent the tide, not the',font=fo(30,FC),fill=(40,54,120),anchor='mm')
-    def lst9(d): [d.text((20,34+44*i),s,font=fo(34,FC),fill=(40,54,120),anchor='lm') for i,s in enumerate(('feed the ladies','fix the pump (again)','tomatoes: ask them nicely','oil the bike chain','Gus wants me at seven'))]
+    def lst9(d): [d.text((20,34+44*i),s,font=fo(34,FC),fill=(40,54,120),anchor='lm') for i,s in enumerate(('feed the ladies','fix the pump (again)','tomatoes: ask them nicely','oil the bike chain','Gus wants me at eight'))]
     koy('defter',1744,2540,ciz(500,330,(240,234,212),lambda d:([d.line([0,56+44*i,500,56+44*i],fill=(190,200,206),width=1) for i in range(6)],lst9(d))),200)
     def tkv9(d):      # duvar takvimi: 14 Temmuz halkalı, dünkü günler çizili
         [d.line([0,y,300,y],fill=(int(226-.3*y),int(176+.1*y),int(120+.4*y))) for y in range(170)];d.ellipse([120,90,180,150],fill=(250,232,176));[d.line([0,150+y,300,150+y],fill=(60+y//2,104+y//2,110+y//2)) for y in range(90)];d.polygon([(40,240),(60,150),(66,150),(84,240)],fill=(60,64,70));d.line([(63,150),(150,128)],fill=(60,64,70),width=5);d.line([(146,130),(146,206)],fill=(60,64,70),width=2);d.text((150,262),'JULY  1969',font=fo(38),fill=(170,40,34),anchor='mm')
