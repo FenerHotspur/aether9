@@ -196,3 +196,9 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## Haptics (owner, 2026-12-28 22:20)
 "Every physical event the player should feel must have a meaningful, hardware-appropriate response." One engine for all machines, fed only by real physics: `Documentation/DOKUNMA_MOTORU.md`. A new vehicle gives its telemetry to `UA9Haptics::Feed` and gets a profile in `Content/Data/Haptics/profiller.json`; it never calls the gamepad itself. One vehicle at a time, heavy truck first, each one measured in the game with `a9.Titresim izle`. Moon and Mars vehicles stay unconnected until he approves changes there.
+
+## Performance (owner, 2026-12-28 23:12)
+The optimization bible, 21 pages, is read in full: `Documentation/HIZ_KITABI.md`. Read it before a new map, room, vehicle or package. Ceiling for the whole graphics card in the open world: 3,400 MB; the old "~450 MB" line above is only the game's own memory in the small cockpit of 5 December. Measured numbers beat the book's estimates.
+
+## Where the lessons live
+Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, never pushed). What was learned, used, refused and why: one `*_KITABI.md` / `*_DERSI.md` per subject. Rules and his own words: this file. Jobs and their real state: `YIRMIYEDI_IS.md`, `DENETIM.md`. Automatic gates: `Tools/a9_standart.py`, `a9_basliklar.py`, `a9_titresim_test.cpp`. After every new manual the PDF and the book are copied to his laptop the same evening.
