@@ -15,8 +15,14 @@ class AETHER9_API UA9MapTable : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	struct FPin { FString Id, Name[3], Text[3]; FVector2f At = FVector2f::ZeroVector; bool bMission = false; };      // dil sırası A9Language: İngilizce, Danca, Türkçe
-	static const TArray<FPin>& Pins();
+	struct FPin { FString Id, Name[3], Text[3]; FVector2f At = FVector2f::ZeroVector; bool bMission = false; TCHAR Kind = TEXT('Y'); int32 Art = -1; };      // dil sırası A9Language: İngilizce, Danca, Türkçe
+	/** false: eski dünyanın maketi. true: yeni Dünya'nın beyaz haritası (harita_fl, Tools/a9_bh_masa.py). */
+	static const TArray<FPin>& Pins(bool bNew = false);
+	void Sheet(bool bNew) { bSheet = bNew; }
+	/** Oyuncunun gerçek yeri (dünya, cm) ve yönü: kurşun kalem ucuyla kâğıtta. */
+	void Me(const FVector& World, double Yaw);
+	/** Seçilen yerin çevresine kalemle halka çizer ya da siler; dünyada hiçbir işaret belirmez. */
+	void Ring();
 	void Open(int32 InPin, bool bInPad);
 	void Close();
 	bool IsOpen() const { return bOpen; }
@@ -33,6 +39,9 @@ protected:
 
 private:
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Board;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> Brass;
+	FSlateBrush PinBrush[12];
+	bool bSheet = false; FVector2f MeAt = FVector2f(-1.f, -1.f), MeWay = FVector2f(0.f, -1.f); static TSet<FString> Rings;
 	FSlateBrush BoardBrush;
 	FVector2f Tip = FVector2f::ZeroVector;
 	int32 Pin = 0;

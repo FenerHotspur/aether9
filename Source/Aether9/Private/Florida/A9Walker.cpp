@@ -188,7 +188,7 @@ void AA9Walker::Rise()
 
 void AA9Walker::Settle()
 {
-	UCharacterMovementComponent* M = GetCharacterMovement(); M->StopMovementImmediately(); M->ClearAccumulatedForces(); M->SetBase(nullptr); ConsumeMovementInputVector(); M->Velocity = FVector::ZeroVector;
+	UCharacterMovementComponent* M = GetCharacterMovement(); M->StopMovementImmediately(); M->ClearAccumulatedForces(); M->SetBase(static_cast<UPrimitiveComponent*>(nullptr)); ConsumeMovementInputVector(); M->Velocity = FVector::ZeroVector;
 	if (IsCrouched()) { UnCrouch(); } Stick = FVector2D::ZeroVector; bRun = bRunHeld = false; M->SetMovementMode(MOVE_Walking); M->bForceNextFloorCheck = true; SettleT = 0.f; SettleN = 0; SettleAt = GetActorLocation();
 }
 
@@ -538,8 +538,10 @@ bool AA9FloridaMode::TickMap(float Dt)
 		if (W->Resting() || !(bDown || Hit({ EKeys::M }))) { return false; }
 		if (!Table) { Table = CreateWidget<UA9MapTable>(PC, UA9MapTable::StaticClass()); if (!Table) { return false; } Table->AddToViewport(12); }
 		bPad = bDown;
-		const TCHAR* Here = W->GetActorLocation().X > 38000.0 ? TEXT("ev") : TEXT("kasaba");
-		Table->Open(UA9MapTable::Pins().IndexOfByPredicate([Here](const UA9MapTable::FPin& P) { return P.Id == Here; }), bPad);
+		// Yeni Dünya'nın kendi kâğıdı: oyuncu gerçek yerinde görünür, en yakın iğne seçilidir.
+		Table->Sheet(true); Table->Me(W->GetActorLocation(), PC->GetControlRotation().Yaw); const FVector2D Here = FVector2D(640.0 + (W->GetActorLocation().X * 0.01 + 1150.0) / 3000.0 * 940.0, 70.0 + (W->GetActorLocation().Y * 0.01 + 1700.0) / 3000.0 * 940.0);
+		int32 Near = 0; double Best = 1.0e9; for (int32 i = 0; i < UA9MapTable::Pins(true).Num(); ++i) { const double D = FVector2D::Distance(FVector2D(UA9MapTable::Pins(true)[i].At), Here); if (D < Best) { Best = D; Near = i; } }
+		Table->Open(Near, bPad);
 		W->GetCharacterMovement()->StopMovementImmediately(); W->DisableInput(PC); WakeIn = -1.f;
 		Click(TEXT("SW_EX_Kayit"), 0.14f, 1.f);
 		return true;
@@ -555,9 +557,12 @@ bool AA9FloridaMode::TickMap(float Dt)
 	if (MX != 0.f || MY != 0.f) { bPad = false; bNew |= Table->Slide(MX * 14.f, -MY * 14.f); }
 	if (bNew) { Click(TEXT("SW_MD_Tik"), 0.45f, 1.3f); }
 	if (Hit({ EKeys::Q, EKeys::M, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Table->Close(); WakeIn = 0.15f; Click(TEXT("SW_EX_Kayit"), 0.12f, 0.8f); return true; }
-	if (Hit({ EKeys::E, EKeys::Enter, EKeys::SpaceBar, EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Left }) && UA9MapTable::Pins().IsValidIndex(Table->GetPin()))
+	if (Hit({ EKeys::E, EKeys::Enter, EKeys::SpaceBar, EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Left }) && UA9MapTable::Pins(true).IsValidIndex(Table->GetPin()))
 	{
-		Leaving = UA9MapTable::Pins()[Table->GetPin()].Id; LeaveIn = 0.6f; Table->Close();
+		const UA9MapTable::FPin& Chosen = UA9MapTable::Pins(true)[Table->GetPin()];
+		if (Chosen.Kind == TEXT('Y')) { Table->Ring(); Click(TEXT("SW_EX_Kayit"), 0.16f, 1.5f); return true; }      // açık dünya: kâğıttaki yere yürünür ya da sürülür, ışınlanılmaz
+		if (Chosen.Id == TEXT("agir")) { Table->Close(); WakeIn = 0.15f; if (UA9Recovery* Haul = UA9Recovery::Get(GetWorld())) { Haul->Begin(); } return true; }
+		Leaving = UA9MapTable::Pins(true)[Table->GetPin()].Id; LeaveIn = 0.6f; Table->Close();
 		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.55f, FLinearColor::Black, true, true); }
 		UE_LOG(LogA9Florida, Display, TEXT("[A9] HARITA secildi: %s"), *Leaving);
 	}
