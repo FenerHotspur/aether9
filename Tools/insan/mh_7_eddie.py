@@ -62,6 +62,8 @@ def son():
 W, RT, K = studyo(); os.makedirs(P+'Saved/foto', exist_ok=True); R['adim'].append('studyo')
 D['a'] = MS.spawn_meta_human_actor(c, True); PLAN = [(0, 0.), (0, 38.), (0, 80.)]+[(k, a) for k in (1, 2, 3) for a in (0., 38.)]; D['t'] = time.time(); kare(K, c)
 def tik(dt):
+    if D.get('icinde'): return      # kurulum sürerken editör yeniden çizer ve bu işlev kendi içinden çağrılır: ikinci kurulum çöküyordu (29 Aralık 02:31)
+    D['icinde'] = True
     try:
         D['f'] += 1
         if D['f'] > 40 and time.time()-D['t'] > (25 if D['i'] == 0 else 12 if PLAN[D['i']][1] == 0 else 6):
@@ -72,4 +74,5 @@ def tik(dt):
                 kare(K, c, a2); return
             unreal.unregister_slate_post_tick_callback(H); EA.destroy_actor(D['a']); tak(SAC[0]); son(); R['bitti'] = True; yaz(); MS.remove_object_to_edit(c); eal.save_asset(YOL); unreal.SystemLibrary.quit_editor()
     except Exception: R['hata'].append(traceback.format_exc()[-900:]); yaz(); unreal.unregister_slate_post_tick_callback(H); unreal.SystemLibrary.quit_editor()
+    finally: D['icinde'] = False
 H = unreal.register_slate_post_tick_callback(tik); yaz()

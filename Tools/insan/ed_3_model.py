@@ -41,4 +41,11 @@ d("if k.startswith('Eyebrow'): continue", "if 0: continue")
 d("HED = 11000 if k.startswith('Hair') else 1500", "HED = 22000 if k.startswith('Hair') else 6000")
 d("('T_Head', 'T_Head_LOD3', 'T_Head_LOD5to7')", "('T_Head', 'T_Head_LOD1', 'T_Head_LOD3', 'T_Head_LOD5to7')")
 d("if n_ == 'Kirpik': continue", "if n_ == 'Kirpik': pass")
+# ---- kulak: resme oturtulurken yana ve aşağı uzamıştı. Şakağın dışında kalan bölüm içeri yatırılır ve boyu kısalır; saç kartları kulağa değmez, onlar oynamaz
+d("BOY = max(yuz['P'][:, 2]); J = {b: KEM[b][0] for b in KEM}", '''BOY = max(yuz['P'][:, 2]); J = {b: KEM[b][0] for b in KEM}
+def kulak(P):
+    P = P.copy(); gz = J['Goz_L'] if 'Goz_L' in J else None; ax = np.abs(P[:, 0]); GZ0 = gz[2]; X0 = 7.15; bol_ = (ax > X0-.6) & (P[:, 2] > GZ0-8.5) & (P[:, 2] < GZ0+3.5) & (P[:, 1] > gz[1]+4.); k_ = np.clip((ax-(X0-.6))/1.4, 0, 1)*bol_; k_ = k_*k_*(3-2*k_)
+    if not bol_.any(): return P
+    P[:, 0] = np.sign(P[:, 0])*(ax-k_*np.maximum(ax-X0, 0)*.46); mz = GZ0-1.4; P[:, 2] = P[:, 2]-k_*(P[:, 2]-mz)*np.where(P[:, 2] < mz, .24, .06); rapor['kulak'] = [int(bol_.sum()), float(ax[bol_].max()), float(np.abs(P[bol_, 0]).max())]; return P
+yuz['P'] = kulak(yuz['P'])''')
 sys.argv[0] = 'ed_3'; exec(compile(s, 'ed_3_model', 'exec'), globals())
