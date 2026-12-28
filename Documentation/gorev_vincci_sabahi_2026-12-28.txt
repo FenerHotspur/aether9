@@ -1,0 +1,19 @@
+(sahip, 28 Aralık 2026 18:45)
+ADDITIONAL OPENING SEQUENCE — THE CRANE OPERATOR'S MORNING
+Before the dock crane operation begins, add a short, fully playable morning sequence.
+The crane operator travels to Cape Halcyon harbor on a historically authentic 1969 bicycle.
+The player controls the bicycle in first person or an appropriate immersive camera perspective.
+Create:
+- Authentic 1960s American bicycle design.
+- Functional pedals, brakes, handlebars, bell and chain.
+- Realistic bicycle movement and weight.
+- Period-appropriate coastal road and harbor surroundings.
+- Morning sunlight, palm trees, sea breeze, birds and distant industrial sounds.
+- A few workers arriving for their shifts.
+- Natural greetings and subtle environmental storytelling.
+At the harbor:
+- Park the bicycle. Lock it. Enter the worker facility. Collect or inspect the necessary work equipment. Walk toward the crane. Climb into the operator's cabin. Begin the original eight-ton F-1 engine unloading operation.
+The bicycle must remain physically present in the world after parking.
+Do not turn this into a long tutorial or unnecessary cinematic sequence. Keep it natural, short and interactive.
+The purpose is to establish that the first person the player controls is an ordinary working person living in 1969 Florida.
+Preserve the original mission structure and all existing causal gameplay systems.
