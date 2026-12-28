@@ -661,6 +661,16 @@ namespace
 		}
 		else if (A[0] == TEXT("arac")) { for (TActorIterator<AA9Car> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } }
 		else if (A[0] == TEXT("kaydet") || A[0] == TEXT("yukle")) { if (AA9FloridaMode* M = W->GetAuthGameMode<AA9FloridaMode>()) { if (A[0] == TEXT("yukle")) { M->Recall(); } else { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYDET %d"), M->Keep(false) ? 1 : 0); } } }
+		else if (A[0] == TEXT("kagit"))      // deneme: ele alınabilen en büyük kâğıdın önüne geçip bakar
+		{
+			AA9Paper* K = nullptr; for (TActorIterator<AA9Paper> It(W); It; ++It) { if (!It->bFixed && (!K || It->Size.Y > K->Size.Y)) { K = *It; } }
+			if (K)
+			{
+				const FVector N = K->GetActorForwardVector(), Spot = K->GetActorLocation() + N * F(1, 110.0); FHitResult H; FCollisionQueryParams Q(NAME_None, true, P);
+				P->SetActorLocation(W->LineTraceSingleByChannel(H, Spot, Spot - FVector(0, 0, 600), ECC_Visibility, Q) ? H.ImpactPoint + FVector(0, 0, 95) : Spot, false, nullptr, ETeleportType::TeleportPhysics);
+				PC->SetControlRotation((K->GetActorLocation() - (P->GetActorLocation() + FVector(0, 0, 70))).Rotation());
+			}
+		}
 		else if (A[0] == TEXT("motor"))      // deneme: motosikleti x y yön'e getirir ve oyuncuyu bindirir
 		{
 			AA9Walker* X = Cast<AA9Walker>(P); FHitResult H; FCollisionQueryParams Q(NAME_None, true, P); const FVector To(F(1) * 100.0, F(2) * 100.0, 0.0);
