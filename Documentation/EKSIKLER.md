@@ -57,4 +57,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | SILO-4'ün yeni haritadaki yeri | eski üste | yok | açık: rampanın yanında, tel örgü içinde. KURGU yer: gerçek silolar LC-31/32 28,4525 K, haritanın yaklaşık 6 km kuzeyinde (dtic.mil ADA526603) |
 | Su kulesi | yok | yok | açık (Ada'nın önerisi): yön bulmak için uzaktan görünen işaret |
 | Görünmez duvarlar | vardı | `a9.Duvar` ile taranır | sürekli kural: her yeni binada denenir (sahip, 29 Aralık 00:28) |
-| Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 21 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
+| Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 23 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
