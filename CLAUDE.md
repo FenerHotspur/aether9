@@ -140,5 +140,5 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 ## The first mission comes first (owner, 2026-12-28 13:23)
 "Unutma ilk görev uçtan uca kusursuz ve AAA Half-Life Alyx seviyesinde olmalı. Tâbi ki oyunun tamamı Half-Life Alyx seviyesinde olmalı." Heavy Recovery is finished end to end before further town buildings (after the siren room and the grocery). Order: playable from beginning to end first, then every moment is worked over: light, sound, touch, story. It is not called finished before a complete run in the game, and the packaged game, has passed. The petrol station generator (`Tools/a9_bz_oda.py`) waits as a draft.
 
-## Two manuals from the owner (28 Dec 13:45 and 13:52)
-Read in full; what is used, what is not and why: light and rendering `Documentation/ISIK_KITABI.md`, missions `Documentation/GOREV_KITABI.md` ("bu missions işleri çok kritik oyun için"). Every new mission passes the ten-point test in GOREV_KITABI.md before it is built. Moon and Mars chapters wait for his explicit approval.
+## Three manuals from the owner (28 Dec 13:45, 13:52, 14:09)
+Read in full; what is used, what is not and why: living world, people and animals `Documentation/YASAYAN_DUNYA.md`, light and rendering `Documentation/ISIK_KITABI.md`, missions `Documentation/GOREV_KITABI.md` ("bu missions işleri çok kritik oyun için"). Every new mission passes the ten-point test in GOREV_KITABI.md before it is built. Moon and Mars chapters wait for his explicit approval.
