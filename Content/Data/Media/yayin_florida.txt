@@ -28,9 +28,3 @@ M|/Game/Florida/Radyo/SW_FR_Yol
 H
 S|19570101|19781231|0|The bridge is up again. You have about four minutes. I wrote this one on a bridge that was up.|
 M|/Game/Florida/Radyo/SW_FR_Gelgit
-@Wes|R|0|1400|EARLY SHIFT
-S|19570101|19781231|0|Morning. This is Wes Holloway, and this is the early shift. I have been up all night with a mile of wire, so I will let the guitar do the talking.|
-M|/Game/Florida/Radyo/SW_FR_Gelgit
-S|19570101|19781231|0|If you are on the causeway, roll the window down. If you are not, well, there is still time.|
-M|/Game/Florida/Radyo/SW_FR_Yol
-H

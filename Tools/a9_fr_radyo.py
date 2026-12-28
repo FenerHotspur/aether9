@@ -11,7 +11,7 @@ def am(x,seviye):      # vericinin bandı, sıkıştırıcısı, lambalı alıc�
     x=bant(x,110,4700);n=int(.05*SR);e=np.sqrt(np.convolve(x**2,np.ones(n)/n,'same'))+1e-4;x=x*(e/np.percentile(e,90)+.12)**-.45;x/=np.percentile(np.abs(x),99.5);x=np.tanh(1.25*x);x=bant(x,110,4700)
     return x/np.sqrt((x**2).mean())*10**(seviye/20)
 def yaz(ad,x): x=x*min(1,.87/np.abs(x).max());wavfile.write(O+ad+'.wav',SR,np.int16(x*32767));print(ad,'%.1f sn rms %.1f'%(len(x)/SR,20*np.log10(x.std())))
-for ad,k in dict(Isik='Porch_Light',Duvar='Name_on_the_Wall',Tarla='Row_by_Row',Nehir='River_to_Stars',Yol='Causeway_Road',Gelgit='Low_Tide').items():
+for ad,k in dict(Isik='Porch_Light',Duvar='Name_on_the_Wall',Tarla='Row_by_Row',Nehir='River_to_Stars',Yol='Causeway_Road',Gelgit='Low_Tide',Uzak='Far_Side',Sabah='Get_Up').items():
     f=next((q for q in('%s/SW_CM_%s_%s.wav'%(sys.argv[1],k,s) for s in('Sesli','Ezgili')) if os.path.exists(q)),None)
     if not f: continue
     x,s=sf.read(f,always_2d=True);x=x.mean(1);g=gcd(SR,s);x=resample_poly(x,SR//g,s//g);son=np.where(np.abs(x)>1e-4)[0][-1];yaz('SW_FR_'+ad,am(x[:son+SR//4],-19))
