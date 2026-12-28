@@ -496,7 +496,9 @@ void UA9Recovery::Play(float Dt)
 		if (Bed->Tractor() == Two) { if (Me != Two) { Sit(Two); return; } if (!Bed->Hosed() || Bed->LegsDown()) { Hands(0.0, 0.0, 0.0); if (AutoIn > 2.f) { AutoIn = 0.f; Help(); } return; } Drive(Two, 1e5, Along(Two->GetActorLocation()) < Along(One->GetActorLocation()) + 22.0 ? -1.7 : 1.9, FMath::Min(AutoKmh, 25.0)); return; }
 		if (Me != Two) { Sit(Two); AutoIn = 0.f; return; } if (AutoIn > 3.f) { const FVector2D N = FVector2D(Two->GetActorForwardVector()).GetSafeNormal(), B = FVector2D(Bed->Skin->GetForwardVector()).GetSafeNormal(), Of = FVector2D(Two->GetActorLocation() - Bed->Skin->GetComponentLocation()) * 0.01; const double Yaw = FMath::Atan2(B.X * N.Y - B.Y * N.X, FVector2D::DotProduct(B, N)), Side = B.X * Of.Y - B.Y * Of.X; Hands(FMath::Clamp(3.0 * Yaw + 0.5 * Side, -1.0, 1.0), 0.0, FMath::Abs(Two->Pace()) < 0.6 ? 0.42 : 0.10); } return;
 	case EA9Haul::Home:
+	{
 		if (Sub >= 2) { Hands(0.0, 0.0, 0.0); return; } const double Past = Along(Two->GetActorLocation()) - Along(One->GetActorLocation()); if (Drive(Two, Along(FVector(A9Haul::Drop * 100.0, 0.0)) + 6.0, Past < 22.0 ? -1.7 : 0.0, FMath::Min(AutoKmh, 55.0)) && AutoSub == 0) { Two->Work(TEXT("ElFreni")); Next(); } return;
+	}
 	default: return;
 	}
 }
