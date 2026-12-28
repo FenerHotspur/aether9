@@ -19,7 +19,7 @@ def _():
     fa,gu,bo,ku=pg('Faz',0),pg('Guc',1),pg('Boyun',2),pg('Kuyruk',3);u1=m.n('TextureCoordinate',coordinate_index=1);u2=m.n('TextureCoordinate',coordinate_index=2);u0=m.n('TextureCoordinate')
     # tüyün incesi yakında; karın altı gölgesi; kuyruğun altı beyazdır, kaçarken görünür
     c=m.h(GUR+'float n=q.b(lp*float3(.9,2.6,2.6));float3 c=s.rgb*.92*(.90+.20*n);float al=saturate(.5-nw.z*.5);c*=lerp(1.,.62,al*al);if(round(u1.x)==6.) c=lerp(c,float3(.62,.60,.56),smoothstep(.25,1.2,ku)*.85);return max(c,0.);',s=(s,'RGB'),lp=lp,nw=nw,u1=u1,ku=ku)
-    m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.78,.16,step(length(float2(lp.x-45.15,lp.z-100.5)),1.5));',1,lp=lp),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw)
+    m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.78,.16,step(length(float2(lp.x-45.15,lp.z-100.5)),1.5));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,lp=lp),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw)
     o=m.h(DURUS,lp=lp,u1=u1,u2=u2,fa=fa,gu=gu,bo=bo,ku=ku);tr=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);unreal.MaterialEditingLibrary.connect_material_expressions(o,'',tr,'');m.cik(tr,'MP_WORLD_POSITION_OFFSET')
     m.bit();eal.save_loaded_asset(m.m,False);GM['GY_Geyik']=m.m
 @adim('Geyiğin modeli')
