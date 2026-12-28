@@ -5,9 +5,27 @@
 #include "Engine/StaticMesh.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9Walker.h"
+#include "Language/A9Language.h"
 #include "Materials/MaterialInterface.h"
 #include "Sound/SoundBase.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "UI/A9Subtitle.h"
 #include "UObject/ConstructorHelpers.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Paper, Log, All);
+
+namespace A9PaperWords
+{
+	/** Kâğıdın Dancası ve Türkçesi: Content/Data/Language/kagit_sozler.txt. İngilizcesi kâğıdın üstündedir. */
+	FString Of(const UMaterialInterface* Face)
+	{
+		const int32 L = FMath::Clamp(A9Language::Subtitles(), 0, 2); if (L == 0 || !Face) { return FString(); }
+		static TMap<FString, TArray<FString>> T; static bool bRead = false;
+		if (!bRead) { bRead = true; TArray<FString> Rows; const FString P = FPaths::ProjectContentDir() / TEXT("Data/Language/kagit_sozler.txt"); if (!FFileHelper::LoadFileToStringArray(Rows, *P)) { UE_LOG(LogA9Paper, Error, TEXT("[A9] EKSIK ALTYAZI dosyasi: %s"), *P); } for (const FString& Row : Rows) { TArray<FString> C; if (!Row.StartsWith(TEXT(";")) && Row.ParseIntoArray(C, TEXT("|"), false) >= 3) { T.Add(C[0], { C[1], C[2] }); } } }
+		const TArray<FString>* X = T.Find(Face->GetName()); return X ? (*X)[L - 1] : FString();
+	}
+}
 
 AA9Paper::AA9Paper()
 {
@@ -34,6 +52,7 @@ void AA9Paper::Use(AA9Walker* Who)
 {
 	if (bFixed || !Who) { return; }
 	const bool bTake = !Reader.IsValid(); if (bTake) { SetActorHiddenInGame(false); } Reader = bTake ? Who : nullptr; SetActorTickEnabled(true);
+	if (const FString Words = A9PaperWords::Of(Face); !Words.IsEmpty()) { if (bTake) { UA9SubtitleSubsystem::Say(this, TEXT("kagit"), A9Subs::EVoice::Narrator, FString(), Words, 2.f + Words.Len() * 0.062f); } else { UA9SubtitleSubsystem::Clear(this, TEXT("kagit")); } }
 	Sheet->SetCollisionEnabled(bTake ? ECollisionEnabled::QueryOnly : ECollisionEnabled::QueryAndPhysics); Sheet->SetCastShadow(!bTake); Rustle(bTake ? 0.7f : 0.5f, FMath::FRandRange(0.95f, 1.06f));
 }
 
@@ -41,7 +60,7 @@ void AA9Paper::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	const AA9Walker* W = Reader.Get(); const UCameraComponent* Eye = W ? W->FindComponentByClass<UCameraComponent>() : nullptr;
-	if (W && FVector::Dist(W->GetActorLocation(), Nail.GetLocation()) > 330.0) { Reader = nullptr; Rustle(0.5f, 1.f); Eye = nullptr; }
+	if (W && FVector::Dist(W->GetActorLocation(), Nail.GetLocation()) > 330.0) { Reader = nullptr; Rustle(0.5f, 1.f); Eye = nullptr; UA9SubtitleSubsystem::Clear(this, TEXT("kagit")); }
 	Held = FMath::FInterpConstantTo(Held, Eye ? 1.f : 0.f, Dt, 2.6f); Sway += Dt;
 	FTransform To = Nail;
 	if (Eye)
