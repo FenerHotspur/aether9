@@ -35,10 +35,10 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 
 | Ne | Eski dünyada | Yeni haritada | Durum |
 |---|---|---|---|
-| Postacı | yok | yalnız posta kutuları | YAZILIYOR: sabah turu, kutunun bayrağı, okunan mektup. Bedeni insanlar onaylanınca |
-| Gazeteci çocuk | yok (gazete var) | gazete okunuyor, getiren yok | YAZILIYOR: gün doğarken zil ve verandaya düşen gazete. Bedeni sonra |
-| İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | yalnız eski şehrin kopyasında | açık: park yeri, pencere, dolap, külah, sıra bekleyen müşteri, sıcak günde satış |
-| Otobüs ve durağı | sürülüyor | yok | açık |
+| Postacı | yok | yalnız posta kutuları | açık: sabah turu, kutunun bayrağı (giden mektup için oyuncu kaldırır, postacı indirir), okunan mektup. Bedeni insanlar onaylanınca |
+| Gazeteci çocuk | yok (gazete var) | gazete okunuyor, getiren yok | gazetenin kendisi yazıldı (A9Rounds: sabah sundurmaya düşer, 14-16 Temmuz sayıları), denenmedi. Bedeni sonra |
+| İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | yalnız eski şehrin kopyasında | açık, sahip 29 Aralık 00:28: üç araç, şehirde gerçekten dolaşır, durur, satar; dondurma alınır ve yenir. Sahil öğlen, okul çıkışı, liman akşam; yağmurda satış yok; güneşte erir |
+| Otobüs ve durağı | sürülüyor | yok | açık: tek hat, ev, okul, liman, üs |
 | Traktör ve römork | sürülüyor | yok | açık; Earl'ün tarlasına |
 | Polis arabası, minibüs, sedan, steyşın | var | geçen araç olarak kısmen | açık: park eden, evinden işine giden |
 | Yağmur ve kar | var | gök yalnız bulutlanıyor | açık: Florida yaz sağanağı, ıslak zemin |
@@ -48,6 +48,12 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Demiryolu, istasyon, havaalanı | kısmen | yok | iş 23 |
 | İtfaiye, ambulans | resim var | yok | açık |
 | MAY yakıt şirketi: garajlar, tankerler, gerçek teslimat | var | yok | açık; MAY için söz sahibindir |
-| Halcyon Park, çeşme, kafe, sinema, okul | park ve kabuklar | yalnız yollar | H1 |
+| Halcyon Park, çeşme, kafe, sinema | park ve kabuklar | yalnız yollar | bekler: sahip boşluğu seviyor (29 Aralık 00:28), yalnız gerekli binalar |
 | Kasabalılar: Morty, Ömeriye, Sunny, Calvin, Noel Baba, kaslı adam | yazıldı | yok | iş 17; önce Connie ve Eddie |
 | Uzakta denize inen kapsül, gökten geçen uçaklar, uzak kalkış | bir kısmı | yok | açık |
+| Okul | yalnız kabuk | yok | sıradaki binalardan: ölçülmüş yol verisindeki "Okul" caddesi; mahallenin ortasında, ana yoldan içeride. 1969'da orada olduğu DOĞRULANMADI |
+| Karakol | yok | yok | sıradaki binalardan: ana yolda, itfaiyenin yanında (`SEHIR_PLANI.md`) |
+| Liman | yok | rıhtım, vinç, işçi kulübesi | var; eksikleri tamamlanacak |
+| SILO-4'ün yeni haritadaki yeri | eski üste | yok | açık: rampanın yanında, tel örgü içinde. KURGU yer: gerçek silolar LC-31/32 28,4525 K, haritanın yaklaşık 6 km kuzeyinde (dtic.mil ADA526603) |
+| Su kulesi | yok | yok | açık (Ada'nın önerisi): yön bulmak için uzaktan görünen işaret |
+| Görünmez duvarlar | vardı | `a9.Duvar` ile taranır | sürekli kural: her yeni binada denenir (sahip, 29 Aralık 00:28) |

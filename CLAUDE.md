@@ -205,3 +205,9 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## Music fits the period (owner, 2026-12-28 23:57)
 "Şarkıları sil, oyunun teması ve döneme uygun değil." The two "Beyond the Infinite" tracks are rejected and used nowhere. The first question for any music: does it belong to the theme of the game and to its years? `Documentation/MUZIK_KITABI.md`.
+
+## The new town stays empty; only what is needed (owner, 2026-12-29 00:28)
+"Yeni şehrin böyle boş olması hoşuma gidiyor aslında, sadece gerekli binaları ekle, şimdilik. Liman, karakol, okul, Silo 4, hepsi târihi olarak doğru yerinde, en doğru şehir planı ile yapılacak, görünmez duvar istemiyorum. İsmænd şehrin her yerinde 3 minibüse sahip olsun operational, dondurma satın alıp tüketebilelim. Sen de ekle istediğin şeyleri, söyle bana." Empty road is not a fault any more. Buildings: harbor (exists), school, police station, SILO-4, one at a time, after Earl's house and BAY 3. Three İsmænd vans that really drive, stop and sell; the ice cream is bought and eaten. Ada's additions, told to him at 00:28: a day of its own for each van (beach, school, harbor; no sales in rain), ice cream melts in the sun, one bus line (home, school, harbor, base), a water tower as a landmark. Real test silos (LC-31/32) stood about 6 km north of this map: SILO-4's place is fiction and is labelled so. Places and sources: `Documentation/EKSIKLER.md`.
+
+## His requests are kept by Ada, not by him (owner, 2026-12-29 00:13)
+"Her şeyi ben mi sana hatırlatmak zorundayım?" Every new request is written the same day into the table in `Documentation/EKSIKLER.md`; a row is never deleted, only its state changes. `Tools/a9_standart.py` refuses a package while a row has no state.
