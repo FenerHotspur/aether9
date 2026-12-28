@@ -2,6 +2,10 @@
 
 #include "Florida/A9Walker.h"
 #include "Misc/CoreDelegates.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
+#include "Sound/SoundWave.h"
 #include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
 #include "Florida/A9Recovery.h"
@@ -474,7 +478,7 @@ bool AA9FloridaMode::Is(const UWorld* World) { return World && World->GetOutermo
 
 void AA9FloridaMode::BeginPlay()
 {
-	Super::BeginPlay();
+	Super::BeginPlay(); WarmSounds();
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->SetInputMode(FInputModeGameOnly()); PC->SetShowMouseCursor(false); }      // ana menüden gelindiğinde tuşlar menüde kalıyordu
@@ -619,6 +623,15 @@ void AA9FloridaMode::Settle(float Dt)
 
 /** Yeni oyun Ağır Kurtarma ile açılır (sahip, 28 Aralık 00:59). Görev baştan sona sınanana kadar kapalı durur. */
 static TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.AcilisGorevi"), 0, TEXT("1: yeni oyun Agir Kurtarma goreviyle baslar"));
+
+void AA9FloridaMode::WarmSounds()
+{
+	FARFilter F; F.bRecursivePaths = true; F.ClassPaths.Add(USoundWave::StaticClass()->GetClassPathName()); for (const TCHAR* P : { TEXT("/Game/Florida") }) { F.PackagePaths.Add(P); }
+	TArray<FAssetData> Found; FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssets(F, Found);
+	TArray<FSoftObjectPath> Paths; for (const FAssetData& A : Found) { Paths.Add(A.GetSoftObjectPath()); } if (!Paths.Num()) { return; }
+	const double From = FPlatformTime::Seconds(); const int32 Num = Paths.Num();
+	Warm = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(Paths), FStreamableDelegate::CreateLambda([From, Num]() { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL sesler hazir: %d, %.1f sn"), Num, FPlatformTime::Seconds() - From); }), FStreamableManager::AsyncLoadHighPriority, false, false, TEXT("A9FloridaSes"));
+}
 
 /** Takılma defteri (HIZ_KITABI.md): oyun sırasında eşzamanlı yüklenen her paket ve uzun kare adıyla yazılır. Yalnız okur, hiçbir şeyi değiştirmez. */
 static TArray<FString> GLateLoads; static FDelegateHandle GLateHandle;

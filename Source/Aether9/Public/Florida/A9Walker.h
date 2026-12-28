@@ -131,6 +131,9 @@ private:
 	float PhaseFor = 0.f, KeepIn = 45.f;
 	bool bWasCar = false, bTest = false;
 	void Outside(float Dt);
+	/** Dünya haritasının bütün sesleri siyah ekranın arkasında yüklenir ve bellekte tutulur; ilk çalışta oyun durmaz. */
+	void WarmSounds();
+	TSharedPtr<struct FStreamableHandle> Warm;
 	UPROPERTY() TObjectPtr<class AA9Sky> Sky;
 	/** Açık havanın sesi: rüzgâr, böcekler, dalga. Yere göre değişir, evin içinde kısılır ve boğulur. */
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Wind;

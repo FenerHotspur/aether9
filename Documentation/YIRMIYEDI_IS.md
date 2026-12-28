@@ -15,7 +15,7 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 9 | Servis yolu, karanlık kabin, bariyer bekçisi | NOT STARTED |  |
 | 10 | Vinç helikopteri | TESTED | he2 (28 Aralık 19:48, editör -game): koni yuvaya 0,13 m sapmayla oturdu, arka koltuktan koni ve halat görünüyor (sahip 19:19 ve 19:39). Kumanda: kc2. Paketli değil |
 | 11 | Meteorologun balonu | TESTED | he1 (18:00): doldu, bırakıldı, mercekten izlendi, 4/4 okuma; sınama oyuncusu açıölçeri kendi çevirir, gamepad ile kc1 denenecek |
-| 12 | BAY 3 atölyesi | IN PROGRESS | 29 Aralık: ters yüzler düzeltildi, yeniden pişti, sınanacak. ba1: muayene baştan sona çalıştı; GÖRÜNTÜ YETERSİZ (düz ışık, boş duvar, karanlık motor), Earl'den sonra baştan ele alınacak |
+| 12 | BAY 3 atölyesi | IN PROGRESS | 29 Aralık: ışığa karşıtlık verildi; ölçü aletinin yüzü yeniden pişiyor. ba1: muayene baştan sona çalıştı; GÖRÜNTÜ YETERSİZ (düz ışık, boş duvar, karanlık motor), Earl'den sonra baştan ele alınacak |
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
 | 14 | Görevin tamamı pakette, oyunun açılışı | NOT STARTED | `a9.AcilisGorevi` 0 |
 | 15 | Connie ve Eddie | IN PROGRESS | sahibin onayını bekleyecek |

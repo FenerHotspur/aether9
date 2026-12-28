@@ -21,7 +21,7 @@
 |---|---|---|---|
 | H1 | **34,2 km yolun 31,0 km'sinde 120 m içinde hiçbir bina ya da iş yok.** Güney mahallesinin bütün sokakları evsiz | a9_bosluk.py | açık; önce ilk görevin yolu, sonra kasaba, birer birer |
 | H2 | İlk görevin yolunda (A1A kuzey) 910 m'lik boşluk | a9_bosluk.py | açık |
-| H3 | BAY 3: düz ışık, boş duvar | ba1 | sebep bulundu: zemin lekeleri ve duvar çizimleri ters döndüğü için hiç görünmüyordu; yeniden pişti, sınanacak |
+| H3 | BAY 3: düz ve fazla parlak ışık, boş duvar; ibreli ölçü aletinin yüzü görünmüyor | ba1 (28 Aralık 23:32) | ölçü aleti: yüzü ters pişmişti, bakış noktaları düzeltildi, yeniden pişiyor. Işığa karşıtlık verildi, sınanacak. İlk teşhis (zemin lekeleri ve duvar çizimleri ters) yanlıştı: ters görünenler ince parçaların altıydı |
 | H4 | Yol çizgisi yer yer siliniyor, desen yürüdükçe kayıyordu | cz1 | düzeltildi, v45'te |
 | H5 | Benzinci, tamirhane, motel, çarşı taslak | iş 20 | açık |
 | H6 | Uzaktaki binaların hafif kopyası (HLOD) yok | HIZ_KITABI | açık |
