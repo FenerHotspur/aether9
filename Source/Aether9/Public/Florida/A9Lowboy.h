@@ -48,6 +48,7 @@ private:
 	TMap<FName, FVector> Pivot;
 	double LoadKg = 0.0; FVector LoadAt = FVector::ZeroVector, Gap = FVector::ZeroVector;
 	float Leg = 1.f, LegTo = 1.f, Turned = 0.f, Rise[4] = { 0.f, 0.f, 0.f, 0.f }, Settle = -1.f, Click = 0.f, Away = 0.f;
+	double WasOff = -1000.0;
 	bool bHose = false, bHeld = false, bLoaded = false;
 	/** Fizik iş parçacığına: fren 0..1, ayak yerde mi, toplam kütle. */
 	std::atomic<double> WantBrake{ 1.0 }, WantLeg{ 1.0 }, WantMass{ 7600.0 };

@@ -106,7 +106,7 @@ void UA9Ears::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	Make();
-	if (!Reel.IsEmpty()) { const double T = FPlatformTime::Seconds() - ReelAt; if (T >= ReelNext && !FScreenshotRequest::IsScreenshotRequested()) { ReelNext = FMath::Max(ReelNext + 1.0 / 20.0, T); FScreenshotRequest::RequestScreenshot(TEXT("A9Film"), false, false); } }
+	if (!Reel.IsEmpty()) { const double T = FPlatformTime::Seconds() - ReelAt; if (T >= ReelNext && !FScreenshotRequest::IsScreenshotRequested()) { ReelNext = FMath::Max(ReelNext + 1.0 / 15.0, T); FScreenshotRequest::RequestScreenshot(TEXT("A9Film"), false, false); } }
 	if (Quiet > 0.f) { Quiet -= Dt; } else { CalmNow = FMath::Min(1.f, CalmNow + Dt / 14.f); }      // tehlike geçince önce biri, sonra hepsi
 	if ((Beat -= Dt) > 0.f) { return; }
 	Beat = 0.05f;
