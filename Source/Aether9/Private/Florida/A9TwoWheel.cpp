@@ -26,6 +26,7 @@
 #include "InputModifiers.h"
 #include "Kismet/GameplayStatics.h"
 #include "LandscapeHeightfieldCollisionComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Sound/SoundBase.h"
 
@@ -43,14 +44,22 @@ namespace
 	enum { MFrame, MFork, MSlider, MFront, MSwing, MBack, MKick, MStand, MNeedle };
 	enum { BFrame, BFork, BFront, BBack, BCrank, BPedalL, BPedalR, BNeedle };
 
-	FA9HandPose Fist(bool bMotor, float Brake)
+	// Tutuş: parmaklar 3,8 cm kalın elciğe sarılır (burada gidonun modeli ve elin iskeletiyle hesaplandı; Tools/a9_el_tutus.py). Fren ve debriyajda işaret ile orta parmak kola uzanır, sonra kapanır.
+	const FVector HoldAt(9.0, 0.0, -3.4);
+	constexpr double UpperArm = 31.0, ForeArm = 27.0;
+	FA9HandPose Fist(float Brake)
 	{
-		static const float Bar[2][15] = { { 58, 72, 40,  62, 76, 42,  64, 78, 42,  62, 76, 40,  18, 38, 34 }, { 58, 74, 42,  62, 78, 44,  64, 80, 44,  62, 78, 42,  20, 40, 36 } };
-		FA9HandPose P;
-		for (int32 i = 0; i < 15; ++i) { P.Bend[i] = Bar[bMotor][i]; }
-		if (Brake > 0.02f) { for (int32 i = 0; i < 6; ++i) { P.Bend[i] = FMath::Lerp(i % 3 == 0 ? 18.f : 34.f, Bar[bMotor][i], Brake); } }
-		P.Oppose = 26.f;
+		static const float Bar[15] = { 45, 62, 35,  54, 66, 39,  46, 63, 40,  33, 52, 38,  10, 44, 34 }, Far[3] = { 14, 38, 22 };
+		FA9HandPose P; const float Reach = FMath::SmoothStep(0.f, 0.12f, Brake);
+		for (int32 i = 0; i < 15; ++i) { P.Bend[i] = i < 6 ? FMath::Lerp(Bar[i], FMath::Lerp(Far[i % 3], Bar[i] * 0.86f, Brake), Reach) : Bar[i]; }
+		P.Oppose = 27.f;
 		return P;
+	}
+	/** Elin duruşu: Y gidonun dışa bakan ekseni, X koldan gelen yönün ona dik payı, Z el sırtı. */
+	FQuat GripFrame(const FVector& Bar, const FVector& From, bool bLeft)
+	{
+		const FVector X = (From - Bar * FVector::DotProduct(From, Bar)).GetSafeNormal(), Y = bLeft ? -Bar : Bar;
+		return FQuat(FMatrix(X, Y, FVector::CrossProduct(X, Y), FVector::ZeroVector));
 	}
 }
 
@@ -216,6 +225,13 @@ void AA9TwoWheel::Enter(AA9Walker* Who)
 		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_HD_Surucu.M_HD_Surucu"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Mat); } }
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetBoundsScale(2.f); C->RegisterComponent();
 		Hand[s] = C;
+		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Motosiklet/M_FL_Eldiven.M_FL_Eldiven"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Glove[s] = UMaterialInstanceDynamic::Create(Mat, this); for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Glove[s]); } }
+		for (int32 k = 0; k < 2; ++k)
+		{
+			UStaticMesh* Sleeve = LoadObject<UStaticMesh>(nullptr, k ? TEXT("/Game/Florida/Motosiklet/SM_FL_OnKol.SM_FL_OnKol") : TEXT("/Game/Florida/Motosiklet/SM_FL_UstKol.SM_FL_UstKol"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (!Sleeve) { UE_LOG(LogA9Two, Warning, TEXT("[A9] Kol modeli yok")); break; }
+			UStaticMeshComponent* A = NewObject<UStaticMeshComponent>(this); A->SetMobility(EComponentMobility::Movable); A->SetupAttachment(C->GetAttachParent()); A->SetStaticMesh(Sleeve); A->SetCollisionEnabled(ECollisionEnabled::NoCollision); A->SetCastShadow(false); A->SetCustomPrimitiveDataFloat(0, 200.f); A->RegisterComponent(); Sleeves[s * 2 + k] = A;
+		}
 		for (int32 i = 0; i < FA9HandRig::Bones; ++i) { Bones[s][i] = C->GetBoneTransformByName(FA9HandRig::BoneName(i), EBoneSpaces::ComponentSpace); }
 	}
 	UE_LOG(LogA9Two, Display, TEXT("[A9] %s bindi"), bMotor ? TEXT("MOTOSIKLET") : TEXT("BISIKLET"));
@@ -246,6 +262,7 @@ bool AA9TwoWheel::Leave()
 		for (UAudioComponent* C : Voice) { if (C) { C->Stop(); C->DestroyComponent(); } }
 		Voice.Reset();
 		for (TObjectPtr<UPoseableMeshComponent>& C : Hand) { if (C) { C->DestroyComponent(); C = nullptr; } }
+		for (TObjectPtr<UStaticMeshComponent>& C : Sleeves) { if (C) { C->DestroyComponent(); C = nullptr; } }
 		if (Beam) { Beam->DestroyComponent(); Beam = nullptr; } Lit = 0.f;
 		if (bMotor && !bFell) { Play(TEXT("SW_DV_M5_Dur"), 1.f); }
 		A9Gamepad::SetHum(this, 0.f);
@@ -519,16 +536,32 @@ void AA9TwoWheel::Pose(float Dt)
 
 void AA9TwoWheel::Hands(float Brake)
 {
+	const USceneComponent* Fork = Parts[bMotor ? static_cast<int32>(MFork) : static_cast<int32>(BFork)]; const FTransform T = Fork->GetComponentTransform();
+	const FQuat Trunk = Parts[0]->GetComponentQuat();      // omuzlar gövdeyle döner, bakışla değil
 	for (int32 s = 0; s < 2; ++s)
 	{
 		if (!Hand[s]) { continue; }
 		const double S = s ? -1.0 : 1.0;      // Unreal'de sağ +Y
 		FTransform D[FA9HandRig::Bones];
-		FA9HandRig::Solve(Fist(bMotor, bMotor && s ? static_cast<float>(1.0 - M.Clutch) * 0.6f : Brake), s == 1, D);      // motosiklette sol el debriyajdır
-		const FQuat Q = (bMotor ? FRotator(-24.0 - (s ? 0.0 : 16.0 * Gas), -40.0 * S, 22.0 * S) : FRotator(-20.0, -14.0 * S, 10.0 * S)).Quaternion();
+		FA9HandRig::Solve(Fist(bMotor && s ? static_cast<float>(1.0 - M.Clutch) * 0.6f : Brake), s == 1, D);      // motosiklette sol el debriyajdır
+		const FVector Bar = (bMotor ? FVector(-0.614, 0.731 * S, -0.297) : FVector(-0.726, 0.684 * S, -0.067)).GetSafeNormal();
 		const FVector Grip = bMotor ? FVector(Grips.X - Yoke.X, Grips.Y * S, Grips.Z - Yoke.Z) * 100.0 : FVector(GripAt.X - Pivot.X, GripOut * S, GripAt.Z - Pivot.Z) * 100.0;
-		Hand[s]->SetRelativeTransform(FTransform(Q, Grip - Q.RotateVector(FVector(8.6, 0.0, -3.1))));
+		const FVector Shoulder = T.InverseTransformPosition(Eye->GetComponentLocation() + Trunk.RotateVector(FVector(-3.0, 19.0 * S, -27.0)));
+		// Kol iki kemiktir: omuz ve gidon belli, dirsek aşağı ve biraz dışarı düşer. El, ön kolun geldiği yönden tutar.
+		FVector From = (Grip - Shoulder - FVector(10.0, 14.0 * S, -26.0)).GetSafeNormal(), Wrist = Grip, Elbow = Shoulder; FQuat Q = FQuat::Identity;
+		for (int32 n = 0; n < 4; ++n)
+		{
+			Q = GripFrame(Bar, From, s == 1); if (bMotor && !s) { Q = FQuat(Bar, -0.42 * Gas) * Q; }      // sağ bilek gazı açınca aşağı düşer
+			Wrist = Grip - Q.RotateVector(HoldAt);
+			const FVector Way = Wrist - Shoulder; const double Far = FMath::Clamp(Way.Size(), 8.0, UpperArm + ForeArm - 0.4); const FVector U = Way.GetSafeNormal();
+			const double Along = (UpperArm * UpperArm - ForeArm * ForeArm + Far * Far) / (2.0 * Far), Out = FMath::Sqrt(FMath::Max(UpperArm * UpperArm - Along * Along, 0.0)); const FVector Drop(-0.2, 0.42 * S, -1.0);
+			Elbow = Shoulder + U * Along + (Drop - U * FVector::DotProduct(Drop, U)).GetSafeNormal() * Out; From = (Wrist - Elbow).GetSafeNormal();
+		}
+		Hand[s]->SetRelativeTransform(FTransform(Q, Wrist));
 		for (int32 i = 1; i < FA9HandRig::Bones; ++i) { Hand[s]->SetBoneTransformByName(FA9HandRig::BoneName(i), Bones[s][i] * D[i], EBoneSpaces::ComponentSpace); }
+		if (Glove[s]) { Glove[s]->SetVectorParameterValue(TEXT("Bilek"), FLinearColor(FVector(T.TransformPosition(Wrist)))); Glove[s]->SetVectorParameterValue(TEXT("Yon"), FLinearColor(T.TransformVectorNoScale(Q.GetAxisX()))); }
+		auto Lay = [](UStaticMeshComponent* C, const FVector& A, const FVector& B, double Long) { if (C) { const FVector W = B - A; C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(W, FVector::UpVector).ToQuat(), A, FVector(W.Size() / Long, 1.0, 1.0))); } };
+		Lay(Sleeves[s * 2], Shoulder, Elbow, UpperArm); Lay(Sleeves[s * 2 + 1], Elbow, Wrist + From * 1.2, ForeArm);
 	}
 }
 

@@ -70,7 +70,7 @@ private:
 	UPROPERTY() TMap<FName, TObjectPtr<UAudioComponent>> Loops;
 	UPROPERTY() TObjectPtr<UBoxComponent> CabBox;
 	TMap<FName, FVector> Pivot;
-	TWeakObjectPtr<AA9Cargo> Held;
+	TWeakObjectPtr<AA9Cargo> Held; TWeakObjectPtr<AA9Cargo> Loose;
 	/** Dönüş ve bom (derece), halat (m); hızları. */
 	double Slew = 0.0, Boom = 62.0, Cable = 6.5, SlewV = 0.0, BoomV = 0.0, CableV = 0.0, Tension = 0.0, LoadYaw = 0.0, LoadYawV = 0.0, Drum = 0.0;
 	/** Kanca bloğunun yeri ve hızı, dünyada m. */

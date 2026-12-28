@@ -7,3 +7,4 @@ def _():
     R['radyo']=[]
     for f in sorted(os.listdir(KF+'Radyo')):
         if f.endswith('.wav'): w=iceri(KF+'Radyo/'+f,'Radyo',f[:-4]);w.set_editor_property('looping',False);eal.save_loaded_asset(w,False);R['radyo'].append([f[:-4],round(w.get_editor_property('duration'),1)])
+R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

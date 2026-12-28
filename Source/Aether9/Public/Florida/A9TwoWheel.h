@@ -71,6 +71,8 @@ private:
 	UPROPERTY() TArray<TObjectPtr<UAudioComponent>> Voice;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Parts;      // motosiklet: gövde, çatal, kızak, ön, salıncak, arka, marş, ayak, ibre;  bisiklet: kadro, çatal, ön, arka, krank, pedal, pedal, ibre
 	UPROPERTY() TObjectPtr<UPoseableMeshComponent> Hand[2];
+	UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> Glove[2];
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Sleeves[4];      // sağ üst, sağ ön, sol üst, sol ön kol
 	UPROPERTY() TObjectPtr<USpotLightComponent> Beam;
 	FTransform Bones[2][FA9HandRig::Bones];
 

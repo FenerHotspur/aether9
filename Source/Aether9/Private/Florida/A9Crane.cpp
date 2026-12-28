@@ -136,6 +136,13 @@ double AA9Crane::SurfaceUnder(const FVector& At, const AActor* Skip, AActor** Wh
 /** Sarkaç. Blok (ve yük) tek kütledir; halat uzunluğu Cable'dan kısa ise gevşektir. Yük bir yere değince taban onu taşır, halat boşalır. */
 void AA9Crane::Swing(double Dt)
 {
+	// Askıdaki yük vincin gövdesiyle itişmez: yükü her kare biz koyuyoruz, fizik motoru iç içe geçmeyi patlamayla çözüyordu.
+	if (AA9Cargo* H_ = Held.Get(); H_ != Loose.Get())
+	{
+		if (AA9Cargo* Was = Loose.Get()) { TInlineComponentArray<UPrimitiveComponent*> All(Was); for (UPrimitiveComponent* X : All) { if (X->GetCollisionEnabled() == ECollisionEnabled::QueryOnly) { X->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); } } }
+		if (H_) { TInlineComponentArray<UPrimitiveComponent*> All(H_); for (UPrimitiveComponent* X : All) { if (X->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics) { X->SetCollisionEnabled(ECollisionEnabled::QueryOnly); } } }
+		Loose = H_;
+	}
 	const FVector T1 = Tip() * 0.01; if (!bSet) { bSet = true; TipWas = T1; P = T1 - FVector(0, 0, Cable); V = FVector::ZeroVector; }
 	AA9Cargo* L = Held.Get(); const double Mass = BlockKg + (L ? L->Kg : 0.0), Below = L ? L->Ring * 0.01 + HookDrop : HookDrop + 0.12;
 	// Taban neyin üstüne gelir: beş nokta, en yükseği.
@@ -149,14 +156,15 @@ void AA9Crane::Swing(double Dt)
 	const int32 N = FMath::Clamp(FMath::CeilToInt32(Dt * 240.0), 1, 24); const double H = Dt / N; double Pulled = 0.0; bRested = false;
 	for (int32 i = 1; i <= N; ++i)
 	{
-		const FVector A = FMath::Lerp(TipWas, T1, static_cast<double>(i) / N), Va = (T1 - TipWas) / FMath::Max(Dt, 1e-4);
+		const FVector A = FMath::Lerp(TipWas, T1, static_cast<double>(i) / N), Va = ((T1 - TipWas) / FMath::Max(Dt, 1e-4)).GetClampedToMaxSize(3.0);      // bom ucu bundan hızlı gidemez
 		V.Z -= 9.81 * H; V -= V * FMath::Min((L ? 0.035 : 0.10) * H, 0.2);
 		P += V * H;
 		if (P.Z - Below < Floor) { if (V.Z < -0.05 && L) { L->Knock = FMath::Max(L->Knock, -V.Z); if (V.Z < -0.12) { Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(-V.Z) * 1.6f, 0.2f, 1.f), 0.55f, FVector(P.X, P.Y, Floor) * 100.0); } } P.Z = Floor + Below; V.Z = FMath::Max(V.Z, 0.0); const FVector2D Flat(V.X, V.Y); const double Speed = Flat.Size(), Drag = 0.5 * 9.81 * H; const double K = Speed > Drag ? 1.0 - Drag / Speed : 0.0; V.X *= K; V.Y *= K; bRested = true; }
 		const FVector D = P - A; const double Far = D.Size();
 		if (Far > Cable) { const FVector E = D / Far; P = A + E * Cable; const double Out = FVector::DotProduct(V - Va, E) + CableV; if (Out > 0.0) { V -= E * Out; Pulled += Out * Mass; } }
 	}
-	Tension = FMath::FInterpTo(Tension, Pulled / FMath::Max(Dt, 1e-4), Dt, 9.0); TipWas = T1;
+	// Halatın çektiği kuvvet yükün ağırlığının 1,8 katını geçemez (gerçek vinçte dinamik katsayı 1,1-1,5): ani sıçrama vinci uçuruyordu (28 Aralık 05:33).
+	Tension = FMath::FInterpTo(Tension, FMath::Min(Pulled / FMath::Max(Dt, 1e-4), Mass * 9.81 * 1.8), Dt, 9.0); TipWas = T1;
 	// Kılavuz ipi: yerdekiler yükü çevirir; yük yere yakınken eli yetişir. Yoksa yük olduğu yönde kalır.
 	TagT = FMath::Max(TagT - static_cast<float>(Dt), 0.f); const double Want = L && TagT > 0.f && P.Z - Below - Floor < 4.0 && !bRested ? TagTo * 7.0 : 0.0;
 	LoadYawV = FMath::FInterpTo(LoadYawV, Want, Dt, 1.4); LoadYaw += LoadYawV * Dt;

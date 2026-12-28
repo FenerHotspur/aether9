@@ -230,7 +230,7 @@ void UA9RoadLink::Chauffeur(const APawn* P)
 	}
 	else { const A9Link::FEnd E = A9Link::End(Here, GetWorld()); const double S = FMath::Max(0.0, FVector2D::DotProduct(E.Edge - At, E.Out)); Aim = E.Edge - E.Out * (S - Look) + FVector2D(-E.Out.Y, E.Out.X) * 1.4; }
 	const FVector2D To = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * To.Y - Nose.Y * To.X, FVector2D::DotProduct(Nose, To)), Want = Pilot() / 3.6;
-	const double Wheel = FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 3.0 ? 0.35 : 0.0;
+	const bool bTwo = P->IsA<AA9TwoWheel>(); const double Wheel = bTwo ? FMath::Clamp(Turn * 0.75, -0.22, 0.22) : FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 3.0 ? 0.35 : 0.0;
 	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
 	Send(EKeys::Gamepad_LeftX, FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Gas); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);      // 0,1: arabanın kendi ölü bölgesi
 }
