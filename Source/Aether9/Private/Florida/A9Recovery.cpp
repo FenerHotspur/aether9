@@ -871,7 +871,7 @@ void UA9Recovery::Play(float Dt)
 		if (Sub == 1)
 		{
 			static const TCHAR* const Jobs[] = { TEXT("Tokmak"), TEXT("Giysi"), TEXT("Botlar"), TEXT("LmbMutfak"), TEXT("Gaz2"), TEXT("KapiKapali"), TEXT("SeferTasi"), TEXT("Kasket"), TEXT("Demlik"), TEXT("Kupa"), TEXT("Gaz2"), TEXT("KapiOn") }; const int32 N = UE_ARRAY_COUNT(Jobs);
-			if (AA9Walker* Who = Cast<AA9Walker>(Me)) { if (Who->Resting()) { if (AutoIn > 6.f) { Who->Rise(); AutoIn = 0.f; } return; } }
+			if (AA9Walker* Who = Person(false)) { if (Who->Resting()) { if (AutoIn > 6.f) { Who->Rise(); AutoIn = 0.f; } return; } }
 			if (AutoSub < N) { if (AutoIn > (AutoSub == 8 ? 16.f : 4.f)) { Press(Jobs[AutoSub]); Next(); } }
 			else if (AutoSub < N + 10) { if (AutoIn > 1.6f) { H->Poke(AutoSub - N); Next(); } }
 			else if (AutoIn > 3.f && Bike) { if (AA9Walker* Who = Person(true)) { Who->GetCharacterMovement()->SetMovementMode(MOVE_Walking); Bike->Enter(Who); } AutoIn = 0.f; }

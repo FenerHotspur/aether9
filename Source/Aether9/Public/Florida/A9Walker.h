@@ -37,7 +37,6 @@ public:
 	/** Yatakta uyanır: gözler açılır, kalkmak için E / X. */
 	void Wake(const FVector& EyeAt, float Yaw, float Pitch);
 	bool Resting() const { return Seat != 0; }
-	bool Resting() const { return Seat != 0; }
 
 private:
 	void OnMove(const FInputActionValue& V);
