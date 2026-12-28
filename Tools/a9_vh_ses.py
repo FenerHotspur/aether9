@@ -21,7 +21,7 @@ dz('Kuyruk',sum(np.sin(2*np.pi*(round(56.667*L)/L)*k*t+k)*g for k,g in((1,1.),(2
 dz('Vinc',ton(L,(412,824,1236,206),(.9,.5,.22,.5),((6.,.2),))+1.1*gur(L,lambda q:tepe(q,1500,.7)+.5*tepe(q,3600,.5),10)*(1+.35*np.sin(2*np.pi*(round(3.4*L)/L)*t)),.12)
 for c in range(3):
     p=(1.,.94,1.06)[c];n=lambda a:'%s_%d'%(a,c+1)
-    yaz(n('Kanca'),oda(kat(.8,(0,.8,lp(oku(ME('heavy',c),.7*p),2600)),(.003,.7,alt(.25,70,48)),(.05,.5,lp(oku(OG('metal_hit_0%d.ogg'%(1,3,4)[c]),.7*p),3600)),(.18,.3,oku(OG('keys_0%d.ogg'%(c+1)),.5*p))),.14,.2),.75)
+    yaz(n('Kanca'),oda(kat(.8,(0,.8,lp(oku(ME('heavy',c),.7*p),2600)),(.003,.7,alt(.25,70,48)),(.05,.5,lp(oku(OG('metal_hit_0%d.ogg'%(1,3,4)[c]),.7*p),3600)),(.18,.3,oku(ME('light',c+2),.8*p))),.14,.2),.75)
     yaz(n('Oturdu'),oda(kat(1.6,(0,.9,lp(oku(OG('metal_slam_01.ogg'),.46*p),900)),(.004,1.,alt(.5,46,30)),(.03,.6,lp(oku(OG('metal_sheet_0%d.ogg'%(6,2,4)[c]),.36*p),1500)),(.30,.25,lp(oku(OG('metal_spring_0%d.ogg'%(1+c%2)),.4*p,0,.8),2200))),.22,.3),.85)
     yaz(n('Tik'),kat(.12,(0,.6,oku(ME('light',c),1.4*p,0,.05)),(0.,.1,alt(.06,170,130))),.34)
 # marş: yakıt, ateşleyicinin tıkırtısı, türbinin yükselen çığlığı
