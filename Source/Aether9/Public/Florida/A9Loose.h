@@ -20,6 +20,9 @@ public:
 	/** Odanın eşyası: yer ve yön evin kendi ekseninde, cm. Model ya da tür yoksa nullptr. */
 	static AA9Loose* Put(AA9House* In, const FString& Folder, const TCHAR* Mesh, const FVector& Local, const FRotator& Turn);
 
+	/** Content/Data/Florida/esya_<Code>.json: odanın bütün eşyası. */
+	static void Lay(AA9House* In, const FString& Code);
+
 	virtual void Tick(float Dt) override;
 	void Grab(const FVector& Eye, const FRotator& View);
 	/** El her karede burayı ister. bClose: inceleme, göze yakın. */

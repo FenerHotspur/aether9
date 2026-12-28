@@ -40,7 +40,17 @@ def odun():      # yarılmış çam: bir yanı kabuk, iki yanı taze yüz
         (y0,z0),(y1,z1)=pr[i],pr[(i+1)%m];kb=i<n-1;q([(-L9/2,y0,z0),(-L9/2,y1,z1),(L9/2,y1,z1),(L9/2,y0,z0)],[bol('kir' if kb else 'mese',*u) for u in((0,0),(0,1),(1,1),(1,0))] if kb else [bol('mese',*u) for u in T4])
     for s in(-1,1):      # kesik uç: iç noktadan bütün çevreye yelpaze
         for i in range(m): (y0,z0),(y1,z1)=pr[i],pr[(i+1)%m];T9=[(s*L9/2,0,.014),(s*L9/2,y0,z0),(s*L9/2,(y0+y1)/2,(z0+z1)/2),(s*L9/2,y1,z1)];q(T9 if s<0 else T9[::-1],[bol('kutu',*u) for u in T4])
-YK={k:esya(k,f) for k,f in(('Top',top),('Domates',domates),('Tabak',tabak),('Catal',catal),('Konserve',konserve9),('Tuzluk',tuzluk),('Cekic',cekic),('Odun',odun))}
+def anahtar():      # 3/4 inçlik iki ağızlı anahtar, 24 cm: bir ucu açık, bir ucu yıldız
+    n=10;S9=[(-.085+.17*i/n,.0062+.0022*abs(1-2*i/n)) for i in range(n+1)]
+    for (x0,h0),(x1,h1) in zip(S9,S9[1:]): P=[(x0,-h0,0),(x1,-h1,0),(x1,h1,0),(x0,h0,0)];z=.0026;A9=[(x,y,z) for x,y,_ in P];B9=[(x,y,-z) for x,y,_ in P];q(A9,[bol('krom',*u) for u in T4]);q(B9[::-1],[bol('krom',*u) for u in T4]);q([B9[0],B9[1],A9[1],A9[0]],[bol('krom',*u) for u in T4]);q([B9[2],B9[3],A9[3],A9[2]],[bol('krom',*u) for u in T4])
+    tor((.100,0,-.0048),(0,0,1),[(0,.0112),(.0004,.0172),(.0092,.0172),(.0096,.0112),(0,.0112)],'krom',28)
+    for s in(-1,1): boru([(-.082,s*.004,0),(-.094,s*.0135,0),(-.108,s*.0150,0),(-.120,s*.0122,0)],.0052,'krom',8)
+def kupa9(): tor((0,0,0),(0,0,1),[(0,0),(.001,.034),(.004,.037),(.085,.040),(.088,.0415),(.091,.0405),(.090,.0375),(.012,.033),(.0115,0,'kir')],'beyaz',34);boru([(.037,0,.072),(.056,0,.074),(.066,0,.058),(.064,0,.036),(.050,0,.024),(.036,0,.024)],.0052,'beyaz',10)
+def kilit9():      # yarım inçlik yay kilit (şekıl): nal ve cıvatası
+    boru([(-.021,0,-.030)]+[(.021*-math.cos(a),0,.006+.027*math.sin(a)) for a in np.linspace(0,math.pi,15)]+[(.021,0,-.030)],.0068,'celik',12);[tor((s*.021,-.0105,-.036),(0,1,0),[(0,0),(.0003,.0135),(.0207,.0135),(.021,0)],'celik',20) for s in(-1,1)]
+    boru([(-.040,0,-.036),(.034,0,-.036)],.0070,'galvaniz',12);tor((.034,0,-.036),(1,0,0),[(0,.0125),(.011,.0125),(.0115,0)],'galvaniz',6);tor((-.031,0,-.036),(-1,0,0),[(0,.0125),(.010,.0125),(.0105,.007)],'galvaniz',6)
+def yagdan9(): tor((0,0,0),(0,0,1),[(0,0),(.001,.042),(.004,.044),(.048,.043),(.066,.030),(.076,.013),(.082,.0115),(.090,.0115),(.0905,.006),(.150,.0032),(.172,.0022),(.1722,0)],'mercan',30);boru([(.040,0,.030),(.064,0,.040),(.066,0,.062),(.028,0,.070)],.0034,'celik',8);tor((0,0,.0905),(0,0,1),[(0,.0095),(.012,.0095),(.0121,.004)],'pirinc',12)
+YK={k:esya(k,f) for k,f in(('Anahtar',anahtar),('Kupa',kupa9),('Kilit',kilit9),('Yagdan',yagdan9),('Top',top),('Domates',domates),('Tabak',tabak),('Catal',catal),('Konserve',konserve9),('Tuzluk',tuzluk),('Cekic',cekic),('Odun',odun))}
 MSX,MSY,OY=.10,1.00,-.25;MZ=76.1
 # yer: oda ekseni m -> UE cm (y ters). Masa üstü .761, dolap üstü .892, sandalye oturağı .488
 L=[('Tabak',MSX+.34,MSY-.20,76.1,0,20,0),('Catal',MSX+.34,MSY-.045,76.1,0,4,0),('Konserve',MSX-.42,MSY+.24,76.1,0,35,0),('Tuzluk',MSX-.06,MSY+.25,76.1,0,0,0),('Tuzluk',MSX+.00,MSY+.27,76.1,0,50,0),('Domates',MSX+.36,MSY+.17,76.1,0,70,0),('Domates',MSX+.43,MSY+.09,76.1,0,200,0),
@@ -48,3 +58,8 @@ L=[('Tabak',MSX+.34,MSY-.20,76.1,0,20,0),('Catal',MSX+.34,MSY-.045,76.1,0,4,0),(
 os.makedirs('/home/claude/aether9/Content/Data/Florida',exist_ok=True);J=[]
 for ad,x,y,z,p_,yw,ro in L: J.append(['SM_CV_E_'+ad,round(x*100,1),round(-y*100,1),round(z+(1.7 if ad=='Cekic' else YK[ad])+.15,2),p_,yw,ro])
 json.dump(J,open('/home/claude/aether9/Content/Data/Florida/esya_ciftlik.json','w'));[print(*o) for o in OUT];print(len(J),'esya')
+# öteki odalar: [model, x, y (oda ekseni m), aranacak yüzeyin üstü z, dönüş]. Yüksekliği oyun ölçer: ışınla ilk yüzeye konur (A9Loose::Lay)
+ODALAR=dict(BA=[('Anahtar',-9.2,5.02,1.1,70),('Cekic',-9.2,6.30,1.1,95),('Yagdan',-9.68,6.42,1.1,20),('Kupa',-9.2,8.42,1.1,130),('Kilit',-9.15,9.92,1.1,30),('Kilit',-9.32,10.08,1.1,160),('Anahtar',-9.25,10.24,1.1,85),('Kupa',-10.28,-10.42,1.0,40),('Top',-9.75,7.35,1.1,0)],
+  HG=[('Anahtar',3.35,5.10,1.2,15),('Anahtar',3.72,5.02,1.2,-20),('Cekic',5.05,5.10,1.2,8),('Yagdan',3.52,5.42,1.2,0),('Kilit',4.10,5.06,1.2,50)],LH=[])
+for k9,L9 in ODALAR.items():
+    if L9: json.dump([['SM_CV_E_'+a,round(x*100,1),round(-y*100,1),round(z*100,1),0,yw,0] for a,x,y,z,yw in L9],open('/home/claude/aether9/Content/Data/Florida/esya_%s.json'%k9,'w'))

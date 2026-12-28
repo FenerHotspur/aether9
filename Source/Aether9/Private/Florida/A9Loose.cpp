@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Dom/JsonValue.h"
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9House.h"
@@ -10,6 +11,10 @@
 #include "Gamepad/A9Gamepad.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "Sound/SoundBase.h"
@@ -27,6 +32,10 @@ namespace
 		{ TEXT("SM_CV_E_Konserve"), 0.45f, TEXT("Metal"), 1.10f, 0.14f, 0.40f, 0.35f },
 		{ TEXT("SM_CV_E_Tuzluk"), 0.09f, TEXT("Sac"), 1.38f, 0.20f, 0.40f, 0.5f },
 		{ TEXT("SM_CV_E_Cekic"), 0.68f, TEXT("Agir"), 1.12f, 0.10f, 0.55f, 0.9f },
+		{ TEXT("SM_CV_E_Anahtar"), 0.24f, TEXT("Sac"), 1.18f, 0.16f, 0.35f, 0.9f },
+		{ TEXT("SM_CV_E_Kupa"), 0.34f, TEXT("Sac"), 1.02f, 0.20f, 0.42f, 0.6f },
+		{ TEXT("SM_CV_E_Kilit"), 0.36f, TEXT("Agir"), 1.38f, 0.14f, 0.45f, 0.9f },
+		{ TEXT("SM_CV_E_Yagdan"), 0.31f, TEXT("Metal"), 1.22f, 0.16f, 0.40f, 0.5f },
 		{ TEXT("SM_CV_E_Odun"), 1.60f, TEXT("Odun"), 1.00f, 0.12f, 0.70f, 0.7f } };
 	double Grip(double Kg) { return 18.0 / (1.0 + 0.7 * FMath::Sqrt(FMath::Max(Kg, 0.0))); }      // ağır eşya eli yavaşlatır
 	const TCHAR* Under(const FHitResult& H, const AA9House* E, const FVector& At)
@@ -61,6 +70,23 @@ AA9Loose* AA9Loose::Put(AA9House* In, const FString& Folder, const TCHAR* Model,
 	if (UStaticMesh* Flat = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"))) { L->Shade->SetStaticMesh(Flat); }
 	if (UMaterialInterface* S = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Kasaba/M_FL_EsyaGolge.M_FL_EsyaGolge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { L->Shade->SetMaterial(0, S); } else { L->Shade->SetVisibility(false); }
 	return L;
+}
+
+/** Odanın eşyası listeden konur. Yükseklik ezberden değil ölçüden gelir: verilen noktadan aşağı ışın, ilk yüzey. */
+void AA9Loose::Lay(AA9House* In, const FString& Code)
+{
+	FString T; TArray<TSharedPtr<FJsonValue>> L; const FString File = FPaths::ProjectContentDir() / FString::Printf(TEXT("Data/Florida/esya_%s.json"), *Code);
+	if (!FPaths::FileExists(File)) { return; } if (!FFileHelper::LoadFileToString(T, *File) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(T), L)) { UE_LOG(LogA9Loose, Error, TEXT("[A9] ESYA listesi okunamadi: %s"), *File); return; }
+	int32 N = 0, Lost = 0; const FTransform H = In->GetActorTransform();
+	for (const TSharedPtr<FJsonValue>& V : L)
+	{
+		const TArray<TSharedPtr<FJsonValue>>& X = V->AsArray(); if (X.Num() < 7) { continue; } const FVector At(X[1]->AsNumber(), X[2]->AsNumber(), X[3]->AsNumber());
+		AA9Loose* A = Put(In, TEXT("Kasaba/Ciftlik"), *X[0]->AsString(), At, FRotator(X[4]->AsNumber(), X[5]->AsNumber(), X[6]->AsNumber())); if (!A) { ++Lost; continue; }
+		FHitResult R; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9EsyaYer), true, A);
+		if (!In->GetWorld()->LineTraceSingleByChannel(R, H.TransformPosition(At), H.TransformPosition(At - FVector(0, 0, 70.0)), ECC_Visibility, Q) || R.bStartPenetrating) { UE_LOG(LogA9Loose, Warning, TEXT("[A9] ESYA altinda yuzey yok: %s %s (%.0f %.0f)"), *Code, *X[0]->AsString(), At.X, At.Y); A->Destroy(); ++Lost; continue; }
+		const FBox B = A->Mesh->Bounds.GetBox(); A->SetActorLocation(FVector(A->GetActorLocation().X, A->GetActorLocation().Y, R.ImpactPoint.Z + (A->GetActorLocation().Z - B.Min.Z) + 0.15)); A->Born = A->GetActorTransform(); ++N;
+	}
+	UE_LOG(LogA9Loose, Display, TEXT("[A9] ESYA %s: %d kondu, %d konamadi"), *Code, N, Lost);
 }
 
 void AA9Loose::Awake()

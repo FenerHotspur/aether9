@@ -9,6 +9,10 @@ exec('if 1:\n'+(_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_E
 BY_AYRI=json.load(open(KSO+'yer.json'))
 @adim('Atölyenin modelleri')
 def _(): exec(compile(open(P+'Tools/a9_fl_bina.py',encoding='utf-8').read(),'a9_fl_bina','exec'),globals())
+@adim('Elde tutulan eşyanın malzemesi')
+def _():
+    exec(compile(open(P+'Tools/a9_el_ortak.py',encoding='utf-8').read(),'a9_el_ortak','exec'),globals())
+    for B9 in BY_AYRI.values(): el_mal(B9['ic'],B9)
 @adim('Atölyenin sesleri')
 def _():
     for f in sorted(glob.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.wav')):

@@ -1,6 +1,7 @@
 // A9House.cpp : bkz. A9House.h. Parçalar yalnız hareket ederken işler; duran ev kare süresine yük olmaz.
 
 #include "Florida/A9House.h"
+#include "Florida/A9Loose.h"
 #include "Florida/A9Ground.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
@@ -133,6 +134,7 @@ void AA9House::BeginPlay()
 		if (const int32 S = Find(TEXT("LmbSalon")); S != INDEX_NONE) { Moves[S].bOn = true; Moves[S].At = Moves[S].Want = Parts[S].Amount; Pose(S); }
 		if (const int32 S = Find(TEXT("Kasa")); S != INDEX_NONE) { Loop(S, TEXT("BuzUgultu"), 0.34f); }
 	}
+	AA9Loose::Lay(this, Mine.Mid(3, Mine.Len() - 4));      // "SM_BA_" -> BA
 	bLampDirty = true; Lamps(0.f);
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV: %d parca, %d modeli yok"), Parts.Num(), Missing);
 }
@@ -366,6 +368,11 @@ void AA9House::Dress(UStaticMeshComponent* C)
 {
 	if (!SkinLoose)
 	{
+		// Eşya hangi odadaysa onun ışığını alır: M_BA_Esya'nın yanındaki M_BA_El (Tools/a9_el_ortak.py).
+		if (const UMaterialInterface* Own = Body->GetMaterial(0) ? Body->GetMaterial(0)->GetBaseMaterial() : nullptr)
+		{
+			FString Path = Own->GetPathName(); if (Path.Contains(TEXT("_Esya"))) { Path.ReplaceInline(TEXT("_Esya"), TEXT("_El")); if (UMaterialInterface* El = LoadObject<UMaterialInterface>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { C->SetMaterial(0, El); } else { UE_LOG(LogA9House, Warning, TEXT("[A9] EV: elde tutulan esyanin malzemesi yok: %s"), *Path); } }
+		}
 		SkinLoose = C->CreateDynamicMaterialInstance(0); if (!SkinLoose) { return; }
 		const FVector O = GetActorLocation(); const double Yaw = FMath::DegreesToRadians(GetActorRotation().Yaw);
 		SkinLoose->SetVectorParameterValue(TEXT("EvYer"), FLinearColor(O.X, O.Y, O.Z, 0.f)); SkinLoose->SetVectorParameterValue(TEXT("EvYon"), FLinearColor(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.f, 0.f));
