@@ -22,7 +22,6 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
-#include "PhysicsEngine/PhysicsConstraintComponent.h"
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Haul, Log, All);
@@ -74,8 +73,20 @@ void AA9TieDown::Lay(AA9Lowboy* Bed_, const FVector& From, const FVector& To)
 	Link = NewObject<UInstancedStaticMeshComponent>(this); Link->SetMobility(EComponentMobility::Movable); Link->SetStaticMesh(A9Haul::Mesh(TEXT("SM_AK_Bakla"))); Link->SetCollisionEnabled(ECollisionEnabled::NoCollision); Link->SetupAttachment(Box); Link->RegisterComponent();
 	Lever = Wear(TEXT("SM_AK_Gergi")); Draw();
 }
+void AA9TieDown::Between(const FVector& From, const FVector& To, double Slack)
+{
+	if (!Link)
+	{
+		Link = NewObject<UInstancedStaticMeshComponent>(this); Link->SetMobility(EComponentMobility::Movable); Link->SetStaticMesh(A9Haul::Mesh(TEXT("SM_AK_Bakla"))); Link->SetCollisionEnabled(ECollisionEnabled::NoCollision); Link->SetupAttachment(Box); Link->RegisterComponent();
+		Box->SetCollisionEnabled(ECollisionEnabled::NoCollision); bOn = true;
+	}
+	if (Loop >= 0.0 && A.Equals(From, 0.3) && B.Equals(To, 0.3) && FMath::Abs(Loop - Slack) < 0.3) { return; }
+	A = From; B = To; Loop = FMath::Max(Slack, 0.0); FHitResult H; const FVector M = (A + B) * 0.5; Low = GetWorld()->LineTraceSingleByChannel(H, M, M - FVector(0, 0, 300.0), ECC_Visibility) ? H.ImpactPoint.Z + 3.0 : A.Z - 60.0;
+	SetActorLocation(A); Draw();
+}
 void AA9TieDown::Take(AA9Walker* Who)
 {
+	if (Loop >= 0.0) { return; }
 	const FVector At = GetActorLocation();
 	if (!bOn) { bOn = true; Pull = 0.6f; A9Haul::Hit(this, TEXT("Zincir"), At, 0.9f, 0.9f); }
 	else if (Pull < 4.5f) { Pull = FMath::Min(FMath::FloorToFloat(Pull) + 1.f, 5.f); Swing = 1.f; A9Haul::Hit(this, TEXT("ElFrenCek"), At, 0.75f, 0.72f + 0.11f * Pull); if (Pull >= 4.f) { A9Haul::Hit(this, TEXT("Gicir"), At, 0.35f, 1.35f); } }
@@ -93,11 +104,11 @@ void AA9TieDown::Tick(float Dt)
 void AA9TieDown::Draw()
 {
 	Shown = Pull; if (!Link) { return; }
-	const FVector O = FMath::Lerp(A, B, 0.42); const double Long = FVector::Dist(A, B), Pitch = 4.6; const int32 N = FMath::CeilToInt32(Long / Pitch);
-	const double Sag = bOn ? FMath::Lerp(17.0, 0.4, FMath::Clamp(Pull / 4.0, 0.0, 1.0)) : 0.0; Link->ClearInstances();
+	const FVector O = Loop >= 0.0 ? A : FMath::Lerp(A, B, 0.42); const double Long = FVector::Dist(A, B), Pitch = 4.6; const int32 N = FMath::CeilToInt32(Long / Pitch);
+	const double Sag = Loop >= 0.0 ? FMath::Min(FMath::Sqrt(0.375 * Long * Loop), FMath::Max(FMath::Min(A.Z, B.Z) - Low, 2.0)) : bOn ? FMath::Lerp(17.0, 0.4, FMath::Clamp(Pull / 4.0, 0.0, 1.0)) : 0.0; Link->ClearInstances();
 	for (int32 i = 0; i < N; ++i)
 	{
-		const double t = (i + 0.5) / N; if (bOn && FMath::Abs(t - 0.42) * Long < 17.0) { continue; }      // gerginin yeri
+		const double t = (i + 0.5) / N; if (bOn && Lever && FMath::Abs(t - 0.42) * Long < 17.0) { continue; }      // gerginin yeri
 		FVector P = FMath::Lerp(A, B, t); P.Z -= Sag * 4.0 * t * (1.0 - t); FVector D = B - A; D.Z -= Sag * 4.0 * (1.0 - 2.0 * t);
 		if (!bOn) { const double w = i * 0.9; P = A + FVector(9.0 * FMath::Sin(w) * (1.0 - 0.3 * t), 7.0 * FMath::Cos(w * 1.31), 2.0 + 5.0 * t); D = FVector(FMath::Cos(w), -FMath::Sin(w * 1.31), 0.15); }
 		Link->AddInstance(FTransform(FRotationMatrix::MakeFromXZ(D.GetSafeNormal(), i % 2 ? FVector::UpVector : FVector::RightVector).ToQuat(), P - O));
@@ -175,8 +186,8 @@ void UA9Recovery::End()
 	for (AActor* A : TArray<AActor*>{ Crane, Load, Bed, One, Two, Hose, TowEye, TowLine }) { if (IsValid(A)) { A->Destroy(); } }
 	for (AA9TieDown* A : Chain) { if (IsValid(A)) { A->Destroy(); } } for (AA9Handy* A : Wedge) { if (IsValid(A)) { A->Destroy(); } }
 	for (UStaticMeshComponent* C : Puff) { if (IsValid(C)) { C->DestroyComponent(); } }
-	if (Rope) { Rope->DestroyComponent(); } if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
-	Crane = nullptr; Load = nullptr; Bed = nullptr; One = Two = nullptr; Hose = TowEye = nullptr; TowLine = nullptr; Rope = nullptr; Voice = Hiss = nullptr; Chain.Reset(); Wedge.Reset(); Puff.Reset(); PuffAge.Reset(); Line.Reset(); Step = Waking = EA9Haul::Off; CutIn = -1.f;
+	bTow = false; if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
+	Crane = nullptr; Load = nullptr; Bed = nullptr; One = Two = nullptr; Hose = TowEye = nullptr; TowLine = nullptr; Voice = Hiss = nullptr; Chain.Reset(); Wedge.Reset(); Puff.Reset(); PuffAge.Reset(); Line.Reset(); Step = Waking = EA9Haul::Off; CutIn = -1.f;
 }
 void UA9Recovery::Go(EA9Haul To)
 {
@@ -399,17 +410,15 @@ void UA9Recovery::Tick(float Dt)
 			if (Bed->Coupled() || FVector::Dist(From, B) > 1100.0) { A9Haul::Hit(this, TEXT("Tik"), B, 0.6f, 0.6f); Sub = Bed->Coupled() ? 0 : 1; }
 			else
 			{
-				Rope = NewObject<UPhysicsConstraintComponent>(One); Rope->SetupAttachment(One->Frame()); Rope->SetWorldLocation(B); FConstraintInstance& C = Rope->ConstraintInstance; const float L = static_cast<float>(FMath::Max(FVector::Dist(From, B), 400.0));
-				C.SetLinearLimitSize(L); C.SetLinearXMotion(ELinearConstraintMotion::LCM_Limited); C.SetLinearYMotion(ELinearConstraintMotion::LCM_Limited); C.SetLinearZMotion(ELinearConstraintMotion::LCM_Limited); C.SetAngularSwing1Motion(EAngularConstraintMotion::ACM_Free); C.SetAngularSwing2Motion(EAngularConstraintMotion::ACM_Free); C.SetAngularTwistMotion(EAngularConstraintMotion::ACM_Free); C.SetDisableCollision(false);
-				Rope->RegisterComponent(); Rope->SetConstrainedComponents(Two->Frame(), NAME_None, One->Frame(), NAME_None);
-				Rope->SetConstraintReferencePosition(EConstraintFrame::Frame1, Two->Frame()->GetComponentTransform().InverseTransformPosition(From)); Rope->SetConstraintReferencePosition(EConstraintFrame::Frame2, One->Frame()->GetComponentTransform().InverseTransformPosition(B));
+				TowA = Two->Skin->GetComponentTransform().InverseTransformPosition(From); TowB = One->Skin->GetComponentTransform().InverseTransformPosition(B); TowLong = FMath::Max(FVector::Dist(From, B) + 12.0, 400.0); TowWas = FVector::Dist(From, B); TowN = 0.0; bTow = true;
+				TowLine = GetWorld()->SpawnActor<AA9TieDown>(); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV cekme zinciri %.1f m, %s"), TowLong * 0.01, bNose ? TEXT("burundan") : TEXT("arkadan"));
 				A9Haul::Hit(this, TEXT("Zincir"), B, 1.f, 0.8f); for (AA9Handy* H : Wedge) { if (H->Count) { H->Do(H); } } One->bLoose = true; Say(TEXT("FrenBosta")); Sub = 11; HintIn = 0.f; Farthest = FVector::Dist2D(One->GetActorLocation(), Bed->GetActorLocation());
 			}
 		}
 		if (Sub == 11)
 		{
-			const double Room = FVector::Dist2D(One->GetActorLocation(), Bed->GetActorLocation()) - Farthest; Hint(Dt, 60.f, TEXT("CekIpucu"));
-			if (Room > 2600.0) { One->bLoose = false; if (Rope) { Rope->BreakConstraint(); Rope->DestroyComponent(); Rope = nullptr; } A9Haul::Hit(this, TEXT("Zincir"), One->GetActorLocation(), 0.8f, 1.1f); Say(TEXT("Yeter")); Go(EA9Haul::Hitch); }
+			Haul_(Dt); const double Room = FVector::Dist2D(One->GetActorLocation(), Bed->GetActorLocation()) - Farthest; Hint(Dt, 60.f, TEXT("CekIpucu"));
+			if (Room > 2600.0) { One->bLoose = false; One->Led = 0.f; bTow = false; if (TowLine) { TowLine->Destroy(); TowLine = nullptr; } A9Haul::Hit(this, TEXT("Zincir"), One->GetActorLocation(), 0.8f, 1.1f); Say(TEXT("Yeter")); Go(EA9Haul::Hitch); }
 		}
 		return;
 	}
@@ -492,6 +501,29 @@ void UA9Recovery::Play(float Dt)
 	}
 }
 
+/** Zincir yalnız çeker: gerilince yay ve sönüm, gevşekken sıfır. Kuvvet iki araca kancaların takıldığı yerden verilir. */
+void UA9Recovery::Haul_(float Dt)
+{
+	if (!bTow || !One || !Two || Dt <= 0.f) { return; }
+	const FVector A = Two->Skin->GetComponentTransform().TransformPosition(TowA), B = One->Skin->GetComponentTransform().TransformPosition(TowB), D = A - B; const double Far = FMath::Max(D.Size(), 1.0), Rate = (Far - TowWas) * 0.01 / Dt, Over = (Far - TowLong) * 0.01; TowWas = Far;
+	const double Want = Over > 0.0 ? FMath::Clamp(140000.0 * Over + 30000.0 * Rate, 0.0, 60000.0) : 0.0; if (Want > 4000.0 && TowN < 400.0) { A9Haul::Hit(this, TEXT("Zincir"), (A + B) * 0.5, FMath::Clamp(static_cast<float>(Want / 40000.0), 0.25f, 1.f), 0.9f); }
+	TowN = FMath::FInterpTo(TowN, Want, static_cast<double>(Dt), 18.0);
+	if (TowN > 1.0) { const FVector P = D / Far * TowN * 100.0; if (!One->Body->IsAnyRigidBodyAwake()) { One->Body->WakeAllRigidBodies(); } One->Body->AddForceAtLocation(P, B); Two->Body->AddForceAtLocation(-P, A); }
+	const FVector L = One->Skin->GetComponentTransform().InverseTransformVectorNoScale(D); One->Led = FMath::Clamp(static_cast<float>(FMath::Atan2(L.Y, FMath::Max(L.X, 1.0)) * 1.6), -1.f, 1.f);
+	if (TowLine) { TowLine->Between(A, B, TowLong - Far); }
+}
+
+/** Sınama: araçları yolun buhar yerinde (1817 m) kurar ve o bölümün kaydından uyanır. */
+void UA9Recovery::Jump(int32 To)
+{
+	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 9)); double Yaw = 0.0; const FVector P0 = Point(1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
+	const double Z = Ground(P0.X * 0.01, P0.Y * 0.01), Zg = Z < -9.0e5 ? 300.0 : Z; const FVector Bir = P0 + Y * 190.0 + FVector(0, 0, Zg + 105.0), Dorse = P0 + Y * 190.0 - X * 780.0 + FVector(0, 0, Zg + 85.0), Yuk = Dorse + X * (602.5 - 422.0) + FVector(0, 0, -83.0 + 303.6);
+	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
+	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S == EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
+	const FVector Ileri = S >= EA9Haul::Hitch ? X * 2900.0 + Y * 420.0 : FVector::ZeroVector;
+	K->Cars.Add(TEXT("Gorev/Bir"), FTransform(F, Bir + Ileri)); K->Cars.Add(TEXT("Gorev/Iki"), FTransform(F, S == EA9Haul::Second ? Bir - X * 9000.0 + Y * 70.0 : Bir + X * 1350.0)); K->Cars.Add(TEXT("Gorev/Dorse"), FTransform(F, Dorse)); K->Cars.Add(TEXT("Gorev/Yuk"), FTransform(F, Yuk)); Resume(*K);
+}
+
 /** Sınama eli. Dünyadaki işi oyuncunun kullandığı aynı işlevlerle yapar; adımı kendisi geçirmez. */
 void UA9Recovery::Help()
 {
@@ -513,7 +545,8 @@ FString UA9Recovery::State() const
 {
 	FString S = FString::Printf(TEXT("GOREV %s %d, %.0f sn, degis %.2f, zincir %.1f, kelepce %d, yol %.0f m"), A9Haul::Names[static_cast<int32>(Step)], Sub, In, Knock, Tight, bClamp ? 1 : 0, Farthest);
 	if (One) { S += FString::Printf(TEXT(" | cekici1 yer %.1f %.1f su %.1f C hiz %.1f"), One->GetActorLocation().X * 0.01, One->GetActorLocation().Y * 0.01, One->WaterC(), One->Pace()); }
-	if (Two) { S += FString::Printf(TEXT(" | cekici2 yer %.1f %.1f hiz %.1f"), Two->GetActorLocation().X * 0.01, Two->GetActorLocation().Y * 0.01, Two->Pace()); }
+	if (Two) { S += FString::Printf(TEXT(" | cekici2 yer %.1f %.1f z %.2f yalpa %.1f hiz %.1f"), Two->GetActorLocation().X * 0.01, Two->GetActorLocation().Y * 0.01, Two->GetActorLocation().Z * 0.01, Two->GetActorRotation().Roll, Two->Pace()); }
+	if (bTow) { S += FString::Printf(TEXT(" | zincir cekisi %.1f kN, acilan %.1f m"), TowN * 0.001, (FVector::Dist2D(One->GetActorLocation(), Bed->GetActorLocation()) - Farthest) * 0.01); }
 	if (Bed) { S += FString::Printf(TEXT(" | dorse yer %.1f %.1f bagli %d hortum %d ayak %d"), Bed->GetActorLocation().X * 0.01, Bed->GetActorLocation().Y * 0.01, Bed->Coupled() ? 1 : 0, Bed->Hosed() ? 1 : 0, Bed->LegsDown() ? 1 : 0); }
 	return S;
 }
@@ -521,6 +554,6 @@ FString UA9Recovery::State() const
 static FAutoConsoleCommandWithWorldAndArgs GHaul(TEXT("a9.Agir"), TEXT("Agir Kurtarma: a9.Agir basla | durum | yap | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	UA9Recovery* G = W ? W->GetSubsystem<UA9Recovery>() : nullptr; if (!G || !A.Num()) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV bu haritada yok")); return; }
-	if (A[0] == TEXT("basla")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
+	if (A[0] == TEXT("basla")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("adim") && A.Num() > 1) { G->Jump(FCString::Atoi(*A[1])); } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] %s"), *G->State());
 }));

@@ -16,7 +16,6 @@ class AA9Walker;
 class UAudioComponent;
 class UBoxComponent;
 class UInstancedStaticMeshComponent;
-class UPhysicsConstraintComponent;
 class UStaticMeshComponent;
 
 /** Elle tutulan yer: bakınca E ile kullanılır. Zincir gergisi, takoz, kelepçe, çekme zinciri. */
@@ -47,6 +46,8 @@ public:
 	/** 0 takılı değil, 1-5 diş. Yolda sarsıntı gevşetir. */
 	float Pull = 0.f;
 	bool bOn = false;
+	/** Çekme zinciri: iki araç arasında, dünyada iki nokta. Boşluk (cm) sarkmayı verir. */
+	void Between(const FVector& From, const FVector& To, double Slack);
 	void Slacken(float By) { Pull = FMath::Max(Pull - By, 0.f); Shown = -1.f; }
 private:
 	void Draw();
@@ -54,6 +55,7 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Lever;
 	FVector A = FVector::ZeroVector, B = FVector::ZeroVector;
 	float Shown = -1.f, Swing = 0.f;
+	double Loop = -1.0, Low = 0.0;
 };
 
 UENUM()
@@ -70,6 +72,8 @@ public:
 	/** Görevi baştan kurar; oyuncu vinççinin koltuğunda uyanır. */
 	void Begin();
 	void End();
+	/** Sınama: görevi doğrudan bir bölümden başlatır (5 telsiz öncesi, 6 ikinci şoför, 7 yolu aç, 8 aktarma). */
+	void Jump(int32 To);
 	bool Running() const { return Step != EA9Haul::Off && Step != EA9Haul::Done; }
 	FString State() const;
 	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */
@@ -121,7 +125,9 @@ private:
 	UPROPERTY() TObjectPtr<AA9Handy> Hose;
 	UPROPERTY() TObjectPtr<AA9Handy> TowEye;
 	UPROPERTY() TObjectPtr<AA9TieDown> TowLine;
-	UPROPERTY() TObjectPtr<UPhysicsConstraintComponent> Rope;
+	/** Çekme zinciri kuvvettir, mafsal değil: mafsal bağlandığı anda ikinci çekiciyi havaya fırlatıyordu (28 Aralık 15:28, sahip gördü). */
+	void Haul_(float Dt);
+	FVector TowA = FVector::ZeroVector, TowB = FVector::ZeroVector; double TowLong = 0.0, TowWas = 0.0, TowN = 0.0; bool bTow = false;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Puff;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hiss;

@@ -54,6 +54,8 @@ public:
 	FVector Born = FVector::ZeroVector;
 	/** İçinde oyuncu yokken de el freni boşta: çekiliyor (Ağır Kurtarma). */
 	bool bLoose = false;
+	/** Çekilirken direksiyondaki kişinin çevirdiği yön (-1..1): öndeki aracı izler. */
+	float Led = 0.f;
 
 	/** Eski araç tablosundaki sıra: 0 minibüs, 3 kamyonet, 8 MAY. */
 	UPROPERTY(EditAnywhere) int32 Ride = 3;
