@@ -1,4 +1,5 @@
 #include "Florida/A9Ears.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Florida/A9Birds.h"
 
 #include "AudioMixerBlueprintLibrary.h"
@@ -161,6 +162,7 @@ void UA9Ears::Strike(USoundBase* S, const FVector& At, float Volume, float Pitch
 	Make();
 	if (bOff) { UGameplayStatics::PlaySoundAtLocation(this, S, At, FRotator::ZeroRotator, Volume, Pitch, 0.f, Reach ? Reach : Loud > 0.55f ? Wide.Get() : Close.Get()); return; }
 	const float D = static_cast<float>(FVector::Dist(At, Ear()));
+	if (D < 150.f && !Reach) { A9Pad::Kick(this, 0.42f * FMath::Clamp(Volume, 0.f, 1.f) * (1.f - 0.4f * D / 150.f), Loud > 0.2f ? 0.09f : 0.045f, Loud > 0.2f); }      // kol boyunda dokunulan şey elde de duyulur; şiddeti Seçenekler'deki titreşim ayarına bağlıdır
 	// Arada duvar varsa ses boğuk gelir. Kol boyundaki şeyle kulak arasında duvar olmaz.
 	float Cut = 0.f;
 	if (!Reach && D > 350.f)

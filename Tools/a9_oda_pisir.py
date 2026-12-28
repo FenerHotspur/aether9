@@ -115,7 +115,7 @@ if YN:      # her saatin ışığı: R göğün payı (açık ufukta 1), G ve B 
     KN=[]
     for ad_,yon in(('gok',None),('dogu',o_['yeni']['dogu']),('bati',o_['yeni']['bati']),('lamba',None)):
         SEK=False;W.inputs[1].default_value=1. if ad_=='gok' else 0.;sun.energy=0.;LY=sekme(yon) if yon else [];[setattr(l,'energy',o_['guc']*l['pay'] if ad_=='lamba' else 0.) for l in LO];e.inputs[1].default_value=.4 if ad_=='lamba' else 0.
-        a=pisir();[bpy.data.objects.remove(q) for q in LY];d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d];print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
+        a=pisir();[bpy.data.objects.remove(q) for q in LY];d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d] if d.any() else np.zeros(1);print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
         KN.append(a.dot([.33,.34,.33]).astype('f'))
     kk1=lambda a,ust:np.sqrt(np.clip(a/ust,0,1));np.save('/tmp/t/%s_isik.npy'%sys.argv[1],np.stack(KN))
     YE_SON=True

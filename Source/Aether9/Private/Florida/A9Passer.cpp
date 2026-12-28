@@ -1,0 +1,65 @@
+#include "Florida/A9Passer.h"
+
+#include "Components/AudioComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Florida/A9Birds.h"
+#include "Florida/A9Car.h"
+#include "Florida/A9Ears.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundAttenuation.h"
+#include "Sound/SoundBase.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Pass, Log, All);
+
+AA9Passer::AA9Passer()
+{
+	PrimaryActorTick.bCanEverTick = true; Skin = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Sac")); RootComponent = Skin; Skin->SetMobility(EComponentMobility::Movable); Skin->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+}
+
+double AA9Passer::Floor(const FVector2D& P, double From) const
+{
+	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Gecen), false, this); if (const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0)) { Q.AddIgnoredActor(Me); }
+	return GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, From / 100.0 + 2.5) * 100.0, FVector(P.X, P.Y, From / 100.0 - 6.0) * 100.0, ECC_WorldStatic, Q) ? H.ImpactPoint.Z : From;
+}
+
+void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
+{
+	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { bDone = true; return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
+	if (!M) { UE_LOG(LogA9Pass, Error, TEXT("[A9] EKSIK MODEL: %s"), *R.Mesh); bDone = true; return; }
+	Skin->SetStaticMesh(M); Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
+	auto Loop = [this](const FString& N, float Full, float Fall) -> UAudioComponent*
+	{
+		USoundBase* S = LoadObject<USoundBase>(nullptr, *N, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { UE_LOG(LogA9Pass, Warning, TEXT("[A9] EKSIK SES: %s"), *N); return nullptr; }
+		UAudioComponent* C = NewObject<UAudioComponent>(this); C->SetSound(S); C->bAllowSpatialization = true; C->bOverrideAttenuation = true; FSoundAttenuationSettings& A = C->AttenuationOverrides; A.bAttenuate = true; A.bSpatialize = true; A.AttenuationShapeExtents = FVector(Full); A.FalloffDistance = Fall; A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.bAttenuateWithLPF = true; A.LPFRadiusMin = 1500.f; A.LPFRadiusMax = Fall; C->SetupAttachment(Skin); C->RegisterComponent(); C->SetVolumeMultiplier(0.001f); C->Play(); return C;
+	};
+	Hum = Loop(FString::Printf(TEXT("/Game/Florida/Araclar/Ses/SW_FL_M%d_1_Y"), Motor), 450.f, 14000.f); Tyre = Loop(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_YolG_1"), 350.f, 9000.f);
+	UE_LOG(LogA9Pass, Display, TEXT("[A9] GECEN arac %d, %d nokta, %.0f km/sa"), Ride, Way.Num(), Kmh);
+}
+
+void AA9Passer::Tick(float Dt)
+{
+	Super::Tick(Dt); if (bDone || Way.Num() < 2) { if (bDone) { Destroy(); } return; } Dt = FMath::Min(Dt, 0.05f); Age += Dt; HornIn -= Dt;
+	FVector2D Here = FVector2D(GetActorLocation()) * 0.01; const FVector2D Nose(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
+	while (At < Way.Num() - 1 && FVector2D::Distance(Here, Way[At]) < 5.0 + V * 0.35) { ++At; } const FVector2D To = Way[At] - Here; const double Left = To.Size(); if (At == Way.Num() - 1 && Left < 6.0) { bDone = true; return; }
+	const double Err = FMath::FindDeltaAngleDegrees(Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+	// Dönüşe yaklaşırken yavaşlar.
+	double Want = Top; if (At < Way.Num() - 1) { const FVector2D N = (Way[At + 1] - Way[At]).GetSafeNormal(); const double Bend = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector2D::DotProduct(N, To.GetSafeNormal()), -1.0, 1.0))); if (Bend > 12.0) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Square(FMath::Lerp(9.0, 4.5, FMath::Min(Bend / 90.0, 1.0))) + 2.0 * 1.6 * FMath::Max(Left - 7.0, 0.0))); } }
+	if (FMath::Abs(Err) > 10.0) { Want = FMath::Min(Want, 6.0); }
+	// Önünde oyuncu varsa durur; şeridin yanındaysa yalnız yavaşlar.
+	if (const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0))
+	{
+		const FVector2D D = FVector2D(Me->GetActorLocation()) * 0.01 - Here; const double Fwd = FVector2D::DotProduct(D, Nose), Side = FMath::Abs(D.X * Nose.Y - D.Y * Nose.X);
+		if (Fwd > 0.0 && Fwd < 55.0 && Side < 1.7) { const double MeV = FVector2D::DotProduct(FVector2D(Me->GetVelocity()) * 0.01, Nose); Want = FMath::Min(Want, FMath::Max(MeV, 0.0) + FMath::Sqrt(2.0 * 2.4 * FMath::Max(Fwd - 7.0, 0.0))); if (Fwd < 24.0 && HornIn <= 0.f) { HornIn = 7.f; if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_0"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, GetActorLocation() + FVector(0, 0, 80), 0.8f, 1.f, 1.f); } } AA9Birds::Scare(this, GetActorLocation(), 6000.f); } }
+		else if (Fwd > 0.0 && Fwd < 30.0 && Side < 4.0) { Want = FMath::Min(Want, Top * 0.7); }
+	}
+	const double Was = V; V += FMath::Clamp(Want - V, -4.5 * Dt, 1.7 * Dt); V = FMath::Max(V, 0.0); const double Acc = (V - Was) / Dt;
+	const double Turn = FMath::Clamp(Err * 1.6, -V * 9.0, V * 9.0); Yaw += Turn * Dt; const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw))); Here += Dir * V * Dt;
+	const double F = Floor(Here, Z), B = Floor(Here - Dir * Base, Z); Z = bSet ? FMath::FInterpTo(Z, F, static_cast<double>(Dt), 16.0) : F; bSet = true;
+	Tilt = FMath::FInterpTo(Tilt, FMath::RadiansToDegrees(FMath::Atan2(F - B, Base * 100.0)), static_cast<double>(Dt), 10.0); Nod = FMath::FInterpTo(Nod, Acc * 0.55, static_cast<double>(Dt), 4.0); Lean = FMath::FInterpTo(Lean, FMath::DegreesToRadians(Turn) * V * 0.45, static_cast<double>(Dt), 4.0);
+	const double Hum_ = V * 0.05 * FMath::Sin(Age * 23.0) + V * 0.03 * FMath::Sin(Age * 14.3 + 1.0); SetActorLocationAndRotation(FVector(Here.X * 100.0, Here.Y * 100.0, Z + Hum_ * 0.4), FRotator(Tilt + Nod, Yaw, -Lean), false, nullptr, ETeleportType::TeleportPhysics);
+	if (Hum) { Hum->SetVolumeMultiplier(0.35f + 0.35f * static_cast<float>(FMath::Clamp(Acc / 1.5, 0.0, 1.0)) + 0.012f * static_cast<float>(V)); Hum->SetPitchMultiplier(0.62f + 0.034f * static_cast<float>(V)); }
+	if (Tyre) { Tyre->SetVolumeMultiplier(0.02f + 0.045f * static_cast<float>(V)); Tyre->SetPitchMultiplier(0.75f + 0.022f * static_cast<float>(V)); }
+}

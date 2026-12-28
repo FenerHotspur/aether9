@@ -180,3 +180,6 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## Full authority to add (owner, 2026-12-28 20:01 and 20:03)
 "Bizim herkesten daha iyi olmamız lazım ADA." "Sana full yetki veriyorum, kimsede olmayan bizde olacak her şeyi ekle, bana sormana gerek yok." New ideas for the first mission and the Earth map are added without asking, as long as they serve the person whose place it is and are finished and tested one at a time. What nobody else has here: one job passed through six people, where what one did changes the next one's work. Not lifted: Moon/Mars protection, purchases and downloads of asset packs, 4 × 4 km, menus, "finished" for MAY, order (Earl, then BAY 3).
+
+## Gameplay design bible (owner, 2026-12-28 20:29)
+"İşimize yarayacak herşeyi öğren, al, adapte et." 38 pages and the implementation brief read in full: what is used, what is not and why is in `Documentation/OYUN_KITABI.md`. Read it before a new mission or mechanic. Working systems are not rebuilt to match its class names. "Mekanik ve hikaye anlamında patron sensin" (20:11): story and mechanics are decided by Ada; the measure is Half-Life: Alyx.
