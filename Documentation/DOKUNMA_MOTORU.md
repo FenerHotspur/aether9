@@ -25,8 +25,9 @@ Akış: aracın fiziği → `FTelemetry` (gerçek birimler) → `FMixer` (profil
 |---|---|---|
 | Ağır çekici ve dorsenin pimi | kodda | hayır |
 | Arabalar, kamyonet, minibüs | aynı temelden geliyor | hayır |
-| Bisiklet, motosiklet | eski çağrılar, aynı karıştırıcıdan geçiyor | hayır |
-| Vinç, helikopter, uzay, Ay aracı, Mars | yalnız profil var, araç bağlı değil | hayır |
+| Bisiklet, motosiklet | kodda, kendi benzetimlerinden (sarsıntı, darbe, kayma, fren, devir) | hayır |
+| Vinç (halat gerginliği, devirme payı, pompa) ve vinçli helikopter (pal geçişi 18,5 Hz, ip yükü) | kodda | hayır |
+| Uzay, uçak, Ay aracı, Mars | yalnız profil var, araç bağlı değil | hayır |
 | DualSense tetik direnci (USB) | kodda | hayır |
 | DualSense gelişmiş titreşim (ses kanalı) | yapılmadı | |
 | Xbox tetik motorları (GameInput) | yapılmadı; denenecek kumanda yok | |
