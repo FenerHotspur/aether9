@@ -148,3 +148,6 @@ Read in full; what is used, what is not and why: living world, people and animal
 
 ## One man and one woman first (owner, 2026-12-28 14:56)
 "Bu tüm karakterleri yapmadan önce UE5 FAB assetleri ile bir erkek ve bir kadın NPC kusursuz hale gelene kadar seri üretime geçme." No series production of people. First one woman (Connie) and one man (Eddie, first mission) are made flawless with the Fab assets already downloaded; he approves both in the game; only then the 28 sheets are used.
+
+## The first mission is a living world (owner, 2026-12-28 16:07)
+"Bu görevin müzikleri olmak zorunda, radyo direktifleri, şoförün kendi kendine konuşması, birden bir geyiğin geçmesi yoldan etc. Bu Mission çok değerli, yaşayan bir evren yap." Heavy Recovery gets its own music, radio directions, drivers who talk to themselves and life that crosses the road. Each of these changes the drive (a hard stop for the deer loosens the chains); none is decoration. List and state: `Documentation/AGIR_KURTARMA.md`.
