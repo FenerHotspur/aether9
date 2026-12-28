@@ -44,16 +44,16 @@ public:
 	virtual void Tick(float Dt) override;
 	/** Bakılan parça; işi olmayan yüzey için -1. */
 	int32 PartOf(const UPrimitiveComponent* C) const;
-	void Use(int32 Part, const APawn* Who);
+	virtual void Use(int32 Part, const APawn* Who);
 	/** Bakılan parça hafifçe aydınlanır. */
 	void Focus(int32 Part);
 	/** Bu noktayı içine alan oda: 0 salon, 1 mutfak, 2 yatak, 3 banyo, 4 giysi odası; dışarısı -1. */
-	int32 RoomAt(const FVector& World) const;
+	virtual int32 RoomAt(const FVector& World) const;
 	/** Dinleyen evin içindeyse 0, dışında 1: açık havanın sesi buna göre kısılır ve boğulur. */
-	float Openness(const FVector& World) const;
+	virtual float Openness(const FVector& World) const;
 	/** Ayağın altındaki döşeme: Hali, Tahta, Fayans. */
-	const TCHAR* FloorAt(const FVector& World) const;
-	FString Report() const;
+	virtual const TCHAR* FloorAt(const FVector& World) const;
+	virtual FString Report() const;
 	int32 Find(FName Name) const;
 	/** Kayıt: açık duran her şey "Yer/Parça" adıyla. */
 	void Remember(TMap<FString, int32>& Out) const;
@@ -67,7 +67,12 @@ public:
 	/** Evin dış kabuğu: veranda lambasının camı onun üstündedir. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TObjectPtr<AStaticMeshActor> Shell;
 
-private:
+protected:
+	/** Bu yerin kendi modellerinin adı bununla başlar; veranda lambasının yeri; kaydedilen parça türleri. */
+	virtual FString Ours() const { return Diner() ? TEXT("SM_LL_") : TEXT("SM_YE_"); }
+	virtual FVector PorchSpot() const { return Diner() ? FVector(0.0, 430.0, 330.0) : FVector(-170.0, -35.0, 214.0); }
+	virtual float PorchPower() const { return Diner() ? 15000.f : 66000.f; }
+	virtual bool Keeps(FName Kind) const;
 	struct FMove { float Want = 0.f, At = 0.f, Speed = 0.f, Hold = 0.f; bool bOn = false, bLive = false; int32 Press = 0; };
 	void Play(const TCHAR* Name, const FVector& At, float Level, float Pitch = 1.f) const;
 	UAudioComponent* Loop(int32 Part, const TCHAR* Name, float Level);

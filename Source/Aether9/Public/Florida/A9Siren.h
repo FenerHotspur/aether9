@@ -19,6 +19,9 @@ public:
 	virtual void Tick(float Dt) override;
 	/** Motoru bu kadar saniye çalıştırır; sonra çark kendi kendine durur. */
 	void Run(float Seconds) { Left = Seconds; }
+	bool Running() const { return Left > 0.f; }
+	/** Çarkın devri, 1 = tam (3.100 devir/dakika). */
+	float Turning() const { return static_cast<float>(W); }
 	FString Report() const;
 
 private:

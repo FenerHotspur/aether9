@@ -85,7 +85,7 @@ void AA9House::BeginPlay()
 	}
 	Moves.SetNum(Parts.Num());
 	int32 Missing = 0;
-	const FString Ours = Diner() ? TEXT("SM_LL_") : TEXT("SM_YE_");
+	const FString Mine = Ours();
 	for (int32 i = 0; i < Parts.Num(); ++i)
 	{
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
@@ -101,8 +101,8 @@ void AA9House::BeginPlay()
 		if (Parts[i].Kind != TEXT("Kapi") && Parts[i].Kind != TEXT("Kayan")) { C->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore); }      // dolap kapağı oyuncuyu sıkıştırmaz
 		if (bWater || Parts[i].Kind == TEXT("Radyo")) { C->SetVisibility(false); }
 		C->RegisterComponent();
-		if (Skin && !bWater && Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Ours)) { C->SetMaterial(0, Skin); }
-		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Ours);      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
+		if (Skin && !bWater && Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Mine)) { C->SetMaterial(0, Skin); }
+		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Mine);      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
 		for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, bOurs ? 0.f : 1.f); }
 		if (!Parts[i].Mesh) { ++Missing; }
 		if (Parts[i].Kind == TEXT("TV") || Parts[i].Kind == TEXT("Radyo"))
@@ -121,7 +121,7 @@ void AA9House::BeginPlay()
 	if (const int32 F = Find(TEXT("Buzdolabi")); F != INDEX_NONE) { Loop(F, TEXT("BuzUgultu"), 0.30f); }
 	// Veranda lambası, uydu biçimli avizenin yerinde (Tools/a9_fc_ev.py: -1,70 0,35 2,28).
 	Porch = NewObject<UPointLightComponent>(this);
-	Porch->SetMobility(EComponentMobility::Movable); Porch->SetupAttachment(Body); Porch->SetRelativeLocation(Diner() ? FVector(0.0, 430.0, 330.0) : FVector(-170.0, -35.0, 214.0));
+	Porch->SetMobility(EComponentMobility::Movable); Porch->SetupAttachment(Body); Porch->SetRelativeLocation(PorchSpot());
 	Porch->SetIntensityUnits(ELightUnits::Candelas); Porch->SetIntensity(0.f); Porch->SetLightColor(FLinearColor(1.f, 0.74f, 0.42f)); Porch->SetAttenuationRadius(1100.f); Porch->SetSourceRadius(9.f); Porch->SetCastShadows(true); Porch->SetVisibility(false);
 	Porch->RegisterComponent();
 	if (const int32 V = Find(TEXT("LmbVeranda")); V != INDEX_NONE) { Moves[V].bOn = true; Moves[V].At = Moves[V].Want = Parts[V].Amount; Pose(V); }
@@ -248,13 +248,13 @@ void AA9House::Use(int32 i, const APawn* Who)
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV %s %s"), *P.Name.ToString(), M.bOn ? TEXT("acik") : TEXT("kapali"));
 }
 
-namespace { bool Kept(FName K) { return K != TEXT("Su") && K != TEXT("Sifon") && K != TEXT("Telefon") && K != TEXT("Plak") && K != TEXT("Koltuk") && K != TEXT("Yatak"); } }
+bool AA9House::Keeps(FName K) const { return K != TEXT("Su") && K != TEXT("Sifon") && K != TEXT("Telefon") && K != TEXT("Plak") && K != TEXT("Koltuk") && K != TEXT("Yatak"); }
 
 void AA9House::Remember(TMap<FString, int32>& Out) const
 {
 	for (int32 i = 0; i < Moves.Num(); ++i)
 	{
-		if (Kept(Parts[i].Kind)) { Out.Add(Place.ToString() / Parts[i].Name.ToString(), Moves[i].bOn ? FMath::Max(1, Moves[i].Press) : 0); }
+		if (Keeps(Parts[i].Kind)) { Out.Add(Place.ToString() / Parts[i].Name.ToString(), Moves[i].bOn ? FMath::Max(1, Moves[i].Press) : 0); }
 	}
 }
 
@@ -263,7 +263,7 @@ void AA9House::Restore(const TMap<FString, int32>& In)
 	bQuiet = true;
 	for (int32 i = 0; i < Moves.Num(); ++i)
 	{
-		const int32* W = Kept(Parts[i].Kind) ? In.Find(Place.ToString() / Parts[i].Name.ToString()) : nullptr;
+		const int32* W = Keeps(Parts[i].Kind) ? In.Find(Place.ToString() / Parts[i].Name.ToString()) : nullptr;
 		if (!W) { continue; }
 		for (int32 k = 0; k < 4 && (Moves[i].bOn ? FMath::Max(1, Moves[i].Press) : 0) != *W; ++k) { Use(i, nullptr); }
 		if (Turns(Parts[i].Kind) || Slides(Parts[i].Kind)) { Moves[i].At = Moves[i].Want; Moves[i].Speed = 0.f; Moves[i].bLive = false; Pose(i); }
@@ -274,10 +274,10 @@ void AA9House::Restore(const TMap<FString, int32>& In)
 void AA9House::Focus(int32 i)
 {
 	if (i == Lit) { return; }
-	auto Ours = [this](int32 k) { return Comps.IsValidIndex(k) && Parts[k].Name != TEXT("KapiOn"); };
-	if (Ours(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 0.f); }
+	auto Own = [this](int32 k) { return Comps.IsValidIndex(k) && Parts[k].Name != TEXT("KapiOn"); };
+	if (Own(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 0.f); }
 	Lit = i;
-	if (Ours(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 1.f); }
+	if (Own(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 1.f); }
 }
 
 void AA9House::Tick(float Dt)
@@ -343,7 +343,7 @@ void AA9House::Tick(float Dt)
 		const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float K = PorchNow * FMath::Lerp(0.05f, 1.f, Sky ? Sky->Night() : 1.f);
 		if (FMath::Abs(K - PorchShown) > 0.004f)
 		{
-			PorchShown = K; Porch->SetIntensity((Diner() ? 15000.f : 66000.f) * K); Porch->SetVisibility(K > 0.08f);
+			PorchShown = K; Porch->SetIntensity(PorchPower() * K); Porch->SetVisibility(K > 0.08f);
 			if (Shell) { Shell->GetStaticMeshComponent()->SetCustomPrimitiveDataFloat(3, PorchNow * FMath::Max(0.35f, K)); }
 		}
 	}

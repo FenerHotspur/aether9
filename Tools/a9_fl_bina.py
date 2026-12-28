@@ -1,6 +1,6 @@
 # KASABANIN BİNALARI (5. aşama): a9_fl_kur.py çağırır (yalnız /Game/Florida altına yazar). Liste: Kaynak_Varliklar/Florida/bina_yer.json; neden ve kaynak: Documentation/KASABA_YERLESIM.md
 import json as j_,math,os
-BY_=j_.load(open(KF+'bina_yer.json'));TC=unreal.TextureCompressionSettings;TA=unreal.TextureAddress;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+BY_=globals().get('BY_AYRI') or j_.load(open(KF+'bina_yer.json'));TC=unreal.TextureCompressionSettings;TA=unreal.TextureAddress;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
 def doku(yol,ad,kl,b,sr,tc):
     t=iceri(yol,kl,ad)
     for k,v in dict(srgb=sr,compression_settings=tc,compression_no_alpha=False,max_texture_size=b,address_x=TA.TA_CLAMP,address_y=TA.TA_CLAMP).items(): t.set_editor_property(k,v)
@@ -48,11 +48,11 @@ def kasaba_koy():
         if B.get('cam'): a=koy(G+KL_+'/SM_FL_'+B['cam'],x,y,z,yaw,ad=ad+'_Cam');a.static_mesh_component.set_cast_shadow(False);a.set_editor_property('is_spatially_loaded',False)
         if not B.get('ic'): continue
         if B['ic']+'_Cam' in BM: a=koy(G+KL_+'/SM_%s_Cam'%B['ic'],x,y,z,yaw,ad=ad+'_IcCam',carp=False);a.static_mesh_component.set_cast_shadow(False);a.set_editor_property('is_spatially_loaded',False)
-        k=B['ic'];a=ea.spawn_actor_from_class(unreal.A9House,unreal.Vector(x*100.,y*100.,z*100.),unreal.Rotator(0.,0.,yaw));b=a.get_editor_property('body');b.set_static_mesh(BM[k]);b.set_editor_property('cast_shadow',False);L=[]
+        k=B['ic'];a=ea.spawn_actor_from_class(getattr(unreal,B.get('sinif','A9House')),unreal.Vector(x*100.,y*100.,z*100.),unreal.Rotator(0.,0.,yaw));b=a.get_editor_property('body');b.set_static_mesh(BM[k]);b.set_editor_property('cast_shadow',False);L=[]
         for p in j_.load(open(KB_+'parca.json')):
             q=unreal.A9Part();kay=p['tur'] in('Kayan','Cekmece')
             for n_,v in dict(name=p['ad'],kind=p['tur'],mesh=BM[k+p['ad']],at=unreal.Vector(p['m'][0]*100.,-p['m'][1]*100.,p['m'][2]*100.),axis=unreal.Vector(p['e'][0],-p['e'][1],p['e'][2]),amount=p['mik']*100. if kay else -p['mik'],room=p.get('oda',-1),stream=p.get('su','None')).items(): q.set_editor_property(n_,v)
             L.append(q)
         K_=B['kapi'];q=unreal.A9Part()
         for n_,v in dict(name='KapiOn',kind='Kapi',mesh=BM[K_['model']],at=unreal.Vector(K_['m'][0]*100.,-K_['m'][1]*100.,K_['m'][2]*100.),axis=unreal.Vector(0.,0.,1.),amount=K_['aci']).items(): q.set_editor_property(n_,v)
-        L.append(q);a.set_editor_property('shell',kabuk);a.set_editor_property('place',ad);a.set_editor_property('parts',L);a.set_actor_label(ad);a.set_editor_property('is_spatially_loaded',False);R['bina'][ad]=dict(parca=len(L),modelsiz=[str(q.get_editor_property('name')) for q in L if not q.get_editor_property('mesh')])
+        L.append(q);a.set_editor_property('shell',kabuk);a.set_editor_property('place',B.get('yer_adi',ad));a.set_editor_property('parts',L);a.set_actor_label(ad);a.set_editor_property('is_spatially_loaded',False);R['bina'][ad]=dict(parca=len(L),modelsiz=[str(q.get_editor_property('name')) for q in L if not q.get_editor_property('mesh')])

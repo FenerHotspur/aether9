@@ -15,7 +15,7 @@ PALET=[(916.,-900.,TEPE),(xb,-900.,g),(610.,-900.,g)]
 kes=lambda x:float(np.interp(x,[xb,916.],[g,TEPE]))
 ARAC=[(800.,-738.,z(800,-738)+.08),(800.,-752.,z(800,-738)+.3),(800.,-850.,kes(808)),(806.,-864.,kes(812)),(822.,-870.,kes(822)),(916.,-870.,TEPE)]
 r=np.maximum.reduce([set_,yol(PALET,25.),yol(ARAC,5.5)])
-for x,y,yr in((770.,-1006.,26.),(1216.,-826.,24.),(1140.,-1030.,14.)): r=np.maximum(r,z(x,y)+.35-np.maximum(np.hypot(xx+X0-x,yy+Y0-y)-yr,0)/8)      # tank ve su kulesinin tesviyesi
+for x,y,yr in((770.,-1006.,26.),(1216.,-826.,24.),(1140.,-1030.,14.),(820.,-783.,12.)): r=np.maximum(r,z(x,y)+.35-np.maximum(np.hypot(xx+X0-x,yy+Y0-y)-yr,0)/8)      # tank, su kulesi ve siren odasının tesviyesi
 h=np.maximum(h,cv2.GaussianBlur(r,(0,0),.9))
 # hizmet döşemesinin altı: beton levha üstte kalır.  Alev kanalı: tabanı doğuya akar, denize açılır; duvarı ağ örter
 dos=(sek<99.);h[dos]=TEPE-.30;TAB=lambda x:np.interp(x,[-46.,157.],[2.6,1.7])
@@ -29,5 +29,5 @@ for w in(cv2.GaussianBlur(np.maximum(pal,ar),(0,0),1.6),): q=q*(1-w[...,None])+n
 temiz=cv2.GaussianBlur(((np.maximum(abs(Xb-(-55))-262,abs(Yb-0)-152)<0)).astype('f'),(0,0),3.)      # çitin içi: ağaçsız, biçilmiş ot
 q[...,1]*=1-temiz;q[...,3]=np.maximum(q[...,3],temiz*.55*(1-q[...,2]))
 cv2.imwrite(K+'T_FL3_Zemin_Rampa.png',(np.clip(q,0,1)*255+.5).astype('uint8'))
-json.dump(dict(merkez=C,tepe=TEPE,palet=PALET,arac=ARAC,taban=[2.6,1.7],lox=[770.,-1006.],lh2=[1216.,-826.],su=[1140.,-1030.],cit=[[703.,-1052.],[1227.+0,-1052.],[1262.,-1010.],[1262.,-760.],[703.,-760.]],kapi=[800.,-760.]),open(K+'Rampa/yer.json','w'))
+json.dump(dict(merkez=C,tepe=TEPE,palet=PALET,arac=ARAC,taban=[2.6,1.7],lox=[770.,-1006.],lh2=[1216.,-826.],su=[1140.,-1030.],cit=[[703.,-1052.],[1227.+0,-1052.],[1262.,-1010.],[1262.,-760.],[703.,-760.]],kapi=[800.,-760.],siren_oda=[820.,-783.,round(z(820,-783)+.35,3)]),open(K+'Rampa/yer.json','w'))
 p=slice(480,1000),slice(1700,2480);s=h[p];gx=np.gradient(s,axis=1);gy=np.gradient(s,axis=0);o=np.clip(120+(-gx-gy)*160+s*3,0,255).astype('uint8');cv2.imwrite('/tmp/rp.png',np.hstack([cv2.cvtColor(o,cv2.COLOR_GRAY2BGR),cv2.resize(cv2.imread(K+'T_FL3_Zemin_Rampa.png',-1)[...,:3],(N,N))[p]]));print('tepe',h.max(),'xb',xb,'dolgu m3 %.0f'%np.maximum(h-h0,0).sum(),[round(z(*q[:2]),2) for q in ARAC[:2]],z(770,-1006),z(1216,-826),z(1262,-826))
