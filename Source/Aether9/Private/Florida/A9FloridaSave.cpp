@@ -4,6 +4,7 @@
 #include "Florida/A9Car.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9House.h"
+#include "Florida/A9Recovery.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
 
@@ -47,6 +48,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	for (TActorIterator<AA9Door> It(W); It; ++It) { if (It->IsOpen()) { Doors.Add(Key(It->GetActorLocation())); } }
 	for (TActorIterator<AA9Car> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
+	if (const UA9Recovery* Haul = UA9Recovery::Get(W)) { Haul->Remember(*this); }
 	return true;
 }
 

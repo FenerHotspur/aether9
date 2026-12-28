@@ -367,12 +367,12 @@ void AA9MotorPool08::Sound(float Dt)
 	}
 	const float V = static_cast<float>(FMath::Abs(SeenV.load())), Fast = FMath::Clamp(V / 24.f, 0.f, 1.f);
 	// Lastik: üç hız kaydı geçişir, perde kaydırılmaz. Gövdeden gelen uğultu hep, havadan gelen ses cam açılınca duyulur (28 Aralık 13:49: "o cızırtı gerçekçi değil").
-	const float On3 = V * 3.6f / 30.f - 1.f, Roll = FMath::Clamp(V / 8.f, 0.f, 1.f) * (bRollOff ? 0.f : 1.f) * (1.f - 0.6f * Dirt);
+	const float On3 = V * 3.6f / 30.f - 1.f, Hum = FMath::Clamp(V / 8.f, 0.f, 1.f) * (bRollOff ? 0.f : 1.f) * (1.f - 0.6f * Dirt);
 	for (int32 i = 0; i < 3; ++i)
 	{
 		const float S = FMath::Sqrt(FMath::Clamp(1.f - FMath::Abs(FMath::Clamp(On3, 0.f, 2.f) - i), 0.f, 1.f)), Pit = FMath::Clamp(0.94f + 0.06f * V / 16.f, 0.94f, 1.06f);
-		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolG_%d"), i), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(S * Roll * 0.55f, 0.001f)); C->SetPitchMultiplier(Pit); }
-		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolH_%d"), i), FVector(-60, -95, 10))) { C->SetVolumeMultiplier(FMath::Max(S * Roll * FMath::Lerp(0.10f, 0.62f, Open), 0.001f)); C->SetPitchMultiplier(Pit); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(520.f, 7000.f, Open)); }
+		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolG_%d"), i), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(S * Hum * 0.55f, 0.001f)); C->SetPitchMultiplier(Pit); }
+		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolH_%d"), i), FVector(-60, -95, 10))) { C->SetVolumeMultiplier(FMath::Max(S * Hum * FMath::Lerp(0.10f, 0.62f, Open), 0.001f)); C->SetPitchMultiplier(Pit); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(520.f, 7000.f, Open)); }
 	}
 	if (UAudioComponent* C = Keep(TEXT("Ruzgar"), FVector(-110, -80, 140))) { C->SetVolumeMultiplier(FMath::Max(FMath::Square(Fast) * (0.12f + 0.8f * Open), 0.001f)); }
 	if (UAudioComponent* C = Keep(TEXT("Disli"), FVector(-90, 0, 45))) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == Box.Top ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }

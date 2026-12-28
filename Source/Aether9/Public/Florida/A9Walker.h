@@ -113,6 +113,7 @@ private:
 	float LeaveIn = -1.f, WakeIn = -1.f;
 	bool bPad = false, bShown = false;
 	UPROPERTY(Transient) TObjectPtr<class UA9FloridaSave> Book;
+	bool bFirst = false;
 	/** 0 oynanıyor, 1 dünya kuruluyor, 2 oyuncunun ayağının altı bekleniyor. */
 	int32 Phase = 0;
 	float PhaseFor = 0.f, KeepIn = 45.f;

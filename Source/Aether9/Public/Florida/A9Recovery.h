@@ -75,6 +75,9 @@ public:
 	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */
 	void Help();
 	static UA9Recovery* Get(const UObject* Context);
+	/** Kayda yazar ve kayıttan sürdürür (GOREV_KITABI.md, 8): görev, son el değişiminin başından devam eder. */
+	void Remember(class UA9FloridaSave& Book) const;
+	bool Resume(const UA9FloridaSave& Book);
 	/** Sınama oyuncusu: görevi baştan sona gerçek kumanda girdisiyle oynar (a9.Gorev oyna <km/sa>). 0 bırakır. */
 	double AutoKmh = 0.0;
 private:
@@ -89,6 +92,10 @@ private:
 	double Along(const FVector& P, double* Off = nullptr) const;
 	FVector Point(double S, double* Yaw = nullptr) const;
 	void Steam_(float Dt);
+	void Chains();
+	void Wake();
+	/** Kayıttan okunan: hangi adım, cisimlerin yeri, sayılar. */
+	EA9Haul Waking = EA9Haul::Off; TMap<FString, FTransform> WasAt; TMap<FString, int32> WasIs;
 	void Play(float Dt);
 	/** Yolu Side metre sağdan izler; To: varılacak yol metresi, Rev: geri sürer. Durunca true. */
 	bool Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh);
@@ -121,6 +128,6 @@ private:
 	TArray<float> PuffAge;
 	TArray<FString> Line;
 	TWeakObjectPtr<AActor> LineAt;
-	bool bCut = false; EA9Haul CutTo = EA9Haul::Off; float CutIn = -1.f;
+	float KeepIn = -1.f; bool bCut = false; EA9Haul CutTo = EA9Haul::Off; float CutIn = -1.f;
 	FVector WasV = FVector::ZeroVector;
 };

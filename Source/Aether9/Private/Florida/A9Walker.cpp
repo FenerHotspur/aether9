@@ -415,7 +415,7 @@ void AA9FloridaMode::BeginPlay()
 	UA9FloridaSave::bOldTown = GetWorld()->GetOutermost()->GetName().Contains(TEXT("EskiSehir"));
 	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
 	if (!bTest && !GetWorld()->GetOutermost()->GetName().Contains(TEXT("MeseYolu"))) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
-	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }
+	if (!Book) { Book = NewObject<UA9FloridaSave>(this); bFirst = !bTest; }
 	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld())) { GoPin = Crossing->TakePin(); }
 	if (!GoPin.IsEmpty()) { Book->Driving.Reset(); }
 	if (const UA9Crossing* Road = UA9Crossing::Get(GetWorld()); Road && Road->Ride.bOn) { Book->Driving.Reset(); GoPin.Reset(); bShown = true; }      // yoldan gelen karanlıktan gelmez
@@ -539,13 +539,17 @@ void AA9FloridaMode::Settle(float Dt)
 		FVector To = Book->At; if (!GetWorld()->FindTeleportSpot(W, To, FRotator::ZeroRotator)) { To.Z = (bGround ? H.ImpactPoint.Z : To.Z) + 250.0; }
 		W->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics); W->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	}
-	Phase = 0; KeepIn = 45.f;
+	Phase = 0; KeepIn = 45.f; if (UA9Recovery* Haul = UA9Recovery::Get(this)) { Haul->Resume(*Book); }
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYIT yuklendi: sayi %lld, yer %.2f %.2f %.2f, saat %.2f, zemin %.2f sn"), Book->Count, Book->At.X * 0.01, Book->At.Y * 0.01, Book->At.Z * 0.01, Book->Hour, PhaseFor);
 }
+
+/** Yeni oyun Ağır Kurtarma ile açılır (sahip, 28 Aralık 00:59). Görev baştan sona sınanana kadar kapalı durur. */
+static TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.AcilisGorevi"), 0, TEXT("1: yeni oyun Agir Kurtarma goreviyle baslar"));
 
 void AA9FloridaMode::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (bFirst && Phase == 0 && GetWorld()->GetTimeSeconds() > 0.3f) { bFirst = false; if (UA9Recovery* Haul = CVarOpening.GetValueOnGameThread() > 0 ? UA9Recovery::Get(this) : nullptr) { Haul->Begin(); } }
 	if (!bShown)      // harita açılırken siyahtan gelinir
 	{
 		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { if (Phase != 0) { PC->PlayerCameraManager->SetManualCameraFade(1.f, FLinearColor::Black, false); } else { bShown = true; PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.6f, FLinearColor::Black, false); } }
