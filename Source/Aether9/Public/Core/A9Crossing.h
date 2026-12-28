@@ -26,6 +26,8 @@ public:
 	static UA9Crossing* Get(const UWorld* World);
 	/** Yeni Dünya haritası pakette var mı ve açık mı (a9.YeniDunya). */
 	static bool Ready();
+	/** Yeni şehrin haritası: 2 x 2 km ya da a9.UcKm 1 ile 3 x 3 km. */
+	static const TCHAR* EarthMap();
 	/** Yeni haritada, evde (kayıt varsa kalınan yerde) açar. Pin: "ev", "kasaba" ya da boş (kayıtlı yer). */
 	bool ToEarth(const FString& InPin);
 	/** Ana haritayı açar; oyun hazır olunca Then çalışır. */

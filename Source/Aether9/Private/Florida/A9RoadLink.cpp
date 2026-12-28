@@ -39,6 +39,9 @@ namespace A9Link
 		{ Old, FVector2D(47.25, -1306.0), FVector2D(0.0, -1.0), 4.6, 3 },
 		{ Road, FVector2D(-398.27, -1182.96), FVector2D(-0.5769, -0.8168), 5.25, 0 },
 		{ Road, FVector2D(266.6, 602.92), FVector2D(-0.4984, 0.867), 5.25, 1 } };
+	/** Bu dünyadaki uç: 3 x 3 km haritada A1A güneyde haritanın kenarına kadar iner (yollar_3km.json, A1A_guney). */
+	FEnd End(int32 e, const UWorld* W) { FEnd E = Ends[e]; if (e == 0 && W && W->GetOutermost()->GetName().Contains(TEXT("_3km"))) { E.Edge = FVector2D(-20.0, 1300.0); E.Out = FVector2D(0.0, 1.0); } return E; }
+	const TCHAR* MapPath(int32 m) { return m == New ? UA9Crossing::EarthMap() : Maps[m]; }
 	constexpr double Gate = 34.0, Preload = 460.0, Arrive = 62.0, Grove = 250.0;      // kapı, belleğe alma, varış yeri (kenardan içeri), meşelik boyu
 	int32 MapOf(const FString& N) { return N.Contains(TEXT("L_A9_Florida")) ? New : N.Contains(TEXT("L_A9_FL_EskiSehir")) ? Old : N.Contains(TEXT("L_A9_FL_MeseYolu")) ? Road : -1; }
 	/** Karşı uç. Meşe Yolu pakette yoksa iki şehir doğrudan bağlanır: yol hiçbir zaman boşluğa çıkmaz. */
@@ -56,7 +59,7 @@ TStatId UA9RoadLink::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9Road
 /** Yolun üstünde, haritanın kenarından Back metre içeride, yolun ortasından Side metre sağda (dışarı bakarken). */
 FVector UA9RoadLink::OnRoad(int32 e, double Back, double Side) const
 {
-	const A9Link::FEnd& E = A9Link::Ends[e]; const FVector2D P = E.Edge - E.Out * Back + FVector2D(-E.Out.Y, E.Out.X) * Side;
+	const A9Link::FEnd E = A9Link::End(e, GetWorld()); const FVector2D P = E.Edge - E.Out * Back + FVector2D(-E.Out.Y, E.Out.X) * Side;
 	return FVector(P.X, P.Y, 0.0) * 100.0;
 }
 
@@ -76,7 +79,7 @@ void UA9RoadLink::Trees()
 		for (UInstancedStaticMeshComponent* C : Parts) { UStaticMesh* M = C->GetStaticMesh(); if (M && M->GetName().Contains(TEXT("Mese"))) { Kind.AddUnique(M); } }
 	}
 	if (!Kind.Num()) { UE_LOG(LogA9Link, Warning, TEXT("[A9] YOL BAGI: mese modeli yok")); Oaks = -1; return; }
-	const int32 e = Here; const A9Link::FEnd& E = A9Link::Ends[e]; FRandomStream Seed(1969); TArray<FTransform> At[2];
+	const int32 e = Here; const A9Link::FEnd E = A9Link::End(e, GetWorld()); FRandomStream Seed(1969); TArray<FTransform> At[2];
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Mese), false);
 	for (int32 s = 0; s < 2; ++s)
 	{
@@ -99,7 +102,7 @@ void UA9RoadLink::Trees()
 void UA9RoadLink::Go(APawn* P, int32 e)
 {
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X) { return; }
-	const A9Link::FEnd& E = A9Link::Ends[e]; FA9Ride R; R.bOn = true; R.End = A9Link::Across(e);
+	const A9Link::FEnd E = A9Link::End(e, GetWorld()); FA9Ride R; R.bOn = true; R.End = A9Link::Across(e);
 	const FVector2D Off = FVector2D(P->GetActorLocation()) * 0.01 - E.Edge;
 	R.Side = FMath::Clamp(FVector2D::DotProduct(Off, FVector2D(-E.Out.Y, E.Out.X)), -E.Half + 1.2, E.Half - 1.2);
 	R.Pace = P->GetVelocity().Size2D() * 0.01;
@@ -108,7 +111,7 @@ void UA9RoadLink::Go(APawn* P, int32 e)
 	if (const AA9Sky* S = AA9Sky::Get(GetWorld())) { R.Hour = S->Hour; R.Year = S->Year; R.Month = S->Month; R.Day = S->Day; }
 	R.Left = FPlatformTime::Seconds();
 	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: cikis, tur %d no %d hiz %.1f m/s yan %.1f saat %.2f, bellekte %d"), R.Kind, R.Which, R.Pace, R.Side, R.Hour, bLoaded ? 1 : 0);
-	bGone = X->ByRoad(A9Link::Maps[A9Link::Ends[R.End].Here], R);
+	bGone = X->ByRoad(A9Link::MapPath(A9Link::Ends[R.End].Here), R);
 }
 
 bool UA9RoadLink::Land(float Dt)
@@ -116,7 +119,7 @@ bool UA9RoadLink::Land(float Dt)
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X || !X->Ride.bOn) { return false; }
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
 	const AA9FloridaMode* Mode = GetWorld()->GetAuthGameMode<AA9FloridaMode>(); if (!W || !Mode || !Mode->Settled()) { return true; }
-	const FA9Ride R = X->Ride; const A9Link::FEnd& E = A9Link::Ends[R.End];
+	const FA9Ride R = X->Ride; const A9Link::FEnd E = A9Link::End(R.End, GetWorld());
 	FVector To = OnRoad(R.End, A9Link::Arrive, -R.Side); const FRotator Face(0.0, FMath::RadiansToDegrees(FMath::Atan2(-E.Out.Y, -E.Out.X)), 0.0);
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Varis2), false, W); FHitResult H;
 	if (!GetWorld()->LineTraceSingleByChannel(H, To + FVector(0, 0, 3000), To - FVector(0, 0, 4000), ECC_Visibility, Q) && FPlatformTime::Seconds() - Born < 20.0)
@@ -169,14 +172,14 @@ void UA9RoadLink::Tick(float Dt)
 	double Near = 1e9;
 	for (int32 e = 0; e < 4; ++e)
 	{
-		const A9Link::FEnd& E = A9Link::Ends[e]; if (E.Here != Here) { continue; }
+		const A9Link::FEnd E = A9Link::End(e, GetWorld()); if (E.Here != Here) { continue; }
 		const FVector2D Off = E.Edge - FVector2D(P->GetActorLocation()) * 0.01;
 		const double Left = FVector2D::DotProduct(Off, E.Out), Side = FMath::Abs(FVector2D::DotProduct(Off, FVector2D(-E.Out.Y, E.Out.X))), Toward = FVector2D::DotProduct(FVector2D(P->GetVelocity()) * 0.01, E.Out);
 		if (Toward > 0.5) { Near = FMath::Min(Near, Off.Size()); }
 		if (Asking != e && Left < A9Link::Preload && Off.Size() < A9Link::Preload + 60.0 && Toward > 0.5)
 		{
 			Asking = e; bLoaded = false; Asked = FPlatformTime::Seconds();
-			const TCHAR* const To = A9Link::Maps[A9Link::Ends[A9Link::Across(e)].Here]; UWorld::WorldTypePreLoadMap.FindOrAdd(FName(To)) = GetWorld()->WorldType;
+			const TCHAR* const To = A9Link::MapPath(A9Link::Ends[A9Link::Across(e)].Here); UWorld::WorldTypePreLoadMap.FindOrAdd(FName(To)) = GetWorld()->WorldType;
 			LoadPackageAsync(To, FLoadPackageAsyncDelegate::CreateWeakLambda(this, [this, e](const FName& N, UPackage* Pack, EAsyncLoadingResult::Type Result)
 			{
 				if (Asking != e) { return; }
@@ -203,7 +206,7 @@ void UA9RoadLink::Chauffeur(const APawn* P)
 		const double S = FMath::Clamp(n + (bOn ? 1.0 : -1.0) * Look / 10.0, 0.0, Axis.Num() - 1.001); const int32 k = FMath::FloorToInt32(S); const FVector2D Dir = (Axis[k + 1] - Axis[k]).GetSafeNormal() * (bOn ? 1.0 : -1.0);
 		Aim = FMath::Lerp(Axis[k], Axis[k + 1], S - k) + FVector2D(-Dir.Y, Dir.X) * 2.4;      // sağ şerit
 	}
-	else { const A9Link::FEnd& E = A9Link::Ends[Here]; const double S = FMath::Max(0.0, FVector2D::DotProduct(E.Edge - At, E.Out)); Aim = E.Edge - E.Out * (S - Look) + FVector2D(-E.Out.Y, E.Out.X) * 1.4; }
+	else { const A9Link::FEnd E = A9Link::End(Here, GetWorld()); const double S = FMath::Max(0.0, FVector2D::DotProduct(E.Edge - At, E.Out)); Aim = E.Edge - E.Out * (S - Look) + FVector2D(-E.Out.Y, E.Out.X) * 1.4; }
 	const FVector2D To = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * To.Y - Nose.Y * To.X, FVector2D::DotProduct(Nose, To)), Want = Pilot() / 3.6;
 	const double Wheel = FMath::Clamp(Turn * 2.6, -1.0, 1.0), Gas = FMath::Clamp((Want - V) * 0.22 + 0.22, 0.0, 1.0), Brake = V > Want + 3.0 ? 0.35 : 0.0;
 	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu

@@ -15,7 +15,12 @@
 DEFINE_LOG_CATEGORY_STATIC(LogA9Cross, Log, All);
 
 static TAutoConsoleVariable<int32> CVarNewEarth(TEXT("a9.YeniDunya"), 1, TEXT("1: Yeni sefer ve eve dönüş yeni Dünya haritasında açılır. 0: eski üs."));
-static const TCHAR* const EarthMap = TEXT("/Game/Florida/Maps/L_A9_Florida");
+static TAutoConsoleVariable<int32> CVarBig(TEXT("a9.UcKm"), 0, TEXT("1: yeni şehrin 3 x 3 km hâli (sahip, 28 Aralık 04:00). Sınanana kadar 0: 2 x 2 km."));
+const TCHAR* UA9Crossing::EarthMap()
+{
+	static const TCHAR* const Big = TEXT("/Game/Florida/UcKm/Harita/L_A9_Florida_3km");
+	return CVarBig.GetValueOnGameThread() != 0 && FPackageName::DoesPackageExist(Big) ? Big : TEXT("/Game/Florida/Maps/L_A9_Florida");
+}
 static const TCHAR* const MainMap = TEXT("/Game/_Project/Maps/A9_Demo_Kokpit");
 
 UA9Crossing* UA9Crossing::Get(const UWorld* World)
@@ -24,7 +29,7 @@ UA9Crossing* UA9Crossing::Get(const UWorld* World)
 	return G ? G->GetSubsystem<UA9Crossing>() : nullptr;
 }
 
-bool UA9Crossing::Ready() { return CVarNewEarth.GetValueOnGameThread() != 0 && FPackageName::DoesPackageExist(EarthMap); }
+bool UA9Crossing::Ready() { return CVarNewEarth.GetValueOnGameThread() != 0 && FPackageName::DoesPackageExist(EarthMap()); }
 
 bool UA9Crossing::ByRoad(const TCHAR* Map, const FA9Ride& InRide) { Then = nullptr; Pin.Reset(); Ride = InRide; if (Open(Map, false)) { return true; } Ride = FA9Ride(); return false; }
 
@@ -41,7 +46,7 @@ bool UA9Crossing::Open(const TCHAR* Map, bool bBlack)
 	return true;
 }
 
-bool UA9Crossing::ToEarth(const FString& InPin) { Then = nullptr; Pin = InPin; return Ready() && Open(EarthMap); }
+bool UA9Crossing::ToEarth(const FString& InPin) { Then = nullptr; Pin = InPin; return Ready() && Open(EarthMap()); }
 
 bool UA9Crossing::ToMain(TFunction<void(UA9MenuSubsystem&)> InThen) { Then = MoveTemp(InThen); if (Open(MainMap)) { return true; } Then = nullptr; return false; }
 
