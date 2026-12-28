@@ -1,4 +1,4 @@
-# AĞIR KURTARMA: oyunun açılış görevi (tasarım, 28 Aralık 2026). Durum: YAPILMADI, sıra eski şehirden sonra
+# AĞIR KURTARMA: oyunun açılış görevi (tasarım, 28 Aralık 2026). Durum: 1-3. sahneler oyunda çalıştı, 4. sahne deneniyor
 Metin `gorev_agir_kurtarma_2026-12-28.txt`; yükler ve kaynaklar `Kaynak_Varliklar/Florida/AgirKurtarma/sahip/NOT.md`. Kural `ELDEN_ELE.md`: sorumluluk telsizle geçince bakış açısı da geçer.
 
 | Sahne | Oyuncu kim | Yaptığı iş | Sonrakine ne kalır |
@@ -32,3 +32,13 @@ Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında k�
 
 ## Yapım sırası (her adım oyunda denenmeden sonrakine geçilmez)
 1 çekici  2 alçak dorse ve beşinci teker fiziği  3 F-1 motoru ve taşıma arabası  4 gezer vinç ve askıda yük fiziği  5 yol ve arıza  6 ikinci çekici ve aktarma  7 vinç helikopteri, koni ve kamera  8 BAY 3 atölyesi  9 montaj salonu ve laboratuvar  10 baştan sona, kayıtlı, paketli deneme
+
+## Denemeler (28 Aralık 2026, laptopta, paketlenmemiş oyun)
+| Saat | Ne | Sonuç |
+|---|---|---|
+| 15:12 | Vinç (iş 97) | KALDI: dorse eksenden 13 m uzaktaydı, bom yere yattı, yük çekiciye takıldı |
+| 15:22 | Vinç (iş 98) | GEÇTİ: yük 1 cm sapmayla dorsede, en sert değiş 0,32 m/s, devirme oranı 0,71 |
+| 15:22-15:28 | Zincir, 1,8 km yol, buhar, telsiz, ikinci şoför | GEÇTİ (sınama oyuncusu sürdü) |
+| 15:28 | Çekme zinciri (mafsal) | KALDI: ikinci çekici fırladı ve yan yattı. Mafsal kaldırıldı, yerine yalnız çeken kuvvet |
+| 15:37 | Çekme zinciri (kuvvet, iş 99) | zincir sağlam (22 kN), ama açılan pim kendi kendine yeniden kilitlendi; düzeltildi, denenecek |
+`a9.Agir adim 2..9` görevi doğrudan o bölümden başlatır. 4b-9. sahneler henüz yapılmadı.
