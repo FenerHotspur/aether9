@@ -30,3 +30,5 @@ M|/Game/Florida/Radyo/SW_FR_Yol
 H
 S|19570101|19781231|0|The bridge is up again. You have about four minutes. I wrote this one on a bridge that was up.|
 M|/Game/Florida/Radyo/SW_FR_Gelgit
+S|19570101|19781231|0|There is always one who stays with the ship. Nobody asks him for a song. So here is one.|
+M|/Game/Florida/Radyo/SW_FR_Uzak

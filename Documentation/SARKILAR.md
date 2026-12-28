@@ -134,3 +134,4 @@ Hareketli iki şarkı (sahip 05:45: "hareketli şarkı var mı"): Wes Holloway *
 |---|---|---|
 | Low Tide at Halcyon | sahip Gemini ile yaptı, 05:47 (164 sn) | **sahip beğendi ("güzel şarkı")**; istasyon MORNING TIDE 1400 kHz |
 | Causeway Road | sahip Gemini ile yaptı, 05:50 | sözler Whisper ile dinlendi; aynı istasyon |
+| The Far Side | sahip Gemini ile yaptı, 06:02 (159 sn) | sözler sırasıyla duyuluyor (Whisper); aynı istasyon, oyunda henüz denenmedi |

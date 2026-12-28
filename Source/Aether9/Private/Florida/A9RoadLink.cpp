@@ -70,6 +70,7 @@ bool UA9RoadLink::ReadAxis()
 	if (Axis.Num()) { return true; }
 	TArray<uint8> B; FFileHelper::LoadFileToArray(B, *(FPaths::ProjectContentDir() + TEXT("Data/A9_MeseYolu.bin"))); const float* F = reinterpret_cast<const float*>(B.GetData());
 	for (int32 i = 0; i + 2 < B.Num() / 4; i += 3) { Axis.Add(FVector2D(F[i], F[i + 1])); }
+	if (Axis.Num() < 2) { static bool bSaid = false; if (!bSaid) { bSaid = true; UE_LOG(LogA9Link, Error, TEXT("[A9] EKSIK: Data/A9_MeseYolu.bin, varis yeri yolu bilmiyor")); } }
 	return Axis.Num() > 1;
 }
 
