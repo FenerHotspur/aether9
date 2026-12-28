@@ -873,7 +873,7 @@ void UA9Recovery::Play(float Dt)
 			return;
 		}
 		if (Sub == 2) { if (Me == Bike && Ride(Dt)) { Hands(0.0, 0.0, 0.0); Bike->Leave(); } return; }
-		if (Sub == 3 && AutoIn > 4.f) { AutoIn = 0.f; if (Knob.Num() > 0 && !bLocked) { Knob[0]->Take(nullptr); } else if (Knob.Num() > 1) { AA9DockHut* Hut = AA9DockHut::Get(W); if (Hut && !(Hut->Did() & AA9DockHut::Gloved)) { static const TCHAR* const Do[] = { TEXT("KapiOn"), TEXT("Kart"), TEXT("YukKagidi"), TEXT("Baret"), TEXT("Eldiven") }; Hut->Use(Hut->Find(Do[FMath::Min(AutoSub, 4)]), Me); Next(); } else { Knob[1]->Take(nullptr); } } } return;
+		if (Sub == 3 && AutoIn > 4.f) { AutoIn = 0.f; if (Knob.Num() > 0 && !bLocked) { Knob[0]->Take(nullptr); } else if (Knob.Num() > 1) { AA9DockHut* Hut = AA9DockHut::Get(W); if (Hut && !(Hut->Did() & AA9DockHut::Gloved)) { static const TCHAR* const Chore[] = { TEXT("KapiOn"), TEXT("Kart"), TEXT("YukKagidi"), TEXT("Baret"), TEXT("Eldiven") }; Hut->Use(Hut->Find(Chore[FMath::Min(AutoSub, 4)]), Me); Next(); } else { Knob[1]->Take(nullptr); } } } return;
 	}
 	case EA9Haul::Lift:
 	{
