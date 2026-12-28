@@ -16,4 +16,4 @@ Hepsi KURGUDUR. Okuyan: Ruth Ellison (kurgusal). Gerçek kişi, kurum ve gerçek
 | 10 | gece, anma | A plaque was put up today at the edge of the pad for the men who built it. There was no ceremony. Someone had already left a pair of boots there. That is the news. Calvin Monroe is next. Leave a light on. |
 
 Dayandığı yerler: 1-6 `AGIR_KURTARMA.md`, 7 PORCHLIGHT, 9 `ELDEN_ELE.md` (kapağa üç vuruş), 10 "My Name Ain't on the Wall".
-Durum: metin yazıldı, ses yok, oyuna bağlanmadı.
+Durum: okuma sahibin Gemini kaydı (05:37, yapay zekâ sesi; metinle aynı, Whisper ile dinlendi). Calvin'in programında iki haber saati var. Şimdilik bağlı olanlar: 1 başlangıç, 2 motor dorseye inince, 7 ve 8 günle ve saatle. 3, 4, 5, 6, 9, 10 görevleri yapılınca bağlanır. Kod yazıldı, oyunda denenmedi. Sınama: `a9.Haber <no>`.

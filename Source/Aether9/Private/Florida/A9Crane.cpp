@@ -13,6 +13,7 @@
 #include "HAL/IConsoleManager.h"
 #include "InputActionValue.h"
 #include "Kismet/GameplayStatics.h"
+#include "Media/A9MediaSet.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -204,7 +205,7 @@ bool AA9Crane::Work(const FString& N)
 		if (AA9Lowboy* B = L->Bed.Get())
 		{
 			const FTransform T = B->Skin->GetComponentTransform(); const FVector At = T.InverseTransformPosition(L->GetActorLocation()); L->AttachToComponent(B->Skin, FAttachmentTransformRules::KeepWorldTransform); L->SetActorEnableCollision(false);
-			B->Carry(L->Kg, At + FVector(0, 0, L->MassUp - 200.0)); UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC yuk dorsede: %.1f %.1f cm, yon farki %.1f, en sert degis %.2f m/s"), At.X, At.Y, FMath::FindDeltaAngleDegrees(B->Skin->GetComponentRotation().Yaw, LoadYaw), L->Knock);
+			B->Carry(L->Kg, At + FVector(0, 0, L->MassUp - 200.0)); A9Media::Tell(2); UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC yuk dorsede: %.1f %.1f cm, yon farki %.1f, en sert degis %.2f m/s"), At.X, At.Y, FMath::FindDeltaAngleDegrees(B->Skin->GetComponentRotation().Yaw, LoadYaw), L->Knock);
 		}
 		Held.Reset(); for (int32 i = 6; i < 10; ++i) { Rope[i]->SetVisibility(false); } Part[TEXT("Halka")]->SetVisibility(false); Say(TEXT("Zincir"), 0.8f, 1.f, P * 100.0);
 	}

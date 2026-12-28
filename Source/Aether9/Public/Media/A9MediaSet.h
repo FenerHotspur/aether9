@@ -22,6 +22,9 @@ namespace A9Media
 	AETHER9_API FVector2D Range(int32 Band);
 	/** İstasyonun bu yerde duyulan gücü, 0-1. */
 	AETHER9_API float Strength(const FStation& S, int32 Band, double At);
+	/** Haber saatinde okunacak haber (1-10, Documentation/RADYO_HABERLERI.md). Görev, oyuncunun yaptığı işi böyle duyurur; bir sonraki haber saatinde çalar. */
+	AETHER9_API void Tell(int32 No);
+	AETHER9_API int32 Told();
 	/** O gün yayında olan parçalar. */
 	AETHER9_API TArray<int32> OnAir(const FStation& S, int32 Day);
 	/** Sınama: hata listesi, boşsa her şey yerinde. */

@@ -19,6 +19,7 @@
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Media/A9MediaSet.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
@@ -189,6 +190,8 @@ void UA9RoadLink::Tick(float Dt)
 	Super::Tick(Dt);
 	if (bGone || Land(Dt)) { return; }
 	if (Here != A9Link::Road && Oaks == 0 && FPlatformTime::Seconds() - Born > 0.5) { Trees(); }
+	// Haber: fırlatmadan önceki gece ve fırlatma sabahı saatle gelir; ötekileri görevler söyler (A9Media::Tell). 16 Temmuz 1969, 09.32.
+	if (const AA9Sky* Sky = AA9Sky::Get(GetWorld())) { const double Day = Sky->Day + Sky->Hour / 24.0; if (Sky->Year == 1969 && Sky->Month == 7) { if (Day >= 16.40 && Day < 17.0 && A9Media::Told() < 9) { A9Media::Tell(8); } else if (Day >= 15.94 && Day < 16.25 && A9Media::Told() < 8) { A9Media::Tell(7); } } }
 	APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!P) { return; }
 	if (!P->IsA<AA9Walker>()) { Chauffeur(P); }
 	double Near = 1e9;

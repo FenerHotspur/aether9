@@ -1,11 +1,24 @@
 # Yeni Dünya üssünün gece istasyonu: Calvin Monroe (kurgusal). Biçim yayin.txt ile aynıdır. "/" ile başlayan M satırı tam yoldur. Söz sesleri /Game/Florida/Radyo/SW_FR_<kimlik>_<sıra>.
 # S satırları CANLANDIRMADIR, yapay sesle okunur (Tools/a9_fr_radyo.py). Yeni satır istasyonun SONUNA eklenir.
+# N|no|metin: haber (SW_FR_Haber_<no>); H: haber saati, o an geçerli olan haberi çalar (A9Media::Tell). Bütün haber sesleri aynı uzunluktadır, haber değişince program kaymaz.
+N|1|Good morning. It is six o'clock at Cape Halcyon, and seventy-four degrees. A heavy engine leaves the loading yard for the assembly building today. It weighs more than eight tons, and it has the right of way. If you meet it on the road, you do not.
+N|2|The coast road is slow this morning behind a low trailer. Drivers are asked to be patient. The driver of the trailer has been patient since four o'clock.
+N|3|A heavy truck has stopped on the coast road with steam coming from under the hood. Nobody is hurt. A second truck is on its way. The first driver was asked what he needed. He said, water, and somebody to talk to.
+N|4|The weather office released a balloon this afternoon and followed it until it could not be seen. The wind is light on the ground and stronger above. The man who followed it says that is true of most things.
+N|5|People on the coast heard a helicopter today before they saw it. It carried one piece of a rocket on one steel cable, and set it down without a sound that anyone could hear. The crew asked us not to say it was easy.
+N|6|The engine that left the yard this week is in its place tonight. Two people signed for it. The part has a number. We asked for their names. They said the number would do.
+N|7|It is eleven o'clock, on the night before. The motels are full, and so is the beach. In the houses near the gate, a good many porch lights are on. The families say it is only habit.
+N|8|At Cape Halcyon this morning, the rocket left on time. Windows shook as far as the bridge. Then it was quiet, and for a while nobody started their cars.
+N|9|They are down. A helicopter reached the capsule this afternoon, and a swimmer knocked three times on the hatch. Somebody knocked back.
+N|10|A plaque was put up today at the edge of the pad for the men who built it. There was no ceremony. Someone had already left a pair of boots there. That is the news. Calvin Monroe is next. Leave a light on.
 @Calvin|R|0|1060|NIGHT LINE
 S|19570101|19781231|0|This is Calvin Monroe, and this is the night line. If you are on your way to work, I am with you. If you are on your way home, leave a light on for the next one.|
 M|/Game/Florida/Radyo/SW_FR_Isik
+H
 S|19570101|19781231|0|This one is for the hands that poured the concrete. You know who you are. That is the trouble. Nobody else does.|
 M|/Game/Florida/Radyo/SW_FR_Duvar
 S|19570101|19781231|0|My grandfather kept time with a hoe. My father kept time with a hoe. I got a microphone. Same song.|
 M|/Game/Florida/Radyo/SW_FR_Tarla
+H
 S|19570101|19781231|0|For everybody who is waiting on somebody tonight. I will play it slow.|
 M|/Game/Florida/Radyo/SW_FR_Nehir

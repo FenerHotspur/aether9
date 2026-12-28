@@ -16,10 +16,18 @@ for ad,k in dict(Isik='Porch_Light',Duvar='Name_on_the_Wall',Tarla='Row_by_Row',
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');st=K.get_voice_style('am_onyx')*.7+K.get_voice_style('am_fenrir')*.3;no=0
 for l in open(B+'/../Content/Data/Media/yayin_florida.txt',encoding='utf-8'):
-    if l[0] in '#@\n': continue
+    if l[0] in '#@N\n': continue
     if l[0]=='S':
         o=[]
         for c in re.split(r'(?<=[.!?])\s+',l.split('|')[4]): s,q=K.create(c,voice=st,speed=.84,lang='en-us');e=np.where(np.abs(s)>.008)[0];o+=[s[max(e[0]-200,0):e[-1]+1500],np.zeros(int(q*.55))]
         x=np.concatenate(o[:-1]).astype(float);n=int(len(x)*1.05);x=np.interp(np.linspace(0,len(x)-1,n),np.arange(len(x)),x)      # yaklaşık bir perde pes
         g=gcd(SR,q);x=resample_poly(x,SR//g,q//g);yaz('SW_FR_Calvin_%d'%no,np.r_[np.zeros(SR//8),am(x,-18),np.zeros(SR//5)])
     no+=1
+# Haberler: sahibin Gemini ile yaptığı okuma (asil/Ruth_Ellison.wav) 3 saniyelik sessizliklerden kesilir; varsa asil/Haber_Muzigi.* başa gelir. Hepsi aynı uzunlukta.
+f=O+'asil/Ruth_Ellison.wav'
+if os.path.exists(f):
+    x,s=sf.read(f,always_2d=True);x=x.mean(1);n=int(.02*s);e=np.sqrt(np.convolve(x**2,np.ones(n)/n,'same'));ses=np.where(e>.006)[0];k=np.where(np.diff(ses)>int(2.2*s))[0];P=np.split(ses,k+1);assert len(P)==10,len(P)
+    muz=next((O+'asil/'+q for q in sorted(os.listdir(O+'asil')) if q.startswith('Haber_Muzigi')),None);H=np.zeros(0)
+    if muz: h,q=sf.read(muz,always_2d=True);h=h.mean(1);g=gcd(SR,q);H=am(resample_poly(h,SR//g,q//g),-19)
+    Q=[resample_poly(x[max(p[0]-int(.06*s),0):p[-1]+int(.12*s)],SR//gcd(SR,s),s//gcd(SR,s)) for p in P];uz=max(map(len,Q))+SR//2
+    for i,q in enumerate(Q): yaz('SW_FR_Haber_%d'%(i+1),np.r_[H,np.zeros(SR//4),am(q,-18),np.zeros(uz-len(q))])

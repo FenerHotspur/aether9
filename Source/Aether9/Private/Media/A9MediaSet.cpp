@@ -26,9 +26,12 @@ namespace
 	TAutoConsoleVariable<int32> CVarDay(TEXT("a9.MedyaGun"), 0, TEXT("Yayınların günü, YYYYMMDD. 0: oyunun kendi günü (16 Temmuz 1969)."));
 	enum { Body, Needle, Knob, VolKnob, MeterNeedle, Screen, PartCount };
 	constexpr double Gap = 1.6;                                                // iki parça arası, s
+	int32 GNews = 1;
+	TMap<int32, FString> GNewsText;
 	FString Sound(const A9Media::FStation& S, int32 i)
 	{
 		const A9Media::FShow& W = S.Shows[i];
+		if (W.Kind == TEXT('H')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_Haber_%d.SW_FR_Haber_%d"), GNews, GNews); }
 		if (W.Kind == TEXT('M') && W.Asset.StartsWith(TEXT("/"))) { return W.Asset + TEXT(".") + FPaths::GetBaseFilename(W.Asset); }      // yeni üssün parçaları kendi klasöründe
 		if (S.Id == TEXT("Calvin") && W.Kind == TEXT('S')) { return FString::Printf(TEXT("/Game/Florida/Radyo/SW_FR_%s_%d.SW_FR_%s_%d"), *S.Id, i, *S.Id, i); }
 		const FString N = W.Kind == TEXT('M') ? W.Asset : W.Kind == TEXT('P') ? FString(TEXT("SW_MD_Saat")) : FString::Printf(TEXT("SW_MD_%s_%d"), *S.Id, i);
@@ -62,6 +65,7 @@ const TArray<A9Media::FStation>& A9Media::Stations()
 				FStation& S = L.AddDefaulted_GetRef();
 				S.Id = P[0].Mid(1); S.bTv = P[1] == TEXT("T"); S.Band = FCString::Atoi(*P[2]); S.At = FCString::Atod(*P[3]); S.Name = P[4];
 			}
+			else if (Row[0] == TEXT('N')) { if (P.Num() >= 3) { GNewsText.Add(FCString::Atoi(*P[1]), P[2]); } }
 			else if (L.Num())
 			{
 				FShow W;
@@ -69,7 +73,7 @@ const TArray<A9Media::FStation>& A9Media::Stations()
 				if (W.Kind == TEXT('S') && P.Num() >= 5) { W.From = FCString::Atoi(*P[1]); W.To = FCString::Atoi(*P[2]); W.Picture = FCString::Atoi(*P[3]); W.Said = P[4]; W.English = P.Num() > 5 && !P[5].IsEmpty() ? P[5] : P[4]; }
 				else if (W.Kind == TEXT('A') && P.Num() >= 6) { W.From = FCString::Atoi(*P[1]); W.To = FCString::Atoi(*P[2]); W.bReal = P[3] == TEXT("1"); W.English = P[4]; W.Said = P[5]; }
 				else if (W.Kind == TEXT('M') && P.Num() >= 2) { W.Asset = P[1]; W.To = MAX_int32; }
-				else if (W.Kind == TEXT('P')) { W.To = MAX_int32; }
+				else if (W.Kind == TEXT('P') || W.Kind == TEXT('H')) { W.To = MAX_int32; }
 				else { UE_LOG(LogA9Media, Error, TEXT("[A9] yayin.txt satiri eksik: %s"), *Row); continue; }
 				L.Last().Shows.Add(MoveTemp(W));
 			}
@@ -79,6 +83,14 @@ const TArray<A9Media::FStation>& A9Media::Stations()
 	}();
 	return All;
 }
+
+void A9Media::Tell(int32 No)
+{
+	if (No < 1 || No > 10 || No == GNews) { return; }
+	GNews = No; UE_LOG(LogA9Media, Display, TEXT("[A9] HABER %d: %s"), No, *GNewsText.FindRef(No));
+}
+int32 A9Media::Told() { return GNews; }
+static FAutoConsoleCommand GA9News(TEXT("a9.Haber"), TEXT("Haber saatinde okunacak haber, 1-10"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& A) { if (A.Num()) { A9Media::Tell(FCString::Atoi(*A[0])); } }));
 
 int32 A9Media::Today() { const int32 D = CVarDay.GetValueOnGameThread(); return D > 0 ? D : 19690716; }
 
@@ -345,10 +357,10 @@ void UA9MediaSet::Show(float Dt)
 				Talk->Play(static_cast<float>(In));
 				const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 				const bool bNear = PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 450.0;
-				if ((S.Shows[Now].Kind == TEXT('S') || S.Shows[Now].Kind == TEXT('A')) && Str > 0.5f && bNear && !A9Papers::Reading())
+				if ((S.Shows[Now].Kind == TEXT('S') || S.Shows[Now].Kind == TEXT('A') || S.Shows[Now].Kind == TEXT('H')) && Str > 0.5f && bNear && !A9Papers::Reading())
 				{
 					const int32 G = A9Language::Subtitles();
-					UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Radio, (S.Shows[Now].Kind == TEXT('A') ? A9Language::In(S.Shows[Now].Said, G) : S.Name) + TEXT(" / ") + A9Language::In(S.Shows[Now].bReal ? TEXT("ARCHIVE RECORDING") : TEXT("RECONSTRUCTION"), G), A9Language::In(S.Shows[Now].English, G), static_cast<float>(Wave[k]->GetDuration() - In));
+					UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Radio, (S.Shows[Now].Kind == TEXT('A') ? A9Language::In(S.Shows[Now].Said, G) : S.Name) + TEXT(" / ") + A9Language::In(S.Shows[Now].bReal ? TEXT("ARCHIVE RECORDING") : TEXT("RECONSTRUCTION"), G), A9Language::In(S.Shows[Now].Kind == TEXT('H') ? GNewsText.FindRef(GNews) : S.Shows[Now].English, G), static_cast<float>(Wave[k]->GetDuration() - In));
 				}
 			}
 		}

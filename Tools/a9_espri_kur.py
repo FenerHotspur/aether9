@@ -5,7 +5,7 @@ def espri_mal():
         t=iceri(KF+'Espri/T_ESP_%s.png'%ad,'Espri','T_ESP_'+ad)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=2048).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t,False);m=MatF('M_ESP_'+ad,'Espri');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');vn=m.n('VertexNormalWS');lp=m.n('LocalPosition')
-        uv=m.h('return float2(.5+lp.y/100.,.5-lp.z/100.);',unreal.CustomMaterialOutputType.CMOT_FLOAT2,lp=lp);s=m.n('TextureSample',texture=t);mel.connect_material_expressions(uv,'',s,'UVs')      # küpün +X yüzü okunan yüzdür
+        uv=m.h('return float2(.5-lp.y/100.,.5-lp.z/100.);',unreal.CustomMaterialOutputType.CMOT_FLOAT2,lp=lp);s=m.n('TextureSample',texture=t);mel.connect_material_expressions(uv,'',s,'UVs')      # küpün +X yüzü okunan yüzdür
         c=m.h('return lp.x>49.?s.rgb*.86:float3(.42,.40,.34);',lp=lp,s=(s,'RGB'));m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.42 if ad=='Tabela' else .86),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);ML[ad]=m.m
     for f in sorted(os.listdir(KF+'Espri/ses')): w=iceri(KF+'Espri/ses/'+f,'Espri/Ses',f[:-4]);eal.save_loaded_asset(w,False)
     return ML
