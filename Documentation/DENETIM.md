@@ -15,3 +15,7 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 | Pozlama gece de gündüz değerine (14,2) kilitliydi | gece sokak kapkara, kabinden yol görünmüyor | gözün alışması tek yerde: `AA9Sky::Eye` | düzeltildi |
 | Test yerleştirmesi 15 m yukarıdan ışın atıyordu, elektrik teline konuyordu | römork devriliyordu | 3,5 m | düzeltildi |
 | Vinç ve motor tepenin 9 m altına yerleştirilmişti (zemin sıfır varsayıldı) | vinç haritadan düşüyordu | gerçek arazi yüksekliği okunuyor | düzeltildi |
+- **28.12 04:37 Şehirden meşe yoluna geçerken çöktü.** Sebep: önceden yüklenen haritaya "oyun dünyası" türü verilmişti; motor onu eski, silinmemiş dünya sandı. Düzeltme: harita uykuda (Inactive) yüklenir. Durum: my1 koşusunda sınanacak.
+- **28.12 04:07 Vinç uçtu.** Sebep: PCG vincin durduğu yere meşe dikmişti. Düzeltme: yükleme sahası bitkiye kapalı. Durum: vn1 koşusunda sınanıyor.
+- **28.12 04:04 Dorse kalktı.** Sebep: kilit çenesi hızlı girişte pimi tutmuyordu. Durum: ds1 koşusunda sınanıyor.
+- **28.12 Ses turu garajın çatısında çekilmişti** ve görüntü kaydı oyunu 5 kareye düşürüyordu. İkisi de düzeltildi ve ölçüldü (04:21).

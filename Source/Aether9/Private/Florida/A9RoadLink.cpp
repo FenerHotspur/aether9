@@ -179,7 +179,7 @@ void UA9RoadLink::Tick(float Dt)
 		if (Asking != e && Left < A9Link::Preload && Off.Size() < A9Link::Preload + 60.0 && Toward > 0.5)
 		{
 			Asking = e; bLoaded = false; Asked = FPlatformTime::Seconds();
-			const TCHAR* const To = A9Link::MapPath(A9Link::Ends[A9Link::Across(e)].Here); UWorld::WorldTypePreLoadMap.FindOrAdd(FName(To)) = GetWorld()->WorldType;
+			const TCHAR* const To = A9Link::MapPath(A9Link::Ends[A9Link::Across(e)].Here);      // türü verilmez: harita "uykuda" yüklenir. Oyun dünyası olarak yüklenince motor onu temizlenmemiş eski dünya sayıp çöküyordu (28 Aralık 04:37)
 			LoadPackageAsync(To, FLoadPackageAsyncDelegate::CreateWeakLambda(this, [this, e](const FName& N, UPackage* Pack, EAsyncLoadingResult::Type Result)
 			{
 				if (Asking != e) { return; }
