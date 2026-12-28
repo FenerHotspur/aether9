@@ -1,0 +1,70 @@
+# AĞIR KURTARMA'nın sözleri ve buharı -> Florida/AgirKurtarma/gorev/ses/SW_AK_*.wav.   python3 Tools/a9_ak_ses.py
+# Sesler yerel kokoro (Apache-2.0) ile okunur: kurgusal insanlar; hiçbir gerçek kişi taklit edilmez. Yayından önce yapay ses olarak beyan edilir.
+# Elden ele: "Eddie" ve "RuthBurasiDort" sözlerinin başı bir kulakta (telsiz ya da kendi ağzı), sonu öbür insanın kulağındadır; kesme anı A9Recovery.cpp'deki 1,7 ve 5,2 saniyedir.
+s_=open('/home/claude/aether9/Tools/a9_so_ses.py',encoding='utf-8').read();BAS=s_[:s_.index("if 'konusma' not in")]
+import re,os
+K0='/home/claude/aether9/Kaynak_Varliklar/Florida/AgirKurtarma/gorev/ses/';os.makedirs(K0,exist_ok=True)
+exec(BAS);O=K0;from scipy.io import wavfile
+def yaz(ad,x,tepe): x=np.asarray(x,float);x=x/np.abs(x).max()*tepe;wavfile.write(O+'SW_AK_%s.wav'%ad,SR,(x*32767).astype('int16'))
+from kokoro_onnx import Kokoro
+K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');v=K.get_voice_style
+KIM=dict(Gus=(v('am_onyx')*.65+v('am_fenrir')*.35,.93),Eddie=(v('am_liam')*.6+v('am_puck')*.4,1.02),Ruth=(v('af_kore')*.55+v('af_sarah')*.45,.95),Walt=(v('am_michael')*.5+v('am_adam')*.5,.88))
+# (kim, yol, söz): yol r telsiz, d yüz yüze; '|' kesme anı: iki yanı ayrı yoldan duyulur
+S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dropped one yet. I would like to keep it that way."),
+ KancaIpucu=('Gus','r',"Bring the hook over the ring. Small moves. She swings slower than you think."),
+ Kancada=('Gus','r',"Hooked. Straight up. Nice and easy."),
+ DorseIpucu=('Gus','r',"Over the trailer now. Let her stop swinging before you set her down."),
+ Yumurta=('Gus','r',"Like an egg."),
+ Dislerim=('Gus','r',"I felt that one in my teeth. ... We will write it down."),
+ Eddie=('Gus','r|d',"Eddie. Chain her down.|She is all yours."),
+ DortZincir=('Gus','d',"Four chains. Pull until they stop complaining."),
+ ZincirIpucu=('Gus','d',"Chain is on the deck. Hook it, then work the lever. Three clicks, at least."),
+ Saglam=('Gus','d',"That will hold. Out along the quay, left at the end, left again on the causeway. ... And check your truck. She has been crying on my floor."),
+ HortumIpucu=('Gus','d',"Air hose first. Then wind the legs up. Otherwise you are just sitting in a parked truck."),
+ RuthKahve=('Ruth','r',"Halcyon Four, this is Ruth at the gate. I have coffee, and I have a form. Take your time with the engine. Hurry with the form."),
+ HavaDurumu=('Ruth','r',"Four, a fisherman just called. He says your truck is making its own weather."),
+ Dur=('Eddie','d',"No. No, no, no. ... Okay. Get her off the road while she still rolls."),
+ TakozIpucu=('Eddie','d',"Chocks. Behind the back wheels. Eight tons does not need a hill to get ideas."),
+ TelsizIpucu=('Eddie','d',"Better call Ruth."),
+ RuthBurasiDort=('Eddie','d|r',"Ruth, this is Four. She boiled over. I am on the causeway with a rocket engine and|half a sandwich. Send Walt."),
+ Walt=('Ruth','r',"Walt, you heard him. He is just up the road from you. ... Bring the long chain. And lunch."),
+ WaltIpucu=('Ruth','r',"Walt, follow the steam. You cannot miss it. The whole county can see it."),
+ OnumeGec=('Eddie','r',"I see you. Pull up right in front of me, close, and we will drag my truck out of the way."),
+ AyakIpucu=('Eddie','d',"Legs down first, then the air hose, then the pin. In that order. I did it in the other order once."),
+ PimIpucu=('Eddie','d',"Now the pin. It is right under the neck. Pull like you mean it."),
+ PimAcik=('Eddie','d',"Pin is out. She is standing on her own feet. Hook the chain on my bumper."),
+ FrenBosta=('Eddie','d',"Brake is off. Take me forward, slow. I will steer. ... It is all I have left."),
+ CekIpucu=('Eddie','d',"A little more. The trailer needs room for your back end."),
+ Yeter=('Eddie','d',"That is good. That is good! Now go around, and back under her."),
+ GeriIpucu=('Eddie','r',"Straight back. Slow. When it goes clunk, stop."),
+ PimOturdu=('Eddie','d',"That was the clunk. Hose, then legs. She is yours now."),
+ Uyuyan=('Eddie','r',"Drive like somebody is asleep back there."),
+ BeyazCizgi=('Ruth','r',"I see you, Walt. Through the gate, then left. Stop on the white line. Pull the brake, and breathe."),
+ Imza=('Ruth','d',"Sign here. And here. ... And here, for the fisherman. He wants it known that he saw it first."),
+ Dinle=('Ruth','d',"Listen. ... Hear that? That is the other half of your day."))
+def soyle(kim,m):
+    st,h=KIM[kim];o=[]
+    for c in re.split(r'(?<=[.!?])\s+',m):
+        if c=='...': o.append(np.zeros(int(24000*.55)));continue
+        s,q=K.create(c,voice=st,speed=h,lang='en-us');e=np.where(np.abs(s)>.008)[0];o+=[s[max(e[0]-200,0):e[-1]+1500],np.zeros(int(q*.16))]
+    x=resample_poly(np.concatenate(o),2,1);return x/np.sqrt((x[np.abs(x)>.01]**2).mean())*.16
+def yol(x,y,bas=True,son=True):
+    n=len(x)
+    if y=='d':      # açık havada bir iki metre: yakın, tok; çok kısa yer yansıması
+        x=sosfilt(butter(2,90,'high',fs=SR,output='sos'),x);d=int(.0065*SR);z=np.concatenate([x,np.zeros(d)]);z[d:]+=.16*sosfilt(butter(1,3500,'low',fs=SR,output='sos'),x);return z*1.05
+    for _ in range(2): x=sosfilt(butter(3,[420,2900],'band',fs=SR,output='sos'),x)
+    x=np.tanh(x*3.4)*.32;p,q=(SR//7 if bas else 0),(SR//4 if son else 0);h=f_(rg.normal(0,1,n+p+q),400,3200);h/=h.std();o=np.zeros(n+p+q);o[p:p+n]=x;z=np.full(len(o),.010)
+    if bas: z[:int(.05*SR)]=.07
+    if son: z[-int(.22*SR):-int(.05*SR)]=.09;z[-int(.05*SR):]=0
+    return o+h*z
+KES=dict(Eddie=2.22,RuthBurasiDort=4.96);SU={}
+for ad,(kim,y,m) in S.items():
+    if '|' in y:
+        a,b=[yol(soyle(kim,c),yy,k==0,k==1) for k,(c,yy) in enumerate(zip(m.split('|'),y.split('|')))];n=int(KES[ad]*SR);print(ad,'ilk yari %.2f sn, kesme %.2f'%(len(a)/SR,KES[ad]))
+        if len(a)>n: a=resample_poly(a,1,1)[:0] if 0 else __import__('scipy.signal',fromlist=['resample']).resample(a,n) if len(a)<n*1.12 else a
+        a=np.pad(a,(0,max(0,n-len(a))));x=np.concatenate([a,np.zeros(int(.10*SR)),b])
+    else: x=yol(soyle(kim,m),y)
+    yaz('Soz_'+ad,x,.72);SU[ad]=len(x)/SR
+# buhar: kaputun kenarından kaçan; döngü, dikişsiz (uç bindirme)
+n=SR*4;h=rg.normal(0,1,n+SR);a=f_(h,900,9000);b=f_(h,3000,14000);g=1+.16*np.interp(np.arange(n+SR),np.arange(0,n+SR+4000,4000),rg.normal(0,1,(n+SR)//4000+2)[:len(np.arange(0,n+SR+4000,4000))]);x=(a/a.std()*.6+b/b.std()*.4)*g;c=np.linspace(0,1,SR);x[:SR]=x[:SR]*np.sqrt(c)+x[n:n+SR]*np.sqrt(1-c);yaz('Buhar',x[:n],.45)
+print({k:round(t,1) for k,t in SU.items()})

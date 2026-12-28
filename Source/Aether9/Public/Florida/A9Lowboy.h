@@ -26,6 +26,10 @@ public:
 	void Carry(double Kg, const FVector& At);
 	bool Coupled() const { return Truck.IsValid(); }
 	bool Hosed() const { return bHose; }
+	bool LegsDown() const { return LegTo > 0.5f; }
+	AA9HeavyTruck* Tractor() const { return Truck.Get(); }
+	/** Görev kurulurken: dorse çekicinin tablasına oturmuş ve kilitli başlar. */
+	void Couple(AA9HeavyTruck* T);
 
 protected:
 	virtual void Build() override;

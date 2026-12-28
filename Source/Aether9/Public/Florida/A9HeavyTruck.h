@@ -21,6 +21,12 @@ public:
 	double Leak = 0.0;
 	double WaterC() const { return Water; }
 	double AirPsi() const { return Air; }
+	/** Motor çalışma sıcaklığında başlar. */
+	void Warmed(double C) { Water = C; Oil = static_cast<float>(C * 0.9); Air = 112.0; }
+	/** Isınıp duran motor: su soğumadan anahtar iş görmez. */
+	void Seize(bool b);
+	/** Telsizin mikrofonu elde mi. */
+	bool OnRadio() const { const FMove* M = Move.Find(TEXT("Telsiz_El")); return M && M->To > 0.5f; }
 	/** Beşinci tekerin tablası, dünya ölçüsünde cm; aracın gövdesi ve frene basılan miktar. */
 	FVector Plate() const { return Skin->GetComponentTransform().TransformPosition(FVector(-420.0, 0.0, 128.5)); }
 	UPrimitiveComponent* Frame() const { return Body; }
@@ -45,7 +51,7 @@ protected:
 private:
 	/** Hava (psi), su (C), motor suyu miktarı (0..1). */
 	double Air = 82.0, Water = 32.0, Coolant = 1.0, Outside = 29.0;
-	bool bPump = true, bHeater = false, bPanel = false, bWasHand = true, bFastIdle = false;
+	bool bSeized = false, bPump = true, bHeater = false, bPanel = false, bWasHand = true, bFastIdle = false;
 	float Aux = 1.f, Own[4] = { -135.f, -60.f, -60.f, -60.f }, Held = 0.f, Oil = 32.f;
 	int32 AuxWas = 0;
 	/** Kabinin sarsıntısı: koltuğun yerindeki hız ve ivme (m/s, m/s2). */

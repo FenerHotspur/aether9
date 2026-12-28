@@ -366,7 +366,14 @@ void AA9MotorPool08::Sound(float Dt)
 		C->SetPitchMultiplier(FMath::Clamp(Rpm / Kit.LoopAt[i], 0.2f, 3.f)); C->SetVolumeMultiplier(FMath::Max(On * FMath::Sqrt(S) * (0.40f + 0.45f * Load), 0.001f)); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(950.f + 1300.f * Load, 9000.f, Open) * (1.f + 0.6f * NearWall)); C->SetVolumeMultiplier(C->VolumeMultiplier * (1.f + 0.28f * NearWall));
 	}
 	const float V = static_cast<float>(FMath::Abs(SeenV.load())), Fast = FMath::Clamp(V / 24.f, 0.f, 1.f);
-	if (UAudioComponent* C = Keep(TEXT("Yol"), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(FMath::Pow(Fast, 1.2f) * 0.7f, 0.001f)); C->SetPitchMultiplier(0.7f + 0.5f * Fast); }
+	// Lastik: üç hız kaydı geçişir, perde kaydırılmaz. Gövdeden gelen uğultu hep, havadan gelen ses cam açılınca duyulur (28 Aralık 13:49: "o cızırtı gerçekçi değil").
+	const float On3 = V * 3.6f / 30.f - 1.f, Roll = FMath::Clamp(V / 8.f, 0.f, 1.f) * (bRollOff ? 0.f : 1.f) * (1.f - 0.6f * Dirt);
+	for (int32 i = 0; i < 3; ++i)
+	{
+		const float S = FMath::Sqrt(FMath::Clamp(1.f - FMath::Abs(FMath::Clamp(On3, 0.f, 2.f) - i), 0.f, 1.f)), Pit = FMath::Clamp(0.94f + 0.06f * V / 16.f, 0.94f, 1.06f);
+		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolG_%d"), i), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(S * Roll * 0.55f, 0.001f)); C->SetPitchMultiplier(Pit); }
+		if (UAudioComponent* C = Keep(*FString::Printf(TEXT("YolH_%d"), i), FVector(-60, -95, 10))) { C->SetVolumeMultiplier(FMath::Max(S * Roll * FMath::Lerp(0.10f, 0.62f, Open), 0.001f)); C->SetPitchMultiplier(Pit); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(520.f, 7000.f, Open)); }
+	}
 	if (UAudioComponent* C = Keep(TEXT("Ruzgar"), FVector(-110, -80, 140))) { C->SetVolumeMultiplier(FMath::Max(FMath::Square(Fast) * (0.12f + 0.8f * Open), 0.001f)); }
 	if (UAudioComponent* C = Keep(TEXT("Disli"), FVector(-90, 0, 45))) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == Box.Top ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }
 	if (UAudioComponent* C = Keep(TEXT("CamKolu"), FVector(-97, -80, 90))) { const FMove &A = Move[TEXT("YanCam_L")], &B = Move[TEXT("YanCam_R")]; C->SetVolumeMultiplier(A.At != A.To || B.At != B.To ? 0.5f : 0.001f); }
@@ -468,7 +475,8 @@ void AA9MotorPool08::TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Ta
 			}
 			return;
 		}
-		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->Report()); }
+		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->Report()); UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->RoadNote(false)); }
+		else if (A[0] == TEXT("yolsus")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->RoadNote(true)); }
 		else if (A[0] == TEXT("bak") && A.Num() > 6)      // oyuncuyu aracın yanına, gözü verilen yere koyar (araç ekseni, cm)
 		{
 			// Deneme kamerası: oyuncu yerinden oynamaz, yalnız bakış aracın eksenindeki noktaya geçer; "bak son" oyuncuya döner.

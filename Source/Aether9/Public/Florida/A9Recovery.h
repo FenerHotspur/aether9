@@ -1,0 +1,119 @@
+// A9Recovery.h : Ağır Kurtarma, oyunun açılış görevi (sahip, 28 Aralık 2026 00:59, 01:03, 13:23). Kural: ELDEN_ELE.md; tasarım: AGIR_KURTARMA.md.
+// Görev hiçbir şeyi "tamamlandı" saymaz: zincir gergin mi, yük beşikte mi, takoz kondu mu, su ne kadar sıcak, hepsini dünyadaki cisimlerden okur.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "A9Recovery.generated.h"
+
+class AA9Car;
+class AA9Cargo;
+class AA9Crane;
+class AA9HeavyTruck;
+class AA9Lowboy;
+class AA9Walker;
+class UAudioComponent;
+class UBoxComponent;
+class UInstancedStaticMeshComponent;
+class UPhysicsConstraintComponent;
+class UStaticMeshComponent;
+
+/** Elle tutulan yer: bakınca E ile kullanılır. Zincir gergisi, takoz, kelepçe, çekme zinciri. */
+UCLASS()
+class AETHER9_API AA9Handy : public AActor
+{
+	GENERATED_BODY()
+public:
+	AA9Handy();
+	virtual void Take(AA9Walker* Who) { if (Do) { Do(this); } }
+	TFunction<void(AA9Handy*)> Do;
+	UPROPERTY() TObjectPtr<UBoxComponent> Box;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Shape;
+	UStaticMeshComponent* Wear(const TCHAR* Mesh);
+	int32 Count = 0;
+};
+
+/** Yükü dorseye bağlayan zincir ve kollu gergisi. Her çekiş bir diş; gerginlik zincirin sarkmasından ve sesinden anlaşılır. */
+UCLASS()
+class AETHER9_API AA9TieDown : public AA9Handy
+{
+	GENERATED_BODY()
+public:
+	AA9TieDown();
+	virtual void Tick(float Dt) override;
+	virtual void Take(AA9Walker* Who) override;
+	void Lay(AA9Lowboy* Bed, const FVector& From, const FVector& To);
+	/** 0 takılı değil, 1-5 diş. Yolda sarsıntı gevşetir. */
+	float Pull = 0.f;
+	bool bOn = false;
+	void Slacken(float By) { Pull = FMath::Max(Pull - By, 0.f); Shown = -1.f; }
+private:
+	void Draw();
+	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Link;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Lever;
+	FVector A = FVector::ZeroVector, B = FVector::ZeroVector;
+	float Shown = -1.f, Swing = 0.f;
+};
+
+UENUM()
+enum class EA9Haul : uint8 { Off, Lift, Tie, Road, Steam, Call, Second, Clear, Hitch, Home, Done };
+
+UCLASS()
+class AETHER9_API UA9Recovery : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Tick(float Dt) override;
+	virtual TStatId GetStatId() const override;
+	/** Görevi baştan kurar; oyuncu vinççinin koltuğunda uyanır. */
+	void Begin();
+	void End();
+	bool Running() const { return Step != EA9Haul::Off && Step != EA9Haul::Done; }
+	FString State() const;
+	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */
+	void Help();
+	static UA9Recovery* Get(const UObject* Context);
+private:
+	void Go(EA9Haul To);
+	void Say(const TCHAR* Id, const FVector* From = nullptr);
+	bool Talking() const;
+	void Hint(float Dt, float After, const TCHAR* Id);
+	AA9Walker* Person(bool bOut);
+	void Stand(const FVector& M, double Yaw);
+	void Sit(AA9Car* Car);
+	double Ground(double X, double Y, const AActor* Skip = nullptr) const;
+	double Along(const FVector& P, double* Off = nullptr) const;
+	FVector Point(double S, double* Yaw = nullptr) const;
+	void Steam_(float Dt);
+	void Chock(AA9HeavyTruck* T, bool bPlace);
+	AA9Handy* Spot(AActor* On, const FVector& At, const FVector& Half, TFunction<void(AA9Handy*)> Fn);
+
+	EA9Haul Step = EA9Haul::Off;
+	float In = 0.f, Quiet = 0.f, HintIn = 0.f;
+	int32 Sub = 0;
+	bool bSet = false;
+	/** Elden ele geçenler. */
+	double Knock = 0.0, Farthest = 0.0, Tight = 0.0, Began = 0.0, Shaken = 0.0;
+	bool bClamp = false, bPuddle = false, bSaved = false; float Cool = 0.f;
+	UPROPERTY() TObjectPtr<AA9Crane> Crane;
+	UPROPERTY() TObjectPtr<AA9Cargo> Load;
+	UPROPERTY() TObjectPtr<AA9Lowboy> Bed;
+	UPROPERTY() TObjectPtr<AA9HeavyTruck> One;
+	UPROPERTY() TObjectPtr<AA9HeavyTruck> Two;
+	UPROPERTY() TArray<TObjectPtr<AA9TieDown>> Chain;
+	UPROPERTY() TArray<TObjectPtr<AA9Handy>> Wedge;
+	UPROPERTY() TObjectPtr<AA9Handy> Hose;
+	UPROPERTY() TObjectPtr<AA9Handy> TowEye;
+	UPROPERTY() TObjectPtr<AA9TieDown> TowLine;
+	UPROPERTY() TObjectPtr<UPhysicsConstraintComponent> Rope;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Puff;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hiss;
+	TArray<float> PuffAge;
+	TArray<FString> Line;
+	TWeakObjectPtr<AActor> LineAt;
+	bool bCut = false; EA9Haul CutTo = EA9Haul::Off; float CutIn = -1.f;
+	FVector WasV = FVector::ZeroVector;
+};

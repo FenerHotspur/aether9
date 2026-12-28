@@ -98,6 +98,11 @@ void AA9Lowboy::Say(const TCHAR* Name, float Volume, float Pitch, const FVector&
 }
 
 /** Pim yuvaya girdi: iki cisim o noktada menteşelenir. Dönüş serbest, yunuslama ve yalpa beşinci tekerin izin verdiği kadar. */
+void AA9Lowboy::Couple(AA9HeavyTruck* T)
+{
+	if (!T || Coupled() || !bReady) { return; }
+	const FVector By = T->Plate() - Pin(); SetActorLocation(GetActorLocation() + By, false, nullptr, ETeleportType::ResetPhysics); Join(T); Leg = LegTo = 1.f;
+}
 void AA9Lowboy::Join(AA9HeavyTruck* T)
 {
 	Truck = T; Mate = T; T->Hitch(this);

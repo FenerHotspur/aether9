@@ -61,7 +61,7 @@ def _():
     import glob as g2
     for f in g2.glob(KT+'ses/SW_MP_*.wav'):
         w=iceri(f,KU+'/Ses',os.path.basename(f)[:-4])
-        if os.path.basename(f)[6:-4] in('Motor_0','Motor_1','Motor_2','Motor_3','Yol','Ruzgar','Disli','CamKolu'): w.set_editor_property('looping',True)
+        if os.path.basename(f)[6:-4] in('Motor_0','Motor_1','Motor_2','Motor_3','Yol','YolG_0','YolG_1','YolG_2','YolH_0','YolH_1','YolH_2','Ruzgar','Disli','CamKolu'): w.set_editor_property('looping',True)
         eal.save_loaded_asset(w,False);R['ses']=R.get('ses',0)+1
     for f in g2.glob(KF+'Araclar/ses/SW_FL_*.wav'):
         w=iceri(f,'Araclar/Ses',os.path.basename(f)[:-4]);w.set_editor_property('looping',f[-6:] in('_B.wav','_Y.wav') or 'Toprak' in f);eal.save_loaded_asset(w,False);R['ses']+=1

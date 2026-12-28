@@ -52,6 +52,8 @@ public:
 	virtual FString Report() const;
 	/** Haritadaki ilk yeri: kaydın anahtarı. */
 	FVector Born = FVector::ZeroVector;
+	/** İçinde oyuncu yokken de el freni boşta: çekiliyor (Ağır Kurtarma). */
+	bool bLoose = false;
 
 	/** Eski araç tablosundaki sıra: 0 minibüs, 3 kamyonet, 8 MAY. */
 	UPROPERTY(EditAnywhere) int32 Ride = 3;
@@ -59,6 +61,8 @@ public:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Skin;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Eye;
 
+	/** Yol sesinin sınavı: toprak payı, tıkırtı sayısı; bFlip lastik sesini susturur ya da açar. */
+	FString RoadNote(bool bFlip) { if (bFlip) { bRollOff = !bRollOff; } return FString::Printf(TEXT("YOL SESI toprak %.2f tikirti %d susuk %d"), Dirt, Rattles, bRollOff ? 1 : 0); }
 protected:
 	virtual void Build();
 	/** Zemini arayan dört ışının başladığı yer, araç ekseninde metre: 0-1 ön, 2-3 arka; tek sayı sağ. */
@@ -136,7 +140,8 @@ protected:
 	void Road(float Dt, float Soil);
 	virtual bool OwnRattle() const { return false; }
 	UPROPERTY() TObjectPtr<UAudioComponent> Gravel;
-	float Dirt = 0.f, StoneIn = 1.f, Shiver = 0.f, RattleIn = 0.f; FVector WasGo = FVector::ZeroVector, WasPush = FVector::ZeroVector;
+	float Dirt = 0.f, StoneIn = 1.f, Shiver = 0.f, RattleIn = 0.f; int32 Rattles = 0; bool bRollOff = false;      // sayaç ve susturma: yol sesini tek başına sınamak için (a9.Mp08 yolsus)
+	FVector WasGo = FVector::ZeroVector, WasPush = FVector::ZeroVector;
 	/** Cam ve kapıların açıklığı: dışarının sesi ne kadar girer. */
 	virtual float OpenCab() { return 0.25f; }
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dim;

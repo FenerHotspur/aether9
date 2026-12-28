@@ -2,6 +2,7 @@
 
 #include "Florida/A9Walker.h"
 #include "Florida/A9Paper.h"
+#include "Florida/A9Recovery.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9RoadLink.h"
 
@@ -167,6 +168,7 @@ void AA9Walker::Use()
 {
 	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
+	else if (AA9Handy* G = Cast<AA9Handy>(Look.Get())) { G->Take(this); }
 	else if (AA9Paper* K = Cast<AA9Paper>(Look.Get())) { K->Use(this); }
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
 	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { if (!C->Touch(this, Eye->GetComponentLocation(), Eye->GetForwardVector())) { C->Enter(this); } }
@@ -254,6 +256,8 @@ void AA9Walker::Tick(float Dt)
 		if (Was && Was != Home.Get()) { Was->Focus(-1); }
 		if (Home.IsValid()) { Home->Focus(HomePart); }
 	}
+	// Elle tutulan yer (zincir, takoz, kelepçe) aracın üstündedir: araçtan önce sorulur, bakışa en yakın olan alınır.
+	{ double Best = 0.90; for (const FHitResult& H : Hits) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const double Near = FVector::DotProduct((G->GetActorLocation() - A).GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; } }
 	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>() || H.GetActor()->IsA<AA9TwoWheel>())) { Look = H.GetActor(); break; } }
 	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9TwoWheel>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } } } }
 }

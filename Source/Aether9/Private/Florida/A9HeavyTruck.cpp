@@ -73,10 +73,17 @@ bool AA9HeavyTruck::Work(const FString& N)
 	else if (N == TEXT("Dugme_Isitici")) { bHeater = Flip(N); Say(TEXT("Dugme"), 0.5f, 0.95f, At); }
 	else if (N == TEXT("Dugme_Pano")) { bPanel = Flip(N); Say(TEXT("Dugme"), 0.5f, 1.1f, At); }
 	else if (N.StartsWith(TEXT("Salter_")) || N == TEXT("Dugme_Tepe")) { Flip(N); Say(TEXT("Tik"), 0.55f, 0.9f, At); }
+	else if (N == TEXT("Anahtar") && bSeized) { Say(TEXT("Bogul"), 0.8f, 0.8f, Kit.Engine); }      // marş döner, motor tutmaz
 	else if (N == TEXT("Telsiz_El")) { const bool b = Flip(N); Say(b ? TEXT("TelsizAc") : TEXT("TelsizKapa"), 0.5f, 1.f, At); }
 	else { return Super::Work(N); }
 	UE_LOG(LogA9Truck, Display, TEXT("[A9] CK el: %s"), *N);
 	return true;
+}
+
+void AA9HeavyTruck::Seize(bool b)
+{
+	bSeized = b; if (b && bKey) { bKey = false; Move[TEXT("Anahtar")].To = 0.f; Say(TEXT("Dur"), 1.f, 0.8f, Kit.Engine); }
+	UE_LOG(LogA9Truck, Display, TEXT("[A9] CK motor %s, su %.1f C"), b ? TEXT("durdu") : TEXT("saglam"), Water);
 }
 
 void AA9HeavyTruck::Pose(float Dt)
@@ -97,6 +104,7 @@ void AA9HeavyTruck::Tick(float Dt)
 {
 	if (bReady && Part.Num())
 	{
+		if (bSeized && bKey) { bKey = false; Move[TEXT("Anahtar")].To = 0.f; }
 		const double Rpm = SeenRpm.load(), V = FMath::Abs(SeenV.load()); const bool bOn = Rpm > 300.0;
 		Box.Idle = bFastIdle ? 98.0 : 58.0; Box.Start = Mate ? 1 : 3;
 		// Hava: kompresör motorla döner, 120'de keser, 100'de yeniden basar; her fren bırakışı havayı dışarı verir.

@@ -324,7 +324,9 @@ void AA9Car::Road(float Dt, float Soil)
 	if (OwnRattle()) { return; }
 	const FVector Now = Body->GetPhysicsLinearVelocityAtPoint(Eye->GetComponentLocation()) * 0.01, A = (Now - WasGo) / FMath::Max(Dt, 0.004f); const float Jolt = static_cast<float>((A - WasPush).Size()); WasGo = Now; WasPush = FMath::Lerp(WasPush, A, 0.35);
 	Shiver = FMath::Max(Shiver - Dt * 14.f, Jolt); RattleIn -= Dt;
-	if (Shiver > 3.6f && RattleIn <= 0.f && Since > 1.5f) { RattleIn = FMath::FRandRange(0.10f, 0.26f); const int32 k = FMath::RandRange(1, 3); One(FString(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_CK_Zangir")) + (k > 1 ? FString::Printf(TEXT("_%d"), k) : FString()), Skin->GetComponentTransform().InverseTransformPosition(Eye->GetComponentLocation()) + FVector(45, FMath::FRandRange(-60.f, 60.f), -35), FMath::Clamp((Shiver - 3.f) * 0.03f, 0.03f, 0.28f), FMath::FRandRange(1.12f, 1.3f)); Shiver = 0.f; }
+	// Asfaltın ince titremesi tıkırtı çıkarmaz; ancak gerçek bir çukur çıkarır.
+	const float Need = FMath::Lerp(11.f, 4.5f, FMath::Clamp(Dirt * 2.f, 0.f, 1.f));
+	if (Shiver > Need && RattleIn <= 0.f && Since > 1.5f && !bRollOff) { ++Rattles; RattleIn = FMath::FRandRange(0.28f, 0.7f); const int32 k = FMath::RandRange(1, 3); One(FString(TEXT("/Game/Florida/AgirKurtarma/Ses/SW_CK_Zangir")) + (k > 1 ? FString::Printf(TEXT("_%d"), k) : FString()), Skin->GetComponentTransform().InverseTransformPosition(Eye->GetComponentLocation()) + FVector(45, FMath::FRandRange(-60.f, 60.f), -35), FMath::Clamp((Shiver - Need) * 0.02f, 0.02f, 0.20f), FMath::FRandRange(1.12f, 1.3f)); Shiver = 0.f; }
 }
 
 /** Yanından geçilen ev ya da duvar: 0 açık yol, 1 bitişik duvar. */
@@ -386,7 +388,7 @@ void AA9Car::Tick(float Dt)
 		for (int32 i = 0; i < 4; ++i) { Order.G[i] = G[i]; }
 		Order.bOn = Driver != nullptr && Since > 1.0f;      // marş bir saniye sürer
 		Order.Gas = Order.bOn ? Gas : 0.f; Order.Turn = Driver ? Turn : 0.f;
-		if (!Driver) { Order.bHand = true; }
+		if (!Driver) { Order.bHand = !bLoose; }
 		else if (!bWasIn) { Order.bHand = false; }      // el freni, süreye değil binişe bağlı iner: kabin yüklenirken uzun süren bir kare onu çekili bırakıyordu ve MAY yürümüyordu (27 Aralık, ev2)
 		bWasIn = Driver != nullptr;
 	}
