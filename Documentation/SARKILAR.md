@@ -122,3 +122,7 @@ I bow my head for the workers' sake.  (row by row)
 | Leave the Porch Light On | sahip Gemini ile yaptı, 2026-12-28 (177 sn) | yapay zekâ kaydı; sözler sırasıyla duyuluyor (Whisper). AM radyosundan geçirildi, oyunda henüz denenmedi |
 
 Yayından önce: yapay zekâ ile yapıldığı mağaza sayfasında yazılır ve Gemini'nin ticari kullanım şartı okunur.
+
+## Wes Holloway (kurgusal; sahip 05:43 bir liste verdi, "Beyaz müzisyen seç. Radyo için")
+Seçim: Tim Hardin'in geleneği (kırılgan tenor, parmakla çalınan gitar, 1966-1967). Gerçek kayıt oyuna girmez, isteme sanatçı adı yazılmaz. 28 yaşında, gündüz rampada elektrikçi, sabah yayını.
+Şarkılar (söz bizim, istemler sahibe verildi): **Low Tide at Halcyon** (şafak, vardiya dönüşü), **The Far Side** (Ay'ın arkasında yalnız kalan pilot). Ses bekleniyor.
