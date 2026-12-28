@@ -24,7 +24,7 @@ for A9,B9 in zip(UC,UC[1:]):
     for a,b in zip(A9,B9): boru([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t-.95*4*t*(1-t)) for t in np.linspace(0,1,11)],.007,'koyu',4)
 # posta kutuları: yolun kenarında, komşuların ağzında
 def pk(X,Y_,a): x,y=L(X,Y_);z=direk9(x,y,1.02);ku((x,y,z+1.03),(.16,.50,.05),'eski',don(a),olc=1.);yer(posta,x,y,z+1.055,a)
-pk(-478.,-927.2,0.);pk(-348.2,-1052.,math.pi/2);pk(-358.0,-1168.,-math.pi/2)
+pk(-478.,-925.9,0.);pk(-347.6,-1052.,math.pi/2);pk(-358.0,-1168.,-math.pi/2)
 def cit9(P):      # dikenli tel çit, köşeden köşeye
     for (Xa,Ya),(Xb,Yb) in zip(P,P[1:]):
         n=max(1,round(math.hypot(Xb-Xa,Yb-Ya)/3.4));Q=[L(Xa+(Xb-Xa)*k/n,Ya+(Yb-Ya)*k/n) for k in range(n+1)];Z=[direk9(*p) for p in Q]

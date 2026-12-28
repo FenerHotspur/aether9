@@ -206,7 +206,7 @@ void AA9Lowboy::Tick(float Dt)
 	if (!bReady || !Part.Num()) { return; }
 	Rattle(Dt);
 	AA9HeavyTruck* T = Truck.Get();
-	if (T && Hinge && T->IsPlayerControlled()) { FVector Lin, Ang; Hinge->GetConstraintForce(Lin, Ang); TugKn = FMath::FInterpTo(TugKn, static_cast<float>(FVector::DotProduct(Lin, T->Heading().GetForwardVector()) * 1e-5), Dt, 10.f); T->Tugged(TugKn); }      // pimin çektiği: elde duyulur
+	if (T && Hinge && T->IsPlayerControlled()) { const double Go = FVector::DotProduct(Body->GetPhysicsLinearVelocity(), Skin->GetForwardVector()) * 0.01, Kg = 7600.0 + LoadKg; const float Pull = static_cast<float>(Kg * ((Go - TugV) / FMath::Max(static_cast<double>(Dt), 0.004) + (FMath::Abs(Go) > 0.2 ? 0.08 : 0.0)) * 0.001); TugV = Go; TugKn = FMath::FInterpTo(TugKn, FMath::Clamp(Pull, -250.f, 250.f), Dt, 8.f); T->Tugged(TugKn); }      // pimin çektiği (kütle x ivme + yuvarlanma): motorun bağlantı kuvveti okunamıyor, 28 Aralık tk1'de sıfır verdi
 	Away = FMath::Max(Away - Dt, 0.f);
 	if (!T && Away <= 0.f)      // beşinci teker pimin altına geldi mi
 	{
