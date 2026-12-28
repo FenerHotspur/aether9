@@ -92,7 +92,7 @@ private:
 	/** 0. sahne: Earl'ün sabahı. Evinde uyanır, isterse işlerine bakar, bisikletle limana gider, bisikleti kilitler, eldivenini alır, vince çıkar. */
 	void Dawn_(float Dt); bool Site(); void Start(EA9Haul First, double Hour);
 	bool Ride(float Dt);      // sınama oyuncusu bisiklette
-	UPROPERTY() TObjectPtr<class AA9TwoWheel> Bike; bool bLocked = false, bGloves = false; float Rode = 0.f; int32 RideAt = 0;
+	UPROPERTY() TObjectPtr<class AA9TwoWheel> Bike; bool bLocked = false, bGloves = false; float Rode = 0.f; int32 RideAt = 0; float RideLog = 0.f;
 	/** 5. sahne: helikopter önce duyulur, bakış ona gider, oyuncu pilot olur. 6. sahne: arkaya bakan yük sorumlusu koniyi beşiğe indirir. */
 	/** 4b: meteorolog Dot balonla rüzgârı ölçer. */ void Wind_(float Dt); void Sky_(float Dt);
 	UPROPERTY() TObjectPtr<class AA9WindStation> Post; UPROPERTY() TArray<TObjectPtr<AA9Handy>> Knob; void Cone_(float Dt); void Lift_();

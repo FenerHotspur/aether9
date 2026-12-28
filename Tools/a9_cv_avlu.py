@@ -92,7 +92,7 @@ for dx in(-.45,0.,.45): boru([(8.6+dx,9.+t*6.,kot(8.6,9.+t*6)*1.+1.98-.28*math.s
 for k9,(t0,w9,h9,ad) in enumerate(((.14,1.5,1.15,'aski'),(.46,.55,.62,'mavibez'),(.60,.55,.62,'bezk'),(.74,.9,.5,'aski'))):      # çamaşır: sahibinin iki gömleği ve bir çarşaf
     n=8;f=lambda s:9.+6.*(t0+s*w9/6.);zz9=lambda y:kot(8.6,y)+1.97-.28*math.sin((y-9.)/6.*math.pi)
     for a in range(n):
-        s0,s1=a/n,(a+1)/n;P=[(8.6+.03*math.sin(a*1.3+k9),f(s0),zz9(f(s0))-h9),(8.6+.03*math.sin((a+1)*1.3+k9),f(s1),zz9(f(s1))-h9),(8.6,f(s1),zz9(f(s1))),(8.6,f(s0),zz9(f(s0)))];q(P,[bol(ad,*t) for t in T4]);q([(p[0]+.004,p[1],p[2]) for p in P][::-1],[bol(ad,*t) for t in T4][::-1])
+        s0,s1=a/n,(a+1)/n;P=[(8.6+.03*math.sin(a*1.3+k9),f(s0),zz9(f(s0))-h9),(8.6+.03*math.sin((a+1)*1.3+k9),f(s1),zz9(f(s1))-h9),(8.6,f(s1),zz9(f(s1))),(8.6,f(s0),zz9(f(s0)))];q(P,[bol(ad,*t) for t in T4]);q([(p[0]-.006,p[1],p[2]) for p in P][::-1],[bol(ad,*t) for t in T4][::-1])
 # yol ağzı: y -124; dikenli tel çit iki yanda, tahta kapı açık durur, posta kutusu ve gazete borusu
 RYL=-122.;LX9=3.
 def direk9(x,y,h9=1.35): z=kot(x,y);boru([(x,y,z-.4),(x,y,z+h9)],.062,'eski',8);return z

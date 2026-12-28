@@ -244,8 +244,8 @@ bool UA9Recovery::Site()
 
 namespace A9Dawn
 {
-	/** Bisikletin yolu, metre: çiftliğin yolu, bağlantı yolu, kuzeye inen yol, sahil yolu, rıhtım (yollar_3km.json). */
-	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -924 }, { -556, -931.5 }, { -365, -932 }, { -353, -940 }, { -353, -1268 }, { -362, -1281.5 }, { -563, -1284.5 }, { -569, -1291 }, { -570, -1298 } };
+	/** Bisikletin yolu, metre: çiftliğin yolu, bağlantı yolu, kuzeye inen yol, sahil yolu, rıhtım. Hep sağ şerit; şeridin yeri yolun kendi modelinden ölçüldü (orta çizgi: y -930,65; x -352,25; y -1282). */
+	const FVector2D Way[] = { { -563, -809 }, { -563, -815 }, { -563, -920 }, { -555, -928.6 }, { -360, -928.6 }, { -352.4, -930.6 }, { -350.4, -938 }, { -350.4, -1272 }, { -352.0, -1281.0 }, { -358, -1284.2 }, { -561, -1284.2 }, { -568, -1290 }, { -570, -1298 } };
 	const FVector Rack(-570.0, -1299.6, 0.0);
 	struct FLine { uint32 Bit; const TCHAR* Id; };
 	const FLine Lines[] = { { AA9Farmhouse::Woke, TEXT("EarlSaat") }, { AA9Farmhouse::Coffee, TEXT("EarlKahve") }, { AA9Farmhouse::Pumped, TEXT("EarlTulumba") }, { AA9Farmhouse::Fed, TEXT("EarlTavuk") }, { AA9Farmhouse::Watered, TEXT("EarlBostan") }, { AA9Farmhouse::Read, TEXT("EarlGazete") } };
@@ -268,8 +268,8 @@ void UA9Recovery::Dawn_(float Dt)
 	if (Sub == 2)
 	{
 		// Yoldan geçenler: gece balığından dönen komşu (sahilden eve, kamyonetle) ve fidelikten portakal almaya giden minibüs. İkisi de kendi evinin ağzında durur ve orada kalır.
-		if (Rode > 22.f && !(Told & 1024)) { Told |= 1024; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(3, { { -470.0, -1282.2 }, { -356.5, -1282.2 }, { -354.8, -1276.0 }, { -354.8, -940.0 }, { -359.0, -933.8 }, { -468.0, -933.8 }, { -477.0, -928.0 }, { -477.6, -911.0 } }, 52.0); } }
-		if (Far < 330.0 && !(Told & 2048)) { Told |= 2048; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(0, { { -580.0, -1282.4 }, { -356.5, -1282.4 }, { -354.8, -1276.0 }, { -354.8, -1060.0 }, { -350.0, -1053.0 }, { -334.0, -1052.0 } }, 46.0); } }
+		if (Rode > 22.f && !(Told & 1024)) { Told |= 1024; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(3, { { -470.0, -1280.4 }, { -362.0, -1280.4 }, { -353.8, -1273.0 }, { -353.8, -940.0 }, { -360.0, -932.5 }, { -468.0, -932.5 }, { -477.0, -927.0 }, { -477.6, -911.0 } }, 52.0); } }
+		if (Far < 330.0 && !(Told & 2048)) { Told |= 2048; if (AA9Passer* P = GetWorld()->SpawnActor<AA9Passer>()) { P->Go(0, { { -580.0, -1280.4 }, { -362.0, -1280.4 }, { -353.8, -1273.0 }, { -353.8, -1062.0 }, { -348.0, -1053.0 }, { -334.0, -1052.0 } }, 46.0); } }
 		if (Far < 400.0 && !(Told & 256)) { Told |= 256; Say(TEXT("EarlYol")); }
 		if (bOn || Far > 70.0) { return; }
 		// Bisikletten indi: kilit kadronun yanındadır. Kilitlemeden de gidebilir; o zaman kendi kendine söylenir.
@@ -290,7 +290,12 @@ void UA9Recovery::Dawn_(float Dt)
 bool UA9Recovery::Ride(float Dt)
 {
 	if (!Bike) { return true; } const FVector2D At = FVector2D(Bike->GetActorLocation()) * 0.01, Nose = FVector2D(Bike->GetActorForwardVector()).GetSafeNormal(); const double V = Bike->GetVelocity().Size2D() * 0.01; const int32 N = UE_ARRAY_COUNT(A9Dawn::Way);
-	while (RideAt < N - 1 && FVector2D::Distance(At, A9Dawn::Way[RideAt]) < 5.0 + V) { ++RideAt; } const FVector2D To = A9Dawn::Way[RideAt], T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, To), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
+	// Çizgiyi izler: bulunduğu parçanın üstünde, birkaç metre ilerisine bakar. Noktadan noktaya gidince yoldan çıkıp komşunun verandasına giriyordu (28 Aralık 20:52).
+	auto Along = [&At](int32 k, double& T9) { const FVector2D A = A9Dawn::Way[k - 1], S = A9Dawn::Way[k] - A; T9 = FVector2D::DotProduct(At - A, S) / FMath::Max(S.SizeSquared(), 0.01); return A + S * FMath::Clamp(T9, 0.0, 1.0); };
+	RideAt = FMath::Max(RideAt, 1); double T9 = 0.0; FVector2D On = Along(RideAt, T9); while (RideAt < N - 1 && T9 >= 1.0) { ++RideAt; On = Along(RideAt, T9); }
+	double Ahead = 3.0 + 0.9 * V; int32 k9 = RideAt; FVector2D To = On; while (Ahead > 0.0) { const double Gap = FVector2D::Distance(To, A9Dawn::Way[k9]); if (Gap >= Ahead) { To += (A9Dawn::Way[k9] - To).GetSafeNormal() * Ahead; break; } Ahead -= Gap; To = A9Dawn::Way[k9]; if (k9 == N - 1) { break; } ++k9; }
+	const FVector2D T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, A9Dawn::Way[RideAt]), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
+	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V); }
 	const bool bLast = RideAt == N - 1; double Want = FMath::Abs(Turn) > 0.35 ? 2.6 : 6.2; if (bLast) { Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.6 * FMath::Max(Left - 1.5, 0.0))); } else if (Left < 14.0) { Want = FMath::Min(Want, 3.4); }
 	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 1.5, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
 }
