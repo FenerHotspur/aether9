@@ -1004,7 +1004,7 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 		IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(CVar);
 		if (V && GConfig->GetInt(A9SettingsSection, Key, I, GGameUserSettingsIni)) { V->Set(I * Scale, ECVF_SetByGameSetting); }
 	};
-	LoadInt(TEXT("Captions"), TEXT("a9.Altyazi"), 1.f);
+	LoadInt(TEXT("CaptionsShown"), TEXT("a9.Altyazi"), 1.f);      // yeni anahtar: eski kayıtta "kapalı" varsayılandı, seçim değildi (sahip, 28 Aralık 2026: her sahnede altyazı)
 	LoadInt(TEXT("InvertPitch"), TEXT("a9.EgimTers"), 1.f);
 	LoadInt(TEXT("LookSpeed"), TEXT("a9.BakisHizi"), 0.01f);
 	LoadInt(TEXT("RandomFailures"), TEXT("a9.RastgeleAriza"), 1.f);
@@ -1044,7 +1044,7 @@ void UA9MenuSubsystem::SaveGameplaySettings() const
 	if (const IConsoleVariable* Fx = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.KaskEtki"))) { GConfig->SetInt(A9SettingsSection, TEXT("HelmetEffects"), FMath::RoundToInt(Fx->GetFloat() * 100.f), GGameUserSettingsIni); }
 	GConfig->SetInt(A9SettingsSection, TEXT("VSync"), VSync, GGameUserSettingsIni);
 	for (int32 i = 0; i < 5; ++i) { GConfig->SetInt(A9SettingsSection, DetailKeys[i], Detail[i], GGameUserSettingsIni); }
-	GConfig->SetInt(A9SettingsSection, TEXT("Captions"), ReadCVar(TEXT("a9.Altyazi"), 0), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("CaptionsShown"), ReadCVar(TEXT("a9.Altyazi"), 0), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("InvertPitch"), ReadCVar(TEXT("a9.EgimTers"), 0), GGameUserSettingsIni);
 	if (const IConsoleVariable* Look = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.BakisHizi")))
 	{

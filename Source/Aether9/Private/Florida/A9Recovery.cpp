@@ -32,7 +32,10 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Sound/SoundWave.h"
+#include "UI/A9Subtitle.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Haul, Log, All);
 
@@ -59,6 +62,23 @@ namespace A9Haul
 		for (const TCHAR* K : { TEXT("Ses/SW_AK_"), TEXT("Ses/SW_CK_") }) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(Home) + K + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { return S; } }
 		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")) + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { return S; }
 		UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK SES: %s"), *N); return nullptr;
+	}
+	/** Görevin bütün sözleri üç dilde: Content/Data/Language/agir_sozler.txt (sahip, 28 Aralık 18:58: her sahnede altyazı). */
+	struct FWords { FString Who, Text[3]; };
+	const TMap<FString, FWords>& Words()
+	{
+		static TMap<FString, FWords> T; static bool bRead = false; if (bRead) { return T; } bRead = true;
+		TArray<FString> Rows; const FString P = FPaths::ProjectContentDir() / TEXT("Data/Language/agir_sozler.txt"); if (!FFileHelper::LoadFileToStringArray(Rows, *P)) { UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK ALTYAZI dosyasi: %s"), *P); return T; }
+		for (const FString& Row : Rows) { TArray<FString> C; if (Row.StartsWith(TEXT(";")) || Row.ParseIntoArray(C, TEXT("|"), false) < 5) { continue; } FWords& X = T.Add(C[0]); X.Who = C[1]; for (int32 k = 0; k < 3; ++k) { X.Text[k] = C[2 + k]; } }
+		UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV altyazi: %d soz, uc dil"), T.Num()); return T;
+	}
+	/** Söz başlarken yazısı çıkar. Telsizden gelen sesin adı iki çizgi arasındadır; insanın kendi kendine konuşması çizgisizdir. */
+	void Read(const UObject* C, const FString& Id, float Long)
+	{
+		const FWords* X = Words().Find(Id); if (!X) { UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK ALTYAZI: %s"), *Id); return; }
+		const int32 L = FMath::Clamp(A9Language::Subtitles(), 0, 2); const FString Name = X->Who == TEXT("Evi") ? FString(TEXT("Evi Alia")) : X->Who;
+		const bool bAir = X->Who == TEXT("Ruth") || X->Who == TEXT("Gus") || Id == TEXT("DotIyi") || Id == TEXT("DotKotu") || Id == TEXT("HalGeldi") || Id == TEXT("RuthBurasiDort");
+		UA9SubtitleSubsystem::Say(C, TEXT("gorev"), bAir ? A9Subs::EVoice::Radio : A9Subs::EVoice::Person, Name, X->Text[L].IsEmpty() ? X->Text[0] : X->Text[L], Long > 0.f ? Long : 1.2f + X->Text[L].Len() * 0.055f, Name);
 	}
 	void Hit(const UObject* C, const FString& N, const FVector& At, float V, float P = 1.f) { if (UA9Ears* E = UA9Ears::Get(C)) { if (USoundBase* S = Sound(N)) { E->Strike(S, At, V, P * FMath::FRandRange(0.97f, 1.03f)); } } }
 	const TCHAR* const Names[] = { TEXT("kapali"), TEXT("vinc"), TEXT("zincir"), TEXT("yol"), TEXT("buhar"), TEXT("telsiz"), TEXT("ikinci sofor"), TEXT("yolu ac"), TEXT("aktarma"), TEXT("teslim"), TEXT("ruzgar"), TEXT("goklift"), TEXT("koni"), TEXT("atolye"), TEXT("bitti") };
@@ -233,7 +253,7 @@ bool UA9Recovery::Resume(const UA9FloridaSave& B)
 	const EA9Haul To = static_cast<EA9Haul>(FMath::Min(*S, static_cast<int32>(EA9Haul::Done))); End();
 	if (To == EA9Haul::Done) { Step = To; return true; }
 	if (To == EA9Haul::Lift || !B.Cars.Contains(TEXT("Gorev/Bir")) || !B.Cars.Contains(TEXT("Gorev/Dorse")) || !B.Cars.Contains(TEXT("Gorev/Yuk"))) { Begin(); return true; }
-	WasAt = B.Cars; WasIs = B.Parts; Waking = To == EA9Haul::Call ? EA9Haul::Steam : To == EA9Haul::Cone ? EA9Haul::Sky : To; Step = Waking; In = 0.f; Sub = 0; bSet = false; HintIn = 0.f; Cool = 0.f; Began = FPlatformTime::Seconds();
+	Line.Reset(); WasAt = B.Cars; WasIs = B.Parts; Waking = To == EA9Haul::Call ? EA9Haul::Steam : To == EA9Haul::Cone ? EA9Haul::Sky : To; Step = Waking; In = 0.f; Sub = 0; bSet = false; HintIn = 0.f; Cool = 0.f; Began = FPlatformTime::Seconds();
 	auto N = [this](const TCHAR* K) { const int32* V = WasIs.Find(FString(TEXT("Gorev/Agir/")) + K); return V ? *V : 0; };
 	Knock = N(TEXT("Degis")) * 0.01; Tight = N(TEXT("Zincir")) * 0.1; Shaken = N(TEXT("Sarsinti")) * 0.01; Bump = N(TEXT("Fren")) * 0.01; bSaved = N(TEXT("Kurtuldu")) > 0; bClamp = N(TEXT("Kelepce")) > 0; Farthest = N(TEXT("Yol"));
 	if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(WasAt[TEXT("Gorev/Bir")].GetLocation() + FVector(0, 0, 700.0), false, nullptr, ETeleportType::TeleportPhysics); }
@@ -444,7 +464,8 @@ void UA9Recovery::Tick(float Dt)
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
 	{
 		const FString Id = Line[0]; Line.RemoveAt(0); Quiet = 0.45f;
-		if (USoundBase* S = A9Haul::Sound(TEXT("Soz_") + Id)) { Voice = UGameplayStatics::SpawnSound2D(this, S, 0.85f, 1.f, 0.f, nullptr, true, false); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV soz: %s, %.1f sn"), *Id, S->GetDuration()); }
+		if (USoundBase* S = A9Haul::Sound(TEXT("Soz_") + Id)) { Voice = UGameplayStatics::SpawnSound2D(this, S, 0.85f, 1.f, 0.f, nullptr, true, false); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV soz: %s, %.1f sn"), *Id, S->GetDuration()); A9Haul::Read(this, Id, S->GetDuration()); }
+		else { A9Haul::Read(this, Id, 0.f); }      // sesi henüz yapılmamış söz yazıyla okunur; söylenmiş gibi yapılmaz
 	}
 	if (KeepIn > 0.f && (KeepIn -= Dt) <= 0.f) { if (AA9FloridaMode* M = GetWorld()->GetAuthGameMode<AA9FloridaMode>()) { M->Keep(false); } }      // her el değişiminde
 	if (CutIn > 0.f) { CutIn -= Dt; if (CutIn <= 0.f) { const EA9Haul To = CutTo; Go(To); } return; }

@@ -25,4 +25,8 @@ for f in D:
     if f.endswith('.py'):
         try: compile(open(f,encoding='utf-8').read(),f,'exec')
         except SyntaxError as e: K.append('BETIK %s: %s'%(f,e))
+# 5 altyazı: görevin her sözü üç dilde yazılıdır (sahip, 28 Aralık 18:58)
+AL={l.split('|')[0]:l.rstrip('\n').split('|') for l in open('Content/Data/Language/agir_sozler.txt',encoding='utf-8') if not l.startswith(';')}
+for a in re.findall(r"^\s*(\w+)=\('[^']+','",open('Tools/a9_ak_ses.py',encoding='utf-8').read(),re.M)+re.findall(r'Say\(TEXT\("(\w+)"\)\)',open('Source/Aether9/Private/Florida/A9Recovery.cpp',encoding='utf-8').read()):
+    if len(AL.get(a,()))!=5 or not all(AL[a][2:]): K.append('ALTYAZI %s: üç dilde yazısı yok'%a)
 print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)

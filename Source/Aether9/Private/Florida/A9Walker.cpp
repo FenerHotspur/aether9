@@ -29,6 +29,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "UI/A9MapTable.h"
 #include "UI/A9MenuSubsystem.h"
+#include "UI/A9Subtitle.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
@@ -388,6 +389,7 @@ namespace
 		{
 			if (C->HasAnyClassFlags(CLASS_Abstract) || !C->GetOutermost()->GetName().Equals(TEXT("/Script/Aether9"))) { continue; }
 			if (C->IsChildOf(UA9FloridaSystem::StaticClass())) { continue; }      // Florida'nın kendi sistemleri
+			if (C == UA9SubtitleSubsystem::StaticClass()) { continue; }      // altyazı her haritada (sahip, 28 Aralık 18:58)
 			if (C == UA9MenuSubsystem::StaticClass()) { continue; }      // duraklatma menüsü ve haritalar arası geçiş burada da gerekir (br1: menü kurulmayınca hiçbir yere gidilmiyordu)
 			C->ClassFlags |= CLASS_Abstract; Hushed.Add(C);
 		}

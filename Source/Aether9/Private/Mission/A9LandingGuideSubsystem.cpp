@@ -61,8 +61,8 @@ namespace
 	TAutoConsoleVariable<FString> CVarUnit(TEXT("a9.RehberEkran"), TEXT("46 -27 0 23"),
 		TEXT("Mesaj ünitesi (pilot gözüne göre): mesafe_cm pitch yaw genislik_cm"));
 
-	TAutoConsoleVariable<int32> CVarCaptions(TEXT("a9.Altyazi"), 0,
-		TEXT("Telsiz altyazısı: 0 = kapalı (varsayılan), 1 = açık. Menü: Options > Audio."));
+	TAutoConsoleVariable<int32> CVarCaptions(TEXT("a9.Altyazi"), 1,
+		TEXT("Telsiz altyazısı: 0 = kapalı, 1 = açık (varsayılan; sahip, 28 Aralık 2026 18:58). Menü: Options > Audio."));
 	TAutoConsoleVariable<int32> CVarPilot(TEXT("a9.TestPilot"), 0,
 		TEXT("Test: rehberin yazdığı talimatı kendisi uygular (1). Oynanış doğrulaması içindir; gerçek kumanda testi değildir."));
 
