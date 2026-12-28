@@ -17,3 +17,6 @@ github.com/sgossner/VSCO-2-CE (SFZ dalı, LICENSE dosyası okundu 28 Aralık 202
 
 ## Kenney, RPG Audio, CC0 (kenney.nl/assets/rpg-audio, lisans sayfası okundu 28 Aralık 2026)
 bookFlip1-3.ogg (18, 12, 9 KB). kenney.nl'ye kabuktan ulaşılamadığı için iki ayrı açık GitHub deposundan alındı, ikisinde de aynı boyutta. Kullanım: duvardaki kâğıdı ele alma sesi (SW_ESP_Kagit_1..3).
+
+## ESC50/ (tavuk ve horoz, 28 Aralık 2026 indirildi)
+github.com/karolpiczak/ESC-50 içinden dokuz klip. Derlemenin bütünü CC BY-NC'dir, bütünü alınmadı; alınan kliplerin her birinin kendi lisansı LICENSE dosyasında tek tek **CC0** yazılıdır (freesound numarası dosya adındadır): 187549 felix.blume, 197103 musicradiocreative, 200330 jsbarrett, 232495 eksaa, 234879 leosalom, 164859 bob58, 208021 cocoricosound, 233160 JarredGibb. Kullanım: Earl'ün tavukları ve horozu (`Tools/a9_cv_tavuk_ses.py`).

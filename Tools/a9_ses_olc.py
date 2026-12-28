@@ -25,7 +25,7 @@ def olc(f):
     if tp>-1: H.append('tepe %.1f dB'%tp)
     if bas>45: H.append('bas %d ms'%bas)
     g=girtlak(x,sr)
-    if g>.22 and not any(k in os.path.basename(f) for k in('Motor','Korna','Zil','Trafo','Neon','Can.','Disli','Mars','Dur.','Bogul','Ip_','Catirti','CamKolu')):      # motor, korna, zil, dişli takırtısı doğası gereği böyledir
+    if g>.22 and not any(k in os.path.basename(f) for k in('Motor','Korna','Zil','Trafo','Neon','Can.','Disli','Mars','Dur.','Bogul','Ip_','Catirti','CamKolu','CvTavuk','CvHoroz')):      # motor, korna, zil, dişli takırtısı ve tavuk doğası gereği böyledir
         H.append('GIRTLAK %.2f sn'%g)
     return round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1),round(tp,1),H
 if __name__=='__main__':

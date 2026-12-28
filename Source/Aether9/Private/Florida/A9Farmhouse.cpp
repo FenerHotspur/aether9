@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Flock.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Sky.h"
 #include "HAL/IConsoleManager.h"
@@ -50,7 +51,7 @@ void AA9Farmhouse::BeginPlay()
 	// Tulumba: ilk iki çekişte yalnız hava gelir (silindir dolar), üçüncüde su. Kova altı çekişte dolar.
 	Yard(A9Farm::Pump + FVector(0.0, -30.0, 90.0), FVector(28.0, 40.0, 45.0), [this](AA9Handy* A) { if (StrokeT >= 0.f) { return; } StrokeT = 0.f; ++Strokes; Hear(TEXT("CvPompa"), A->GetActorLocation(), 0.9f); if (Strokes == 3) { Mark(Pumped, TEXT("tulumba su verdi")); } });
 	// Yem: her kepçe avuç avuç serpilir; üç kepçe yeter.
-	Yard(A9Farm::Feed + FVector(28.0, 10.0, 25.0), FVector(26.0), [this](AA9Handy* A) { if (++A->Count > 3) { Hear(TEXT("Kapak"), A->GetActorLocation(), 0.4f, 0.8f); return; } Hear(TEXT("CvYem"), A->GetActorLocation(), 0.8f); if (A->Count == 1) { Mark(Fed, TEXT("tavuklar yemlendi")); } });
+	Yard(A9Farm::Feed + FVector(28.0, 10.0, 25.0), FVector(26.0), [this](AA9Handy* A) { if (++A->Count > 3) { Hear(TEXT("Kapak"), A->GetActorLocation(), 0.4f, 0.8f); return; } Hear(TEXT("CvYem"), A->GetActorLocation(), 0.8f); if (Flock) { Flock->Grain(FVector2D(-1235.0 + FMath::FRandRange(-30.f, 30.f), -95.0 + FMath::FRandRange(-20.f, 20.f))); } if (A->Count == 1) { Mark(Fed, TEXT("tavuklar yemlendi")); } });
 	// Bostan: suyu tulumbadan gelir. Kova boşsa toprak koyulaşmaz.
 	for (int32 r = 0; r < 6; ++r)
 	{
@@ -62,10 +63,11 @@ void AA9Farmhouse::BeginPlay()
 		});
 	}
 	Yard(A9Farm::Paper, FVector(35.0), [this](AA9Handy* A) { Hear(TEXT("CvKagit"), A->GetActorLocation(), 0.8f); Mark(Read, TEXT("gazete okundu")); });
+	Flock = GetWorld()->SpawnActor<AA9Flock>(AA9Flock::StaticClass(), GetActorTransform());
 	Lamps(0.f);
 }
 
-void AA9Farmhouse::EndPlay(const EEndPlayReason::Type Why) { for (AA9Handy* A : Spots) { if (IsValid(A)) { A->Destroy(); } } Spots.Reset(); Super::EndPlay(Why); }
+void AA9Farmhouse::EndPlay(const EEndPlayReason::Type Why) { for (AA9Handy* A : Spots) { if (IsValid(A)) { A->Destroy(); } } Spots.Reset(); if (IsValid(Flock)) { Flock->Destroy(); } Super::EndPlay(Why); }
 
 void AA9Farmhouse::Poke(int32 k) { if (Spots.IsValidIndex(k) && Spots[k]) { Spots[k]->Take(nullptr); } }
 
@@ -152,7 +154,7 @@ int32 AA9Farmhouse::RoomAt(const FVector& World) const
 
 float AA9Farmhouse::Openness(const FVector& World) const { const int32 R = RoomAt(World); if (R < 0) { return 1.f; } const int32 D = Find(TEXT("KapiOn")); const float A = D != INDEX_NONE && Parts[D].Amount != 0.f ? FMath::Clamp(Moves[D].At / Parts[D].Amount, 0.f, 1.f) : 0.f; return (R == 0 ? 0.20f + 0.35f * A : 0.18f + 0.10f * A); }      // ince tahta duvar: dışarısı hep duyulur
 
-FString AA9Farmhouse::Report() const { return FString::Printf(TEXT("CIFTLIK zil %d, demlik %.2f, kupa %d, cekis %d, kova %d, sira %d, isler %u, oda %d"), bRing, Heat, bFull, Strokes, Bucket, Rows, Done, Heard); }
+FString AA9Farmhouse::Report() const { return FString::Printf(TEXT("CIFTLIK zil %d, demlik %.2f, kupa %d, cekis %d, kova %d, sira %d, isler %u, oda %d"), bRing, Heat, bFull, Strokes, Bucket, Rows, Done, Heard) + TEXT("\n") + (Flock ? Flock->Report() : FString(TEXT("[A9] TAVUK yok"))); }
 
 static FAutoConsoleCommandWithWorldAndArgs GFarm(TEXT("a9.Ciftlik"), TEXT("Earl'ün evi: a9.Ciftlik cal | kullan <parca> | el <sira> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
