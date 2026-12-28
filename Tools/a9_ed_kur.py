@@ -13,9 +13,9 @@ TC=unreal.TextureCompressionSettings
 def _():
     for ad in KISI:
         for f in sorted(x for x in os.listdir(KB+'Dokular') if x.startswith('T_%s_'%ad) and x.endswith('.png')):
-            n=f[:-4];t=iceri(KB+'Dokular/'+f,FI,n);nr=n.endswith('_N');lin=n.endswith('SRMF') or n.endswith('_Hair') or n.endswith('_Eyebrows')
+            n=f[:-4];t=iceri(KB+'Dokular/'+f,FI,n);nr=n.endswith('_N');lin=n.endswith(('SRMF','_Hair','_Kirpik'))
             for k,v in dict(srgb=not(nr or lin),compression_settings=TC.TC_NORMALMAP if nr else TC.TC_BC7 if lin else TC.TC_DEFAULT).items(): t.set_editor_property(k,v)
-            if n.endswith('_Hair') or n.endswith('_Eyebrows'):
+            if n.endswith(('_Hair','_Kirpik')):
                 t.set_editor_property('do_scale_mips_for_alpha_coverage',True);t.set_editor_property('alpha_coverage_thresholds',unreal.Vector4(0,0,0,.4))
             eal.save_loaded_asset(t,False)
 def dk(ad,e): return unreal.load_asset(G+FI+'/T_%s_%s'%(ad,e))

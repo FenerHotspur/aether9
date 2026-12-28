@@ -37,7 +37,6 @@ d("*(.38 if tam else .55)", "*(.95 if tam else .55)")
 # ---- yüz: tam doku ve kaş kartları
 d("(('BC', 1024), ('N', 1024), ('SRMF', 512)): kucult(('T_Head_LOD5to7' if e == 'BC' and os.path.exists(K+'T_Head_LOD5to7_BC.png') else KF)+'_'+e", "(('BC', 2048), ('N', 2048), ('SRMF', 1024)): kucult(KF+'_'+e")
 d("(('BC', 512), ('N', 512)): kucult('T_Body_'", "(('BC', 2048), ('N', 1024), ('SRMF', 512)): kucult('T_Body_'")
-d("if k.startswith('Eyebrow'): continue", "if 0: continue")
 d("HED = 11000 if k.startswith('Hair') else 1500", "HED = 22000 if k.startswith('Hair') else 6000")
 d("('T_Head', 'T_Head_LOD3', 'T_Head_LOD5to7')", "('T_Head', 'T_Head_LOD1', 'T_Head_LOD3', 'T_Head_LOD5to7')")
 d("if n_ == 'Kirpik': continue", "if n_ == 'Kirpik': pass")
