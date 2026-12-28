@@ -499,7 +499,7 @@ void AA9TwoWheel::StepBike(float Dt)
 	const double Yaw = B.Yaw, Sway = 0.013 * B.Effort * FMath::Sin(B.Crank) * (B.bCoast ? 0.0 : 1.0), Tilt = FMath::Sin(B.Lean * 0.86);
 	const double Rise = B.Head + 0.35 * (0.5 * (B.Zf + B.Zr) - B.Head), Settle = FMath::SmoothStep(0.f, 0.7f, Since);
 	const FVector Fore(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0), Left(-FMath::Sin(Yaw), FMath::Cos(Yaw), 0.0);
-	const FVector At = FVector(B.X, B.Y, 0.0) + Fore * (Cyclist.X + 0.012 * B.Accel) + Left * (Tilt * Cyclist.Z + Sway) + FVector(0.0, 0.0, Rise + Cyclist.Z * FMath::Cos(B.Lean) + 0.09 * (1.0 - Settle) + 0.004 * FMath::Cos(2.0 * B.Crank) * B.Effort);
+	const FVector At = FVector(B.X, B.Y, 0.0) + Fore * (Cyclist.X + 0.012 * B.Accel) + Left * (Tilt * (Cyclist.Z - 0.24 * Child) + Sway) + FVector(0.0, 0.0, Rise + (Cyclist.Z - 0.24 * Child) * FMath::Cos(B.Lean) + 0.09 * (1.0 - Settle) + 0.004 * FMath::Cos(2.0 * B.Crank) * B.Effort);
 	const double Pitch = FMath::RadiansToDegrees(FMath::Atan2(B.Zf - B.Zr, A9Bike::Base)) * 0.6 + 0.35 * B.Accel, Buzz = FMath::Min(B.Buzz / 40.0, 0.5);
 	Fov = FMath::FInterpTo(Fov, 88.f + 7.f * FMath::Clamp((V - 3.f) / 6.f, 0.f, 1.f), Dt, 1.6f);
 	Eye->SetWorldLocationAndRotation(Un(At), FRotator(LookPitch + Pitch - 1.6 * Jolt + 0.35 * Buzz * FMath::PerlinNoise1D(Clock * 27.f), -FMath::RadiansToDegrees(Yaw) + LookYaw - FMath::RadiansToDegrees(B.Want) * 0.35, -FMath::RadiansToDegrees(B.Lean) * 0.52 - Sway * 45.0 + 0.5 * Jolt * FMath::PerlinNoise1D(Clock * 13.f + 5.f)));

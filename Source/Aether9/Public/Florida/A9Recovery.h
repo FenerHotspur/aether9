@@ -72,8 +72,8 @@ public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
-	/** Görevi baştan kurar; oyuncu vinççinin koltuğunda uyanır. */
-	void Begin();
+	/** Görevi baştan kurar: gazeteci çocukla açılır (A9PaperRound), o bitince Earl uyanır. */
+	void Begin(bool bFromBoy = false);
 	/** Vinçten başlatır (Earl'ün sabahı olmadan): sınama ve eski kayıtlar. */
 	void BeginCrane();
 	void End();

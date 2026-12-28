@@ -41,6 +41,10 @@ public:
 
 	/** Açık: 1968 motosikleti. Kapalı: bisiklet. */
 	UPROPERTY(EditAnywhere) bool bMotor = true;
+	/** 1: sürücü çocuktur (gazeteci); gözü 24 cm alçaktadır, elleri küçüktür. Yalnız bisiklet. */
+	float Child = 0.f;
+	/** Yerinde durdurur (sahne değişirken). */
+	void Halt() { M.U = 0.0; B.V = 0.0; }
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UBoxComponent> Body;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Eye;
 

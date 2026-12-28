@@ -30,6 +30,7 @@
 #include "Florida/A9HeavyTruck.h"
 #include "Florida/A9Lowboy.h"
 #include "Florida/A9Sky.h"
+#include "Florida/A9PaperRound.h"
 #include "Florida/A9Passer.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9Walker.h"
@@ -236,8 +237,10 @@ void UA9Recovery::Start(EA9Haul First, double Hour)
 	if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 14; S->Hour = Hour; S->Pass(0.0); }      // sabahın ilk işi: güneş yeni doğmuş
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV basladi: Agir Kurtarma, %s"), A9Haul::Names[static_cast<int32>(First)]);
 }
-void UA9Recovery::Begin()
+static TAutoConsoleVariable<int32> CVarBoy(TEXT("a9.Gazeteci"), 1, TEXT("1: Agir Kurtarma safakta gazeteci cocukla acilir; 0: Earl'un yatagindan"));
+void UA9Recovery::Begin(bool bFromBoy)
 {
+	if (!bFromBoy && CVarBoy.GetValueOnGameThread() > 0) { if (UA9PaperRound* Boy = UA9PaperRound::Get(this); Boy && Boy->Start()) { End(); return; } }
 	const AA9Farmhouse* H = AA9Farmhouse::Get(GetWorld()); if (!H) { BeginCrane(); return; }
 	Start(EA9Haul::Dawn, 6.62); if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 1.f, 0.1f, FLinearColor::Black, true, true); }      // uyanana kadar göz kapalıdır
 	if (AA9Walker* W = Person(true)) { W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(H->Bedside() + FVector(0, 0, 200.0), false, nullptr, ETeleportType::TeleportPhysics); }

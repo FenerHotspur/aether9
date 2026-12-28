@@ -73,8 +73,4 @@ def _():
         for s in x.get_editor_property('materials'):
             y=str(s.get_editor_property('imported_material_slot_name')).split('.')[0].replace('MH_','');ana={'Deri':'Deri','El':'Deri','Tulum':'Kumas','Yama':'Kumas','GozL':'Goz','GozR':'Goz','Dis':'Dis'}.get(y,'Sac');s.set_editor_property('material_interface',ornek(ad,y,ana));L.append(s);R.setdefault('yuva',{}).setdefault(ad,[]).append(y)
         x.set_editor_property('materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('kutu',{})[ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
-@adim('Bez')
-def _():
-    m=MatF('M_ED_Bez',FI,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');c=m.h('return C0.rgb;',C0=(m.n('VertexColor'),'RGB'));m.cik(m.n('Constant',r=.93),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');isikla(m,c,wp,cam,nw);mb=son(m)
-    model(KF+'Insan/SM_ED_Bez.fbx','SM_ED_Bez',FI,mb,False)
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
