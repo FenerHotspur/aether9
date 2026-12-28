@@ -32,6 +32,7 @@ public:
 	void Echo(USoundBase* S, const FVector& At, float Volume, float Pitch, float Loud);
 	/** Arazinin o noktası: X toprak, Y çakıl payı (0-1). Göze görünen aşınma haritasının aynısı; haritası olmayan yerde sıfır. */
 	FVector2f Soil(const FVector& At);
+	bool Mapped() const { return Ground.Num() > 0; }
 	/** 0 kapalı yer, 1 açık gökyüzü. */
 	float Open() const { return OpenNow; }
 	/** 0 canlılar sustu, 1 her şey olağan. */

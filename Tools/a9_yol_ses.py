@@ -15,3 +15,7 @@ for adet,ms,k,g in((9000,(4,11),(1.6,3.2),.35),(2600,(9,24),(.8,1.7),.7),(420,(3
 x=suz(x,lambda q:(q/(q+55))/(1+(q/5200)**2)**.9*(1-.35*np.exp(-(np.log2(q/900)/.8)**2)));t=np.arange(n)/SR;x*=1+.16*np.sin(2*np.pi*3*t/7+1)+.10*np.sin(2*np.pi*11*t/7);yaz('Toprak',np.tanh(x/x.std()*.45),-22)
 M=sorted(glob.glob(K+'impactMetal_light_*.ogg'))
 for i in range(5): y=oku(M[i%len(M)])[:int(.22*SR)];y=np.interp(np.arange(0,len(y)-1,r.uniform(.8,1.3)),np.arange(len(y)),y);y=suz(y,lambda q:(q/(q+160))/(1+(q/3800)**2)**.8);y*=np.exp(-np.arange(len(y))/(.05*SR));yaz('TasVur_%d'%(i+1),y,-26,.6)
+# alt katman (Alyx: baş, gövde, alt, kuyruk): kapı, kaput, kapak gibi ağır vuruşların göğüste duyulan 40-120 Hz payı; yönü yoktur. Kaynak yine gerçek vuruş kaydı.
+Y=sorted(glob.glob(K+'impactWood_heavy_*.ogg'))
+for i in range(3):
+    y=oku(Y[i])[:int(.5*SR)];y=np.r_[y,np.zeros(int(.6*SR)-len(y))];y=np.interp(np.arange(0,len(y)-1,.55),np.arange(len(y)),y);y=suz(y,lambda q:(q/(q+34))**2/(1+(q/105)**4));y=y[:int(.45*SR)]*np.exp(-np.arange(int(.45*SR))/(.11*SR));yaz('Alt_%d'%(i+1),y,-17,.8)

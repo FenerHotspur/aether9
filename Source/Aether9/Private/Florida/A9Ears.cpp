@@ -161,6 +161,8 @@ void UA9Ears::Strike(USoundBase* S, const FVector& At, float Volume, float Pitch
 		FHitResult H; if (GetWorld()->LineTraceSingleByChannel(H, Ear(), At, ECC_Visibility, Q) && H.Distance < D - 90.f) { Cut = 1100.f; Volume *= 0.5f; }
 	}
 	Later(S, At, Volume, Pitch, D / A9EarsHere::Speed, Cut, Reach ? Reach : Loud > 0.55f ? Wide.Get() : Close.Get());
+	// Ağır vuruşun alt sesi yönsüzdür ve uzağa gitmez; korna ile çan vuruş değildir.
+	if (Loud > 0.2f && Loud < 0.8f && Reach == nullptr && D < 900.f) { if (USoundBase* Low = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Florida/Araclar/Ses/SW_FL_Alt_%d"), FMath::RandRange(1, 3)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, Low, Volume * Loud * 0.7f * (1.f - D / 900.f), FMath::FRandRange(0.92f, 1.08f)); } }
 	Echo(S, At, Volume, Pitch, Loud);
 }
 

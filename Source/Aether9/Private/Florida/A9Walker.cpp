@@ -294,7 +294,7 @@ void AA9Walker::Step(float Dt)
 		else if (N.Contains(TEXT("_Oda")) || N.Contains(TEXT("SM_EV_Ev")) || N.Contains(TEXT("Iskele")) || N.Contains(TEXT("Merdiven"))) { Floor = TEXT("Tahta"); }
 		else if (N.Contains(TEXT("Avlu")) || N.Contains(TEXT("Cakil"))) { Floor = TEXT("Cakil"); }
 		else if (!N.IsEmpty()) { Floor = TEXT("Asfalt"); }
-		else if (UA9Ears* E = UA9Ears::Get(this)) { Earth = E->Soil(H.ImpactPoint); if (H.ImpactPoint.Z < 90.0 && Earth.IsZero()) { Earth.X = 0.6f; } }      // kıyıda kum
+		else if (UA9Ears* E = UA9Ears::Get(this)) { Earth = E->Soil(H.ImpactPoint); if (!E->Mapped() && H.ImpactPoint.Z < 90.0) { Earth.X = 0.6f; } }      // kıyıda kum
 	}
 	const bool bFast = V > 2.6f;
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_%s_%s_%d"), Floor, bFast ? TEXT("k") : TEXT("y"), 1 + LastFoot), nullptr, LOAD_NoWarn | LOAD_Quiet))
