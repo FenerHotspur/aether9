@@ -22,4 +22,4 @@ def ot_ek(m,wp,w):
     T=[unreal.A9PlantField.sow(o,cim,'/Game/Florida/UcKm/Zemin/GT_FL_Cim',[OTM['SM_FL_Cim']],[17.],2800.,unreal.Vector2D(.75,1.35)),unreal.A9PlantField.sow(o,kir,'/Game/Florida/UcKm/Zemin/GT_FL_Kir',[OTM['SM_FL_KirOt'],eal.load_asset('/Game/Florida/Bitki/SM_FL_Yulaf3')],[4.2,.30],6500.,unreal.Vector2D(.65,1.30))]
     R['ot_turu']=[t.get_path_name() if t else None for t in T]
     for t in T: eal.save_loaded_asset(t,False)
-    m.iz.append('ot 1')
+    m.iz.append('ot 2')      # Sow'un yaptığı ize girmez: Sow ya da GT değişince bu sayı artar, yoksa malzeme "değişmemiş" sayılır ve KAYDEDİLMEZ (28 Aralık 13:15)
