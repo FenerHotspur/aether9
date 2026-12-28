@@ -1,6 +1,7 @@
 // A9Recovery.cpp : bkz. A9Recovery.h. Konuşmalar Tools/a9_ak_ses.py, modeller Tools/a9_ak_mesh.py, saha Tools/a9_ak_kur.py.
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Bay.h"
+#include "Language/A9Language.h"
 #include "Florida/A9Garage.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -345,7 +346,12 @@ void UA9Recovery::Score(float Dt)
 	for (int32 i = 0; i < 2; ++i) { if (!Tune_[i]) { continue; } TuneGain[i] = FMath::FInterpConstantTo(TuneGain[i], TuneTo[i], Dt, TuneRate); Tune_[i]->SetVolumeMultiplier(FMath::Max(0.001f, Loud * Duck * Hush * FMath::Sqrt(TuneGain[i]))); if (TuneGain[i] <= 0.f && TuneTo[i] <= 0.f && Tune_[i]->IsPlaying()) { Tune_[i]->Stop(); } }
 }
 
-void UA9Recovery::Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const { UA9FloridaCard::Tell(this, EA9Moment::Started, FString::Printf(TEXT("agir%s%.0f"), Who, Began), Who, Where, Job); }
+/** Görev yazısı: kim, nerede, saat kaçta, ne iş. Saat oyunun kendi saatidir (AA9Sky): güneş, kamyonun ve helikopterin saati de onu gösterir (sahip, 28 Aralık 17:51). */
+void UA9Recovery::Card(const TCHAR* Who, const TCHAR* Where, const TCHAR* Job) const
+{
+	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const int32 Min = Sky ? FMath::FloorToInt32(FMath::Fmod(Sky->Hour + 24.0, 24.0) * 60.0) : 0; const FString Clock = Sky ? FString::Printf(TEXT("    %02d:%02d"), Min / 60, Min % 60) : FString();
+	UA9FloridaCard::Tell(this, EA9Moment::Started, FString::Printf(TEXT("agir%s%s%.0f"), Who, Where, Began), Who, A9Language::T(Where) + Clock, Job); UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV yeri ve saati: %s | %s%s | %s"), Who, Where, *Clock, Job);
+}
 
 bool UA9Recovery::Beast(double Within) const
 {
@@ -460,7 +466,7 @@ void UA9Recovery::Tick(float Dt)
 			bSet = true; In = 0.f; return;
 		}
 		if (Sub == 0 && In > 1.2f) { One->Warmed(82.0); if (!Bed->Coupled()) { Bed->Couple(One); } Crane->Work(TEXT("ayak")); Sub = 1; }
-		if (Sub == 1 && In > 1.6f) { Sit(Crane); Say(TEXT("Gunaydin")); Card(TEXT("The crane"), TEXT("HEAVY RECOVERY    THE QUAY    14 JULY 1969"), TEXT("Lift a rocket engine onto a trailer. Eight tons, and no second one.")); Sub = 2; }
+		if (Sub == 1 && In > 1.6f) { Sit(Crane); Say(TEXT("Gunaydin")); Card(TEXT("The crane"), TEXT("THE QUAY, PORT HALCYON    14 JULY 1969"), TEXT("Lift a rocket engine onto a trailer. Eight tons, and no second one.")); Sub = 2; }
 		if (Sub == 2) { if (Crane->Load_()) { Say(TEXT("Kancada")); Sub = 3; HintIn = 0.f; } else { Hint(Dt, 45.f, TEXT("KancaIpucu")); } }
 		if (Sub == 3)
 		{
@@ -477,7 +483,7 @@ void UA9Recovery::Tick(float Dt)
 		{
 			Chains();
 			const FVector At = Bed->Skin->GetComponentTransform().TransformPosition(FVector(-60.0, -330.0, 0.0)); Stand(FVector(At.X, At.Y, Ground(At.X * 0.01, At.Y * 0.01)), Bed->Skin->GetComponentRotation().Yaw + 120.0);
-			Say(TEXT("DortZincir")); Card(TEXT("Eddie"), TEXT("HEAVY RECOVERY    TRACTOR FOUR"), TEXT("Chain the engine down. Then drive it to the pad, and keep an eye on the water.")); Sub = 1;
+			Say(TEXT("DortZincir")); Card(TEXT("Eddie"), TEXT("THE QUAY, TRACTOR FOUR"), TEXT("Chain the engine down. Then drive it to the pad, and keep an eye on the water.")); Sub = 1;
 		}
 		Tight = 9.0; int32 On = 0; for (const AA9TieDown* C : Chain) { Tight = FMath::Min(Tight, static_cast<double>(C->Pull)); On += C->Pull >= 3.f ? 1 : 0; }
 		if (Sub == 1) { Hint(Dt, 50.f, TEXT("ZincirIpucu")); if (On == 4) { Say(TEXT("Saglam")); Sub = 2; HintIn = 0.f; } }
@@ -507,6 +513,7 @@ void UA9Recovery::Tick(float Dt)
 		if (Sub == 0) { Chock(One, false); Say(TEXT("Dur")); Sub = 1; }
 		if (bSaved && One->WaterC() > A9Haul::Boil) { bSaved = false; One->Seize(true); }      // yola devam etmeyi deneyenin motoru sıkışır
 		const bool bStill = FMath::Abs(One->Pace()) < 0.15; const int32 W = Wedge.Num() == 2 ? Wedge[0]->Count + Wedge[1]->Count : 0;
+		if (bStill && !(Heard & (1u << 15))) { Heard |= 1u << 15; Card(TEXT("Eddie"), TEXT("THE CAUSEWAY ROAD"), TEXT("The water is gone. Chock the wheels, close the hose, and get on the radio.")); }
 		if (Sub == 1 && bStill && W >= 1) { Sub = 2; HintIn = 0.f; } else if (Sub == 1 && bStill) { Hint(Dt, 35.f, TEXT("TakozIpucu")); }
 		if (Sub == 2) { Hint(Dt, 30.f, TEXT("TelsizIpucu")); if (One->OnRadio()) { Go(EA9Haul::Call); } }
 		return;
@@ -531,7 +538,7 @@ void UA9Recovery::Tick(float Dt)
 	if (Step == EA9Haul::Second)
 	{
 		if (AA9Garage* Bay = AA9Garage::Get(GetWorld()); Bay && (Sub == 0 || Sub >= 10)) { Office(Dt, Bay); return; }
-		if (Sub == 0) { Sit(Two); Say(TEXT("Walt")); Card(TEXT("Walt"), TEXT("HEAVY RECOVERY    TRACTOR SEVEN"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 1; }
+		if (Sub == 0) { Sit(Two); Say(TEXT("Walt")); Card(TEXT("Walt"), TEXT("WALT'S GARAGE, WEST ROAD"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 1; }
 		const double D = FVector::Dist2D(Two->GetActorLocation(), One->GetActorLocation()) * 0.01; if (Sub == 1) { Hint(Dt, 90.f, TEXT("WaltIpucu")); if (D < 60.0) { Say(TEXT("OnumeGec")); Sub = 2; } }
 		if (Sub == 2 && D < 22.0 && FMath::Abs(Two->Pace()) < 0.3)
 		{
@@ -541,6 +548,7 @@ void UA9Recovery::Tick(float Dt)
 	}
 	if (Step == EA9Haul::Clear)
 	{
+		if (!(Heard & (1u << 16)) && In > 1.5f) { Heard |= 1u << 16; Card(TEXT("Walt"), TEXT("THE CAUSEWAY ROAD"), TEXT("Drop the trailer, chain the dead truck, and pull it out of the way.")); }
 		// Önce dorse arızalı çekiciden ayrılır (ayak iner, hortum sökülür, pim açılır), sonra çekici zincirle ileri alınır.
 		if (Bed->Coupled() && Bed->Hosed() == false && Bed->LegsDown() && !Talking() && Sub == 0) { Hint(Dt, 25.f, TEXT("PimIpucu")); } else if (Sub == 0 && Bed->Coupled()) { Hint(Dt, 45.f, TEXT("AyakIpucu")); }
 		if (Sub == 0 && !Bed->Coupled()) { Say(TEXT("PimAcik")); Sub = 1; HintIn = 0.f; }
@@ -564,7 +572,7 @@ void UA9Recovery::Tick(float Dt)
 	}
 	if (Step == EA9Haul::Hitch)
 	{
-		if (Bed->Tractor() == Two) { if (Sub == 0) { Say(TEXT("PimOturdu")); Sub = 1; } if (Bed->Hosed() && !Bed->LegsDown() && Two->Pace() > 1.2) { Say(TEXT("Uyuyan")); Go(EA9Haul::Home); } else if (Sub == 1) { Hint(Dt, 40.f, TEXT("HortumIpucu")); } }
+		if (Bed->Tractor() == Two) { if (Sub == 0) { Say(TEXT("PimOturdu")); Sub = 1; } if (Bed->Hosed() && !Bed->LegsDown() && Two->Pace() > 1.2) { Say(TEXT("Uyuyan")); Card(TEXT("Walt"), TEXT("THE ROAD TO THE PAD"), TEXT("Take the engine home. Stop inside the white line.")); Go(EA9Haul::Home); } else if (Sub == 1) { Hint(Dt, 40.f, TEXT("HortumIpucu")); } }
 		else { Hint(Dt, 70.f, TEXT("GeriIpucu")); }
 		return;
 	}
@@ -589,7 +597,7 @@ void UA9Recovery::Wind_(float Dt)
 	}
 	if (Sub == 0)
 	{
-		if (!Person(true)) { return; } const FVector S = Post->Stand(); Stand(FVector(S.X, S.Y, Post->GetActorLocation().Z), Post->GetActorRotation().Yaw - 30.0); Say(TEXT("DotGiris")); Card(TEXT("Dot"), TEXT("HEAVY RECOVERY    WEATHER"), TEXT("Fill the balloon, let it go, and follow it through the glass.")); Sub = 1; In = 0.f; HintIn = 0.f; return;
+		if (!Person(true)) { return; } const FVector S = Post->Stand(); Stand(FVector(S.X, S.Y, Post->GetActorLocation().Z), Post->GetActorRotation().Yaw - 30.0); Say(TEXT("DotGiris")); Card(TEXT("Dot"), TEXT("WEATHER POST, PAD ROAD"), TEXT("Fill the balloon, let it go, and follow it through the glass.")); Sub = 1; In = 0.f; HintIn = 0.f; return;
 	}
 	const int32 St = Post->Stage(); if (St == 0 || (St == 1 && Post->LiftGrams() < 8.0)) { Hint(Dt, 16.f, TEXT("DotDolum")); } if (St == 3 && !Post->Looking()) { Hint(Dt, 7.f, TEXT("DotDurbun")); }
 	if (Sub == 1 && St == 4) { Post->Look(false); Say(Post->Marks() >= 3 ? TEXT("DotIyi") : TEXT("DotKotu")); Say(TEXT("Dinle")); Sub = 2; In = 0.f; }
@@ -628,7 +636,7 @@ void UA9Recovery::Sky_(float Dt)
 	{
 		AA9Walker* W = Person(true); if (!W) { return; } W->SetActorLocation(Bird->GetActorLocation() + FVector(0, 0, 300.0), false, nullptr, ETeleportType::TeleportPhysics); Bird->Enter(W); if (UGameplayStatics::GetPlayerPawn(this, 0) != Bird) { return; }
 		PC->SetViewTargetWithBlend(Bird, 0.f); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } if (Gaze) { Gaze->Destroy(); Gaze = nullptr; } OutFor = 0.f; Bird->Free();
-		Card(TEXT("Hal"), TEXT("HEAVY RECOVERY    CRANE ONE"), TEXT("Bring the cone to the yellow ring. Slow down early, and hold still above it.")); Sub = 3; In = 0.f; HintIn = 0.f; Still = 0.f; return;
+		Card(TEXT("Hal"), TEXT("CRANE ONE, OVER THE PAD ROAD"), TEXT("Bring the cone to the yellow ring. Slow down early, and hold still above it.")); Sub = 3; In = 0.f; HintIn = 0.f; Still = 0.f; return;
 	}
 	SwayMost = FMath::Max(SwayMost, static_cast<float>(Bird->Sway())); const double Off = FVector::Dist2D(At, Ring), Pace = Bird->Speed().Size(); if (In > 9.f && !(Heard & (1u << 13)) && !Talking()) { Heard |= 1u << 13; Say(TEXT("HalKendi")); }
 	if (Off < 130.0 && Pace > 14.0 && !(Heard & (1u << 14)) && !Talking()) { Heard |= 1u << 14; Say(TEXT("HalIpucu")); }
@@ -639,7 +647,7 @@ void UA9Recovery::Sky_(float Dt)
 void UA9Recovery::Cone_(float Dt)
 {
 	if (!Bird || !Shell) { Step = EA9Haul::Sky; Sub = 0; return; }
-	if (Sub == 0) { if (Talking() || Line.Num()) { return; } if (UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->Chair(1); } Say(TEXT("NoraAldi")); Card(TEXT("Nora"), TEXT("HEAVY RECOVERY    AFT SEAT"), TEXT("You have the rope. Set the cone in the ring, then let go.")); Shell->Knock = 0.0; Sub = 1; In = 0.f; HintIn = 0.f; return; }
+	if (Sub == 0) { if (Talking() || Line.Num()) { return; } if (UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->Chair(1); } Say(TEXT("NoraAldi")); Card(TEXT("Nora"), TEXT("CRANE ONE, AFT SEAT, OVER THE YELLOW RING"), TEXT("You have the rope. Set the cone in the ring, then let go.")); Shell->Knock = 0.0; Sub = 1; In = 0.f; HintIn = 0.f; return; }
 	const FVector Foot = Shell->GetActorLocation() * 0.01 - FVector(0, 0, Shell->Mid * 0.01); const double Off = FVector::Dist2D(Foot, A9Haul::Cradle); const bool bIn = Bird->Rested() && Off < 0.75 && Foot.Z > A9Haul::Cradle.Z + 0.3;
 	if (Sub == 1) { Hint(Dt, 45.f, TEXT("NoraIpucu")); if (bIn) { Say(TEXT("NoraOturdu")); Sub = 2; In = 0.f; } else if (Bird->Rested() && Off > 2.0 && Bird->RopeTons() < 1.0 && !Talking() && (Still += Dt) > 2.f) { Still = -30.f; Say(TEXT("NoraKacti")); } }
 	if (Sub == 2 && !Bird->Load_() && Bird->Rested())
@@ -669,7 +677,7 @@ void UA9Recovery::Bay_(float Dt)
 	if (Sub == 0)
 	{
 		if (Talking() || Line.Num() || In < 1.f) { return; } if (Bird && UGameplayStatics::GetPlayerPawn(this, 0) == Bird) { Bird->HandOver(); } AA9Walker* W = Person(true); if (!W) { return; }
-		B->Receive(FMath::Max(Knock, Shaken)); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("HEAVY RECOVERY    BAY 3"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
+		B->Receive(FMath::Max(Knock, Shaken)); Stand(B->Stand(), B->Facing()); Say(TEXT("EviGiris")); Card(TEXT("Evi Alia"), TEXT("BAY 3, RECEIVING AND INSPECTION"), TEXT("Open the box. Read what the road did to the engine.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; Mute = 0.0; return;
 	}
 	if (Sub == 1)
 	{
@@ -711,7 +719,7 @@ void UA9Recovery::Office(float Dt, AA9Garage* Bay)
 	if (Sub == 12)
 	{
 		if (Talking() || Line.Num() || In < 2.f) { return; }
-		Bay->HangUp(); Bay->Boil(0.f); Card(TEXT("Walt"), TEXT("HEAVY RECOVERY    TRACTOR SEVEN"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 13; In = 0.f; HintIn = 0.f; return;
+		Bay->HangUp(); Bay->Boil(0.f); Card(TEXT("Walt"), TEXT("WALT'S GARAGE, WEST ROAD"), TEXT("Follow the steam. Move the dead truck, take the trailer, finish the drive.")); Sub = 13; In = 0.f; HintIn = 0.f; return;
 	}
 	if (Sub == 13)
 	{

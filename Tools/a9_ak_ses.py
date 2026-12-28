@@ -76,7 +76,7 @@ S=dict(Gunaydin=('Gus','r',"Morning. ... That is a rocket engine. Nobody has dro
  EviSayi8=('Evi','d',"Eight."),
  EviSayi9=('Evi','d',"Nine."),
  EviNokta=('Evi','d',"Point."),
- EviGiris=('Evi','d',"Good evening, big one. Everybody had an opinion about you today. ... I would like to hear yours."),
+ EviGiris=('Evi','d',"Hello, big one. Everybody had an opinion about you today. ... I would like to hear yours."),
  EviKutu=('Evi','d',"First the box. People have opinions. The box has a needle."),
  EviYumusak=('Evi','d',"That is nothing. I have had worse from an elevator."),
  EviOrta=('Evi','d',"A knock. A small one. ... I will write it down, so it stays small."),

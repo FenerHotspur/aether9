@@ -67,6 +67,7 @@ bool AA9WindStation::Release()
 void AA9WindStation::Look(bool bOn)
 {
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); ACharacter* W = PC ? Cast<ACharacter>(PC->GetPawn()) : nullptr; if (!PC || !W || bOn == bEye) { return; } bEye = bOn;
+	PC->ResetIgnoreLookInput(); if (bOn) { PC->SetIgnoreLookInput(true); }      // mercekteyken baş dönmez: göz ayrılınca oyuncu yine açıölçere bakıyor olur, aynı düğme çalışır
 	if (!bOn) { PC->SetViewTargetWithBlend(W, 0.18f); W->GetCharacterMovement()->SetMovementMode(MOVE_Walking); return; }
 	if (!Glass)
 	{

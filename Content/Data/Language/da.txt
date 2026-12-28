@@ -6338,3 +6338,15 @@ One plug came out on the road. Evi pushed it home.	Et stik gik løs på vejen. E
 Evi signed the white slip. She has read all three leads.	Evi skrev under på den hvide seddel. Hun har målt alle tre ledninger.
 Evi signed the white slip. She did not read all three leads.	Evi skrev under på den hvide seddel. Hun målte ikke alle tre ledninger.
 Delivered by six people who never met in one place.	Leveret af seks mennesker, der aldrig mødtes samme sted.
+THE QUAY, PORT HALCYON    14 JULY 1969	KAJEN, PORT HALCYON    14. JULI 1969
+THE QUAY, TRACTOR FOUR	KAJEN, TRÆKKER FIRE
+WALT'S GARAGE, WEST ROAD	WALTS VÆRKSTED, VESTVEJEN
+WEATHER POST, PAD ROAD	VEJRPOST, RAMPEVEJEN
+CRANE ONE, OVER THE PAD ROAD	KRAN ET, OVER RAMPEVEJEN
+CRANE ONE, AFT SEAT, OVER THE YELLOW RING	KRAN ET, BAGSÆDET, OVER DEN GULE RING
+BAY 3, RECEIVING AND INSPECTION	HAL 3, MODTAGELSE OG KONTROL
+THE CAUSEWAY ROAD	DÆMNINGSVEJEN
+THE ROAD TO THE PAD	VEJEN TIL RAMPEN
+The water is gone. Chock the wheels, close the hose, and get on the radio.	Vandet er væk. Læg klodser for hjulene, luk slangen, og kald op på radioen.
+Drop the trailer, chain the dead truck, and pull it out of the way.	Kobl anhængeren fra, læg kæde på den døde bil, og træk den væk.
+Take the engine home. Stop inside the white line.	Kør motoren hjem. Stop inden for den hvide linje.

@@ -6338,3 +6338,15 @@ One plug came out on the road. Evi pushed it home.	Yolda bir fiş çıkmış. Ev
 Evi signed the white slip. She has read all three leads.	Evi beyaz fişi imzaladı. Üç ucu da ölçtü.
 Evi signed the white slip. She did not read all three leads.	Evi beyaz fişi imzaladı. Üç ucun hepsini ölçmedi.
 Delivered by six people who never met in one place.	Hiç aynı yerde buluşmamış altı insan teslim etti.
+THE QUAY, PORT HALCYON    14 JULY 1969	RIHTIM, PORT HALCYON    14 TEMMUZ 1969
+THE QUAY, TRACTOR FOUR	RIHTIM, ÇEKİCİ DÖRT
+WALT'S GARAGE, WEST ROAD	WALT'IN GARAJI, BATI YOLU
+WEATHER POST, PAD ROAD	HAVA GÖZLEM YERİ, RAMPA YOLU
+CRANE ONE, OVER THE PAD ROAD	VİNÇ BİR, RAMPA YOLUNUN ÜSTÜ
+CRANE ONE, AFT SEAT, OVER THE YELLOW RING	VİNÇ BİR, ARKA KOLTUK, SARI HALKANIN ÜSTÜ
+BAY 3, RECEIVING AND INSPECTION	BAY 3, KABUL VE MUAYENE
+THE CAUSEWAY ROAD	GEÇİT YOLU
+THE ROAD TO THE PAD	RAMPAYA GİDEN YOL
+The water is gone. Chock the wheels, close the hose, and get on the radio.	Su bitti. Tekerlere takoz koy, hortumu kapat, telsize geç.
+Drop the trailer, chain the dead truck, and pull it out of the way.	Dorseyi ayır, ölü kamyona zincir tak, yoldan çek.
+Take the engine home. Stop inside the white line.	Motoru yerine götür. Beyaz çizginin içinde dur.
