@@ -142,3 +142,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Three manuals from the owner (28 Dec 13:45, 13:52, 14:09)
 Read in full; what is used, what is not and why: living world, people and animals `Documentation/YASAYAN_DUNYA.md`, light and rendering `Documentation/ISIK_KITABI.md`, missions `Documentation/GOREV_KITABI.md` ("bu missions işleri çok kritik oyun için"). Every new mission passes the ten-point test in GOREV_KITABI.md before it is built. Moon and Mars chapters wait for his explicit approval.
+
+## Evi Alia (owner, 2026-12-28 14:20)
+"Bu kadını Connie gibi özenli istiyorum adı Evi Alia": the measuring technician. Same care and same test as Connie, built second, never a twin of her. `Documentation/EVI_ALIA.md`. Other people sheets and casting: `Kaynak_Varliklar/Florida/Insanlar/sahip/NOT.md`.

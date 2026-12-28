@@ -5,7 +5,7 @@ Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi 
 |---|---|---|
 | 02_ustabasi | **Gus**, vinç ustası (Ağır Kurtarma) | rıhtım |
 | 08_sevk_sorumlusu | **Ruth**, sevk sorumlusu, telsizdeki ses | teslim yeri |
-| 01_elektronik_teknisyeni | montaj binasının ölçü teknisyeni; elindeki ibreli ölçü aleti çalışan eşya olur | montaj |
+| 01_elektronik_teknisyeni | **Evi Alia** (`Documentation/EVI_ALIA.md`; Connie kadar özenli), montaj binasının ölçü teknisyeni; elindeki ibreli ölçü aleti çalışan eşya olur | montaj |
 | 09_kidemli_muhendis, 03_genc_muhendis | motor muayenesini imzalayan ve hesabı yapan | montaj |
 | 04_telsizci, 07_yorgun_kontrolor | siren odası ve kalkış denetimi | üs |
 | 05_hekim | üs hekimi | üs |
