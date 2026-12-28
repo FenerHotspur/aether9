@@ -33,8 +33,14 @@ void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 {
 	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { Destroy(); return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
 	if (!M) { UE_LOG(LogA9Pass, Error, TEXT("[A9] EKSIK MODEL: %s"), *R.Mesh); bDone = true; return; }
+	const bool bAgain = Hum != nullptr || Tyre != nullptr; const FVector Stood = GetActorLocation(); const double WasYaw = Yaw; bDone = false; SetActorTickEnabled(true);
 	Skin->SetStaticMesh(M); { const FBox X = M->GetBoundingBox(); const FVector E = X.GetExtent(); Hull->SetBoxExtent(FVector(E.X * 0.97, E.Y * 0.90, FMath::Max(E.Z - 18.0, 20.0))); Hull->SetRelativeLocation(X.GetCenter() + FVector(0, 0, 16.0)); Front = X.Max.X * 0.01; Half = E.Y * 0.01; }
 	Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
+	if (bAgain)      // duraktan kalkan araç: olduğu yerden, durduğu yönden, durgun başlar
+	{
+		Way[0] = FVector2D(Stood) * 0.01; Yaw = WasYaw; V = 0.0; Z = Stood.Z; SetActorLocationAndRotation(Stood, FRotator(0.0, Yaw, 0.0)); for (UAudioComponent* C : { Hum.Get(), Tyre.Get() }) { if (C) { C->SetVolumeMultiplier(0.001f); C->FadeIn(0.8f, 1.f); } }
+		UE_LOG(LogA9Pass, Display, TEXT("[A9] GECEN arac %d yeniden yolda, %d nokta"), Ride, Way.Num()); return;
+	}
 	auto Loop = [this](const FString& N, float Full, float Fall) -> UAudioComponent*
 	{
 		USoundBase* S = LoadObject<USoundBase>(nullptr, *N, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { UE_LOG(LogA9Pass, Warning, TEXT("[A9] EKSIK SES: %s"), *N); return nullptr; }

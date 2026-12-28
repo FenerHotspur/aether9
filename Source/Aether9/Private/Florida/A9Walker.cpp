@@ -38,6 +38,7 @@
 #include "UI/A9Subtitle.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9House.h"
+#include "Florida/A9IceCream.h"
 #include "Florida/A9Sky.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -214,6 +215,7 @@ void AA9Walker::Use()
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
 	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { if (!C->Touch(this, Eye->GetComponentLocation(), Eye->GetForwardVector())) { C->Enter(this); } }
 	else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(Look.Get())) { T->Enter(this); }
+	else if (AA9Treat* C = AA9Treat::InHand(this)) { C->Bite(); }      // önünde iş yoksa elindeki dondurmadan ısırır
 }
 
 void AA9Walker::Landed(const FHitResult& Hit)
