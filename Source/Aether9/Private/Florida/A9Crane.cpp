@@ -1,5 +1,6 @@
 // A9Crane.cpp : dönüş, bom, kanca, dört ayak, sarkaç ve yük.
 #include "Florida/A9Crane.h"
+#include "Florida/A9Birds.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -134,6 +135,19 @@ double AA9Crane::SurfaceUnder(const FVector& At, const AActor* Skip, AActor** Wh
 	if (Who) { *Who = H.GetActor(); } return H.ImpactPoint.Z;
 }
 
+/** Yükün yanı bir şeye değer mi: değerse olduğu yerde durur, dönüş durur, ses çıkar. Üstüne basılan yer sayılmaz. */
+bool AA9Crane::Bump(AA9Cargo* L, const FVector& From, const FQuat& Yaw, double Below)
+{
+	const FVector2D Step(P.X - From.X, P.Y - From.Y); if (Step.SizeSquared() < 1e-10) { return false; }
+	const FVector Mid(0, 0, -Below + 0.45 + 1.2), A = (From + Mid) * 100.0, E = (FVector(P.X, P.Y, From.Z) + FVector(Step.GetSafeNormal() * 0.04, 0.0) + Mid) * 100.0;      // tabandan 45 cm yukarısı: araba iskeletinin üstü
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Yuk), false, this); Q.AddIgnoredActor(L); FCollisionObjectQueryParams O; O.AddObjectTypesToQuery(ECC_WorldStatic); O.AddObjectTypesToQuery(ECC_WorldDynamic); O.AddObjectTypesToQuery(ECC_Vehicle); O.AddObjectTypesToQuery(ECC_PhysicsBody);
+	FHitResult H; if (!GetWorld()->SweepSingleByObjectType(H, A, E, Yaw, O, FCollisionShape::MakeBox(FVector(L->Half.X * 0.94, L->Half.Y * 0.94, 118.0)), Q) || H.bStartPenetrating || FMath::Abs(H.ImpactNormal.Z) > 0.6) { return false; }
+	const FVector2D N = FVector2D(H.ImpactNormal).GetSafeNormal(); const double In = -(V.X * N.X + V.Y * N.Y); if (In <= 0.0) { return false; }
+	V.X += N.X * In * 1.15; V.Y += N.Y * In * 1.15; SlewV *= 0.5;
+	if (In > 0.10) { L->Knock = FMath::Max(L->Knock, In); if (GetWorld()->TimeSince(LastBump) > 0.4) { LastBump = GetWorld()->GetTimeSeconds(); Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(In) * 1.6f, 0.2f, 1.f), 0.5f, H.ImpactPoint); UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC yuk carpti: %s, %.2f m/s"), *GetNameSafe(H.GetActor()), In); } }
+	return true;
+}
+
 /** Sarkaç. Blok (ve yük) tek kütledir; halat uzunluğu Cable'dan kısa ise gevşektir. Yük bir yere değince taban onu taşır, halat boşalır. */
 void AA9Crane::Swing(double Dt)
 {
@@ -159,8 +173,8 @@ void AA9Crane::Swing(double Dt)
 	{
 		const FVector A = FMath::Lerp(TipWas, T1, static_cast<double>(i) / N), Va = ((T1 - TipWas) / FMath::Max(Dt, 1e-4)).GetClampedToMaxSize(3.0);      // bom ucu bundan hızlı gidemez
 		V.Z -= 9.81 * H; V -= V * FMath::Min((L ? 0.035 : 0.10) * H, 0.2);
-		P += V * H;
-		if (P.Z - Below < Floor) { if (V.Z < -0.05 && L) { L->Knock = FMath::Max(L->Knock, -V.Z); if (V.Z < -0.12) { Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(-V.Z) * 1.6f, 0.2f, 1.f), 0.55f, FVector(P.X, P.Y, Floor) * 100.0); } } P.Z = Floor + Below; V.Z = FMath::Max(V.Z, 0.0); const FVector2D Flat(V.X, V.Y); const double Speed = Flat.Size(), Drag = 0.5 * 9.81 * H; const double K = Speed > Drag ? 1.0 - Drag / Speed : 0.0; V.X *= K; V.Y *= K; bRested = true; }
+		const FVector Old = P; P += V * H; if (L && Bump(L, Old, Yaw, Below)) { P.X = Old.X; P.Y = Old.Y; }
+		if (P.Z - Below < Floor) { if (V.Z < -0.05 && L) { L->Knock = FMath::Max(L->Knock, -V.Z); if (V.Z < -0.12) { Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(-V.Z) * 1.6f, 0.2f, 1.f), 0.55f, FVector(P.X, P.Y, Floor) * 100.0); } } if (L && V.Z < -0.12) { AA9Birds::Scare(this, FVector(P.X, P.Y, Floor) * 100.0, 5000.f); } P.Z = Floor + Below; V.Z = FMath::Max(V.Z, 0.0); const FVector2D Flat(V.X, V.Y); const double Speed = Flat.Size(), Drag = 0.5 * 9.81 * H; const double K = Speed > Drag ? 1.0 - Drag / Speed : 0.0; V.X *= K; V.Y *= K; bRested = true; }
 		const FVector D = P - A; const double Far = D.Size();
 		if (Far > Cable) { const FVector E = D / Far; P = A + E * Cable; const double Out = FVector::DotProduct(V - Va, E) + CableV; if (Out > 0.0) { V -= E * Out; Pulled += Out * Mass; } }
 	}
@@ -175,7 +189,11 @@ void AA9Crane::Swing(double Dt)
 		const FVector Ring = (P - Rod * HookDrop) * 100.0; L->SetActorLocationAndRotation(Ring - Q.RotateVector(FVector(0, 0, L->Ring - 200.0)), Q);
 		L->Bed = bRested ? Cast<AA9Lowboy>(On) : nullptr;
 	}
-	Body->AddForceAtLocation((T1 - P).GetSafeNormal() * -Tension * 100.0, T1 * 100.0);      // vincin kendisi de çekilir, yaylarında ya da ayaklarında eğilir
+	// Vincin kendisi de çekilir, ayaklarında eğilir. Devirme etkisi ayaklı vincin dengesinin onda yedisini geçemez: gerçek vinçte emniyet kilidi (LMI) o sınırda durur; geçince vinç devrilip yaylarından fırlıyordu (sahip gördü, 28 Aralık 14:46).
+	const double Arm = FMath::Max(FVector::Dist2D(T1 * 100.0, Skin->GetComponentTransform().TransformPosition(SlewAt)) * 0.01 - 2.36, 0.5), Most = 0.7 * R.Mass * 9.81 * (Legs > 0.98f ? 2.36 : 0.9) / Arm;
+	Over = Tension / Most; Body->SetAngularDamping(Legs > 0.98f ? 4.f : 0.6f); Body->SetLinearDamping(Legs > 0.98f ? 2.f : 0.05f);
+	Body->AddForceAtLocation((T1 - P).GetSafeNormal() * -FMath::Min(Tension, Most) * 100.0, T1 * 100.0);
+	if (L && (ScareIn -= static_cast<float>(Dt)) <= 0.f && !bRested) { ScareIn = 0.8f; AA9Birds::Scare(this, L->GetActorLocation(), 700.f + 500.f * static_cast<float>(V.Size())); }      // on bir ton yaklaşınca kuş kalkar
 }
 
 bool AA9Crane::Work(const FString& N)
@@ -252,6 +270,13 @@ void AA9Crane::Tick(float Dt)
 	{
 		auto To = [](double Err, double Band) { return static_cast<float>(FMath::Clamp(Err / Band, -1.0, 1.0)); };
 		C0 = To(FMath::FindDeltaAngleDegrees(Slew, AutoAt.X), 6.0); C1 = To(AutoAt.Y - Boom, 2.0); C2 = To(Cable - AutoAt.Z, 0.5);
+		// Yük önce yükselir, sonra döner, yerine gelince iner: taban, yolun üstündeki en yüksek aracı (3,3 m) geçer.
+		if (const AA9Cargo* L = Held.Get(); L && FMath::Abs(FMath::FindDeltaAngleDegrees(Slew, AutoAt.X)) > 2.5)
+		{
+			const double Bottom = P.Z - L->Ring * 0.01 - HookDrop - Skin->GetComponentLocation().Z * 0.01, Up = Cable - (3.3 - Bottom);
+			C2 = To(Cable - FMath::Min(Up, AutoAt.Z), 0.5); if (Bottom < 3.0 && Cable > 1.3) { C0 = 0.f; C1 = To(FMath::Max(AutoAt.Y, 60.0) - Boom, 2.0); }
+		}
+		else if (L && FMath::Abs(SlewV) > 0.4 && AutoAt.Z > Cable) { C2 = 0.f; }      // dönüş durmadan inilmez
 		if (FMath::Abs(C0) + FMath::Abs(C1) + FMath::Abs(C2) < 0.02f) { bAuto = false; UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC hedefte")); }
 	}
 	const bool bTaut = Held.IsValid() && Tension > 9.81 * BlockKg * 1.5; if (bTaut && Legs < 0.98f && C2 > 0.f) { C2 = 0.f; }
@@ -285,7 +310,7 @@ void AA9Crane::Tick(float Dt)
 	Dial(TEXT("Ibre_Aci"), -60.0 + 120.0 * Boom / 90.0); Dial(TEXT("Ibre_Yuk"), -60.0 + 120.0 * FMath::Clamp(Tension / 9810.0 / 25.0, 0.0, 1.0));
 	// Zil: yükün devirme etkisi, ayaklı vincin taşıyabileceğinin beşte dördünü geçince çalar.
 	const FVector Pivot_ = Skin->GetComponentTransform().TransformPosition(SlewAt); const double Reach_ = FVector::Dist2D(T1, Pivot_) * 0.01, Moment = Tension * FMath::Max(Reach_ - 2.0, 0.0), Hold_ = R.Mass * 9.81 * (Legs > 0.98f ? 2.3 : 1.0);
-	Bell = Moment > Hold_ * 0.8 ? 1.f : 0.f;
+	Bell = Held.IsValid() && Moment > Hold_ * 0.8 ? 1.f : 0.f;
 	if (!Driver) { for (auto& It : Loops) { if (It.Value) { It.Value->SetVolumeMultiplier(0.001f); } } }
 }
 
@@ -303,7 +328,7 @@ void AA9Crane::Sound(float Dt)
 FString AA9Crane::Report() const
 {
 	const FVector T1 = Tip() * 0.01, D = P - T1; const FRotator Q = GetActorRotation();
-	return FString::Printf(TEXT("VINC donus %.1f bom %.1f halat %.2f kanca %.2f %.2f %.2f salinim %.2f m gerilim %.1f t ayak %.2f egim %.2f yalpa %.2f yuk %d dayali %d zil %.0f"), Slew, Boom, Cable, P.X, P.Y, P.Z - HookDrop, FVector2D(D.X, D.Y).Size(), Tension / 9810.0, Legs, Q.Pitch, Q.Roll, Held.IsValid() ? 1 : 0, bRested ? 1 : 0, Bell);
+	return FString::Printf(TEXT("VINC donus %.1f bom %.1f halat %.2f kanca %.2f %.2f %.2f salinim %.2f m gerilim %.1f t ayak %.2f egim %.2f yalpa %.2f yuk %d dayali %d zil %.0f zorlanma %.2f"), Slew, Boom, Cable, P.X, P.Y, P.Z - HookDrop, FVector2D(D.X, D.Y).Size(), Tension / 9810.0, Legs, Q.Pitch, Q.Roll, Held.IsValid() ? 1 : 0, bRested ? 1 : 0, Bell, Over);
 }
 
 static FAutoConsoleCommandWithWorldAndArgs GCrane(TEXT("a9.Vinc"), TEXT("Vinc denemesi: a9.Vinc ayak | bagla | birak | durum | hedef donus bom halat | ustune (yukun halkasina git) | dorseye | bak x y z hx hy hz [aci]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)

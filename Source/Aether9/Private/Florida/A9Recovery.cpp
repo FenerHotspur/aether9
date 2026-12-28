@@ -31,7 +31,7 @@ namespace A9Haul
 {
 	const TCHAR* const Home = TEXT("/Game/Florida/AgirKurtarma/");
 	/** Rıhtımdaki saha (YERLESIM_DEFTERI.csv): vinç batıdan doğuya, rıhtıma paralel; yük güneyde, dorse kuzeyde. Metre, derece. */
-	const FVector2D CraneAt(-600.0, -1306.0), LoadAt(-599.4, -1298.0), BedAt(-603.65, -1312.5);
+	const FVector2D CraneAt(-600.0, -1306.0), LoadAt(-596.45, -1299.4), BedAt(-600.67, -1312.5);      // vincin dönme ekseni x -596,45: yük ve dorse 6,5 m yarıçapta (10,9 t bu sınıfın kaldırabildiği yer)
 	const double YardYaw = 180.0;
 	/** Yol: rıhtım, batı yolu, geçit yolu (SR), A1A, üs yolu, kapı, beton saha. */
 	const FVector2D Way[] = { { -620, -1312.5 }, { -676, -1310 }, { -704, -1294 }, { -728, -1282 }, { -848, -1279 }, { -865, -1262 }, { -865, -948 }, { -848, -930 }, { -700, -929 }, { -400, -931 }, { 60, -935 }, { 108, -932 }, { 140, -912 }, { 155, -880 }, { 158, -850 }, { 146, -770 }, { 160, -749.5 }, { 500, -745 }, { 780, -740.5 }, { 799, -752 }, { 796, -778 }, { 776, -804 }, { 745, -806 } };
@@ -450,14 +450,17 @@ void UA9Recovery::Play(float Dt)
 	switch (Step)
 	{
 	case EA9Haul::Lift:
+	{
+		const bool Still = Crane && !Crane->Busy() && Crane->Sway() < 0.12;
 		if (AutoSub == 0 && Sub == 2 && AutoIn > 14.f) { Do(TEXT("a9.Vinc ustune")); Next(); }
-		else if (AutoSub == 1 && AutoIn > 45.f) { Do(TEXT("a9.Vinc bagla")); Next(); if (!Crane->Load_()) { Do(TEXT("a9.Vinc ustune")); AutoSub = 1; } }
+		else if (AutoSub == 1 && AutoIn > 3.f && (Still || AutoIn > 90.f)) { Do(TEXT("a9.Vinc bagla")); Next(); if (!Crane->Load_()) { Do(TEXT("a9.Vinc ustune")); AutoSub = 1; } }
 		else if (AutoSub == 2 && AutoIn > 3.f) { Do(TEXT("a9.Vinc dorseye 220")); Next(); }
-		else if (AutoSub == 3 && AutoIn > 60.f) { Do(TEXT("a9.Vinc dorseye 40")); Next(); }
-		else if (AutoSub == 4 && AutoIn > 28.f) { Do(TEXT("a9.Vinc dorseye -14")); Next(); }
-		else if (AutoSub == 5 && AutoIn > 22.f) { Do(TEXT("a9.Vinc birak")); Next(); }
+		else if (AutoSub == 3 && AutoIn > 3.f && (Still || AutoIn > 150.f)) { Do(TEXT("a9.Vinc dorseye 40")); Next(); }
+		else if (AutoSub == 4 && AutoIn > 3.f && (Still || AutoIn > 60.f)) { Do(TEXT("a9.Vinc dorseye -14")); Next(); }
+		else if (AutoSub == 5 && AutoIn > 3.f && (Still || AutoIn > 40.f)) { Do(TEXT("a9.Vinc birak")); Next(); }
 		else if (AutoSub == 6 && AutoIn > 14.f && Sub == 3) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV oyuncu: yuk oturmadi, yeniden")); AutoSub = 4; AutoIn = 0.f; }
 		return;
+	}
 	case EA9Haul::Tie:
 		if (Me != One) { if (AutoIn > 1.6f) { AutoIn = 0.f; if (AutoSub++ == 0) { for (int32 i = 0; i < 3; ++i) { Hose->Take(nullptr); } } Help(); } }
 		else if (AutoIn > 4.f) { Drive(One, 1e5, 0.0, AutoKmh); } return;

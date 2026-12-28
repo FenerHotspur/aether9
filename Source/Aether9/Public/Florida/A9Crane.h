@@ -43,6 +43,9 @@ public:
 	void Aim(double SlewDeg, double BoomDeg, double RopeM) { AutoAt = FVector(SlewDeg, BoomDeg, RopeM); bAuto = true; }
 	FVector Hook() const { return P * 100.0; }
 	AA9Cargo* Load_() const { return Held.Get(); }
+	bool Busy() const { return bAuto; }
+	/** Salınım, m. */
+	double Sway() const { return V.Size2D(); }
 
 protected:
 	virtual void Build() override;
@@ -60,6 +63,7 @@ private:
 	void Say(const TCHAR* Name, float Volume, float Pitch, const FVector& World) const;
 	UAudioComponent* Keep(const TCHAR* Name, USceneComponent* On, const FVector& At);
 	void Swing(double Dt);
+	bool Bump(AA9Cargo* L, const FVector& From, const FQuat& Yaw, double Below);
 	void Span(UStaticMeshComponent* C, const FVector& A, const FVector& B) const;
 	FVector Tip() const;
 	double SurfaceUnder(const FVector& At, const AActor* Skip, AActor** Who) const;
@@ -76,5 +80,6 @@ private:
 	/** Kanca bloğunun yeri ve hızı, dünyada m. */
 	FVector P = FVector::ZeroVector, V = FVector::ZeroVector, TipWas = FVector::ZeroVector, AutoAt = FVector::ZeroVector;
 	float Legs = 0.f, LegsTo = 0.f, TagTo = 0.f, TagT = 0.f, Bell = 0.f, Kol[3] = { 0.f, 0.f, 0.f }, Engine = 0.f;
+	double Over = 0.0, LastBump = -9.0; float ScareIn = 0.f;
 	bool bBoom = false, bSet = false, bAuto = false, bRested = false, bHeld = false;
 };
