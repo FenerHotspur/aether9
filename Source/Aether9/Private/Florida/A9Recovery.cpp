@@ -321,7 +321,7 @@ bool UA9Recovery::Ride(float Dt)
 	const FVector2D T = (To - At).GetSafeNormal(); const double Left = FVector2D::Distance(At, A9Dawn::Way[RideAt]), Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
 	if ((RideLog -= Dt) < 0.f) { RideLog = 8.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV bisiklet yeri %.1f %.1f, parca %d, yoldan sapma %.2f m, hiz %.1f"), At.X, At.Y, RideAt, FVector2D::Distance(At, On), V); }
 	const bool bLast = RideAt == N - 1; double Want = FMath::Abs(Turn) > 0.35 ? 2.6 : 6.2; if (bLast) { Want = FMath::Min(Want, FMath::Sqrt(2.0 * 0.6 * FMath::Max(Left - 1.5, 0.0))); } else if (Left < 14.0) { Want = FMath::Min(Want, 3.4); }
-	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 1.5, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
+	const bool bStop = bLast && Left < 3.0; Hands(FMath::Clamp(Turn * 0.9, -0.8, 0.8), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0), bStop ? 0.8 : V > Want + 0.8 ? 0.35 : 0.0); return bStop && V < 0.5;
 }
 
 void UA9Recovery::End()

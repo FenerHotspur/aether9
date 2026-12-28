@@ -241,7 +241,7 @@ void AA9Walker::Tick(float Dt)
 	if (Seat == 0 && RiseT < 1.f)      // kalkış: göz yastıktan ya da koltuktan ayağa bir saniyede gelir, sıçramaz
 	{
 		// Yataktan: önce doğrulur, yatağın kenarında oturur, sonra ayağa kalkar. Koltuktan tek harekettir.
-		RiseT = FMath::Min(1.f, RiseT + Dt / RiseLong); const FVector Up = Eye->GetComponentLocation(); FVector E;
+		RiseT = FMath::Min(1.f, RiseT + Dt / RiseLong); Eye->SetRelativeLocation(FVector(0.0, 0.0, High)); const FVector Up = Eye->GetComponentLocation(); FVector E;      // hedef her karede gövdeden okunur; gözün kendi yerinden okununca hedef onunla birlikte döşemenin altına iniyordu (28 Aralık 21:36)
 		if (RiseLong > 2.f)
 		{
 			const FVector Sit(FMath::Lerp(RiseFrom.X, Up.X, 0.55), FMath::Lerp(RiseFrom.Y, Up.Y, 0.62), Up.Z - 43.0);
