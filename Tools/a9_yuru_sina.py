@@ -3,7 +3,7 @@ Oyundaki parçalardan yalnız Kapi ve Kayan oyuncuyu tutar (A9House); onlar aç�
 import bpy,sys,json,numpy as np,cv2
 KOD=sys.argv[1];R=float(sys.argv[2]) if len(sys.argv)>2 else .30
 ODALAR=dict(cv=dict(bas=(-2.35,2.05),hedef=dict(oturma=(-1.0,-1.6),mutfak=(-.9,.15),banyo=(3.2,1.6),arka_kapi=(1.35,3.0),on_kapi=(-.45,-3.0),radyo=(-4.0,-1.9),giysi=(-4.4,1.0)),bosluk=[(-.45,-3.55,.42),(1.45,3.55,.42)]),
-  lh=dict(bas=(0.,-1.),hedef={},bosluk=[]),ba=dict(bas=(0.,-12.),hedef={},bosluk=[]),hg=dict(bas=(0.,0.),hedef={},bosluk=[]))[KOD]
+  lh=dict(bas=(0.,-.4),hedef={},bosluk=[]),ba=dict(bas=(0.,-12.),hedef={},bosluk=[]),hg=dict(bas=(0.,0.),hedef={},bosluk=[]))[KOD]
 bpy.ops.wm.open_mainfile(filepath='/tmp/t/%s.blend'%KOD);o=[o for o in bpy.data.objects if o.name.endswith('_Oda')][0];me=o.data
 at=me.attributes.get('parca');P=np.zeros(len(me.polygons),np.int32);at.data.foreach_get('value',P);Y=json.load(open('/tmp/t/%s_parca.json'%KOD)) if __import__('os').path.exists('/tmp/t/%s_parca.json'%KOD) else json.load(open({'cv':'Kaynak_Varliklar/Florida/Ciftlik/parca.json','lh':'Kaynak_Varliklar/Florida/RihtimKulubesi/parca.json','ba':'Kaynak_Varliklar/Florida/Bay3/parca.json','hg':'Kaynak_Varliklar/Florida/AgirGaraj/parca.json'}[KOD]))
 V=np.array([v.co[:] for v in me.vertices]);V=V/100 if abs(V).max()>60 else V;x0,y0=V[:,0].min()-.3,V[:,1].min()-.3;x1,y1=V[:,0].max()+.3,V[:,1].max()+.3;S=100;W,H=int((x1-x0)*S),int((y1-y0)*S);G=np.zeros((H,W),np.uint8)
