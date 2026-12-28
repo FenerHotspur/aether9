@@ -19,6 +19,7 @@ public:
 	virtual FString Report() const override;
 	/** Suyun kaçağı, 0 sağlam 1 boş: arıza sahnesi ve deneme. */
 	double Leak = 0.0;
+	float FanV = 0.f, FanA = 0.f;
 	double WaterC() const { return Water; }
 	double AirPsi() const { return Air; }
 	/** Motor çalışma sıcaklığında başlar. */

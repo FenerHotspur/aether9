@@ -61,6 +61,7 @@ void AA9HeavyTruck::BeginPlay()
 	Hand(TEXT("Anahtar"), 4.f); Hand(TEXT("Radyo_Ses"), 3.6f); Hand(TEXT("Radyo_Ayar"), 3.6f); Hand(TEXT("Torpido"), 13.f, FVector(0, 0, 9)); Hand(TEXT("Guneslik_L"), 11.f, FVector(3, 0, -4)); Hand(TEXT("Guneslik_R"), 11.f, FVector(3, 0, -4));
 	Hand(TEXT("Sinyal_Kolu"), 5.f, FVector(3, 20, 2)); Hand(TEXT("ElFreni"), 8.f, FVector(-3, 0, 26)); Hand(TEXT("Telsiz_El"), 8.f, FVector(-3, 0, -8)); Hand(TEXT("Cam_Kolu_L"), 9.f); Hand(TEXT("Cam_Kolu_R"), 9.f); Hand(TEXT("Kelebek_L"), 9.f, FVector(8, 0, 0)); Hand(TEXT("Kelebek_R"), 9.f, FVector(8, 0, 0));
 	Kit.Grips.Add({ TEXT("Kaput_L"), FVector(5, -48, 190), false, 34.f }); Kit.Grips.Add({ TEXT("Kaput_R"), FVector(5, 48, 190), false, 34.f }); Kit.Grips.Add({ TEXT("Kapi_R"), FVector(-165, 98, 150), false, 24.f });
+	if (Pivot.Contains(TEXT("Yag_Cubugu"))) { Kit.Grips.Add({ TEXT("Yag_Cubugu"), FVector(11.4, -30.0, 126.0), false, 8.f }); Move.FindOrAdd(TEXT("Yag_Cubugu")).Rate = 1.6f; }
 	Move.FindOrAdd(TEXT("Kaput_L")).Rate = 0.7f; Move.FindOrAdd(TEXT("Kaput_R")).Rate = 0.7f; Move.FindOrAdd(TEXT("Telsiz_El")).Rate = 3.f;
 	UE_LOG(LogA9Truck, Display, TEXT("[A9] CEKICI hazir: %d tutamak, kutle %.0f kg, agirlik merkezi %s"), Kit.Grips.Num(), Body->GetMass(), *(Skin->GetComponentTransform().InverseTransformPosition(Body->GetCenterOfMass())).ToCompactString());
 }
@@ -70,6 +71,7 @@ bool AA9HeavyTruck::Work(const FString& N)
 	auto Flip = [this](const FString& K) { FMove& M = Move.FindOrAdd(*K); M.To = M.To > 0.5f ? 0.f : 1.f; return M.To > 0.5f; };
 	const FVector At = Pivot.FindRef(*N);
 	if (N == TEXT("Kaput_L") || N == TEXT("Kaput_R")) { if (Flip(N)) { Say(TEXT("KaputAc"), 0.8f, 0.92f, At); } }
+	else if (N == TEXT("Yag_Cubugu")) { if (const FMove* H = Move.Find(TEXT("Kaput_L")); !H || H->At < 0.8f) { return false; } const bool b = Flip(N); Say(TEXT("Tik"), 0.4f, b ? 1.5f : 1.2f, FVector(11.4, -30.0, 126.0)); }      // kaput kapalıyken el uzanmaz
 	else if (N == TEXT("Dugme_Gaz")) { bFastIdle = Flip(N); Say(TEXT("Dugme"), 0.5f, 0.8f, At); }
 	else if (N == TEXT("Dugme_Isitici")) { bHeater = Flip(N); Say(TEXT("Dugme"), 0.5f, 0.95f, At); }
 	else if (N == TEXT("Dugme_Pano")) { bPanel = Flip(N); Say(TEXT("Dugme"), 0.5f, 1.1f, At); }
@@ -95,6 +97,10 @@ void AA9HeavyTruck::Pose(float Dt)
 	Turn_(TEXT("Kaput_L"), Tilt(-76.0 * At(TEXT("Kaput_L")))); Turn_(TEXT("Kaput_R"), Tilt(76.0 * At(TEXT("Kaput_R"))));
 	for (const TCHAR* N : { TEXT("Dugme_Gaz"), TEXT("Dugme_Tepe"), TEXT("Dugme_Pano"), TEXT("Dugme_Isitici") }) { Turn_(N, FQuat::Identity, FVector(-1.6 * At(N), 0, 0)); }
 	for (const TCHAR* N : { TEXT("Salter_Kemer"), TEXT("Salter_Klaket"), TEXT("Salter_Sis"), TEXT("Salter_Hava"), TEXT("Salter_Diferansiyel") }) { Turn_(N, FRotator(-22.0 + 44.0 * At(N), 0, 0).Quaternion()); }
+	// Pervane kayışla döner: devrin 1,1 katı; motor durunca kayışın sürtünmesiyle yavaşlar. Hızlı dönerken göz kanatları seçemez, adım kare başına sınırlanır ki geriye dönüyormuş gibi görünmesin.
+	FanV = FMath::FInterpTo(FanV, SeenRpm.load() > 300.0 ? static_cast<float>(SeenRpm.load() * 0.1152) : 0.f, Dt, SeenRpm.load() > 300.0 ? 6.f : 1.3f); FanA = FMath::Fmod(FanA + FMath::Min(FanV * Dt, 0.62f), UE_TWO_PI); Turn_(TEXT("Pervane"), FQuat(FVector::XAxisVector, FanA));
+	Turn_(TEXT("Yag_Cubugu"), FRotator(0, 0, -9.0 * At(TEXT("Yag_Cubugu"))).Quaternion(), FVector(0, -5.0, 47.0) * At(TEXT("Yag_Cubugu")));
+	if (UStaticMeshComponent* Y = Part.FindRef(TEXT("Yarik"))) { Y->SetVisibility(Leak > 1.0 || bSeized); }
 	Turn_(TEXT("Telsiz_El"), FRotator(0, 0, 0).Quaternion(), FVector(-9, -13, -26) * At(TEXT("Telsiz_El")));
 	Turn_(TEXT("Vites_Yardimci"), FRotator(9.0 * Aux, 0, 0).Quaternion());
 	static const TCHAR* const Dial[4] = { TEXT("Ibre_Devir"), TEXT("Ibre_Hava"), TEXT("Ibre_Sanz"), TEXT("Ibre_Dife") };
