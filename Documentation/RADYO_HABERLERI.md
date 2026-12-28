@@ -17,3 +17,5 @@ Hepsi KURGUDUR. Okuyan: Ruth Ellison (kurgusal). Gerçek kişi, kurum ve gerçek
 
 Dayandığı yerler: 1-6 `AGIR_KURTARMA.md`, 7 PORCHLIGHT, 9 `ELDEN_ELE.md` (kapağa üç vuruş), 10 "My Name Ain't on the Wall".
 Durum: okuma sahibin Gemini kaydı (05:37, yapay zekâ sesi; metinle aynı, Whisper ile dinlendi). Calvin'in programında iki haber saati var. Şimdilik bağlı olanlar: 1 başlangıç, 2 motor dorseye inince, 7 ve 8 günle ve saatle. 3, 4, 5, 6, 9, 10 görevleri yapılınca bağlanır. Kod yazıldı, oyunda denenmedi. Sınama: `a9.Haber <no>`.
+
+Haber müziği: sahibin Gemini kaydı (05:40, 95 sn). Haberin başında 9 saniyesi çalar: teleks tıkırtısı ve ezginin ilk iki cümlesi (8,9-17,9 sn).

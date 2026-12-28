@@ -207,8 +207,8 @@ void AA9MotorPool08::RadioTick(float Dt)
 	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Night = Sky ? FMath::Clamp(static_cast<float>(1.0 - (Sky->SunHeight() + 2.0) / 10.0), 0.f, 1.f) : 0.f;
 	const float Reach_ = FMath::Lerp(UA9RoadLink::AirReach(this), 1.f, Night * 0.65f);
 	Radio->Cab(static_cast<float>(SeenRpm.load()), Cranking > 0.f ? 1.f : 0.f, Driver ? 20000.f : FMath::Lerp(620.f, 5200.f, FMath::Clamp(Hole, 0.f, 1.f)), Driver ? 1.f : FMath::Lerp(0.42f, 0.8f, FMath::Clamp(Hole, 0.f, 1.f)), Reach_);
-	const FVector2D R = A9Media::Range(0);
-	if (DialNeedle) { DialNeedle->SetRelativeLocation(FVector(-87.75, FMath::Lerp(-4.4, 5.4, FMath::Clamp((Radio->Dial() - R.X) / (R.Y - R.X), 0.0, 1.0)), 101.7)); }
+	const FVector2D Band = A9Media::Range(0);
+	if (DialNeedle) { DialNeedle->SetRelativeLocation(FVector(-87.75, FMath::Lerp(-4.4, 5.4, FMath::Clamp((Radio->Dial() - Band.X) / (Band.Y - Band.X), 0.0, 1.0)), 101.7)); }
 	if (DialLamp) { const float W = Radio->Glow() * (Cranking > 0.f ? 0.25f : 1.f); DialLamp->SetVisibility(W > 0.02f); DialLamp->SetIntensity(9.f * W); }
 }
 

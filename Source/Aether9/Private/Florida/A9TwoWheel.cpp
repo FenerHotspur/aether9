@@ -548,20 +548,20 @@ void AA9TwoWheel::Hands(float Brake)
 		const FVector Grip = bMotor ? FVector(Grips.X - Yoke.X, Grips.Y * S, Grips.Z - Yoke.Z) * 100.0 : FVector(GripAt.X - Pivot.X, GripOut * S, GripAt.Z - Pivot.Z) * 100.0;
 		const FVector Shoulder = T.InverseTransformPosition(Eye->GetComponentLocation() + Trunk.RotateVector(FVector(-3.0, 19.0 * S, -27.0)));
 		// Kol iki kemiktir: omuz ve gidon belli, dirsek aşağı ve biraz dışarı düşer. El, ön kolun geldiği yönden tutar.
-		FVector From = (Grip - Shoulder - FVector(10.0, 14.0 * S, -26.0)).GetSafeNormal(), Wrist = Grip, Elbow = Shoulder; FQuat Q = FQuat::Identity;
+		FVector From = (Grip - Shoulder - FVector(10.0, 14.0 * S, -26.0)).GetSafeNormal(), Cuff = Grip, Elbow = Shoulder; FQuat Q = FQuat::Identity;
 		for (int32 n = 0; n < 4; ++n)
 		{
 			Q = GripFrame(Bar, From, s == 1); if (bMotor && !s) { Q = FQuat(Bar, -0.42 * Gas) * Q; }      // sağ bilek gazı açınca aşağı düşer
-			Wrist = Grip - Q.RotateVector(HoldAt);
-			const FVector Way = Wrist - Shoulder; const double Far = FMath::Clamp(Way.Size(), 8.0, UpperArm + ForeArm - 0.4); const FVector U = Way.GetSafeNormal();
+			Cuff = Grip - Q.RotateVector(HoldAt);
+			const FVector Way = Cuff - Shoulder; const double Far = FMath::Clamp(Way.Size(), 8.0, UpperArm + ForeArm - 0.4); const FVector U = Way.GetSafeNormal();
 			const double Along = (UpperArm * UpperArm - ForeArm * ForeArm + Far * Far) / (2.0 * Far), Out = FMath::Sqrt(FMath::Max(UpperArm * UpperArm - Along * Along, 0.0)); const FVector Drop(-0.2, 0.42 * S, -1.0);
-			Elbow = Shoulder + U * Along + (Drop - U * FVector::DotProduct(Drop, U)).GetSafeNormal() * Out; From = (Wrist - Elbow).GetSafeNormal();
+			Elbow = Shoulder + U * Along + (Drop - U * FVector::DotProduct(Drop, U)).GetSafeNormal() * Out; From = (Cuff - Elbow).GetSafeNormal();
 		}
-		Hand[s]->SetRelativeTransform(FTransform(Q, Wrist));
+		Hand[s]->SetRelativeTransform(FTransform(Q, Cuff));
 		for (int32 i = 1; i < FA9HandRig::Bones; ++i) { Hand[s]->SetBoneTransformByName(FA9HandRig::BoneName(i), Bones[s][i] * D[i], EBoneSpaces::ComponentSpace); }
-		if (Glove[s]) { Glove[s]->SetVectorParameterValue(TEXT("Bilek"), FLinearColor(FVector(T.TransformPosition(Wrist)))); Glove[s]->SetVectorParameterValue(TEXT("Yon"), FLinearColor(T.TransformVectorNoScale(Q.GetAxisX()))); }
-		auto Lay = [](UStaticMeshComponent* C, const FVector& A, const FVector& B, double Long) { if (C) { const FVector W = B - A; C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(W, FVector::UpVector).ToQuat(), A, FVector(W.Size() / Long, 1.0, 1.0))); } };
-		Lay(Sleeves[s * 2], Shoulder, Elbow, UpperArm); Lay(Sleeves[s * 2 + 1], Elbow, Wrist + From * 1.2, ForeArm);
+		if (Glove[s]) { Glove[s]->SetVectorParameterValue(TEXT("Bilek"), FLinearColor(FVector(T.TransformPosition(Cuff)))); Glove[s]->SetVectorParameterValue(TEXT("Yon"), FLinearColor(T.TransformVectorNoScale(Q.GetAxisX()))); }
+		auto Lay = [](UStaticMeshComponent* C, const FVector& P0, const FVector& P1, double Long) { if (C) { const FVector W = P1 - P0; C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(W, FVector::UpVector).ToQuat(), P0, FVector(W.Size() / Long, 1.0, 1.0))); } };
+		Lay(Sleeves[s * 2], Shoulder, Elbow, UpperArm); Lay(Sleeves[s * 2 + 1], Elbow, Cuff + From * 1.2, ForeArm);
 	}
 }
 
