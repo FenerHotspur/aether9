@@ -88,6 +88,7 @@ No placeholder look, no asset-store look, quality over quantity.
 ## NEW EARTH BASE MAP (owner's approval, 2026-12-27 14:06 and 14:09)
 "APPROVED — BEGIN THE NEW EARTH BASE MAP." A 2 × 2 km World Partition prototype with real terrain and real collision: home, town, Earth Base, launch ramp. Rules: `Documentation/YENI_HARITA.md`.
 **Most important rule:** do not expand to 4 × 4 km until he has played the 2 × 2 km prototype himself and approved it.
+**Size is now 3 × 3 km (owner, 2026-12-28 04:00: "3x3 km yapalım").** The map grows around what is already there: home, diner, roads and town keep their coordinates. Real elevation data for the new ground, new files only (`arazi_3km.r16`), the 2 × 2 km version stays until the new one is tested; graphics memory measured before and after. 4 × 4 km is still not approved.
 Real doors and walkable interiors, no teleports or black-screen room changes. The old map is preserved and frozen, never deleted. No large-scale asset migration before the asset inventory and the backup are complete.
 One building at a time, no exceptions: the next building starts only after the current one is finished, tested in the packaged game and approved by him (2026-12-27 14:16). No random scattering: every tree, lamp, car and prop comes from the written plan with a reason.
 **Official 12-stage order (2026-12-27 14:24): `Documentation/ASAMALAR.md`. Follow exactly; never invent, skip, reorder or combine stages.** Existing UE Store/Fab assets first; no AI-made replacement assets, no downloads or purchases without his approval.
@@ -127,3 +128,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Serious production (owner, 2026-12-28 03:06)
 "Audit the entire project. Identify and fix underlying problems, not symptoms." "No placeholder-quality work presented as finished." "Do not tell me what you intend to do. Show me what you have actually completed." Text: `Documentation/gorev_ciddi_uretim_2026-12-28.txt`; findings and their state: `Documentation/DENETIM.md`. Reports list finished and tested work, then known faults; plans are not reported. Moon/Mars protection, purchases, downloads, menus and MAY rules are not lifted.
+
+## Oak Road between the towns (owner, 2026-12-28 03:30, 03:36, 03:54)
+"Yol geniş ve dolambaçlı olsun, vista geniş olsun, AAA bir müzik çalsın orada." Its own map (`/Game/Florida/MeseYolu`), takes no ground from either town; no loading screen, no text. Builders: `Tools/a9_my_hazir.py`, `a9_my_yol.py`, `a9_my_kur.py`, music `a9_my_muzik.py` (he liked it, 03:54). Fictional connection, flat like the lagoon coast. The tourist Ömeriye (35, a Viking woman from Copenhagen) will ask the way there: `Documentation/OMERIYE.md`.
