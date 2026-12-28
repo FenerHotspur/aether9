@@ -362,6 +362,17 @@ void AA9House::Disc(int32 i)
 	Record = (Record + 1) % 3; DropIn = 3.05f; M.bOn = true;
 }
 
+void AA9House::Dress(UStaticMeshComponent* C)
+{
+	if (!SkinLoose)
+	{
+		SkinLoose = C->CreateDynamicMaterialInstance(0); if (!SkinLoose) { return; }
+		const FVector O = GetActorLocation(); const double Yaw = FMath::DegreesToRadians(GetActorRotation().Yaw);
+		SkinLoose->SetVectorParameterValue(TEXT("EvYer"), FLinearColor(O.X, O.Y, O.Z, 0.f)); SkinLoose->SetVectorParameterValue(TEXT("EvYon"), FLinearColor(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.f, 0.f));
+	}
+	C->SetMaterial(0, SkinLoose); bLampDirty = true;
+}
+
 /** Odaların lambaları ve dolapların içi: tek malzeme okur. */
 void AA9House::Lamps(float Dt)
 {
@@ -377,6 +388,7 @@ void AA9House::Lamps(float Dt)
 	Skin->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3]));
 	Skin->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]);
 	Skin->SetVectorParameterValue(TEXT("Ic"), FLinearColor(In[0], In[1], In[2], 0.f));
+	if (SkinLoose) { SkinLoose->SetVectorParameterValue(TEXT("Lamba"), FLinearColor(Lamp[0], Lamp[1], Lamp[2], Lamp[3])); SkinLoose->SetScalarParameterValue(TEXT("Lamba5"), Lamp[4]); }
 	bLampDirty = bMoving;
 }
 

@@ -1,5 +1,11 @@
 // A9Farmhouse.cpp : bkz. A9Farmhouse.h. Yerler Tools/a9_cv_oda.py ve a9_cv_avlu.py ile aynıdır (Unreal'de Y ters).
 #include "Florida/A9Farmhouse.h"
+#include "Dom/JsonValue.h"
+#include "Florida/A9Loose.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
@@ -64,6 +70,14 @@ void AA9Farmhouse::BeginPlay()
 	}
 	Yard(A9Farm::Paper, FVector(35.0), [this](AA9Handy* A) { Hear(TEXT("CvKagit"), A->GetActorLocation(), 0.8f); Mark(Read, TEXT("gazete okundu")); });
 	Flock = GetWorld()->SpawnActor<AA9Flock>(AA9Flock::StaticClass(), GetActorTransform());
+	// Elde tutulan eşyalar (Tools/a9_cv_el.py yazar): her birinin yeri ve sebebi YERLESIM_DEFTERI.csv'de.
+	{
+		FString T; TArray<TSharedPtr<FJsonValue>> L; if (FFileHelper::LoadFileToString(T, *(FPaths::ProjectContentDir() / TEXT("Data/Florida/esya_ciftlik.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(T), L))
+		{
+			for (const TSharedPtr<FJsonValue>& V : L) { const TArray<TSharedPtr<FJsonValue>>& X = V->AsArray(); if (X.Num() > 6) { AA9Loose::Put(this, TEXT("Kasaba/Ciftlik"), *X[0]->AsString(), FVector(X[1]->AsNumber(), X[2]->AsNumber(), X[3]->AsNumber()), FRotator(X[4]->AsNumber(), X[5]->AsNumber(), X[6]->AsNumber())); } }
+		}
+		else { UE_LOG(LogTemp, Error, TEXT("[A9] CIFTLIK esya listesi okunamadi")); }
+	}
 	Lamps(0.f);
 }
 

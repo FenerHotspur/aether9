@@ -1,6 +1,7 @@
 // A9Walker.cpp : bkz. A9Walker.h. Yürüyüş motorun karakter hareketidir (kapsül, basamak, eğim, zıplama); girdiler Enhanced Input ile okunur, klavye ve kumanda aynı eylemleri kullanır.
 
 #include "Florida/A9Walker.h"
+#include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Ears.h"
@@ -120,6 +121,8 @@ void AA9Walker::SetupPlayerInputComponent(UInputComponent* Input)
 	E->BindAction(Acts[5], ETriggerEvent::Started, this, &AA9Walker::OnRunToggle);
 	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9Walker::OnDuck);
 	E->BindAction(Acts[7], ETriggerEvent::Started, this, &AA9Walker::OnUse);
+	E->BindAction(Acts[7], ETriggerEvent::Completed, this, &AA9Walker::OnUseEnd);
+	E->BindAction(Acts[7], ETriggerEvent::Canceled, this, &AA9Walker::OnUseEnd);
 }
 
 void AA9Walker::PawnClientRestart()
@@ -140,6 +143,7 @@ void AA9Walker::OnMove(const FInputActionValue& V)
 void AA9Walker::OnLook(const FInputActionValue& V)
 {
 	const FVector2D D = V.Get<FVector2D>();
+	if (Closer() && InHand.IsValid()) { InHand->Spin(D.X * 1.4, D.Y * 1.4, GetControlRotation()); return; }      // incelerken bakış değil eşya döner
 	AddControllerYawInput(static_cast<float>(D.X) * 0.56f); AddControllerPitchInput(static_cast<float>(-D.Y) * 0.56f);      // eski dünyanın fare hızıyla aynı his
 }
 void AA9Walker::OnStick(const FInputActionValue& V) { Stick = V.Get<FVector2D>(); }
@@ -148,7 +152,17 @@ void AA9Walker::OnRun(const FInputActionValue&) { bRun = bRunHeld = true; if (Is
 void AA9Walker::OnRunStop(const FInputActionValue&) { bRun = bRunHeld = false; }
 void AA9Walker::OnRunToggle() { bRun = !bRun; if (bRun && IsCrouched()) { UnCrouch(); } }
 void AA9Walker::OnDuck() { if (IsCrouched()) { UnCrouch(); } else { Crouch(); } }
-void AA9Walker::OnUse() { Use(); }
+void AA9Walker::OnUse()
+{
+	// Elde eşya varken bakılan kapı ya da çekmece öteki elle açılır; boşa basılırsa eşya bırakılır, basılı tutulursa göze yaklaşır.
+	if (InHand.IsValid() && !(Home.IsValid() && HomePart >= 0)) { Press = 0.f; return; }
+	Use();
+}
+void AA9Walker::OnUseEnd()
+{
+	const float P = Press; Press = -1.f;
+	if (InHand.IsValid() && P >= 0.f && P < 0.28f) { InHand->Drop(); InHand = nullptr; }
+}
 
 void AA9Walker::Rest(const FVector& EyeAt, float Yaw, bool bBed)
 {
@@ -176,6 +190,7 @@ void AA9Walker::Use()
 {
 	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
+	else if (AA9Loose* L = Cast<AA9Loose>(Look.Get())) { if (!InHand.IsValid()) { InHand = L; Press = -1.f; L->Grab(Eye->GetComponentLocation(), GetControlRotation()); } }
 	else if (AA9Handy* G = Cast<AA9Handy>(Look.Get())) { G->Take(this); }
 	else if (AA9Paper* K = Cast<AA9Paper>(Look.Get())) { K->Use(this); }
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
@@ -193,6 +208,9 @@ void AA9Walker::Landed(const FHitResult& Hit)
 void AA9Walker::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (Press >= 0.f) { Press += Dt; }
+	if (InHand.IsValid() && !GetController()) { InHand->Drop(); InHand = nullptr; Press = -1.f; }      // başka insana geçildi: el boşalır
+	if (Closer() && InHand.IsValid() && !Stick.IsNearlyZero()) { InHand->Spin(Stick.X * 170.0 * Dt, Stick.Y * 170.0 * Dt, GetControlRotation()); Stick = FVector2D::ZeroVector; }
 	if (!Stick.IsNearlyZero())
 	{
 		// Yarım çubuk ince ayar, tam çubuk hızlı dönüş.
@@ -240,17 +258,18 @@ void AA9Walker::Tick(float Dt)
 	}
 	Swim(Dt);
 	if (M->IsMovingOnGround()) { Step(Dt); }
+	if (AA9Loose* L = InHand.Get()) { L->Follow(Eye->GetComponentLocation(), GetControlRotation(), Closer(), Dt); if (L->Slipped()) { L->Drop(); InHand = nullptr; Press = -1.f; } }
 
 	// Bakılan nesne: gözün önünde 2,4 m; geniş bir top süpürülür, tam nişan gerekmez.
 	Look = nullptr;
 	TArray<FHitResult> Hits;
-	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Bak), false, this);
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Bak), false, this); if (InHand.IsValid()) { Q.AddIgnoredActor(InHand.Get()); }
 	const FVector A = Eye->GetComponentLocation(), B = A + GetControlRotation().Vector() * 240.0;
 	GetWorld()->SweepMultiByChannel(Hits, A, B, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(16.f), Q);
 	// Evin parçaları: önce tam bakılan, sonra yakınından geçilen; duvarın arkasındaki alınmaz.
 	AA9House* Was = Home.Get(); Home = nullptr; HomePart = -1;
 	{
-		FHitResult W; FCollisionQueryParams Qc(SCENE_QUERY_STAT(A9BakEv), true, this);
+		FHitResult W; FCollisionQueryParams Qc(SCENE_QUERY_STAT(A9BakEv), true, this); if (InHand.IsValid()) { Qc.AddIgnoredActor(InHand.Get()); }
 		const bool bHit = GetWorld()->LineTraceSingleByChannel(W, A, A + (B - A) * 0.9, ECC_Visibility, Qc);
 		if (AA9House* E = bHit ? Cast<AA9House>(W.GetActor()) : nullptr) { HomePart = E->PartOf(W.GetComponent()); if (HomePart >= 0) { Home = E; } }
 		if (HomePart < 0)
@@ -265,8 +284,16 @@ void AA9Walker::Tick(float Dt)
 				if (Off < Best) { Best = Off; Home = E; HomePart = k; }
 			}
 		}
+		// Küçük eşya: tam bakılan ya da bakışa çok yakın olan, kapaktan ve çekmeceden önce gelir. Eller doluyken aranmaz.
+		if (!InHand.IsValid())
+		{
+			double Best = 0.985; AA9Loose* Mine = bHit ? Cast<AA9Loose>(W.GetActor()) : nullptr;
+			if (!Mine) { for (const FHitResult& H : Hits) { if (AA9Loose* L = Cast<AA9Loose>(H.GetActor())) { const FVector To = L->Mesh->Bounds.Origin - A; const double Near = FVector::DotProduct(To.GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best && (!bHit || To.Size() < W.Distance + 25.0)) { Best = Near; Mine = L; } } } }
+			if (Mine) { Look = Mine; Home = nullptr; HomePart = -1; }
+		}
 		if (Was && Was != Home.Get()) { Was->Focus(-1); }
 		if (Home.IsValid()) { Home->Focus(HomePart); }
+		if (Look.IsValid()) { return; }
 	}
 	// Elle tutulan yer (zincir, takoz, kelepçe) aracın üstündedir: araçtan önce sorulur, bakışa en yakın olan alınır.
 	{ double Best = 0.90; for (const FHitResult& H : Hits) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const double Near = FVector::DotProduct((G->GetActorLocation() - A).GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; } }
@@ -738,3 +765,9 @@ namespace
 	FAutoConsoleCommandWithWorldAndArgs GFl(TEXT("a9.Fl"), TEXT("Yeni açık dünya: durum | git x y yaw | bak yaw pitch | kullan"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Fl));
 }
 #endif
+
+void AA9Walker::Give(AA9Loose* L)
+{
+	if (InHand.IsValid()) { InHand->Drop(); }
+	InHand = L; Press = -1.f; if (L) { L->Grab(Eye->GetComponentLocation(), GetControlRotation()); }
+}

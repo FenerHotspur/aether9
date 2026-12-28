@@ -60,7 +60,11 @@ public:
 	/** Kayıttan geri: sessizce, hareketsiz. */
 	void Restore(const TMap<FString, int32>& In);
 
+	/** Elde tutulan eşya odanın lambasını ve gününü okur (A9Loose). */
+	void Dress(UStaticMeshComponent* C);
+
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> SkinLoose;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
 	/** Hangi yer: Ev (oyuncunun evi) ya da Lokanta (Countdown Diner). Odaların sınırı, sesi ve dış lambası buna göredir. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Place = TEXT("Ev");

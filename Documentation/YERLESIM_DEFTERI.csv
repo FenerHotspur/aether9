@@ -91,3 +91,7 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Altı tavuk ve bir horoz",-547,-798,,"Kümesin telli avlusu; gece içeridedirler","sahibin resmi 06",KURGU
 6,"Posta kutusu, bahçe kapısı, toprak yol (125 m)",-566,-925,kuzey,"Yolun bağlantı yoluna çıktığı yer: postacı oraya kadar gelir","sahibin resmi 08",KURGU yer
 6,"Rıhtımın işbaşı kulübesi (4,5 x 3,3 m) ve bisiklet askılığı",-566.5,-1303,batı,"Beton sahanın doğu kenarı: işçi yoldan gelince önce buraya uğrar; kamyonun ve vincin yolunun dışında, penceresi vinci görür","sahibin resmi 09",KURGU yer
+6,"Earl'ün masasında elde tutulan eşya: tabak, çatal, konserve, iki tuzluk, iki domates",-560.1,-799,-,"Kahvaltı masası: domatesler kendi bostanından, konserve öğle yemeğinin artanı",ölçüler türünün olağan ölçüsü,KURGU yer
+6,"Beyzbol topu, oturma odasının dolabında",-558.64,-800.45,-,"Kapalı odanın sahibinin, oğlunun topu; aile fotoğrafının yanında durur, açıklanmaz","çevresi 9-9,25 inç, 5-5,25 ons (oyun kuralı)",KURGU yer
+6,"Çekiç, mutfak sandalyesinin üstünde",-560.9,-798.95,-,"Dün kümesin telini onardı, yerine koymadı",tür ölçüsü,KURGU yer
+6,"İki yarma odun, sobanın yanındaki yığının önünde",-561.7,-801.2,-,Yığından yuvarlanmış,tür ölçüsü,KURGU yer

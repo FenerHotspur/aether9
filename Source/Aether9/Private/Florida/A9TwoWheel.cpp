@@ -161,7 +161,10 @@ bool AA9TwoWheel::Fits(const FVector& P) const
 	int Kind = 0; const double Z = Road(P.X, P.Y, Kind);
 	if (Z < -1.45 || Z > GetActorLocation().Z * 0.01 + 0.45) { return false; }
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiEngel), false, this); if (Driver) { Q.AddIgnoredActor(Driver); }
-	return !GetWorld()->OverlapBlockingTestByChannel(FVector(P.X, -P.Y, Z + 0.72) * 100.0, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(24.f), Q);
+	const FVector Where = FVector(P.X, -P.Y, Z + 0.72) * 100.0;
+	if (GetWorld()->OverlapBlockingTestByChannel(Where, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(24.f), Q)) { return false; }
+	Q.bTraceComplex = true;      // basit çarpışması olmayan model de katıdır (sahip, 28 Aralık 20:48: bisiklet araçların içinden geçiyordu)
+	return !GetWorld()->OverlapBlockingTestByChannel(Where, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(20.f), Q);
 }
 
 void AA9TwoWheel::Play(const TCHAR* Name, float Volume, float Pitch) const

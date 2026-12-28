@@ -1,6 +1,9 @@
 #include "Florida/A9Passer.h"
 
 #include "Components/AudioComponent.h"
+#include "Components/BoxComponent.h"
+#include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -16,7 +19,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Pass, Log, All);
 
 AA9Passer::AA9Passer()
 {
-	PrimaryActorTick.bCanEverTick = true; Skin = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Sac")); RootComponent = Skin; Skin->SetMobility(EComponentMobility::Movable); Skin->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	PrimaryActorTick.bCanEverTick = true; Skin = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Sac")); RootComponent = Skin; Skin->SetMobility(EComponentMobility::Movable); Skin->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Hull = CreateDefaultSubobject<UBoxComponent>(TEXT("Govde")); Hull->SetupAttachment(Skin); Hull->SetCollisionProfileName(TEXT("BlockAllDynamic")); Hull->CanCharacterStepUpOn = ECB_No;
 }
 
 double AA9Passer::Floor(const FVector2D& P, double From) const
@@ -29,7 +33,8 @@ void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 {
 	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { Destroy(); return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
 	if (!M) { UE_LOG(LogA9Pass, Error, TEXT("[A9] EKSIK MODEL: %s"), *R.Mesh); bDone = true; return; }
-	Skin->SetStaticMesh(M); Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
+	Skin->SetStaticMesh(M); { const FBox X = M->GetBoundingBox(); const FVector E = X.GetExtent(); Hull->SetBoxExtent(FVector(E.X * 0.97, E.Y * 0.90, FMath::Max(E.Z - 18.0, 20.0))); Hull->SetRelativeLocation(X.GetCenter() + FVector(0, 0, 16.0)); Front = X.Max.X * 0.01; Half = E.Y * 0.01; }
+	Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
 	auto Loop = [this](const FString& N, float Full, float Fall) -> UAudioComponent*
 	{
 		USoundBase* S = LoadObject<USoundBase>(nullptr, *N, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { UE_LOG(LogA9Pass, Warning, TEXT("[A9] EKSIK SES: %s"), *N); return nullptr; }
@@ -52,10 +57,16 @@ void AA9Passer::Tick(float Dt)
 	if (const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0))
 	{
 		const FVector2D D = FVector2D(Me->GetActorLocation()) * 0.01 - Here; const double Fwd = FVector2D::DotProduct(D, Nose), Side = FMath::Abs(D.X * Nose.Y - D.Y * Nose.X);
-		if (Fwd > 0.0 && Fwd < 55.0 && Side < 1.7) { const double MeV = FVector2D::DotProduct(FVector2D(Me->GetVelocity()) * 0.01, Nose); Want = FMath::Min(Want, FMath::Max(MeV, 0.0) + FMath::Sqrt(2.0 * 2.4 * FMath::Max(Fwd - 7.0, 0.0))); if (Fwd < 24.0 && HornIn <= 0.f) { HornIn = 7.f; if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_0"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, GetActorLocation() + FVector(0, 0, 80), 0.8f, 1.f, 1.f); } } AA9Birds::Scare(this, GetActorLocation(), 6000.f); } }
+		if (Fwd > 0.0 && Fwd < 55.0 && Side < Half + 0.75) { const double MeV = FVector2D::DotProduct(FVector2D(Me->GetVelocity()) * 0.01, Nose); Want = FMath::Min(Want, FMath::Max(MeV, 0.0) + FMath::Sqrt(2.0 * 2.4 * FMath::Max(Fwd - Front - 3.0, 0.0))); if (Fwd < 24.0 && HornIn <= 0.f) { HornIn = 7.f; if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_0"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (UA9Ears* E = UA9Ears::Get(this)) { E->Strike(S, GetActorLocation() + FVector(0, 0, 80), 0.8f, 1.f, 1.f); } } AA9Birds::Scare(this, GetActorLocation(), 6000.f); } }
 		else if (Fwd > 0.0 && Fwd < 30.0 && Side < 4.0) { Want = FMath::Min(Want, Top * 0.7); }
 	}
 	const double Was = V; V += FMath::Clamp(Want - V, -4.5 * Dt, 1.7 * Dt); V = FMath::Max(V, 0.0); const double Acc = (V - Was) / Dt;
+	// Son güvence: gövde bu karede oyuncunun üstüne gelecekse araç olduğu yerde durur. Hiçbir araç kimsenin içinden geçmez.
+	if (V > 0.05)
+	{
+		const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0); const FVector2D N2 = Here + Nose * (V * Dt + 0.25); const FTransform X(FRotator(0.0, Yaw, 0.0), FVector(N2.X * 100.0, N2.Y * 100.0, Z)); const FVector E = Hull->GetUnscaledBoxExtent();
+		if (Me) { const FVector L = X.InverseTransformPosition(Me->GetActorLocation()) - Hull->GetRelativeLocation(); if (FMath::Abs(L.X) < E.X + 90.0 && FMath::Abs(L.Y) < E.Y + 38.0 && FMath::Abs(L.Z) < E.Z + 120.0 && L.X > 0.0) { if (V > 0.5) { UE_LOG(LogA9Pass, Display, TEXT("[A9] GECEN oyuncunun onunde durdu, bosluk %.0f cm"), L.X - E.X); } V = 0.0; } }
+	}
 	const double Turn = FMath::Clamp(Err * 1.6, -V * 9.0, V * 9.0); Yaw += Turn * Dt; const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw))); Here += Dir * V * Dt;
 	const double F = Floor(Here, Z), B = Floor(Here - Dir * Base, Z); Z = bSet ? FMath::FInterpTo(Z, F, static_cast<double>(Dt), 16.0) : F; bSet = true;
 	Tilt = FMath::FInterpTo(Tilt, FMath::RadiansToDegrees(FMath::Atan2(F - B, Base * 100.0)), static_cast<double>(Dt), 10.0); Nod = FMath::FInterpTo(Nod, Acc * 0.55, static_cast<double>(Dt), 4.0); Lean = FMath::FInterpTo(Lean, FMath::DegreesToRadians(Turn) * V * 0.45, static_cast<double>(Dt), 4.0);
@@ -63,3 +74,13 @@ void AA9Passer::Tick(float Dt)
 	if (Hum) { Hum->SetVolumeMultiplier(0.35f + 0.35f * static_cast<float>(FMath::Clamp(Acc / 1.5, 0.0, 1.0)) + 0.012f * static_cast<float>(V)); Hum->SetPitchMultiplier(0.62f + 0.034f * static_cast<float>(V)); }
 	if (Tyre) { Tyre->SetVolumeMultiplier(0.02f + 0.045f * static_cast<float>(V)); Tyre->SetPitchMultiplier(0.75f + 0.022f * static_cast<float>(V)); }
 }
+
+// a9.Gecen dur|karsi <ileride m> [arac] | temizle      Sınama: bisikletin önüne duran ya da üstüne gelen araç.
+static FAutoConsoleCommandWithWorldAndArgs GA9GecenCmd(TEXT("a9.Gecen"), TEXT("Gecen arac sinamasi: dur|karsi <m> [arac] | temizle"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+{
+	const APawn* Me = W ? UGameplayStatics::GetPlayerPawn(W, 0) : nullptr; if (!Me || !A.Num()) { return; }
+	if (A[0] == TEXT("temizle")) { for (TActorIterator<AA9Passer> It(W); It; ++It) { It->Destroy(); } return; }
+	const double M = A.Num() > 1 ? FCString::Atod(*A[1]) : 25.0; const int32 Ride = A.Num() > 2 ? FCString::Atoi(*A[2]) : 0; const FVector2D P = FVector2D(Me->GetActorLocation()) * 0.01, F = FVector2D(Me->GetActorForwardVector()).GetSafeNormal();
+	AA9Passer* G = W->SpawnActor<AA9Passer>(); if (!G) { return; }
+	if (A[0] == TEXT("dur")) { G->Go(Ride, { P + F * M, P + F * (M + 9.0) }, 12.0); } else { G->Go(Ride, { P + F * M, P - F * 60.0 }, 40.0); }
+}));

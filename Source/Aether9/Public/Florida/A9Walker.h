@@ -37,8 +37,13 @@ public:
 	/** Yatakta uyanır: gözler açılır, kalkmak için E / X. */
 	void Wake(const FVector& EyeAt, float Yaw, float Pitch);
 	bool Resting() const { return Seat != 0; }
+	/** Elde tutulan eşya. */
+	class AA9Loose* Holding() const { return InHand.Get(); }
+	void Give(class AA9Loose* L);
 
 private:
+	bool Closer() const { return Press > 0.28f; }
+	TWeakObjectPtr<class AA9Loose> InHand; float Press = -1.f;
 	void OnMove(const FInputActionValue& V);
 	void OnLook(const FInputActionValue& V);
 	void OnStick(const FInputActionValue& V);
@@ -47,7 +52,7 @@ private:
 	void OnRunStop(const FInputActionValue& V);
 	void OnRunToggle();
 	void OnDuck();
-	void OnUse();
+	void OnUse(); void OnUseEnd();
 	void Step(float Dt);
 	void Swim(float Dt);
 	UInputAction* Make(const TCHAR* Name, bool bAxis);

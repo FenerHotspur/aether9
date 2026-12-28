@@ -48,3 +48,4 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Yem kovası, altı tavuk, horoz | Yem serpilir, tavuklar koşar ve gagalar; hızlı yaklaşınca ürkerler; horoz sabah sık öter | baş sabitleme, adım | kodda, denenmedi |
 | Bisikletin zili | H / Y: iki kez çınlar | - | kodda, denenmedi |
 | İşbaşı saati, kart, yük kâğıdı, eldiven, baret, Earl'ün dolabı | Kart yarığa girer, kol iner, damga vurur; pano göze kalkar okunur; eldiven alınır | - | kodda, denenmedi |
+| **Elde tutulan eşya, Dünya haritası (`AA9Loose`):** top, domates, tabak, çatal, konserve, tuzluk, çekiç, odun | Bakıp basınca alınır; bir daha basınca bırakılır, el savruluyorsa fırlar; basılı tutunca göze yaklaşır ve bakış onu çevirir; öteki el kapı ve çekmece açar | kütleye göre ağırlaşan yay, kendi malzemesinin gerçek kaydı, altındaki yüzeye düşen gölge, kayıtta kalan yer | kodda, denenmedi |

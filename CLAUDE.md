@@ -183,3 +183,7 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## Gameplay design bible (owner, 2026-12-28 20:29)
 "İşimize yarayacak herşeyi öğren, al, adapte et." 38 pages and the implementation brief read in full: what is used, what is not and why is in `Documentation/OYUN_KITABI.md`. Read it before a new mission or mechanic. Working systems are not rebuilt to match its class names. "Mekanik ve hikaye anlamında patron sensin" (20:11): story and mechanics are decided by Ada; the measure is Half-Life: Alyx.
+
+## Every object can be held; the Moon is earned (owner, 2026-12-28 20:38 and 20:46)
+20:38, interaction directive: every object has a real physical interaction, hand-based, the same rules everywhere, built on what exists. In the Earth map this is `AA9Loose` (one key: take, put down, swing to throw, hold to inspect); it starts in Earl's house and goes to every finished room. Moon base code (`UA9Touch`) is not changed.
+20:46: "Serbest oyunda da KİLİTLİ ... oyunun yol haritası bu, önce ayı hak etmek, teknolojiyi geliştirmemiz lazım." The Moon mission readiness system decides when the Moon opens, in the story and in free roam. Requirements are read from real gameplay records, never from a checkbox. This is his permission for a check at the launch gate, not for changes to the Moon world. The lock is switched on only when every requirement can really be earned in the game. Plan and state: `Documentation/AY_HAZIRLIK.md`.

@@ -32,6 +32,27 @@ def _():
     t=iceri(KF+'T_FL3_Zemin_Ciftlik.png','UcKm/Zemin','T_FL3_Zemin')
     for k,v in O.items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t,False)
+@adim('Elde tutulan eşyalar')
+def _():
+    # odanın malzemesinin kopyası; tek fark: ışık haritası yerine odanın yansıma küresinin en yumuşak basamağından, yüzün baktığı yönden okunan ışık. Eşya nereye giderse oranın yönlü ışığını alır.
+    global b_
+    FY='Kasaba/Ciftlik';Y=BY_AYRI['Ciftlik']['yansi'];b_=_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_Esya'")]
+    i=b_.index("L=m.h('''float w,h;");j=b_.index("La=m.h('return x.a;'")
+    Y_="""float2 c=float2(.5-atan2(q.y,abs(q.x)+abs(q.y)<1e-4?1e-3:q.x)*.15915494,acos(clamp(q.z,-1.,1.))*.31830989);float3 g=t.SampleLevel(tSampler,c,5.5).rgb,l=y.SampleLevel(tSampler,c,5.5).rgb;g=g*g*2.;l=l*l*2.;
+float2 d=(wp.xy-ey.xy)*.01;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x);float ic=step(-5.3,p.x)*step(p.x,5.3)*step(-3.75,p.y)*step(p.y,3.75);float Eg=lerp(1.1+.7*saturate(q.z),dot(g,float3(.3,.59,.11))/.55,ic),El=dot(l,float3(.3,.59,.11))/.55*ic;return float4(pow(max(Eg,1e-5)*2.,.25),0.,0.,pow(max(El,1e-5)*.25,.25));"""
+    yeni="wp9=m.n('WorldPosition');vg9=m.n('VertexNormalWS');vq=lambda ad,v=(0.,0.,0.,0.):m.n('VectorParameter',parameter_name=ad,default_value=unreal.LinearColor(*v));ey9,en9=vq('EvYer'),vq('EvYon',(1.,0.,0.,0.));q9=m.h('float3 n=normalize(v);return float3(n.x*en.x+n.y*en.y,n.x*en.y-n.y*en.x,n.z);',unreal.CustomMaterialOutputType.CMOT_FLOAT3,v=vg9,en=en9);L=m.h(%r,unreal.CustomMaterialOutputType.CMOT_FLOAT4,t=m.n('TextureObject',texture=D2['YansiGun'],sampler_type=LIN),y=m.n('TextureObject',texture=D2['YansiLamba'],sampler_type=LIN),q=q9,wp=wp9,ey=ey9,en=en9);"%Y_
+    b_=(b_[:i]+yeni+b_[j:]).replace('def ic_mal2(','def ic_mal_el(');exec('if 1:\n'+b_,globals())
+    D2={k:unreal.load_asset(G+FY+'/T_CV_'+k) for k in('Esya','Kabart','Isik','YansiGun','YansiLamba')};assert all(D2.values()),D2
+    ME=ic_mal_el('M_CV_El',FY,D2,'l0','float bz=0.;float fr=0.;',Y['kutu'],Y['yer'],Y.get('asin',''),Y.get('kabart',1.),Y.get('mat',0.))
+    ES=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);SH=unreal.ScriptCollisionShapeType
+    for ad,sk in(('Top',SH.SPHERE),('Domates',SH.SPHERE),('Tabak',SH.NDOP26),('Catal',SH.BOX),('Konserve',SH.NDOP26),('Tuzluk',SH.NDOP26),('Cekic',None),('Odun',SH.NDOP26)):
+        x=model(KSO+'SM_CV_E_%s.fbx'%ad,'SM_CV_E_'+ad,FY,ME,False);ES.remove_collisions(x)
+        if sk is None: ES.set_convex_decomposition_collisions(x,4,16,100000)
+        else: ES.add_simple_collisions(x,sk)
+        x.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_SIMPLE_AND_COMPLEX);eal.save_loaded_asset(x,False);R.setdefault('esya',[]).append([ad,ES.get_simple_collision_count(x),ES.get_convex_collision_count(x)])
+    m=MatF('M_FL_EsyaGolge','Kasaba',blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT);uv=m.n('TextureCoordinate');k9=m.n('ScalarParameter',parameter_name='Koyu',default_value=.6,use_custom_primitive_data=True,primitive_data_index=0)
+    m.cik(m.h('return float3(0.,0.,0.);'),'MP_EMISSIVE_COLOR');m.cik(m.h('float r=length(uv-.5)*2.;float a=saturate(1.-r);return k*a*a*(3.-2.*a);',F1,uv=uv,k=k9),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False)
+    for f in sorted(glob.glob(P+'Kaynak_Varliklar/08_Ses/Ev/SW_FL_Vur*.wav')+glob.glob(P+'Kaynak_Varliklar/08_Ses/Ev/SW_FL_El*.wav')): w=iceri(f,'Ses',os.path.basename(f)[:-4]);eal.save_loaded_asset(w,False)
 @adim('Çiftliğin sesleri')
 def _():
     for f in sorted(glob.glob(KF+'AgirKurtarma/gorev/ses/SW_AK_*.wav')):

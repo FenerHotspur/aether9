@@ -24,6 +24,7 @@ private:
 	double Floor(const FVector2D& P, double From) const;
 	TArray<FVector2D> Way; int32 At = 1; double V = 0.0, Top = 14.0, Base = 2.7, Yaw = 0.0, Z = 0.0, Lean = 0.0, Nod = 0.0, Tilt = 0.0; float HornIn = 0.f, Age = 0.f; bool bDone = false, bSet = false;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Skin;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<class UBoxComponent> Hull; double Front = 2.0, Half = 0.9;
 	UPROPERTY() TObjectPtr<UAudioComponent> Hum;
 	UPROPERTY() TObjectPtr<UAudioComponent> Tyre;
 	int32 Motor = 0;

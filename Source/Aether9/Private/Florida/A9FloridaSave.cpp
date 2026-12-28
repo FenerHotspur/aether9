@@ -2,6 +2,7 @@
 
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9Car.h"
+#include "Florida/A9Loose.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Recovery.h"
@@ -48,6 +49,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	for (TActorIterator<AA9Door> It(W); It; ++It) { if (It->IsOpen()) { Doors.Add(Key(It->GetActorLocation())); } }
 	for (TActorIterator<AA9Car> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
+	for (TActorIterator<AA9Loose> It(W); It; ++It) { if (It->Moved() && !It->IsHeld()) { Cars.Add(It->Key().ToString(), It->GetActorTransform()); } }
 	if (const UA9Recovery* Haul = UA9Recovery::Get(W)) { Haul->Remember(*this); }
 	return true;
 }
@@ -63,6 +65,7 @@ void UA9FloridaSave::Write(UWorld* W)
 		if (const FTransform* T = Cars.Find(Key(It->Born))) { It->SetActorLocationAndRotation(T->GetLocation() + FVector(0.0, 0.0, 8.0), T->GetRotation(), false, nullptr, ETeleportType::ResetPhysics); }
 	}
 	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { if (const FTransform* T = Cars.Find(Key(It->Born))) { It->Put(*T); } }
+	for (TActorIterator<AA9Loose> It(W); It; ++It) { if (const FTransform* T = Cars.Find(It->Key().ToString())) { It->Place(*T); } }
 }
 
 UA9FloridaSave* UA9FloridaSave::Load()
