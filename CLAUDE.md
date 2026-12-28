@@ -193,3 +193,6 @@ He is **Earl** (people sheet A9-HUM-032, 28 Dec 18:57); the house stands inland 
 
 ## Movement and collision (owner, 2026-12-28 21:29)
 "Her şeyi oku, öğren, adapte ol, hatırla, oyuna uygula." The open world engineering bible, 17 pages, is read in full: `Documentation/HAREKET_KITABI.md`. Read it before any new map, room, vehicle or movement work. Every finished place passes `Tools/a9_yuru_sina.py` (rooms reachable) and `a9.Duvar` in the game (no blocker without a visible surface). A coordinate in code that describes a room is measured in the game, not memorised.
+
+## Haptics (owner, 2026-12-28 22:20)
+"Every physical event the player should feel must have a meaningful, hardware-appropriate response." One engine for all machines, fed only by real physics: `Documentation/DOKUNMA_MOTORU.md`. A new vehicle gives its telemetry to `UA9Haptics::Feed` and gets a profile in `Content/Data/Haptics/profiller.json`; it never calls the gamepad itself. One vehicle at a time, heavy truck first, each one measured in the game with `a9.Titresim izle`. Moon and Mars vehicles stay unconnected until he approves changes there.
