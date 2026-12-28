@@ -44,6 +44,7 @@ public:
 	FVector Hook() const { return P * 100.0; }
 	AA9Cargo* Load_() const { return Held.Get(); }
 	bool Busy() const { return bAuto; }
+	FVector Axis() const;      // dönme ekseninin dünyadaki yeri
 	/** Salınım, m. */
 	double Sway() const { return V.Size2D(); }
 
@@ -80,6 +81,6 @@ private:
 	/** Kanca bloğunun yeri ve hızı, dünyada m. */
 	FVector P = FVector::ZeroVector, V = FVector::ZeroVector, TipWas = FVector::ZeroVector, AutoAt = FVector::ZeroVector;
 	float Legs = 0.f, LegsTo = 0.f, TagTo = 0.f, TagT = 0.f, Bell = 0.f, Kol[3] = { 0.f, 0.f, 0.f }, Engine = 0.f;
-	double Over = 0.0, LastBump = -9.0; float ScareIn = 0.f;
+	float Strain = 0.f; double Over = 0.0, LastBump = -9.0; float ScareIn = 0.f;
 	bool bBoom = false, bSet = false, bAuto = false, bRested = false, bHeld = false;
 };

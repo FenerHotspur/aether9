@@ -29,7 +29,7 @@ namespace
 	const TCHAR* const CraneRoot = TEXT("/Game/Florida/AgirKurtarma/");
 	constexpr double BlockKg = 320.0, HookDrop = 0.68, SlewMax = 4.0, BoomMax = 1.6, CableMax = 0.32;      // kg; bloktan kancaya m; derece/sn; derece/sn; m/sn. Hızlar KABUL (25 tonluk sınıf)
 	const FVector BoomFoot(-263, 0, 192), SlewAt(-355, 0, 0), RoofAt(-470, 0, 408);
-	constexpr double BoomLong = 1218.0;
+	constexpr double BoomLong = 1218.0, Counter = 6000.0 * 2.6;      // karşı ağırlık (kg·m): 6 t, eksenin 2,6 m gerisinde. Tahmindir, REALISM_REGISTER
 	UStaticMeshComponent* Piece(AActor* Of, USceneComponent* On, const TCHAR* Name, const FVector& At)
 	{
 		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(FString(CraneRoot) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -55,6 +55,8 @@ void AA9Cargo::BeginPlay()
 }
 
 AA9Crane::AA9Crane() { Ride = 3; }
+
+FVector AA9Crane::Axis() const { return Skin->GetComponentTransform().TransformPosition(SlewAt); }
 
 void AA9Crane::Build()
 {
@@ -269,9 +271,11 @@ void AA9Crane::Tick(float Dt)
 	if (bAuto)
 	{
 		auto To = [](double Err, double Band) { return static_cast<float>(FMath::Clamp(Err / Band, -1.0, 1.0)); };
-		C0 = To(FMath::FindDeltaAngleDegrees(Slew, AutoAt.X), 6.0); C1 = To(AutoAt.Y - Boom, 2.0); C2 = To(Cable - AutoAt.Z, 0.5);
+		double Far = FMath::FindDeltaAngleDegrees(Slew, AutoAt.X); const double S0 = FMath::UnwindDegrees(Slew), S1 = FMath::UnwindDegrees(AutoAt.X);
+		if (Held.IsValid() && S0 * S1 < 0.0 && FMath::Abs(S0) + FMath::Abs(S1) > 40.0) { Far = (S0 < 0.0 ? -1.0 : 1.0) * (360.0 - FMath::Abs(S0) - FMath::Abs(S1)); }      // yük kabinin ve çekicinin üstünden değil, vincin arkasından dolaşır
+		C0 = To(Far, 6.0); C1 = To(AutoAt.Y - Boom, 2.0); C2 = To(Cable - AutoAt.Z, 0.5);
 		// Yük önce yükselir, sonra döner, yerine gelince iner: taban, yolun üstündeki en yüksek aracı (3,3 m) geçer.
-		if (const AA9Cargo* L = Held.Get(); L && FMath::Abs(FMath::FindDeltaAngleDegrees(Slew, AutoAt.X)) > 2.5)
+		if (const AA9Cargo* L = Held.Get(); L && FMath::Abs(Far) > 2.5)
 		{
 			const double Bottom = P.Z - L->Ring * 0.01 - HookDrop - Skin->GetComponentLocation().Z * 0.01, Up = Cable - (3.3 - Bottom);
 			C2 = To(Cable - FMath::Min(Up, AutoAt.Z), 0.5); if (Bottom < 3.0 && Cable > 1.3) { C0 = 0.f; C1 = To(FMath::Max(AutoAt.Y, 60.0) - Boom, 2.0); }
@@ -279,6 +283,7 @@ void AA9Crane::Tick(float Dt)
 		else if (L && FMath::Abs(SlewV) > 0.4 && AutoAt.Z > Cable) { C2 = 0.f; }      // dönüş durmadan inilmez
 		if (FMath::Abs(C0) + FMath::Abs(C1) + FMath::Abs(C2) < 0.02f) { bAuto = false; UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC hedefte")); }
 	}
+	if (C1 < 0.f && Strain > 1.f) { C1 = 0.f; }      // devirme sınırında bom daha yatmaz
 	const bool bTaut = Held.IsValid() && Tension > 9.81 * BlockKg * 1.5; if (bTaut && Legs < 0.98f && C2 > 0.f) { C2 = 0.f; }
 	const double Heavy = Held.IsValid() ? 0.55 : 1.0;
 	SlewV = FMath::FInterpTo(SlewV, C0 * SlewMax * Heavy, Dt, 1.3); BoomV = FMath::FInterpTo(BoomV, C1 * BoomMax * Heavy, Dt, 2.0); CableV = FMath::FInterpTo(CableV, -C2 * CableMax * (Held.IsValid() ? 0.7 : 1.6), Dt, 4.0);
@@ -309,8 +314,8 @@ void AA9Crane::Tick(float Dt)
 	auto Dial = [this](const TCHAR* N, double Deg) { if (UStaticMeshComponent* C = Part.FindRef(N)) { C->SetRelativeRotation(FQuat(-FVector::XAxisVector, FMath::DegreesToRadians(Deg))); } };
 	Dial(TEXT("Ibre_Aci"), -60.0 + 120.0 * Boom / 90.0); Dial(TEXT("Ibre_Yuk"), -60.0 + 120.0 * FMath::Clamp(Tension / 9810.0 / 25.0, 0.0, 1.0));
 	// Zil: yükün devirme etkisi, ayaklı vincin taşıyabileceğinin beşte dördünü geçince çalar.
-	const FVector Pivot_ = Skin->GetComponentTransform().TransformPosition(SlewAt); const double Reach_ = FVector::Dist2D(T1, Pivot_) * 0.01, Moment = Tension * FMath::Max(Reach_ - 2.0, 0.0), Hold_ = R.Mass * 9.81 * (Legs > 0.98f ? 2.3 : 1.0);
-	Bell = Held.IsValid() && Moment > Hold_ * 0.8 ? 1.f : 0.f;
+	const FVector Pivot_ = Skin->GetComponentTransform().TransformPosition(SlewAt); const double Reach_ = FVector::Dist2D(T1, Pivot_) * 0.01, Moment = Tension * FMath::Max(Reach_ - 2.36, 0.0), Hold_ = 9.81 * (R.Mass * (Legs > 0.98f ? 2.36 : 1.0) + Counter);
+	Strain = Held.IsValid() ? static_cast<float>(Moment / Hold_) : 0.f; Bell = Strain > 0.8f ? 1.f : 0.f;
 	if (!Driver) { for (auto& It : Loops) { if (It.Value) { It.Value->SetVolumeMultiplier(0.001f); } } }
 }
 
@@ -328,7 +333,7 @@ void AA9Crane::Sound(float Dt)
 FString AA9Crane::Report() const
 {
 	const FVector T1 = Tip() * 0.01, D = P - T1; const FRotator Q = GetActorRotation();
-	return FString::Printf(TEXT("VINC donus %.1f bom %.1f halat %.2f kanca %.2f %.2f %.2f salinim %.2f m gerilim %.1f t ayak %.2f egim %.2f yalpa %.2f yuk %d dayali %d zil %.0f zorlanma %.2f"), Slew, Boom, Cable, P.X, P.Y, P.Z - HookDrop, FVector2D(D.X, D.Y).Size(), Tension / 9810.0, Legs, Q.Pitch, Q.Roll, Held.IsValid() ? 1 : 0, bRested ? 1 : 0, Bell, Over);
+	return FString::Printf(TEXT("VINC donus %.1f bom %.1f halat %.2f kanca %.2f %.2f %.2f salinim %.2f m gerilim %.1f t ayak %.2f egim %.2f yalpa %.2f yuk %d dayali %d zil %.0f zorlanma %.2f devirme %.2f"), Slew, Boom, Cable, P.X, P.Y, P.Z - HookDrop, FVector2D(D.X, D.Y).Size(), Tension / 9810.0, Legs, Q.Pitch, Q.Roll, Held.IsValid() ? 1 : 0, bRested ? 1 : 0, Bell, Over, Strain);
 }
 
 static FAutoConsoleCommandWithWorldAndArgs GCrane(TEXT("a9.Vinc"), TEXT("Vinc denemesi: a9.Vinc ayak | bagla | birak | durum | hedef donus bom halat | ustune (yukun halkasina git) | dorseye | bak x y z hx hy hz [aci]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)

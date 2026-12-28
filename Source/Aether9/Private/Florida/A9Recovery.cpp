@@ -31,7 +31,7 @@ namespace A9Haul
 {
 	const TCHAR* const Home = TEXT("/Game/Florida/AgirKurtarma/");
 	/** Rıhtımdaki saha (YERLESIM_DEFTERI.csv): vinç batıdan doğuya, rıhtıma paralel; yük güneyde, dorse kuzeyde. Metre, derece. */
-	const FVector2D CraneAt(-600.0, -1306.0), LoadAt(-596.45, -1299.4), BedAt(-600.67, -1312.5);      // vincin dönme ekseni x -596,45: yük ve dorse 6,5 m yarıçapta (10,9 t bu sınıfın kaldırabildiği yer)
+	const FVector2D CraneAt(-600.0, -1306.0), LoadAt(0.0, -1299.4), BedAt(0.0, -1312.5);      // x sahada ölçülür: yük ve dorsenin tablası vincin dönme ekseniyle aynı hizada, 6,5 m yarıçapta
 	const double YardYaw = 180.0;
 	/** Yol: rıhtım, batı yolu, geçit yolu (SR), A1A, üs yolu, kapı, beton saha. */
 	const FVector2D Way[] = { { -620, -1312.5 }, { -676, -1310 }, { -704, -1294 }, { -728, -1282 }, { -848, -1279 }, { -865, -1262 }, { -865, -948 }, { -848, -930 }, { -700, -929 }, { -400, -931 }, { 60, -935 }, { 108, -932 }, { 140, -912 }, { 155, -880 }, { 158, -850 }, { 146, -770 }, { 160, -749.5 }, { 500, -745 }, { 780, -740.5 }, { 799, -752 }, { 796, -778 }, { 776, -804 }, { 745, -806 } };
@@ -308,10 +308,13 @@ void UA9Recovery::Tick(float Dt)
 			const double Z = Ground(A9Haul::CraneAt.X, A9Haul::CraneAt.Y); if (Z < -9.0e5) { return; }
 			const FRotator F(0.0, A9Haul::YardYaw, 0.0); FActorSpawnParameters P; P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; UWorld* W = GetWorld();
 			Crane = W->SpawnActor<AA9Crane>(FVector(A9Haul::CraneAt * 100.0, Z + 130.0), F, P);
-			Load = W->SpawnActor<AA9Cargo>(FVector(A9Haul::LoadAt * 100.0, Ground(A9Haul::LoadAt.X, A9Haul::LoadAt.Y) + 205.0), F, P);
-			const FVector Tr(A9Haul::BedAt.X - 15.025, A9Haul::BedAt.Y, 0.0);
-			One = W->SpawnActor<AA9HeavyTruck>(FVector(Tr.X * 100.0, Tr.Y * 100.0, Ground(Tr.X, Tr.Y) + 125.0), F, P);
-			Bed = W->SpawnActor<AA9Lowboy>(FVector(A9Haul::BedAt * 100.0, Ground(A9Haul::BedAt.X, A9Haul::BedAt.Y) + 90.0), F, P);
+			// Dönme ekseni ve tablanın yeri modellerin kendisinden okunur: elle yazılan sayı dorseyi 13 m uzağa koymuştu (28 Aralık 15:12, sahip gördü).
+			const double Ax = Crane->Axis().X * 0.01, Fwd = F.RotateVector(FVector::ForwardVector).X;
+			Load = W->SpawnActor<AA9Cargo>(FVector(Ax * 100.0, A9Haul::LoadAt.Y * 100.0, Ground(Ax, A9Haul::LoadAt.Y) + 205.0), F, P);
+			const double Tx = Ax + Fwd * 8.0; One = W->SpawnActor<AA9HeavyTruck>(FVector(Tx * 100.0, A9Haul::BedAt.Y * 100.0, Ground(Tx, A9Haul::BedAt.Y) + 125.0), F, P);
+			const double PinX = Ax + Fwd * 4.22; One->SetActorLocation(One->GetActorLocation() + FVector(PinX * 100.0 - One->Plate().X, 0.0, 0.0), false, nullptr, ETeleportType::ResetPhysics);      // tablanın ortası pimin 4,22 m gerisinde
+			const double Bx = PinX - Fwd * 6.025; Bed = W->SpawnActor<AA9Lowboy>(FVector(Bx * 100.0, A9Haul::BedAt.Y * 100.0, Ground(Bx, A9Haul::BedAt.Y) + 90.0), F, P);
+			UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV saha: eksen %.2f, yuk %.2f, pim %.2f, cekici %.2f"), Ax, Load->GetActorLocation().X * 0.01, PinX, One->GetActorLocation().X * 0.01);
 			bSet = true; In = 0.f; return;
 		}
 		if (Sub == 0 && In > 1.2f) { One->Warmed(82.0); if (!Bed->Coupled()) { Bed->Couple(One); } Crane->Work(TEXT("ayak")); Sub = 1; }

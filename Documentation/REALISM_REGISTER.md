@@ -323,3 +323,9 @@ Every row marked wrong or decorative is work, not a feature.
 - Kurgu: gazetenin adı, "radyoda uğultu" haberi. Sayfada RECONSTRUCTION yazar.
 - Gece göğü (`Tools/a9_ev_yildiz.py`): 55 parlak yıldız, Ay'ın yeri ve doğuş saati ephem ile hesaplandı. Sönük yıldızların yeri doldurmadır.
 - Sınır: gökyüzü 60 dereceye kadar çizilir; ev bütün gecelerde aynı yıldızları kullanır.
+
+## Sahadaki vinç (Ağır Kurtarma, 28 Aralık 2026)
+- Model: 22 t kamyon vinç, ayaklar açıkken devrilme çizgisi eksenden 2,36 m; yükün devirme etkisi (halat kuvveti × devrilme çizgisine uzaklık) ağırlığın ve karşı ağırlığın tutma etkisine bölünür. Beşte dördünde zil çalar, birde bom daha fazla yatmaz.
+- Tahmin: karşı ağırlık 6 t, eksenin 2,6 m gerisinde (kaynaktan alınmadı). Sınırda bomun durması yardımdır; o yılların pek çok vincinde yalnız zil ve yük tablosu vardı (kaynağı henüz doğrulanmadı).
+- Yük kabinin üstünden geçirilmez, arkadan dolaşır.
+- Durum: oyunda denenecek.
