@@ -6,7 +6,7 @@ exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_IS_Kur'))
 import glob
 @adim('Dondurmalar ve levha')
 def _():
-    TX={}
+    import glob;TX={}
     for ad in('Dondurma','Levha'):
         t=iceri(KF+'Ismaend/T_IS_%s.png'%ad,'Ismaend','T_IS_'+ad)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=2048).items(): t.set_editor_property(k,v)
