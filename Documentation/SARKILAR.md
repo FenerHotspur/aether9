@@ -1,8 +1,8 @@
 # Calvin Monroe'nun şarkıları (sahibin isteği, 2026-12-28 04:39 ve 04:41: "Daha ciddi şarkılar yaz")
 
-Üç şarkının sözü ve müziği bizimdir; hiçbir gerçek şarkıdan söz ya da ezgi alınmadı. Calvin Monroe kurgusal bir
+Şarkıların sözü ve müziği bizimdir; hiçbir gerçek şarkıdan söz ya da ezgi alınmadı. Calvin Monroe kurgusal bir
 gece radyocusudur. Şarkılarda şaka yoktur; uçan vinç esprisi yalnız garajdaki tabelada kalır.
-Durum: sözler yazıldı. Çalgı kaydı ve şarkı sesi oyuna girmeden önce burada "yapıldı" diye işaretlenir.
+Durum: sözler ve eşlikler yapıldı (`Tools/a9_sarki.py`, çalgı kayıtları VSCO 2 CE, CC0; şarkıcının ezgisini şimdilik trombon tutuyor). Şarkı sesi yok; o gelince
 
 ## 1. Leave the Porch Light On
 Ağır gospel, 12/8, Fa majör, dakikada 58 vuruş. Piyano, org, kontrbas. Fırlatmaya giden kocasını bekleyen kadın.
@@ -59,7 +59,7 @@ There's a wall with names in marble, and I read it, one and all.
 I ain't asking for no marble. But my name ain't on the wall.
 
 ## 3. When the River Runs to Stars
-Ruhani, serbest başlar, sonra ağır 3/4, Re minörden Re majöre. Önce yalnız ses, sonra org ve yaylılar. Dönmeyenler için.
+Ruhani, serbest başlar, sonra ağır 3/4, Si minörden Si majöre. Önce yalnız ses, sonra org ve yaylılar. Dönmeyenler için.
 
 Mama said the river runs down to the sea,
 and the sea runs up to the sky.
@@ -82,5 +82,32 @@ So I'll stand on the bank till my standing's done,
 I'll sing till the singing's through.
 And if nobody answers me from that shore,
 I'll know that he heard it too.
+
+  (refrain)
+
+## 4. Row by Row
+Sahibin üç kelimesi (04:42): "Tarla, tanrı, işçiler". Tarla ezgisi: bir kişi söyler, işçiler cevap verir. Do diyez minör,
+4/4, dakikada 72 vuruş. Ayak vuruşu, kontrbas, cevap veren pes sesler, sonra piyano ve org.
+Kurgu: dede ücretsiz çalıştırılmış, baba portakal bahçesinde çalışmış, oğul aynı toprakta rampayı kurmuş.
+
+Sun come up on the orange row,        (row by row)
+my daddy worked it long ago.          (row by row)
+His daddy worked it for no pay at all, (row by row)
+Lord, You counted every tear let fall. (row by row)
+
+Man come down with a map in his hand, (row by row)
+said something's gonna rise up from this land. (row by row)
+I laid down my sack and I took up a spade, (row by row)
+same sun, same back, and the same thin shade. (row by row)
+
+  Lord of the field and Lord of the flame,
+  Lord, do You know every worker's name?
+  You hung the stars, now walk with me,
+  row by row till my hands are free.
+
+Now I'm old and the trees are gone,   (row by row)
+but the ground remembers who it was built on. (row by row)
+When the fire goes up and the windows shake, (row by row)
+I bow my head for the workers' sake.  (row by row)
 
   (refrain)
