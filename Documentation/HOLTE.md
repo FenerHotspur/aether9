@@ -1,3 +1,6 @@
+# İPTAL (sahip, 29 Aralık 2026 01:27): "Holte Havn iptal et. Oyunun gerçekçilik hedefini bozmayalım"
+Hiçbir parçası yapılmadı. Aşağısı yalnız kayıttır; resimler `Kaynak_Varliklar/Holte/sahip/` içinde durur, oyunda kullanılmaz.
+
 # Vejlesø ve Holte Havn (sahip, 29 Aralık 2026 01:03)
 "Bu göl ve çevresini topografik olarak mükemmel şekilde gerçek hayatta olduğu gibi oyuna aktarmanı istiyorum ... Holte Havn oradaki Cafe dahil gölü birebir istiyorum ... Gölün yerini en mantıklı yeri sen seç, bu işi de sıraya koy."
 Durum: **SIRADA, hiçbir parçası yapılmadı.** Gönderdiği bağlantı açılamadı (hizmet sınırı); göl, "Holte Havn" adından Vejlesø olarak anlaşıldı: sahip düzeltirse değişir.

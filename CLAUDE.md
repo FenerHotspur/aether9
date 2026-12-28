@@ -215,5 +215,5 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 ## His favourite vehicles get better all the time (owner, 2026-12-29 00:40)
 "Sevdiğim araçları oyun boyunca fırsat buldukça mükemmelleştir." Standing work for spare moments between jobs: Motor Pool 08, İsmænd, the motorcycle, the heavy tractors, the bicycle, the pickup's interior and MAY. One vehicle and one part at a time, seen and tested in the game. MAY's look, name and "finished" stay his alone. List and state: `Documentation/ARAC_KITABI.md`.
 
-## Vejlesø and Holte Havn, a real place (owner, 2026-12-29 01:03)
-"Kuralları esneteceğiz ... Holte Havn oradaki Cafe dahil gölü birebir istiyorum ... yerini en mantıklı yeri sen seç, bu işi de sıraya koy." Its own map (`/Game/Danimarka/Holte`), never inside Florida; terrain from the Danish national elevation model, the café from his own photographs. Queue: after SILO-4. Sources, limits and what stays an estimate: `Documentation/HOLTE.md`. 01:21: "modern olmasın, 1960s da ki gibi olsun": the lake is shown as it was in the 1960s; modern things are left out or remade as their period version.
+## Holte Havn is cancelled (owner, 2026-12-29 01:27)
+"Holte Havn iptal et. Oyunun gerçekçilik hedefini bozmayalım." The Danish lake (asked for at 01:03) is not built. The Earth map stays Florida, 1960-78. Record only: `Documentation/HOLTE.md`.
