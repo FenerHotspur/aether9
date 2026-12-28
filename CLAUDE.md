@@ -217,3 +217,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## Holte Havn is cancelled (owner, 2026-12-29 01:27)
 "Holte Havn iptal et. Oyunun gerçekçilik hedefini bozmayalım." The Danish lake (asked for at 01:03) is not built. The Earth map stays Florida, 1960-78. Record only: `Documentation/HOLTE.md`.
+
+## Every object at the level of Evi's instruments (owner, 2026-12-29 01:29)
+"Oyunda ki her alet Evi'nin aletleri standartlarında olmalı ... sürükle bırak Asset gibi [duranların] hepsini düzelt. Tüm Assetleri." Six tests per object and the state of each: `Documentation/ESYA_STANDARDI.md`. Telephones first, then room by room. No boxes standing in for objects. Pictures that no pack covers: `Documentation/EKSIK_RESIMLER_2.txt`.
