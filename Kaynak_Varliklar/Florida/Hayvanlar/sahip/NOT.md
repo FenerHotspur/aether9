@@ -15,5 +15,13 @@ Kuşların yöntemi (yan görünüşten şişirme) yürüyen dört ayaklıya yet
 | A9-WLD-010 | Florida su mokaseni (15:05) | Su kenarı: kaçmaz, kıvrılır, beyaz ağzını açıp uyarır; oyuncu geri çekilince sakinleşir. Açık ağızlı levha henüz yok |
 | A9-WLD-011 | Kızıl karınlı kaplumbağa (15:05) | Kütükte güneşlenir; adım sesinde sırayla suya atlar |
 | A9-WLD-012 | Yeşil ağaç kurbağası (15:05) | Gece camda, lamba ışığında (siren odası, ev); yağmur öncesi koro başlar, yaklaşınca susar. Ses CC0 kayıt ister |
+| A9-WLD-013 | Büyük mavi balıkçıl (15:09) | İskele ucunda, sığ suda tek başına, dakikalarca kıpırdamaz; yaklaşınca ağır kanatla kalkar |
+| A9-WLD-014 | Büyük ak balıkçıl (15:09) | Kanal ve hendek boyu, yavaş yürür |
+| A9-WLD-015 | Karlı balıkçıl (15:09) | Sarı ayağıyla dibi karıştırıp balık kaçırtır |
+| A9-WLD-016 | Küçük mavi balıkçıl (15:09) | Tatlı su ve ıslak çayır, sabırlı |
+| A9-WLD-017 | Üç renkli balıkçıl (15:09) | Lagün; sığ suda koşup döner |
+| A9-WLD-018 | Kızıl balıkçıl | Yalnız yazısı geldi, resmi henüz yok |
+
+Balıkçıllar tek gövdeden çıkar: ortak iskelet ve duruş, türe göre boy, renk ve davranış. Duran resim yeter; uçuş için üstten ve alttan kanat açık levha gerekir. Bacaklar inceltilmiş ayrı parça olur (yandan şişirme bacakta işlemez).
 
 Hayvan yalnız dekor değildir, oyuncuya saldırmaz ve öldürülmez.
