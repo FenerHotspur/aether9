@@ -112,3 +112,10 @@ When the fire goes up and the windows shake, (row by row)
 I bow my head for the workers' sake.  (row by row)
 
   (refrain)
+
+## Söyleyenli kayıtlar
+| Şarkı | Kayıt | Durum |
+|---|---|---|
+| Row by Row | sahip Gemini ile yaptı, 2026-12-28 05:02 (160 sn) | yapay zekâ kaydı; sözlerin hepsi sırasıyla duyuluyor (Whisper ile dinlendi). AM radyosundan geçirildi (`Tools/a9_fr_radyo.py`), oyunda henüz denenmedi |
+
+Yayından önce: yapay zekâ ile yapıldığı mağaza sayfasında yazılır ve Gemini'nin ticari kullanım şartı okunur.
