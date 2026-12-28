@@ -1,5 +1,6 @@
 // A9Crane.cpp : dönüş, bom, kanca, dört ayak, sarkaç ve yük.
 #include "Florida/A9Crane.h"
+#include "Core/Aether9CVars.h"
 #include "Florida/A9Birds.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -293,7 +294,15 @@ void AA9Crane::Tick(float Dt)
 	if (C1 < 0.f && Strain > 1.f) { C1 = 0.f; }      // devirme sınırında bom daha yatmaz
 	const bool bTaut = Held.IsValid() && Tension > 9.81 * BlockKg * 1.5; if (bTaut && Legs < 0.98f && C2 > 0.f) { C2 = 0.f; }
 	const double Heavy = Held.IsValid() ? 0.55 : 1.0;
-	SlewV = FMath::FInterpTo(SlewV, C0 * SlewMax * Heavy, Dt, 1.3); BoomV = FMath::FInterpTo(BoomV, C1 * BoomMax * Heavy, Dt, 2.0); CableV = FMath::FInterpTo(CableV, -C2 * CableMax * (Held.IsValid() ? 0.7 : 1.6), Dt, 4.0);
+	// Kolay düzey: usta vinççinin alışkanlığı. Yük geride kalınca bomun ucu yükün üstüne doğru biraz izler, salınım söner. Sarkacın fiziği değişmez; öteki düzeylerde bunu oyuncu yapar.
+	double EaseS = 0.0, EaseB = 0.0;
+	if (bIn && !bAuto && bTaut && Aether9CVars::IsSimpleMode())
+	{
+		const FVector Hang = P - Tip() * 0.01; FVector Ray = Tip() * 0.01 - Skin->GetComponentTransform().TransformPosition(SlewAt) * 0.01; Ray.Z = 0.0; const double Reach = FMath::Max(Ray.Size2D(), 2.0); Ray /= Reach;
+		auto Past = [](double D) { return FMath::Sign(D) * FMath::Max(FMath::Abs(D) - 0.05, 0.0); };      // rüzgârın küçük sapmasına karışmaz
+		EaseS = FMath::Clamp(FMath::RadiansToDegrees(Past(-Ray.Y * Hang.X + Ray.X * Hang.Y) / Reach), -1.1, 1.1); EaseB = FMath::Clamp(-FMath::RadiansToDegrees(0.7 * Past(Ray.X * Hang.X + Ray.Y * Hang.Y) / FMath::Max(Reach * FMath::Tan(FMath::DegreesToRadians(Boom)), 3.0)), Strain > 1.f ? 0.0 : -0.6, 0.6);
+	}
+	SlewV = FMath::FInterpTo(SlewV, C0 * SlewMax * Heavy + EaseS, Dt, EaseS != 0.0 ? 2.2 : 1.3); BoomV = FMath::FInterpTo(BoomV, C1 * BoomMax * Heavy + EaseB, Dt, 2.0); CableV = FMath::FInterpTo(CableV, -C2 * CableMax * (Held.IsValid() ? 0.7 : 1.6), Dt, 4.0);
 	Slew = FMath::UnwindDegrees(Slew + SlewV * Dt); const double Was = Boom; Boom = FMath::Clamp(Boom + BoomV * Dt, 24.0, 79.0); if (Boom == Was) { BoomV = 0.0; }
 	const double Old = Cable; Cable = FMath::Clamp(Cable + CableV * Dt, 1.2, 16.0); if (Cable == Old) { CableV = 0.0; } Drum += (Cable - Old) * 3.0 / 0.18;
 	if (UStaticMeshComponent* U = Part.FindRef(TEXT("Ust"))) { U->SetRelativeRotation(FRotator(0, Slew, 0)); }
