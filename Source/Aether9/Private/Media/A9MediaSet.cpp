@@ -90,6 +90,16 @@ void A9Media::Tell(int32 No)
 	GNews = No; UE_LOG(LogA9Media, Display, TEXT("[A9] HABER %d: %s"), No, *GNewsText.FindRef(No));
 }
 int32 A9Media::Told() { return GNews; }
+
+/** Yayının saati: dünyanın saatidir, harita değişince kaldığı yerden sürer (yoldaki yükleme de sayılır). */
+namespace { double GShift = 0.0, GLeft = -1.0, GLeftAt = 0.0; TWeakObjectPtr<const UWorld> GLeftWorld; }
+double A9Media::Clock(const UWorld* W)
+{
+	if (!W) { return 0.0; }
+	if (GLeft >= 0.0 && GLeftWorld.Get() != W) { GShift = GLeft + FPlatformTime::Seconds() - GLeftAt - W->GetTimeSeconds(); GLeft = -1.0; }
+	return GShift + W->GetTimeSeconds();
+}
+void A9Media::Depart(const UWorld* W) { GLeft = Clock(W); GLeftAt = FPlatformTime::Seconds(); GLeftWorld = W; }
 static FAutoConsoleCommand GA9News(TEXT("a9.Haber"), TEXT("Haber saatinde okunacak haber, 1-10"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& A) { if (A.Num()) { A9Media::Tell(FCString::Atoi(*A[0])); } }));
 
 int32 A9Media::Today() { const int32 D = CVarDay.GetValueOnGameThread(); return D > 0 ? D : 19690716; }
@@ -292,6 +302,8 @@ void UA9MediaSet::Cab(float Rpm, float Sag, float Cut, float Out, float Reach)
 	for (int32 i = 0; i < 2; ++i) { FA9CabEffectSettings S; S.Vol = V; S.Rpm = Rpm; S.Sag = Sag; S.Cut = Cut; S.Weak = Weak; S.Kind = i; Speaker[i]->UpdateSettings(S); }
 }
 
+double UA9MediaSet::Playhead() const { return Head + A9Media::Clock(GetWorld()) - HeadAt; }
+
 void UA9MediaSet::Louder(int32 Way) { Vol = FMath::Clamp(Vol + Way, 0, 10); Place(); }
 
 void UA9MediaSet::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Tick)
@@ -310,7 +322,7 @@ void UA9MediaSet::Show(float Dt)
 	const TArray<A9Media::FStation>& L = A9Media::Stations();
 	Best = -1; float Str = 0.f;
 	for (int32 i = 0; i < L.Num(); ++i) { const float S = L[i].bTv == bTv ? A9Media::Strength(L[i], Band, At) : 0.f; if (S > Str) { Str = S; Best = i; } }
-	const double T = GetWorld()->GetTimeSeconds();
+	const double T = A9Media::Clock(GetWorld());
 	// Kısa dalga solar: iyonosfer sinyali saniyeler içinde güçlendirir, zayıflatır.
 	const float Sky = Band == 1 ? 0.72f + 0.28f * static_cast<float>(FMath::Sin(T * 0.37 + Best) * FMath::Sin(T * 0.113 + 2.0 * Best)) : Band == 0 ? 0.97f : 1.f;
 	Fading = FMath::FInterpTo(Fading, Sky, Dt, 1.5f);
@@ -347,13 +359,17 @@ void UA9MediaSet::Show(float Dt)
 		// Sözsüz kanal görüntü ister: müzik çalarken deneme resmi ile film şeritleri onar saniye döner (şeritler oyun saatiyle aynı anda başlar).
 		const int32 Reel = static_cast<int32>(FMath::Fmod(T / 10.0, 5.0));
 		Picture = bTv && S.Shows[Air[k]].Kind == TEXT('M') ? (Reel ? 9 + Reel : 0) : S.Shows[Air[k]].Picture;
-		if (Now != Air[k] || NowStation != Best)
+		// Kısıkken başlatılan yayını motor hemen durduruyordu ve parça bitene kadar bir daha başlamıyordu (araç radyosu susuyordu, 28 Aralık 13:32): yayın ancak duyulacak kadar açıkken başlar, susmuşsa kaldığı yerden sürer.
+		const bool bFresh = Now != Air[k] || NowStation != Best, bLost = Loud > 0.004f && Wave[k] && In < Wave[k]->GetDuration() - 0.6 && (!Talk || !Talk->IsPlaying());
+		if (bFresh) { Now = Air[k]; NowStation = Best; if (Talk) { Talk->Stop(); Talk->DestroyComponent(); Talk = nullptr; } }
+		if ((bFresh || bLost) && Loud > 0.004f)
 		{
-			Now = Air[k]; NowStation = Best;
+			Head = In; HeadAt = T;
 			if (Talk) { Talk->Stop(); Talk->DestroyComponent(); Talk = nullptr; }
 			if (Wave[k] && In < Wave[k]->GetDuration() - 0.1)
 			{
-				Talk = Voice(Wave[k], 0.001f);
+				if (USoundWave* Air_ = Cast<USoundWave>(Wave[k])) { Air_->VirtualizationMode = EVirtualizationMode::PlayWhenSilent; }
+				Talk = Voice(Wave[k], FMath::Max(Loud * FMath::Pow(Signal, 1.4f) * 0.55f, 0.02f));
 				Talk->Play(static_cast<float>(In));
 				const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 				const bool bNear = PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 450.0;

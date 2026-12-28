@@ -38,6 +38,6 @@ private:
 	int32 Here = 0, Asking = -1;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Song;
 	float SongFor = 0.f, Loud = 0.f;
-	double Asked = 0.0, Born = 0.0;
+	double Asked = 0.0, Born = 0.0, Landed_ = -1.0;
 	int32 Oaks = 0;
 };

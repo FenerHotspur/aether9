@@ -45,6 +45,14 @@ for i,ust in enumerate((.5,.06,.06,4.)):
     for k in np.where((w>300)&(o<ust*(.012 if i<3 else .004)))[0]:
         if k==0: continue
         ys,xs=BK[k];M=(AD[ys,xs]==k).astype(np.float32);sg=min(18.,max(2.,.16*min(M.shape)));z=cv2.GaussianBlur(d[ys,xs].astype(np.float32)*M,(0,0),sg);q=cv2.GaussianBlur(M,(0,0),sg);d[ys,xs]=np.where(M>0,z/np.maximum(q,1e-4),d[ys,xs])
+    # seyrek ışık (güneşin yalnız seken payı): dokucukların çoğuna hiç ışın değmez, benek benek kalır (siren odası, 28 Aralık 13:27, oyunda görüldü). Adanın isabet sıklığına göre geniş süzgeç: her nokta en az 400 isabet görür
+    vur=np.bincount(D,(a>1e-7).ravel(),n+1);sik=vur/np.maximum(w,1);gen=S.sum()/w[1:].sum();nz=0
+    for k in np.where((w>40)&(sik<.60))[0]:
+        if k==0: continue
+        ys,xs=BK[k];M=(AD[ys,xs]==k).astype(np.float32);ob=max(o[k],1e-9);dg=(vur[k]*o[k]+20*.5*gen)/(vur[k]+20)/ob;nz+=1
+        if vur[k]<60: d[ys,xs]=np.where(M>0,dg,d[ys,xs]);continue
+        sg=min(np.sqrt(400/(12.57*sik[k])),.45*min(M.shape)+1.);y=np.minimum(a[ys,xs]/ob,60.)*M;z=cv2.GaussianBlur(y,(0,0),sg,borderType=cv2.BORDER_CONSTANT);q=cv2.GaussianBlur(M,(0,0),sg,borderType=cv2.BORDER_CONSTANT);d[ys,xs]=np.where(M>0,z/np.maximum(q,1e-3)*.92+.08*dg,d[ys,xs])
+    print(i,'seyrek ada',nz,'isabet %.2f'%(vur[1:].sum()/w[1:].sum()),flush=True)
     a=np.maximum(d,0)*O
     for _ in range(4):      # ada kenarının dışına taşır
         z=(AD==0) if _==0 else z;b=cv2.blur(np.where(z,0,a),(3,3));c=cv2.blur((~z).astype(np.float32),(3,3));h=z&(c>0);a=np.where(h,b/np.maximum(c,1e-6),a);z=z&~h

@@ -137,7 +137,7 @@ static int32 GRadioWas = 0, GHeadWas = 0; static double GDialWas = 1060.0;
 void AA9MotorPool08::Rolling()
 {
 	bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; Move[TEXT("Kapi_L")].To = 0.f; bManual = false; WantGear = Box.Start;
-	if (GRadioWas && Move.Contains(TEXT("Radyo_Ses"))) { RadioStep = GRadioWas; Tune(0); }      // yolda çalan radyo susmaz
+	if (GRadioWas && Move.Contains(TEXT("Radyo_Ses"))) { RadioStep = GRadioWas; Tune(0); if (Radio) { Radio->Heat(); } }      // yolda çalan radyo susmaz
 	if (GHeadWas) { Head = GHeadWas; Move[TEXT("Dugme_Far")].To = 1.f; }      // farlar da yanık kalır
 }
 

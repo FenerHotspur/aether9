@@ -23,8 +23,11 @@
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
+#include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
+#include "Sound/SoundWave.h"
 #include "UObject/Package.h"
+#include "UObject/UObjectIterator.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Link, Log, All);
 
@@ -124,6 +127,36 @@ void UA9RoadLink::Trees()
 	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d agac, %s"), Oaks, A9Link::Names[Here]);
 }
 
+/** Harita değişirken ses susmaz (sahip, 28 Aralık 13:32: "radyo 5 saniye susuyor"): aracın o an duyulan sesleri, radyo ve yolun müziği, yükleme boyunca kendi başına çalan kopyalarla sürer; yeni haritadaki araç ses verince söner. */
+namespace A9Bridge
+{
+	TArray<TWeakObjectPtr<UAudioComponent>> On; double Since = 0.0, Fade = -1.0;
+	void Build(UWorld* W, const APawn* P, UAudioComponent* Song, double SongAt)
+	{
+		On.Reset(); Since = FPlatformTime::Seconds(); Fade = -1.0;
+		const APlayerController* PC = W->GetFirstPlayerController(); const FVector Ear = PC && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : P->GetActorLocation();
+		const UA9MediaSet* Set = P->FindComponentByClass<UA9MediaSet>(); const UAudioComponent* Talk = Set ? Set->OnAirNow() : nullptr;
+		TArray<UAudioComponent*> All; for (TObjectIterator<UAudioComponent> It; It; ++It) { if (It->GetWorld() == W && IsValid(*It) && (It->GetOwner() == P || *It == Song) && It->IsPlaying() && It->Sound) { All.Add(*It); } }
+		for (UAudioComponent* C : All)
+		{
+			const USoundWave* Wv = Cast<USoundWave>(C->Sound); const bool bLoop = Wv && Wv->bLooping; if (!bLoop && C != Talk && C != Song) { continue; }
+			float Level = C->VolumeMultiplier; if (C != Song) { if (const FSoundAttenuationSettings* A = C->GetAttenuationSettingsToApply()) { Level *= A->Evaluate(C->GetComponentTransform(), Ear); } }
+			if (Level < 0.004f) { continue; }
+			UAudioComponent* N = UGameplayStatics::CreateSound2D(W, C->Sound, Level, C->PitchMultiplier, 0.f, nullptr, true, false); if (!N) { continue; }
+			N->bIgnoreForFlushing = true; N->SourceEffectChain = C->SourceEffectChain; N->bEnableLowPassFilter = C->bEnableLowPassFilter; N->LowPassFilterFrequency = C->LowPassFilterFrequency; N->AddToRoot();
+			N->FadeIn(0.05f, 1.f, C == Talk ? static_cast<float>(Set->Playhead()) : C == Song ? static_cast<float>(SongAt) : 0.f); On.Add(N);
+		}
+		UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: %d ses kopruden suruyor, radyo %d"), On.Num(), Talk ? 1 : 0);
+	}
+	void Tick(bool bHere)
+	{
+		if (!On.Num()) { return; }
+		const double Now = FPlatformTime::Seconds();
+		if (Fade < 0.0 && (bHere || Now - Since > 30.0)) { Fade = Now; for (auto& C : On) { if (C.IsValid()) { C->FadeOut(1.4f, 0.f); } } }
+		if (Fade > 0.0 && Now - Fade > 2.5) { for (auto& C : On) { if (C.IsValid()) { C->Stop(); C->RemoveFromRoot(); C->MarkAsGarbage(); } } On.Reset(); }
+	}
+}
+
 void UA9RoadLink::Go(APawn* P, int32 e)
 {
 	UA9Crossing* X = UA9Crossing::Get(GetWorld()); if (!X) { return; }
@@ -136,6 +169,7 @@ void UA9RoadLink::Go(APawn* P, int32 e)
 	if (const AA9Sky* S = AA9Sky::Get(GetWorld())) { R.Hour = S->Hour; R.Year = S->Year; R.Month = S->Month; R.Day = S->Day; }
 	R.Left = FPlatformTime::Seconds();
 	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: cikis, tur %d no %d hiz %.1f m/s yan %.1f saat %.2f, bellekte %d"), R.Kind, R.Which, R.Pace, R.Side, R.Hour, bLoaded ? 1 : 0);
+	A9Bridge::Build(GetWorld(), P, Song, SongFor); A9Media::Depart(GetWorld());
 	bGone = X->ByRoad(A9Link::MapPath(A9Link::Ends[R.End].Here), R);
 }
 
@@ -167,6 +201,7 @@ bool UA9RoadLink::Land(float Dt)
 		if (!T) { T = GetWorld()->SpawnActorDeferred<AA9TwoWheel>(R.Class.Get(), At, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); T->bMotor = R.Which == 1; UGameplayStatics::FinishSpawningActor(T, At); }
 		T->Arrive(W, At, R.Pace);
 	}
+	Landed_ = FPlatformTime::Seconds();
 	UE_LOG(LogA9Link, Display, TEXT("[A9] YOL BAGI: varis, gecis %.2f sn, haritanin acilisindan %.2f sn sonra"), FPlatformTime::Seconds() - R.Left, FPlatformTime::Seconds() - Born);
 	return false;
 }
@@ -191,6 +226,7 @@ void UA9RoadLink::Music(float Dt, const APawn* P, double Near)
 void UA9RoadLink::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	A9Bridge::Tick(Landed_ > 0.0 && FPlatformTime::Seconds() - Landed_ > 0.7);
 	if (bGone || Land(Dt)) { return; }
 	if (Here != A9Link::Road && Oaks == 0 && FPlatformTime::Seconds() - Born > 0.5) { Trees(); }
 	// Haber: fırlatmadan önceki gece ve fırlatma sabahı saatle gelir; ötekileri görevler söyler (A9Media::Tell). 16 Temmuz 1969, 09.32.

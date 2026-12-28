@@ -102,7 +102,7 @@ def dose(ad,z,ters,b):
             x0,y0=-HX+i*b,-HY+j*b;x1,y1=min(HX,x0+b),min(HY,y0+b);P=[(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)];uv=[bol(ad,(p[0]-x0)/b,1-(p[1]-y0)/b) for p in P];q(P[::-1] if ters else P,uv[::-1] if ters else uv)
 dose('zemin',0.,False,2.);dose('tavan',ZT,True,2.4)
 duvar((-HX,HY),(1,0),2*HX);duvar((HX,HY),(0,-1),2*HY);duvar((HX,-HY),(-1,0),2*HX,[(HX-b,HX-a,WZ0,WZ1) for a,b in VT]+[(HX-.55,HX+.55,0.,KZ)]);duvar((-HX,-HY),(0,1),2*HY)
-for x,y,sx,sy in((0,HY-.01,2*HX,.02),(HX-.01,0,.02,2*HY),(-HX+.01,0,.02,2*HY),(-3.10,-HY+.01,4.9,.02),(3.10,-HY+.01,4.9,.02)): ku((x,y,.08),(sx,sy,.16),'supurge',pah=.004,olc=1.);ku((x,y,ZT-.05),(sx*1.,sy*2.,.10),'raf',pah=.006,olc=1.) if abs(x)<.1 or abs(x)>HX-.1 else None
+for x,y,sx,sy in((0,HY-.01,2*HX,.02),(HX-.01,0,.02,2*HY),(-HX+.01,0,.02,2*HY),(-3.10,-HY+.01,4.9,.02),(3.10,-HY+.01,4.9,.02)): ku((x,y,.08),(sx,sy,.16),'supurge',pah=.004,olc=1.);ku((x,y,ZT-.05),(sx*1.8 if sx<.1 else sx,sy*1.8 if sy<.1 else sy,.10),'raf',pah=.006,olc=1.) if abs(x)<.1 or abs(x)>HX-.1 else None
 ku((0,-HY+.02,ZT-.05),(2*HX,.04,.10),'raf',pah=.006,olc=1.)
 for a,b in VT:      # vitrin: kalın ahşap çerçeve, önü alçak sergi basamağı
     for x in(a,b): ku((x,-HY+.01,(WZ0+WZ1)/2),(.09,.10,WZ1-WZ0+.10),'yesil')

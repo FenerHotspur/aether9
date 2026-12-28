@@ -33,7 +33,7 @@ for k,x0 in((0,2),(1,1026)):
     dk=(gr(h,w,34)+.35*gr(h,w,8)+.9*sm(.75,.2,zz)*sm(.0,.12,zz)>2.62+.55*(zz>1.2)+3.*sm(30.,0.,np.minimum(xx,w-xx)));kn=cv2.dilate(dk.astype('uint8'),np.ones((5,5)))>0      # kalkmış boya: altında eski krem ve sıva
     c=c*(1+.022*ton+.030*pur*.5+.018*gr(h,w,120))[...,None];c[kn&~dk]*=.80;c[dk]=(duz((196,184,158),h,w)*(1+.06*gr(h,w,4))[...,None])[dk];hh=hh-1.1*cv2.GaussianBlur(dk.astype('f'),(0,0),1.2)
     c*=(1-.30*sm(5.,0.,ke)*(.6+.4*sm(1.3,0,zz)))[...,None];c*=(1-.16*kir)[...,None];c[(np.abs(zz-1.2)<.004)]*=.86
-    koy('duvar%d'%k,x0,2,c,118+18*pur*.3+30*dk,hh,1.6,1+.10*gr(h,w,40)+.5*dk)
+    koy('duvar%d'%k,x0,2,c,168+14*pur*.3+30*dk,hh*.45,1.6,1+.08*gr(h,w,40)+.3*dk)
 # zemin: 30 cm'lik damarlı karo, sandalyenin tekerlekleri altında aşınmış (03). 1,2 m
 w=1020;z_=isiksiz(al('03_oda',[(420,1190),(760,1160),(1010,1240),(560,1290)],w//2,w//2),60);ort=z_.mean((0,1));t=np.zeros((w,w,3),'f');hh=np.zeros((w,w),'f');s=w//4
 for j in range(4):

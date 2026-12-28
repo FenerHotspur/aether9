@@ -25,6 +25,10 @@ namespace A9Media
 	/** Haber saatinde okunacak haber (1-10, Documentation/RADYO_HABERLERI.md). Görev, oyuncunun yaptığı işi böyle duyurur; bir sonraki haber saatinde çalar. */
 	AETHER9_API void Tell(int32 No);
 	AETHER9_API int32 Told();
+	/** Yayının saati: harita değişince kaldığı yerden sürer. */
+	AETHER9_API double Clock(const UWorld* W);
+	/** Harita değişmek üzere. */
+	AETHER9_API void Depart(const UWorld* W);
 	/** O gün yayında olan parçalar. */
 	AETHER9_API TArray<int32> OnAir(const FStation& S, int32 Day);
 	/** Sınama: hata listesi, boşsa her şey yerinde. */
@@ -65,6 +69,11 @@ public:
 	/** İstasyon düğmesi: ibre sıradaki yayına kayar, arada hışırtı ve ıslık duyulur. */
 	void Slide();
 	float Glow() const { return Warm; }
+	/** Yolda harita değişti: lambalar zaten sıcaktır. */
+	void Heat() { Warm = 1.f; }
+	/** Çalan yayın ve o anki saniyesi (geçişte köprü için). */
+	UAudioComponent* OnAirNow() const { return Talk; }
+	double Playhead() const;
 	virtual void Louder(int32 Way);
 	/** Odanın ışığı (0-1.2). */
 	void SetPower(float P);
@@ -86,7 +95,7 @@ protected:
 	double At = 1000.0;
 	UPROPERTY(Transient) TObjectPtr<class USoundEffectSourcePresetChain> Through[2];
 	UPROPERTY(Transient) TObjectPtr<class UA9CabEffectPreset> Speaker[2];
-	double Aim = -1.0;
+	double Aim = -1.0, Head = 0.0, HeadAt = 0.0;
 	float CabOut = 1.f, CabReach = 1.f, SaidRpm = -1.f, SaidSag = -1.f, SaidCut = -1.f, SaidWeak = -1.f, SaidVol = -1.f;
 	float Warm = 0.f, Power = 1.f, Signal = 0.f, Fading = 1.f, Meter = 0.f, Step = 0.f;
 };

@@ -86,15 +86,36 @@ if YN:      # her saatin ışığı: R göğün payı (açık ufukta 1), G ve B 
     for (x_,w_,z_,h_,y_,yan_,d_) in o_['yeni']['kapi']:      # pencereler göğün girdiği kapılardır (portal): aynı örnekle çok daha az gürültü.  yan_: pencere yan duvarda (x_ ile y_ yer değiştirir)
         pl=bpy.data.lights.new('portal','AREA');pl.shape='RECTANGLE';pl.size=w_;pl.size_y=h_;pl.cycles.is_portal=True;po=bpy.data.objects.new('portal',pl);po.location=(y_,x_,z_) if yan_ else (x_,y_,z_);po.rotation_euler=Vector((d_,0,0) if yan_ else (0,d_,0)).to_track_quat('-Z','Z').to_euler();sc.collection.objects.link(po)
     for f_ in o_['yeni'].get('dis',()):      # binanın kendi kabuğu ve önündeki yer: saçak gölge verir, beton ışığı içeri sektirir
-        b_=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+f_+'.fbx');d9=[x_ for x_ in bpy.data.objects if x_ not in b_ and x_.type=='MESH'][0];g9=bpy.data.materials.new('dis');g9.use_nodes=True;g9.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.42,.42,.40,1);d9.data.materials.clear();d9.data.materials.append(g9)
+        b_=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+f_+'.fbx');d9=[x_ for x_ in bpy.data.objects if x_ not in b_ and x_.type=='MESH'][0];g9=bpy.data.materials.new('dis');g9.use_nodes=True;g9.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.42,.42,.40,1);d9.data.materials.clear();d9.data.materials.append(g9);d9.location.z-=.03;d9['dis']=1      # temelin üstü odanın zeminiyle aynı kottaydı: zemin simsiyah pişiyordu (28 Aralık 13:27)
     gok1();sun.color=(1,1,1);sun.angle=.03;_p0=pisir1
+    def sekme(yon,ince=.09,kaba=.55,enc=420,enk=260):      # güneşin sekmesi: ışınların değdiği yerlere küçük yayıcı ışıklar konur. Rastgele ışınla aranınca lekelenen yama, burada her örnekte görülür
+        rg9=np.random.default_rng(7);d=Vector(yon).normalized();u=d.cross(Vector((0,0,1))).normalized();v=u.cross(d);I9=(t.nodes[x.name].image);w9_,h9_=I9.size;px=np.empty(w9_*h9_*4,np.float32);I9.pixels.foreach_get(px);px=px.reshape(h9_,w9_,4);dg=bpy.context.evaluated_depsgraph_get()
+        B9=[ob.matrix_world@Vector(c) for c in ob.bound_box];IC=[];DS=[]
+        for ad9,adm,pay in(('ic',ince,0.),('dis',kaba,7.)):
+            U_=[c.dot(u) for c in B9];V_=[c.dot(v) for c in B9];o0=min(c.dot(d) for c in B9)-30.
+            for a in np.arange(min(U_)-pay,max(U_)+pay,adm):
+                for b in np.arange(min(V_)-pay,max(V_)+pay,adm):
+                    k=u*(a+rg9.uniform(0,adm))+v*(b+rg9.uniform(0,adm))+d*o0;hit,loc,nor,ix,o9,_=sc.ray_cast(dg,k,d)
+                    if not hit: continue
+                    ds='dis' in o9
+                    if ds!=(ad9=='dis'): continue
+                    if nor.dot(d)>0: nor=-nor
+                    if ds: al=.42
+                    else:
+                        me9=o9.data;pl=me9.polygons[ix];uu=me9.uv_layers['UV0'].data;c=np.mean([uu[l].uv[:] for l in pl.loop_indices],0);X9,Y9=int(c[0]%1*(w9_-1)),int(c[1]%1*(h9_-1));q9=px[max(0,Y9-6):Y9+7,max(0,X9-6):X9+7,:3].mean((0,1));al=float((q9**2.2).dot([.33,.34,.33])) if I9.colorspace_settings.name=='sRGB' else float(q9.mean())
+                    (DS if ds else IC).append((loc+nor*.02,nor,math.pi*adm*adm*al))
+        LY=[]
+        for L9,en,by in((IC,enc,.10),(DS,enk,.5)):
+            if not L9: continue
+            tp=sum(l[2] for l in L9);sc9=L9 if len(L9)<=en else [L9[i] for i in rg9.choice(len(L9),en,False)];cr=tp/max(sum(l[2] for l in sc9),1e-9)
+            for loc,nor,gc in sc9: l=bpy.data.lights.new('sek','AREA');l.shape='DISK';l.size=by;l.energy=gc*cr;q=bpy.data.objects.new('sek',l);sc.collection.objects.link(q);q.location=loc;q.rotation_euler=nor.to_track_quat('Z','Y').to_euler();q.rotation_euler=(-nor).to_track_quat('-Z','Y').to_euler() if 0 else nor.to_track_quat('-Z','Y').to_euler();LY.append(q)
+        print('sekme: iç %d, dış %d isabet, %d ışık'%(len(IC),len(DS),len(LY)),flush=True);return LY
     def pisir1(L_,yalniz=False):
         bpy.ops.object.select_all(action='DESELECT');[o9.select_set(True) for o9 in L_];bpy.context.view_layer.objects.active=L_[0];sc.render.bake.use_clear=True;bpy.ops.object.bake(type='DIFFUSE',pass_filter={'INDIRECT'} if SEK else {'DIRECT','INDIRECT'},margin=0);a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);return a.reshape(B_,B_,4)[::-1,:,:3].copy()
     KN=[]
     for ad_,yon in(('gok',None),('dogu',o_['yeni']['dogu']),('bati',o_['yeni']['bati']),('lamba',None)):
-        SEK=yon is not None;W.inputs[1].default_value=1. if ad_=='gok' else 0.;sun.energy=math.pi if SEK else 0.;[setattr(l,'energy',o_['guc']*l['pay'] if ad_=='lamba' else 0.) for l in LO];e.inputs[1].default_value=.4 if ad_=='lamba' else 0.
-        if SEK: so.rotation_euler=Vector(yon).to_track_quat('-Z','Y').to_euler()
-        a=pisir();d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d];print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
+        SEK=False;W.inputs[1].default_value=1. if ad_=='gok' else 0.;sun.energy=0.;LY=sekme(yon) if yon else [];[setattr(l,'energy',o_['guc']*l['pay'] if ad_=='lamba' else 0.) for l in LO];e.inputs[1].default_value=.4 if ad_=='lamba' else 0.
+        a=pisir();[bpy.data.objects.remove(q) for q in LY];d=a.sum(2)>1e-7;v=a.dot([.33,.34,.33])[d];print(ad_,'yüzdelik',np.round(np.percentile(v,[2,20,50,80,98]),4),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
         KN.append(a.dot([.33,.34,.33]).astype('f'))
     kk1=lambda a,ust:np.sqrt(np.clip(a/ust,0,1));np.save('/tmp/t/%s_isik.npy'%sys.argv[1],np.stack(KN))
     YE_SON=True
