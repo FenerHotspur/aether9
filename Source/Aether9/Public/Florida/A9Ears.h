@@ -34,12 +34,16 @@ public:
 	FVector2f Soil(const FVector& At);
 	bool Mapped() const { return Ground.Num() > 0; }
 	/** 0 kapalı yer, 1 açık gökyüzü. */
-	float Open() const { return OpenNow; }
+	float Open() const { return bOff ? 1.f : OpenNow; }
 	/** 0 canlılar sustu, 1 her şey olağan. */
-	float Calm() const { return CalmNow; }
+	float Calm() const { return bOff ? 1.f : CalmNow; }
 	/** Kapalı araçtaysa dışarıdan gelen yansıma boğulur (0 kapalı, 1 açık). */
 	float Shell = 1.f;
 	FString State() const;
+	/** Karşılaştırma için: kapalıyken her ses mekânı bilmeden, eskisi gibi çalar. */
+	void Off(bool b);
+	/** Kanıt filmi: oyunun kendi sesi ve görüntüsü, aynı saate göre. Boş ad bitirir. */
+	void Film(const FString& Name);
 
 private:
 	static constexpr int32 Rays = 14;
@@ -51,6 +55,8 @@ private:
 	void Later(USoundBase* S, const FVector& At, float Volume, float Pitch, float Wait, float Cut, USoundAttenuation* A);
 	TArray<uint8> Ground; bool bGround = false;
 	FRay Ray[Rays];
+	bool bOff = false;
+	FString Reel; double ReelAt = 0.0, ReelNext = 0.0; FDelegateHandle Shutter;
 	int32 Next = 0;
 	float Beat = 0.f, OpenNow = 1.f, CalmNow = 1.f, Quiet = 0.f, Decay = 0.4f, Wet = 0.f, SetDecay = -1.f, SetWet = -1.f, Turn = 0.f;
 	int32 Echoes = 0, Told = 0, Side = 0;

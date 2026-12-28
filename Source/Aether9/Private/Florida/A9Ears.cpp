@@ -3,7 +3,12 @@
 #include "AudioMixerBlueprintLibrary.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
+#include "Async/Async.h"
 #include "Components/PrimitiveComponent.h"
+#include "Engine/GameViewportClient.h"
+#include "ImageCore.h"
+#include "ImageUtils.h"
+#include "UnrealClient.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -101,6 +106,7 @@ void UA9Ears::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	Make();
+	if (!Reel.IsEmpty()) { const double T = FPlatformTime::Seconds() - ReelAt; if (T >= ReelNext && !FScreenshotRequest::IsScreenshotRequested()) { ReelNext = FMath::Max(ReelNext + 1.0 / 12.0, T); FScreenshotRequest::RequestScreenshot(TEXT("A9Film"), false, false); } }
 	if (Quiet > 0.f) { Quiet -= Dt; } else { CalmNow = FMath::Min(1.f, CalmNow + Dt / 14.f); }      // tehlike geçince önce biri, sonra hepsi
 	if ((Beat -= Dt) > 0.f) { return; }
 	Beat = 0.05f;
@@ -113,7 +119,7 @@ void UA9Ears::Tick(float Dt)
 		R.Far = R.bHit ? FMath::Max(H.Distance, 20.f) : A9EarsHere::Reach; R.At = H.ImpactPoint; R.Normal = H.ImpactNormal; R.Soak = R.bHit ? SoakOf(H.GetComponent()) : 1.f;
 		Next = (Next + 1) % Rays;
 	}
-	Room();
+	if (!bOff) { Room(); }
 }
 
 void UA9Ears::Room()
@@ -152,6 +158,7 @@ void UA9Ears::Strike(USoundBase* S, const FVector& At, float Volume, float Pitch
 {
 	if (!S) { return; }
 	Make();
+	if (bOff) { UGameplayStatics::PlaySoundAtLocation(this, S, At, FRotator::ZeroRotator, Volume, Pitch, 0.f, Reach ? Reach : Loud > 0.55f ? Wide.Get() : Close.Get()); return; }
 	const float D = static_cast<float>(FVector::Dist(At, Ear()));
 	// Arada duvar varsa ses boğuk gelir. Kol boyundaki şeyle kulak arasında duvar olmaz.
 	float Cut = 0.f;
@@ -174,7 +181,7 @@ void UA9Ears::Self(USoundBase* S, float Volume, float Pitch)
 
 void UA9Ears::Echo(USoundBase* S, const FVector& At, float Volume, float Pitch, float Loud)
 {
-	if (!S || Loud <= 0.f) { return; }
+	if (!S || Loud <= 0.f || bOff) { return; }
 	Make();
 	const FVector E = Ear(); const float D = static_cast<float>(FVector::Dist(At, E));
 	if (Loud > 0.4f && D < 6000.f) { CalmNow = FMath::Min(CalmNow, 1.f - Loud * FMath::Clamp(1.f - D / 6000.f, 0.f, 1.f)); Quiet = FMath::Max(Quiet, 2.f + 5.f * Loud); }
@@ -199,6 +206,29 @@ void UA9Ears::Echo(USoundBase* S, const FVector& At, float Volume, float Pitch, 
 	if (Told++ < 60) { UE_LOG(LogA9Ears, Display, TEXT("[A9] YANSIMA %s:%s"), *S->GetName(), Last.IsEmpty() ? TEXT(" yakinda duvar yok") : *Last); }
 }
 
+void UA9Ears::Off(bool b)
+{
+	bOff = b; if (b) { UGameplayStatics::DeactivateReverbEffect(this, A9EarsHere::Tag); } SetDecay = SetWet = -1.f; Turn = 0.f; CalmNow = 1.f; Quiet = 0.f;
+}
+
+void UA9Ears::Film(const FString& Name)
+{
+	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()) + TEXT("Ses/");
+	if (Name.IsEmpty())
+	{
+		if (Reel.IsEmpty()) { return; }
+		UAudioMixerBlueprintLibrary::StopRecordingOutput(this, EAudioRecordingExportType::WavFile, Reel, Dir); FScreenshotRequest::OnScreenshotCaptured().Remove(Shutter); Reel.Reset(); return;
+	}
+	Reel = Name; ReelNext = 0.0;
+	Shutter = FScreenshotRequest::OnScreenshotCaptured().AddWeakLambda(this, [this, Dir](int32 X, int32 Y, const TArray<FColor>& C)
+	{
+		if (Reel.IsEmpty()) { return; }
+		const FString To = FString::Printf(TEXT("%s%s_%07d.jpg"), *Dir, *Reel, FMath::RoundToInt32((FPlatformTime::Seconds() - ReelAt) * 1000.0));
+		Async(EAsyncExecution::ThreadPool, [To, X, Y, Px = C]() { FImageUtils::SaveImageByExtension(*To, FImageView(Px.GetData(), X, Y), 82); });
+	});
+	UAudioMixerBlueprintLibrary::StartRecordingOutput(this, 120.f); ReelAt = FPlatformTime::Seconds();
+}
+
 FString UA9Ears::State() const
 {
 	int32 Hits = 0; for (const FRay& R : Ray) { Hits += R.bHit; }
@@ -211,6 +241,9 @@ static FAutoConsoleCommandWithWorldAndArgs GA9Ears(TEXT("a9.Kulak"), TEXT("Sesin
 	const FString K = A.Num() ? A[0] : FString();
 	if (K == TEXT("kayit")) { UAudioMixerBlueprintLibrary::StartRecordingOutput(W, 60.f); }      // karışım ölçülsün diye (ses dersi, kural 10)
 	else if (K == TEXT("bitir")) { UAudioMixerBlueprintLibrary::StopRecordingOutput(W, EAudioRecordingExportType::WavFile, A.Num() > 1 ? A[1] : FString(TEXT("A9_Ses")), FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()) + TEXT("Ses/")); }
+	else if (K == TEXT("kapat")) { E->Off(true); }
+	else if (K == TEXT("ac")) { E->Off(false); }
+	else if (K == TEXT("film")) { E->Film(A.Num() > 1 ? A[1] : FString()); }
 	else if (K == TEXT("vur"))
 	{
 		const APlayerController* P = W->GetFirstPlayerController(); if (!P || !P->PlayerCameraManager) { return; }
