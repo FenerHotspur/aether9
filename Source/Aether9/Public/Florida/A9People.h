@@ -20,7 +20,7 @@ public:
 	virtual TStatId GetStatId() const override;
 	FString State() const;
 	/** Sınama: Eddie'yi verilen yere (cm, zemin aranır) ve yöne koyar. */
-	void Pin(const FVector& At, double Yaw) { bPinned = true; Pinned = At; PinYaw = Yaw; }
+	void Pin(const FVector& Spot, double Turn) { bPinned = true; Pinned = Spot; PinYaw = Turn; }
 	void Unpin() { bPinned = false; }
 	FVector Where() const { return Feet; }
 	double Facing() const { return Yaw; }
