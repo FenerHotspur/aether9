@@ -875,7 +875,9 @@ void UA9Recovery::Hands(double Wheel, double Pedal, double Brake, bool bTrue)
 {
 	if (!FSlateApplication::IsInitialized()) { return; }
 	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };      // a9.Pad'in yolu
-	Send(EKeys::Gamepad_LeftX, bTrue ? A9Gamepad::Unshape(static_cast<float>(Wheel)) : FMath::Abs(Wheel) < 0.004 ? 0.0 : FMath::Sign(Wheel) * (0.1 + 0.9 * FMath::Abs(Wheel))); Send(EKeys::Gamepad_RightTriggerAxis, Pedal); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);
+	// Direksiyonun ortasındaki ikinci ölü bölge kalktı (28 Aralık 22:11). Çekicilerin sınama şoförü eski, yumuşak tepkiyle ayarlanmıştı: aynı tepki burada hesaplanır, sürüşü değişmesin.
+	const double Soft = FMath::Pow(FMath::Clamp((0.9 * FMath::Abs(Wheel) - 0.02) / 0.83, 0.0, 1.0), 1.5), Old = FMath::Max(0.0, (Soft - 0.1) / 0.9);
+	Send(EKeys::Gamepad_LeftX, A9Gamepad::Unshape(static_cast<float>(bTrue ? Wheel : Old < 1e-4 ? 0.0 : FMath::Sign(Wheel) * (0.02 + 0.98 * Old)))); Send(EKeys::Gamepad_RightTriggerAxis, Pedal); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);
 	bAutoHand = Wheel != 0.0 || Pedal != 0.0 || Brake != 0.0;
 }
 bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
