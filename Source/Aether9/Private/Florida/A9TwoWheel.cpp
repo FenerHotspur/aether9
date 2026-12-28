@@ -271,7 +271,7 @@ bool AA9TwoWheel::Leave()
 		A9Gamepad::SetHum(this, 0.f);
 		M.U = M.W = M.R = 0.0; M.bRun = false; M.Rpm = 0.0; B.V = 0.0; Go = Stop = Rear = Turn = 0.f; Since = -1.f; bParked = false;
 		PC->SetControlRotation(FRotator(bFell ? -20.0 : 0.0, Yaw.Yaw + (bFell ? 0.f : LookYaw), 0.0));
-		PC->Possess(W);
+		PC->Possess(W); W->Settle();
 		Pose(0.f);
 		UE_LOG(LogA9Two, Display, TEXT("[A9] %s indi%s"), bMotor ? TEXT("MOTOSIKLET") : TEXT("BISIKLET"), bFell ? TEXT(" (dustu)") : TEXT(""));
 		return true;

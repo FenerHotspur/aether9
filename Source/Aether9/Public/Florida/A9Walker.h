@@ -37,6 +37,8 @@ public:
 	/** Yatakta uyanır: gözler açılır, kalkmak için E / X. */
 	void Wake(const FVector& EyeAt, float Yaw, float Pitch);
 	bool Resting() const { return Seat != 0; }
+	/** Araçtan ya da bisikletten inince: eski hız, eski basamak ve basılı kalmış yön silinir; ayak yere basar. */
+	void Settle();
 	/** Elde tutulan eşya. */
 	class AA9Loose* Holding() const { return InHand.Get(); }
 	void Give(class AA9Loose* L);
@@ -68,7 +70,7 @@ private:
 	bool bRun = false, bRunHeld = false;
 	int32 Seat = 0;                 // 0 ayakta, 1 oturuyor, 2 uzandı, 3 uyuyor, 4 uyanıyor
 	FVector SeatEye = FVector::ZeroVector, SeatFrom = FVector::ZeroVector;
-	FVector RiseFrom = FVector::ZeroVector; float RiseT = 1.f;
+	FVector RiseFrom = FVector::ZeroVector; float RiseT = 1.f, RiseLong = 1.15f, SettleT = 9.f; FVector SettleAt = FVector::ZeroVector; int32 SettleN = 0;
 	float SeatAt = 0.f, SeatYaw = 0.f, Asleep = 0.f;
 	double SleepLeft = 0.0;
 };

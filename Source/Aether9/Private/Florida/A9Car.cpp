@@ -253,7 +253,7 @@ bool AA9Car::Leave()
 		if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : TEXT("/Game/Florida/Araclar/Ses/SW_FL_M6_Dur"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 		if (UA9Ears* E = UA9Ears::Get(this)) { E->Shell = 1.f; }
 		PC->SetControlRotation(FRotator(0.0, Yaw.Yaw + LookYaw, 0.0));
-		PC->Possess(W);
+		PC->Possess(W); W->Settle();
 		{ FScopeLock L(&Gate); Order.Gas = Order.Turn = 0.f; Order.bHand = true; Order.bOn = false; }
 		UE_LOG(LogA9Car, Display, TEXT("[A9] ARAC %d indi"), Ride);
 		return true;

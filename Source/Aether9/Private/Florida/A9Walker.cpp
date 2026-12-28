@@ -182,8 +182,14 @@ void AA9Walker::Wake(const FVector& EyeAt, float Yaw, float Pitch)
 
 void AA9Walker::Rise()
 {
-	RiseFrom = Eye->GetComponentLocation(); RiseT = 0.f; Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	RiseFrom = Eye->GetComponentLocation(); RiseT = 0.f; RiseLong = FMath::Abs(RiseFrom.Z - GetActorLocation().Z - 76.0) > 60.0 ? 2.6f : 1.15f; Seat = 0; GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti"));
+}
+
+void AA9Walker::Settle()
+{
+	UCharacterMovementComponent* M = GetCharacterMovement(); M->StopMovementImmediately(); M->ClearAccumulatedForces(); M->SetBase(nullptr); ConsumeMovementInputVector(); M->Velocity = FVector::ZeroVector;
+	if (IsCrouched()) { UnCrouch(); } Stick = FVector2D::ZeroVector; bRun = bRunHeld = false; M->SetMovementMode(MOVE_Walking); M->bForceNextFloorCheck = true; SettleT = 0.f; SettleN = 0; SettleAt = GetActorLocation();
 }
 
 void AA9Walker::Use()
@@ -209,6 +215,7 @@ void AA9Walker::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Press >= 0.f) { Press += Dt; }
+	if (SettleT < 6.f) { SettleT += Dt; if (SettleT > SettleN + 1.f) { ++SettleN; UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU indikten %d sn sonra: yer degisimi %.0f cm, hiz %.0f, kip %d, zemin %d"), SettleN, FVector::Dist(SettleAt, GetActorLocation()), GetVelocity().Size(), static_cast<int32>(GetCharacterMovement()->MovementMode), GetCharacterMovement()->CurrentFloor.IsWalkableFloor()); } }
 	if (InHand.IsValid() && !GetController()) { InHand->Drop(); InHand = nullptr; Press = -1.f; }      // başka insana geçildi: el boşalır
 	if (Closer() && InHand.IsValid() && !Stick.IsNearlyZero()) { InHand->Spin(Stick.X * 170.0 * Dt, Stick.Y * 170.0 * Dt, GetControlRotation()); Stick = FVector2D::ZeroVector; }
 	if (!Stick.IsNearlyZero())
@@ -232,7 +239,15 @@ void AA9Walker::Tick(float Dt)
 	Eye->SetRelativeLocation(FVector(0.0, 0.0, FMath::FInterpTo(static_cast<float>(Eye->GetRelativeLocation().Z), High, Dt, IsCrouched() ? 10.f : 16.f)));
 	if (Seat == 0 && RiseT < 1.f)      // kalkış: göz yastıktan ya da koltuktan ayağa bir saniyede gelir, sıçramaz
 	{
-		RiseT = FMath::Min(1.f, RiseT + Dt / 1.15f); const float K = FMath::SmoothStep(0.f, 1.f, RiseT); FVector E = FMath::Lerp(RiseFrom, Eye->GetComponentLocation(), static_cast<double>(K)); E.Z -= 7.0 * FMath::Sin(UE_DOUBLE_PI * K) * (1.0 - K); Eye->SetWorldLocation(E);
+		// Yataktan: önce doğrulur, yatağın kenarında oturur, sonra ayağa kalkar. Koltuktan tek harekettir.
+		RiseT = FMath::Min(1.f, RiseT + Dt / RiseLong); const FVector Up = Eye->GetComponentLocation(); FVector E;
+		if (RiseLong > 2.f)
+		{
+			const FVector Sit(FMath::Lerp(RiseFrom.X, Up.X, 0.55), FMath::Lerp(RiseFrom.Y, Up.Y, 0.62), Up.Z - 43.0);
+			E = RiseT < 0.5f ? FMath::Lerp(RiseFrom, Sit, static_cast<double>(FMath::SmoothStep(0.f, 0.44f, RiseT))) : FMath::Lerp(Sit, Up, static_cast<double>(FMath::SmoothStep(0.56f, 1.f, RiseT)));
+		}
+		else { const float K = FMath::SmoothStep(0.f, 1.f, RiseT); E = FMath::Lerp(RiseFrom, Up, static_cast<double>(K)); E.Z -= 7.0 * FMath::Sin(UE_DOUBLE_PI * K) * (1.0 - K); }
+		Eye->SetWorldLocation(E);
 	}
 	if (Seat != 0)
 	{
