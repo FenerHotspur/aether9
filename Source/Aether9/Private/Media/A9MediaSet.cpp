@@ -8,6 +8,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Florida/A9CabEffect.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
@@ -182,7 +183,7 @@ void UA9MediaSet::Place()
 	}
 }
 
-UAudioComponent* UA9MediaSet::Voice(USoundBase* S, float Level)
+UAudioComponent* UA9MediaSet::Voice(USoundBase* S, float Level, bool bNoise)
 {
 	UAudioComponent* C = NewObject<UAudioComponent>(GetOwner());
 	C->bAutoDestroy = false;
@@ -193,6 +194,7 @@ UAudioComponent* UA9MediaSet::Voice(USoundBase* S, float Level)
 	A.AttenuationShapeExtents = FVector(90.f); A.FalloffDistance = bTv ? 1500.f : 1100.f;
 	A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -34.f;
 	A.bAttenuateWithLPF = true; A.LPFRadiusMin = 300.f; A.LPFRadiusMax = 1300.f; A.LPFFrequencyAtMin = 9000.f; A.LPFFrequencyAtMax = 2600.f;
+	if (Through[0]) { C->SourceEffectChain = Through[bNoise ? 1 : 0]; A.AttenuationShapeExtents = FVector(120.f); A.bAttenuateWithLPF = false; }
 	C->SetupAttachment(this);
 	C->SetSound(S);
 	C->SetVolumeMultiplier(Level);
@@ -208,7 +210,7 @@ void UA9MediaSet::SetOn(bool bNow)
 	bOn = bNow;
 	if (bOn)
 	{
-		if (USoundWave* H = Cast<USoundWave>(Load(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Parazit.SW_MD_Parazit")))) { H->bLooping = true; Hiss = Voice(H, 0.001f); Hiss->Play(); }
+		if (USoundWave* H = Cast<USoundWave>(Load(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Parazit.SW_MD_Parazit")))) { H->bLooping = true; Hiss = Voice(H, 0.001f, true); Hiss->Play(); }
 		if (!bTv) { if (USoundWave* W = Cast<USoundWave>(Load(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Islik.SW_MD_Islik")))) { W->bLooping = true; Whistle = Voice(W, 0.001f); Whistle->Play(); } }
 		SetComponentTickEnabled(true);
 	}
@@ -255,6 +257,29 @@ void UA9MediaSet::NextPreset()
 	Place();
 }
 
+void UA9MediaSet::Slide()
+{
+	const double Was = At; NextPreset(); Aim = At; At = Was; Place();
+}
+
+void UA9MediaSet::PutInCab()
+{
+	for (int32 i = 0; i < 2; ++i)
+	{
+		Speaker[i] = NewObject<UA9CabEffectPreset>(this); Speaker[i]->Settings.Kind = i; Speaker[i]->Init();
+		Through[i] = NewObject<USoundEffectSourcePresetChain>(this); FSourceEffectChainEntry E; E.Preset = Speaker[i]; Through[i]->Chain.Add(E); Through[i]->bPlayEffectChainTails = false;
+	}
+}
+
+void UA9MediaSet::Cab(float Rpm, float Sag, float Cut, float Out, float Reach)
+{
+	CabOut = Out; CabReach = Reach; if (!Speaker[0]) { return; }
+	const float Weak = 1.f - FMath::Min(Signal, 1.f), V = Vol / 10.f;
+	if (FMath::Abs(Rpm - SaidRpm) < 12.f && FMath::Abs(Sag - SaidSag) < 0.02f && FMath::Abs(Cut - SaidCut) < SaidCut * 0.03f && FMath::Abs(Weak - SaidWeak) < 0.02f && V == SaidVol) { return; }
+	SaidRpm = Rpm; SaidSag = Sag; SaidCut = Cut; SaidWeak = Weak; SaidVol = V;
+	for (int32 i = 0; i < 2; ++i) { FA9CabEffectSettings S; S.Vol = V; S.Rpm = Rpm; S.Sag = Sag; S.Cut = Cut; S.Weak = Weak; S.Kind = i; Speaker[i]->UpdateSettings(S); }
+}
+
 void UA9MediaSet::Louder(int32 Way) { Vol = FMath::Clamp(Vol + Way, 0, 10); Place(); }
 
 void UA9MediaSet::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Tick)
@@ -262,6 +287,7 @@ void UA9MediaSet::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFu
 	Super::TickComponent(Dt, Type, Tick);
 	// Lambalar ısınır: ışık hemen, ses bir iki saniye sonra gelir.
 	Warm = FMath::FInterpConstantTo(Warm, bOn ? 1.f : 0.f, Dt, bOn ? 0.55f : 2.8f);
+	if (Aim >= 0.0) { At = FMath::FInterpConstantTo(At, Aim, static_cast<double>(Dt), FMath::Max(FMath::Abs(Aim - At) * 1.9, 45.0)); if (FMath::IsNearlyEqual(At, Aim, 0.05)) { At = Aim; Aim = -1.0; } }
 	if (bOn) { Show(Dt); }
 	Place();
 	if (!bOn && Warm <= 0.f) { SetComponentTickEnabled(false); }
@@ -276,9 +302,9 @@ void UA9MediaSet::Show(float Dt)
 	// Kısa dalga solar: iyonosfer sinyali saniyeler içinde güçlendirir, zayıflatır.
 	const float Sky = Band == 1 ? 0.72f + 0.28f * static_cast<float>(FMath::Sin(T * 0.37 + Best) * FMath::Sin(T * 0.113 + 2.0 * Best)) : Band == 0 ? 0.97f : 1.f;
 	Fading = FMath::FInterpTo(Fading, Sky, Dt, 1.5f);
-	Signal = Str * Fading;
+	Signal = Str * Fading * CabReach;
 	Meter = FMath::FInterpTo(Meter, Signal * 0.92f + 0.03f * static_cast<float>(FMath::Sin(T * 9.0)), Dt, 7.f);
-	const float Loud = FMath::Square(Vol / 10.f) * 2.1f * FMath::Clamp((Warm - 0.6f) / 0.4f, 0.f, 1.f);
+	const float Loud = FMath::Square(Vol / 10.f) * 2.1f * FMath::Clamp((Warm - 0.6f) / 0.4f, 0.f, 1.f) * CabOut;
 	if (Hiss) { Hiss->SetVolumeMultiplier(FMath::Max(Loud * (bTv ? 0.34f : 0.46f) * FMath::Pow(1.f - FMath::Min(Signal, 1.f), 1.6f) + Loud * 0.012f, 0.0001f)); }
 	if (Whistle)
 	{
@@ -287,7 +313,7 @@ void UA9MediaSet::Show(float Dt)
 		Whistle->SetPitchMultiplier(static_cast<float>(FMath::Clamp(0.25 + Off * 1.1, 0.25, 3.6)));
 		Whistle->SetVolumeMultiplier(Off > 0.22 && Off < 2.6 ? Loud * 0.05f * static_cast<float>(FMath::Sin(PI * (Off - 0.22) / 2.38)) : 0.0001f);
 	}
-	if (Best < 0 || Str < 0.05f)
+	if (Best < 0 || Str < 0.05f || (Aim >= 0.0 && FMath::Abs(Aim - At) > 8.0))
 	{
 		if (Talk) { Talk->Stop(); Talk->DestroyComponent(); Talk = nullptr; }
 		Now = NowStation = -1; Picture = 0;

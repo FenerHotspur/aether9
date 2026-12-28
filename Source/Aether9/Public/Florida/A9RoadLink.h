@@ -18,6 +18,8 @@ public:
 	virtual void OnWorldBeginPlay(UWorld& W) override;
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
+	/** Üssün yayınının burada kalan payı: şehirlerde 1, Meşe Yolu'nun ortasında 0,4. */
+	static float AirReach(const UObject* Context);
 	FString State() const;
 	static double& Pilot();
 

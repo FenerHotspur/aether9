@@ -237,6 +237,14 @@ void UA9RoadLink::Chauffeur(const APawn* P)
 double& UA9RoadLink::Pilot() { static double Kmh = 0.0; return Kmh; }
 static FAutoConsoleCommandWithWorldAndArgs GA9Sofor(TEXT("a9.Sofor"), TEXT("Sinama soforu: a9.Sofor <km/sa>, 0 birakir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld*) { UA9RoadLink::Pilot() = A.Num() ? FCString::Atod(*A[0]) : 0.0; }));
 
+float UA9RoadLink::AirReach(const UObject* Context)
+{
+	const UWorld* W = Context ? Context->GetWorld() : nullptr; const UA9RoadLink* L = W ? W->GetSubsystem<UA9RoadLink>() : nullptr; const APawn* P = L ? UGameplayStatics::GetPlayerPawn(L, 0) : nullptr;
+	if (!P || L->Here != A9Link::Road) { return 1.f; }
+	const FVector2D At = FVector2D(P->GetActorLocation()) * 0.01; const double D = FMath::Min(FVector2D::Distance(At, A9Link::Ends[2].Edge), FVector2D::Distance(At, A9Link::Ends[3].Edge));
+	return static_cast<float>(FMath::Lerp(1.0, 0.40, FMath::SmoothStep(150.0, 850.0, D)));
+}
+
 FString UA9RoadLink::State() const { return FString::Printf(TEXT("YOL BAGI %s, %d mese, istendi %d, bellekte %d"), A9Link::Names[FMath::Clamp(Here, 0, 2)], Oaks, Asking, bLoaded ? 1 : 0); }
 
 static FAutoConsoleCommandWithWorldAndArgs GA9Link(TEXT("a9.YolBagi"), TEXT("Iki sehri baglayan yolun durumu"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W)

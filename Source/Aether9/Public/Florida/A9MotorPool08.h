@@ -76,7 +76,11 @@ protected:
 public:
 	bool RadioOn() const { return bRadio && bKey; }
 protected:
+	void RadioTick(float Dt);
 	UPROPERTY() TObjectPtr<class UA9MediaSet> Radio;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> DialNeedle;
+	UPROPERTY() TObjectPtr<UPointLightComponent> DialLamp;
+	int32 RadioStep = 0; float Cranking = 0.f;
 
 	UPROPERTY() TMap<FName, TObjectPtr<UStaticMeshComponent>> Part;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Tyre;

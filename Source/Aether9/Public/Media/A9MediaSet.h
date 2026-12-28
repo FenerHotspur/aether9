@@ -54,6 +54,14 @@ public:
 	/** Sınama: kadranı doğrudan koyar. */
 	virtual void TuneTo(double InAt) { At = InAt; Place(); }
 	double Dial() const { return At; }
+	/** Araçta: ses göstergedeki tek hoparlörden ve sac kabinden geçer (A9CabSpeaker.h). Build'den hemen sonra, açılmadan önce. */
+	void PutInCab();
+	/** Her kare: devir, akü çökmesi (0-1), kulağa ulaşan tizin sınırı (Hz), dışarıya kalan ses, yayının o yerdeki gücü (0-1). */
+	void Cab(float Rpm, float Sag, float Cut, float Out, float Reach);
+	void SetVol(int32 V) { Vol = FMath::Clamp(V, 0, 10); Place(); }
+	/** İstasyon düğmesi: ibre sıradaki yayına kayar, arada hışırtı ve ıslık duyulur. */
+	void Slide();
+	float Glow() const { return Warm; }
 	virtual void Louder(int32 Way);
 	/** Odanın ışığı (0-1.2). */
 	void SetPower(float P);
@@ -64,7 +72,7 @@ public:
 protected:
 	void Show(float Dt);
 	void Place();
-	UAudioComponent* Voice(USoundBase* S, float Level);
+	UAudioComponent* Voice(USoundBase* S, float Level, bool bNoise = false);
 
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Parts;     // gövde, ibre, ayar düğmesi, ses düğmesi, sinyal ibresi, ekran
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Talk;
@@ -73,5 +81,9 @@ protected:
 	bool bTv = false, bOn = false;
 	int32 Band = 0, Vol = 6, Best = -1, Now = -1, NowStation = -1, Picture = 0;
 	double At = 1000.0;
+	UPROPERTY(Transient) TObjectPtr<class USoundEffectSourcePresetChain> Through[2];
+	UPROPERTY(Transient) TObjectPtr<class UA9CabEffectPreset> Speaker[2];
+	double Aim = -1.0;
+	float CabOut = 1.f, CabReach = 1.f, SaidRpm = -1.f, SaidSag = -1.f, SaidCut = -1.f, SaidWeak = -1.f, SaidVol = -1.f;
 	float Warm = 0.f, Power = 1.f, Signal = 0.f, Fading = 1.f, Meter = 0.f, Step = 0.f;
 };
