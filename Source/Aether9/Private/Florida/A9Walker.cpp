@@ -186,6 +186,12 @@ void AA9Walker::Rise()
 	SettleT = 0.f; SettleN = 0; SettleAt = GetActorLocation(); UE_LOG(LogA9Florida, Display, TEXT("[A9] OYUNCU kalkti, ayak %.2f m"), (GetActorLocation().Z - 88.0) * 0.01);
 }
 
+void AA9Walker::Stir()
+{
+	Seat = 0; RiseT = 1.f; Eye->SetRelativeLocation(FVector(0.0, 0.0, 76.0)); GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	if (APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StopCameraFade(); }
+}
+
 void AA9Walker::Settle()
 {
 	if (APlayerController* PC = Cast<APlayerController>(GetController())) { PC->FlushPressedKeys(); }      // direksiyonu tutan parmak inen adamı yürütmesin: basılı tuş ve itili çubuk sıfırlanır

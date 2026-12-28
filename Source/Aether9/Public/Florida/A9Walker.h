@@ -38,6 +38,8 @@ public:
 	void Wake(const FVector& EyeAt, float Yaw, float Pitch);
 	bool Resting() const { return Seat != 0; }
 	/** Araçtan ya da bisikletten inince: eski hız, eski basamak ve basılı kalmış yön silinir; ayak yere basar. */
+	/** Oturan ya da yatan oyuncuyu hareketsiz, anında ayağa alır (kişi değişince, ışınlanınca). */
+	void Stir();
 	void Settle();
 	/** Elde tutulan eşya. */
 	class AA9Loose* Holding() const { return InHand.Get(); }

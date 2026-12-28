@@ -193,7 +193,8 @@ AA9Walker* UA9Recovery::Person(bool bOut)
 {
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!PC) { return nullptr; }
 	if (AA9Car* C = Cast<AA9Car>(PC->GetPawn()); C && bOut) { if (!C->Leave()) { return nullptr; } }
-	return Cast<AA9Walker>(PC->GetPawn());
+	AA9Walker* W = Cast<AA9Walker>(PC->GetPawn()); if (W && bOut && W->Resting()) { W->Stir(); }      // yataktan ya da koltuktan başka yere geçen beden orada oturur kalmaz
+	return W;
 }
 void UA9Recovery::Stand(const FVector& M, double Yaw, double Pitch)
 {
