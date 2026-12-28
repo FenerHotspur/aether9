@@ -15,14 +15,14 @@ class Dug:
 KOD=[]
 class MatF:
     def __init__(s,*a,**k): s.m=Bos()
-    def n(s,t,**k): return Dug({'WorldPosition':3,'CameraPositionWS':3,'PixelNormalWS':3,'LocalPosition':3,'Time':1,'Constant':1,'PerInstanceRandom':1,'TextureSample':3,'VertexColor':3}.get(t,3))
+    def n(s,t,**k): return Dug({'WorldPosition':3,'CameraPositionWS':3,'PixelNormalWS':3,'LocalPosition':3,'Time':1,'Constant':1,'PerInstanceRandom':1,'ScalarParameter':1,'TextureCoordinate':2,'TextureSample':3,'VertexColor':3}.get(t,3))
     def h(s,kod,tur=3,**g): KOD.append((kod,tur if isinstance(tur,int) else 3,{k:(4 if v[1]=='RGBA' else 3 if v[1]=='RGB' else 1 if v[1] else v[0].b) if isinstance(v,tuple) else v.b for k,v in g.items()}));return Dug(tur if isinstance(tur,int) else 3)
     def cik(s,*a): pass
     def bit(s): pass
 b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
 exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
 def isikla(*a,**k): pass      # ortak ışık kodu Florida'da zaten derleniyor
-b['isikla']=isikla;import ast
+b['isikla']=isikla;b.update(JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1);import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
     if isinstance(d,ast.Assign) and t.startswith('ES='): exec(t,b)

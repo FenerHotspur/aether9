@@ -75,6 +75,8 @@ public:
 	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */
 	void Help();
 	static UA9Recovery* Get(const UObject* Context);
+	/** Sınama oyuncusu: görevi baştan sona gerçek kumanda girdisiyle oynar (a9.Gorev oyna <km/sa>). 0 bırakır. */
+	double AutoKmh = 0.0;
 private:
 	void Go(EA9Haul To);
 	void Say(const TCHAR* Id, const FVector* From = nullptr);
@@ -87,6 +89,11 @@ private:
 	double Along(const FVector& P, double* Off = nullptr) const;
 	FVector Point(double S, double* Yaw = nullptr) const;
 	void Steam_(float Dt);
+	void Play(float Dt);
+	/** Yolu Side metre sağdan izler; To: varılacak yol metresi, Rev: geri sürer. Durunca true. */
+	bool Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh);
+	void Hands(double Wheel, double Pedal, double Brake);
+	float AutoIn = 0.f; int32 AutoSub = 0; EA9Haul AutoStep = EA9Haul::Off; bool bAutoHand = false;
 	void Chock(AA9HeavyTruck* T, bool bPlace);
 	AA9Handy* Spot(AActor* On, const FVector& At, const FVector& Half, TFunction<void(AA9Handy*)> Fn);
 

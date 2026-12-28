@@ -74,3 +74,8 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,"Uyarı sireni (12,8 m direk)",815,-772,,"Rampanın kapısı: kalkıştan önce ve pazartesi öğle denemesinde duyulur","sahibin resmi, 28 Aralık 06:09; ses rotor denklemi",KURGU yer
 6,"Siren odası (4,2 x 3,6 m briket kulübe)",820,-783,165,"Sirenin motorunu, hattını ve telefonunu barındırır; penceresi rampaya bakar, kapıdan giren herkes önünden geçer","sahibin dört resmi, 28 Aralık 06:09; Documentation/SIREN_ODASI.md",KURGU
 5,"Ortega's Grocery (12 x 28 m, bakkal)",120,85,180,"Gerçek bina izi; ön yüzü ana caddeye bakar, otoparkı yola iner","USGS 1976 paftası (iz); sahibin on resmi",yer gerçek; tür ve ad KURGU
+6,"Rıhtım betonu (64 x 23 m)",-606,-1306,,"Mavnadan gelen motor burada karaya çıkar; vinç ve dorse yumuşak kumda duramaz","AGIR_KURTARMA.md; zemin yüksekliği ölçülmüş araziden",KURGU yer
+6,"Rıhtım: iki ışık direği, jeneratör",-606,-1312,,"Mavna sabaha karşı da yanaşır; ışığı jeneratör besler","işin gereği",KURGU yer
+6,"Rıhtım: dört duba, iki palet, bir sandık, iki varil",-600,-1306,,"Dubalar vincin dönüş alanını ayırır; palet ve sandık motorun takozları, variller vincin yağı","işin gereği",KURGU yer
+6,"Teslim betonu (62 x 33 m) ve beyaz çizgi",745,-806,,"Kapıdan sonraki ilk düz yer: yük burada imzayla el değiştirir","AGIR_KURTARMA.md",KURGU yer
+6,"Teslim: iki ışık direği, iki duba, bir palet, bir bariyer",745,-812,,"Dorsenin duracağı yer gece de görünür","işin gereği",KURGU yer
