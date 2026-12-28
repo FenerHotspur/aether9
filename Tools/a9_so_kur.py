@@ -5,7 +5,7 @@ _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=ope
 exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_SO_Kur'));exec(_k[_k.index('def koy(yol'):_k.index('def kur2()')])
 import json,math,glob,textwrap
 HAR='/Game/Florida/UcKm/Harita/L_A9_Florida_3km';V=unreal.Vector;KSO=KF+'SirenOda/';LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
-exec(textwrap.dedent(_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_Esya'")]))
+exec('if 1:\n'+(_k[_k.index('    def ic_mal2('):_k.index("    MEV=ic_mal('M_YE_Esya'")]))
 BY_AYRI=json.load(open(KSO+'yer.json'));KG={}
 @adim('Siren odasının modelleri')
 def _(): exec(compile(open(P+'Tools/a9_fl_bina.py',encoding='utf-8').read(),'a9_fl_bina','exec'),globals())
