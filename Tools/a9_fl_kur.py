@@ -74,7 +74,7 @@ def _():
     if not YOLLU: return
     MY={};W=unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS
     for ad in('Asfalt','ToprakYol','Cizgi'):
-        m=MatF('M_FL_'+ad,'Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');t0=m.n('TextureCoordinate',coordinate_index=0);t1=m.n('TextureCoordinate',coordinate_index=1)
+        m=MatF('M_FL_'+ad,'Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);wp=m.n('WorldPosition',world_position_shader_offset=unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS) if ad=='Cizgi' else m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');t0=m.n('TextureCoordinate',coordinate_index=0);t1=m.n('TextureCoordinate',coordinate_index=1)
         def o(tex,b,uv='wp.xy'):
             nr=tex.get_editor_property('compression_settings')==unreal.TextureCompressionSettings.TC_NORMALMAP;s=m.n('TextureSample',texture=tex,sampler_source=W,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if tex.get_editor_property('srgb') else (unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL if nr else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR))
             u=m.h('return %s/%.1f;'%(uv,b),unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',s,'UVs');return (s,'RGBA'),nr
@@ -90,7 +90,8 @@ def _():
             c=m.h(ort+"""float iz=exp(-pow((abs(k0.x)-.78)/.30,2.));float3 a=kum.rgb*float3(1.0,.93,.80)*(.82+.30*g2);return a*lerp(.90,1.10,iz);""",wp=wp,k0=t0,k1=t1,kum=kum);ma=m.h(ort+KEN+'float v=ke-.45+(g3-.5)*.7+(g2-.5)*.8-.40*exp(-pow(k0.x/.28,2.))*smoothstep(.35,.60,g2);return v/.75+.5>di?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1,px=pxl)
             no=m.h('return normalize(float3((%s)*.8*saturate(1.-length(wp-cam)/4000.),1.));'%('kn.xy' if n1 else 'kn.xy*2.-1.'),wp=wp,cam=cam,kn=kn);ro=m.n('Constant',r=.93)
         else:
-            c=m.h(ort+"""return lerp(float3(.62,.61,.56),a1.rgb*1.3+.05,smoothstep(.52,.78,g3*.6+g2*.4))*(.85+.2*g2);""",wp=wp,k0=t0,k1=t1,a1=a1);ma=m.h(ort+'return smoothstep(.80,.60,g3*.7+g1*.3)>.35?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1);no=m.h('return float3(0.,0.,1.);');ro=m.n('Constant',r=.75)
+            # aşınma: kırıntı kırıntı, 5 cm'den küçük; bütün enini kesmez, 20 m'den sonra aranmaz
+            c=m.h(ort+"""return lerp(float3(.62,.61,.56),a1.rgb*1.3+.05,smoothstep(.52,.78,g3*.6+g2*.4))*(.85+.2*g2);""",wp=wp,k0=t0,k1=t1,a1=a1);ma=m.h(ort+'float uz=saturate((length(wp-cam)-600.)/1400.);float g4=q.b(float3(p*19.,5.));return g4*.62+g3*.26+g1*.12>.70+uz?0.:1.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,cam=cam,k0=t0,k1=t1);no=m.h('return float3(0.,0.,1.);');ro=m.n('Constant',r=.75)
         if ad=='Cizgi': cizgi_kal(m,wp,cam,t1)
         m.cik(no,'MP_NORMAL');m.cik(ma,'MP_OPACITY_MASK');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR')
         isikla(m,c,wp,cam,nw);m.bit();MY[ad]=m.m
