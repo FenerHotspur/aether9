@@ -14,3 +14,6 @@ CC0 atıf istemez; adlar yine de yapım yazılarına konur.
 
 ## VSCO 2 Community Edition (Versilian Studios; Sam Gossner, Simon Dalzell), CC0 1.0
 github.com/sgossner/VSCO-2-CE (SFZ dalı, LICENSE dosyası okundu 28 Aralık 2026). Yalnız çalınan 270 nota indirildi, depoya konmadı. Meşe Yolu müziği (`Florida/MeseYolu/ses/SW_MY_Muzik.wav`) bu kayıtlarla `Tools/a9_my_muzik.py` ile çalındı; beste bizimdir.
+
+## Kenney, RPG Audio, CC0 (kenney.nl/assets/rpg-audio, lisans sayfası okundu 28 Aralık 2026)
+bookFlip1-3.ogg (18, 12, 9 KB). kenney.nl'ye kabuktan ulaşılamadığı için iki ayrı açık GitHub deposundan alındı, ikisinde de aynı boyutta. Kullanım: duvardaki kâğıdı ele alma sesi (SW_ESP_Kagit_1..3).

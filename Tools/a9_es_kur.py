@@ -98,6 +98,8 @@ def kur2():
     if hasattr(unreal,'A9Crane'):      # yükleme alanı: garajın arkasındaki düz saha (yükseklik farkı 10 cm)
         a=ea.spawn_actor_from_class(unreal.A9Crane,V(10200.,8400.-295.,yer(102.,81.)+130.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_Vinc')
         a=ea.spawn_actor_from_class(unreal.A9Cargo,V(11000.,8045.,yer(110.,80.45)+265.),unreal.Rotator(0.,0.,90.));a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Yuk_F1')
+    try: exec(compile(open(P+'Tools/a9_espri_kur.py',encoding='utf-8').read(),'a9_espri_kur','exec'),globals());espri_koy(yer)
+    except Exception: R['hata'].append('espri '+traceback.format_exc()[-700:])
     # sokak lambaları: direğin camı neredeyse ışık oradadır (a9_kb_sokak.py lamba, a9_kb_kose.py kobra, SM_DV_Lamba)
     BAS=[(47.25-5.7,-354.5-x,7.2) for x in(2,42.4,64,96,124)]+[(47.25+5.7,-354.5-x,7.2) for x in(16,49,80,110)]+[(47.25+5.53,-354.5-x,7.6) for x in(95.5,123.4)]
     for g in L:

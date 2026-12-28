@@ -63,3 +63,4 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 5,Meşe Yolu: iki sıra kemer meşesi (699),,,,dallar yolun üstünde kavuşur; 8.5-11.5 m aralık; su tarafı iki dönüşte manzara için boş,kendi modelimiz SM_KB_Mese0/1,TASARIM
 5,Meşe Yolu: lagün ve üç tarama adacığı,,,,Florida kıyı kanalında tarama toprağından adacıklar bulunur; buradaki yerleri kurgudur,genel bilgi; tarihli kaynak henüz aranmadı,KURGU
 5,Meşe Yolu: lagün cebi (mola yeri),"630,8","334,4",,Ömeriye burada yol soracak; o zamana kadar boş mola yeri,Documentation/OMERIYE.md,TASARIM
+5,"Eski şehir: emniyet tabelası, kaza tutanağı, meşe fidanı",,,,uçan vincin hatırası; garajın yükleme sahasına bakan duvarı,"sahip, 28 Aralık 04:09-04:11",TASARIM
