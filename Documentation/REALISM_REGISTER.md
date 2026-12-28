@@ -329,3 +329,20 @@ Every row marked wrong or decorative is work, not a feature.
 - Tahmin: karşı ağırlık 6 t, eksenin 2,6 m gerisinde (kaynaktan alınmadı). Sınırda bomun durması yardımdır; o yılların pek çok vincinde yalnız zil ve yük tablosu vardı (kaynağı henüz doğrulanmadı).
 - Yük kabinin üstünden geçirilmez, arkadan dolaşır.
 - Durum: oyunda denenecek.
+
+## Vinç helikopteri (Ağır Kurtarma, 28 Aralık 2026)
+- Dayanak: S-64 sınıfının yayımlanmış ölçüleri: rotor 21,95 m, altı pala, boş 8.724 kg, en çok 19.051 kg, iki türbin 2 × 4.500 shp, kuyruk rotoru 4,88 m, dingil arası 7,43 m.
+- Model: rotorun itkisi ve gücü pala alanı, devir ve hava akışından; hızlı dik alçalmada kendi akışına düşer (vorteks halkası). Kancadaki yük halattan gövdeyi çeker, sarkaç gibi salınır.
+- Tahmin: atalet, sürükleme alanı, 185 devir/dk, kumanda hızları.
+- Sadeleştirme: kolay düzeyde bırakılınca olduğu yerde durur. Ufuk ve pusula göstergesi hareket etmez (bilinen eksik). Ses gerçek kayıt değil, sentezdir.
+- Sınama: `Tools/a9_sky_test.cpp`; oyunda vh1 (28 Aralık 17:38). Koni 2.320 kg KABUL.
+
+## Meteorolog balonu (28 Aralık 2026)
+- Model: pilot balonun yükselişi V = 72 (L³/(L+W)²)^0,208 m/dk; açıölçerin iki okuması arasındaki yer değişiminden o katmanın rüzgârı hesaplanır.
+- Sadeleştirme: okumalar 20 saniyede birdir, gerçekte dakikada birdi. Balonun ağırlığı 30 g ve kaldırması 125 g KABUL.
+
+## BAY 3 kabul muayenesi (28 Aralık 2026)
+- Model: kaydedicinin ibresi, görevin gerçekten ölçtüğü en sert hız değişimini gösterir. İbreli ohmmetrenin ölçeği R/(R+10) ile yatar; bu yüzden sonsuz sağda değil soldadır.
+- KABUL: 0,55 m/sn'den sert değişte bir fiş yuvasından çıkar; üç devre 9,4, 10,2 ve 11,1 ohm; kabulde yalnız bu denetimler yapılır. Gerçek kabul işleminin kaynağı henüz bulunmadı; oyunda gerçek işlem diye sunulmaz.
+- Neden, belirti, çözüm: sert indirme, kalkmayan ibre, fişi yerine itme.
+- Durum: kod yazıldı, oyunda denenmedi.
