@@ -1,6 +1,7 @@
 // A9House.cpp : bkz. A9House.h. Parçalar yalnız hareket ederken işler; duran ev kare süresine yük olmaz.
 
 #include "Florida/A9House.h"
+#include "Florida/A9Ground.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
 
@@ -67,6 +68,7 @@ int32 AA9House::PartOf(const UPrimitiveComponent* C) const
 void AA9House::BeginPlay()
 {
 	Super::BeginPlay();
+	if (Body->GetStaticMesh()) { UA9Ground::Bare(this, Body->Bounds.GetBox().ExpandBy(FVector(12.0, 12.0, 60.0))); }      // odanın içinde ot bitmez
 	Near = NewObject<USoundAttenuation>(this);
 	FSoundAttenuationSettings& A = Near->Attenuation;
 	A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(60.f); A.FalloffDistance = 1500.f;

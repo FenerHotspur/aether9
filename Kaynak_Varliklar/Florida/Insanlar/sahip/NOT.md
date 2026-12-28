@@ -27,3 +27,5 @@ Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi 
 Kurum amblemleri ve bayrak kopyalardan silindi (depo herkese açık). Karttaki çubuk kod 1960'larda yoktur: yapılmaz. 14:27'de gelen kaynakçı istemi montaj binasının çelik işçisi içindir; resmi daha gelmedi.
 
 28 Aralık 14:32: **13_walt** = Walt, ikinci çekicinin yaşlı şoförü (Ağır Kurtarma). **14_kaynakci** = montaj binasının çelik kaynakçısı. İkisinde de amblem yok. Kuş levhaları: `../../Kuslar/sahip/` (pelikan üreme tüyünde: ensesi kestane). Elektrikçi istemi geldi, resmi bekleniyor; işi siren odasının sigortası ve rıhtımın jeneratörü.
+
+28 Aralık 14:34: **15_elektrikci** (siren odasının sigortası, rıhtımın jeneratörü; baretin arkasındaki ayar düğmesi yenidir, yapılmaz) · **16_motor_ustasi** (Motor Pool'un tamircisi; cebinde anahtar, arkasında kırmızı bez) · **17_halatci** (rıhtımda vince el işareti veren, zinciri takan; kemerinde deri eldiven) · **18_helikopter_pilotu** (vinç helikopterinin pilotu, yerde). Güvenlik görevlisi istemi geldi, resmi bekleniyor: teslim yerinin kapısı.
