@@ -186,6 +186,7 @@ void UA9Recovery::End()
 	for (AActor* A : TArray<AActor*>{ Crane, Load, Bed, One, Two, Hose, TowEye, TowLine }) { if (IsValid(A)) { A->Destroy(); } }
 	for (AA9TieDown* A : Chain) { if (IsValid(A)) { A->Destroy(); } } for (AA9Handy* A : Wedge) { if (IsValid(A)) { A->Destroy(); } }
 	for (UStaticMeshComponent* C : Puff) { if (IsValid(C)) { C->DestroyComponent(); } }
+	for (TObjectPtr<UAudioComponent>& C : Tune_) { if (C) { C->Stop(); C = nullptr; } } TuneAt = -1.0; bEnding = false; TuneGain[0] = TuneGain[1] = TuneTo[0] = TuneTo[1] = 0.f;
 	bTow = false; if (Drops) { Drops->ClearInstances(); } Spot4.Reset(); SpotN.Reset(); DropAt = 0; if (Hiss) { Hiss->Stop(); } if (Voice) { Voice->Stop(); }
 	Crane = nullptr; Load = nullptr; Bed = nullptr; One = Two = nullptr; Hose = TowEye = nullptr; TowLine = nullptr; Voice = Hiss = nullptr; Chain.Reset(); Wedge.Reset(); Puff.Reset(); PuffAge.Reset(); Line.Reset(); Step = Waking = EA9Haul::Off; CutIn = -1.f;
 }
@@ -298,6 +299,26 @@ void UA9Recovery::Steam_(float Dt)
 	}
 }
 
+void UA9Recovery::Tune(double At, float Fade)
+{
+	USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Florida/Doga/Ses/SW_MZ_AnaTema"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { static bool bSaid = false; if (!bSaid) { bSaid = true; UE_LOG(LogA9Haul, Error, TEXT("[A9] EKSIK SES: SW_MZ_AnaTema")); } return; }
+	TuneOn = 1 - TuneOn; TObjectPtr<UAudioComponent>& C = Tune_[TuneOn]; if (!C) { C = UGameplayStatics::CreateSound2D(this, S, 1.f, 1.f, 0.f, nullptr, false, false); } if (!C) { return; }
+	C->SetVolumeMultiplier(0.001f); C->Play(static_cast<float>(At)); TuneAt = At; TuneGain[TuneOn] = 0.f; TuneTo[TuneOn] = 1.f; TuneTo[1 - TuneOn] = 0.f; TuneRate = 1.f / FMath::Max(Fade, 0.05f);
+	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV muzik: %.0f. saniyeden"), At);
+}
+void UA9Recovery::Score(float Dt)
+{
+	// Temanın haritası (ölçüldü): 0-27 sakin, 27-66 orta, 72-111 doruk, 114-148 kapanış.
+	if (Step == EA9Haul::Home && Sub < 2 && TuneAt < 0.0 && In > 3.f && !Talking()) { Tune(0.0, 2.5f); }
+	if (TuneAt < 0.0) { return; }
+	TuneAt += Dt;
+	if (!bEnding && Sub < 2 && TuneAt > 110.0) { Tune(30.0, 3.5f); }      // yavaş süren oyuncu: orta bölüme sessizce dönülür
+	if (!bEnding && (Sub >= 2 || Step == EA9Haul::Done)) { bEnding = true; if (TuneAt < 106.0) { Tune(112.5, 2.0f); } }
+	if (Step == EA9Haul::Done && In > 9.f) { TuneTo[0] = TuneTo[1] = 0.f; TuneRate = 0.12f; }
+	Duck = FMath::FInterpConstantTo(Duck, Talking() ? 0.355f : 1.f, Dt, Talking() ? 8.f : 1.45f);
+	for (int32 i = 0; i < 2; ++i) { if (!Tune_[i]) { continue; } TuneGain[i] = FMath::FInterpConstantTo(TuneGain[i], TuneTo[i], Dt, TuneRate); Tune_[i]->SetVolumeMultiplier(FMath::Max(0.001f, 0.72f * Duck * FMath::Sqrt(TuneGain[i]))); if (TuneGain[i] <= 0.f && TuneTo[i] <= 0.f && Tune_[i]->IsPlaying()) { Tune_[i]->Stop(); } }
+}
+
 void UA9Recovery::Drip(float Dt)
 {
 	if (!One || Step >= EA9Haul::Hitch) { return; }
@@ -333,7 +354,7 @@ void UA9Recovery::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (Step == EA9Haul::Off) { return; }
-	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt);
+	In += Dt; if (Waking != EA9Haul::Off) { Wake(); return; } Play(Dt); Drip(Dt); Score(Dt);
 	// Konuşma sırası: sözler üst üste binmez. Kesme aynı cümlenin ortasında olur (ELDEN_ELE.md).
 	if (Line.Num() && !Talking() && (Quiet -= Dt) <= 0.f)
 	{

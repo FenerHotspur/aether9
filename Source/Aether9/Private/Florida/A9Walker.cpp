@@ -618,7 +618,7 @@ void AA9FloridaMode::Outside(float Dt)
 	const float Hot = Sky ? FMath::Clamp((Sky->Celsius() - 21.f) / 8.f, 0.f, 1.f) : 1.f;
 	if (Wind) { Wind->SetVolumeMultiplier(FMath::Max(0.001f, Open * (0.30f * Gust + 0.35f * Beach * Gust + 0.02f * static_cast<float>(P->GetVelocity().Size() * 0.01)))); Wind->SetLowPassFilterFrequency(Cut); }
 	if (Bugs) { Bugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * Calm * 0.22f * (1.f - Beach) * Hot * FMath::Clamp((Up - 4.f) / 14.f, 0.f, 1.f))); Bugs->SetLowPassFilterFrequency(Cut); }
-	if (NightBugs) { NightBugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * Calm * 0.24f * (1.f - Beach) * Dark * FMath::Lerp(0.25f, 1.f, Hot))); NightBugs->SetLowPassFilterFrequency(Cut); }
+	if (NightBugs) { NightBugs->SetVolumeMultiplier(FMath::Max(0.001f, Open * Calm * 0.12f * (1.f - Beach) * Dark * FMath::Lerp(0.25f, 1.f, Hot))); NightBugs->SetLowPassFilterFrequency(Cut); }
 	// Kuşlar: gün doğarken sık, öğleyin seyrek, gece yok. Her öten gerçek bir yerde durur.
 	BirdIn -= Dt;
 	if (BirdIn <= 0.f && Up > -5.f && Open > 0.05f && Calm > 0.7f)

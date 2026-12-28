@@ -129,6 +129,10 @@ private:
 	void Haul_(float Dt);
 	/** Belirti: radyatörden sızan su. Dururken altında birikir, giderken yolda aralıklı iz bırakır; aralık gerçek sızıntı hızından gelir. */
 	void Drip(float Dt);
+	/** Ana tema: ikinci çekici yükle yola çıkınca girer, teslimde kapanışına geçer, "Listen" sözünden önce susar. Konuşmada 9 dB geri çekilir. */
+	void Score(float Dt);
+	void Tune(double At, float Fade);
+	UPROPERTY() TObjectPtr<UAudioComponent> Tune_[2]; int32 TuneOn = 0; double TuneAt = -1.0; float TuneGain[2] = { 0.f, 0.f }, TuneTo[2] = { 0.f, 0.f }, TuneRate = 1.f, Duck = 1.f; bool bEnding = false;
 	UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Drops;
 	TArray<FVector4> Spot4; TArray<FVector> SpotN; float DropIn = 0.f, DropDraw = 0.f; int32 DropAt = 0;
 	FVector TowA = FVector::ZeroVector, TowB = FVector::ZeroVector; double TowLong = 0.0, TowWas = 0.0, TowN = 0.0; bool bTow = false;

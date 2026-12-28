@@ -11,7 +11,8 @@ Resim: `Kaynak_Varliklar/Florida/Insanlar/sahip/01_elektronik_teknisyeni.jpg` (y
 
 **Bitti sayılması için (Connie ile aynı sınav):** yakından bakılan yüz ve göz; gözlük camında gerçek yansıma; saçın ışığı; elin alete oturması; önce göz, sonra baş, en son gövde; kendine ait nefes; ses ile ağız uyumu. Hepsi oyunun içinden resimle ve sahibin onayıyla.
 
-**Açık:** sesi (Kokoro'dan üç örnek, sahibin seçimi), gerekirse gözlüksüz ve gülen yüz levhası.
+**Sesi:** C (sahip, 28 Aralık 16:05). Kokoro: `af_aoede` 0,55 + `bf_isabella` 0,45, hız 0,90 (`Tools/a9_evi_ses.py`). Yapay ses olarak beyan edilir.
+**Açık:** gerekirse gözlüksüz ve gülen yüz levhası.
 
 # Evi'nin yolu (sahip, 28 Aralık 14:24: "Bu kadın oyunda hayatî bir öneme sahip olsun, For All Mankind'daki Margo Madison gibi. Beni şaşırt bakalım")
 Durum: **TASARIM, hiçbiri oyunda yok.** Ölçü alınan şey ağırlıktır (sıradan bir masadan başlayıp herkesin beklediği sese dönüşen kadın); o dizinin olayları, sözleri ve kişisi kullanılmaz.
