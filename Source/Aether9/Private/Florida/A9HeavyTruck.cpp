@@ -172,18 +172,18 @@ void AA9HeavyTruck::Run_(const TCHAR* Name, const FVector& At, float Volume, flo
 void AA9HeavyTruck::Machine(float Dt)
 {
 	const float Rpm = static_cast<float>(SeenRpm.load()), V = static_cast<float>(FMath::Abs(SeenV.load())), Foot = Pedal[1], On = FMath::Clamp((Rpm - 250.f) / 250.f, 0.f, 1.f); const int32 G = SeenGear.load();
-	const float Clutch = static_cast<float>(SeenClutch.load()), Steer = static_cast<float>(SeenSteer.load()), Ratio = static_cast<float>(FMath::Abs(Box.Ratio[FMath::Clamp(G, 0, Box.Top)]));
+	const float Clutch = static_cast<float>(SeenClutch.load()), Wheel_ = static_cast<float>(SeenSteer.load()), Ratio = static_cast<float>(FMath::Abs(Box.Ratio[FMath::Clamp(G, 0, Box.Top)]));
 	// Dönenler. Giriş mili kavrama ayrılınca yavaşlar: dişli sesi motorla değil, milin kendisiyle ötüşür.
 	const float Shaft = Clutch > 0.6f ? V / static_cast<float>(Box.Tyre) * Ratio * static_cast<float>(Box.Final) * 9.55f : Rpm;
 	Run_(TEXT("Disli"), FVector(-90, 0, 45), (G == Box.Top ? 0.05f : 0.20f) * On * FMath::Clamp(V / 3.f, 0.f, 1.f) * (0.55f + 0.45f * Load), Shaft / 1800.f);
 	Run_(TEXT("Difer"), FVector(-426, 0, 55), 0.20f * FMath::Clamp((V - 2.f) / 10.f, 0.f, 1.f) * (0.5f + 0.5f * Load), V / 10.f);
 	Run_(TEXT("Emis"), FVector(20, 95, 170), 0.42f * On * Load * FMath::Clamp(Rpm / 1900.f, 0.f, 1.1f), Rpm / 1500.f);
 	Run_(TEXT("Kompres"), FVector(5, -40, 105), bPump ? 0.20f * On : 0.f, Rpm / 1500.f);
-	const float Turning_ = FMath::Abs(Steer - SteerWas) / FMath::Max(Dt, 0.004f); SteerWas = Steer; Lean = FMath::FInterpTo(Lean, FMath::Clamp(Turning_ * 1.6f + (FMath::Abs(Steer) > FMath::DegreesToRadians(R.Lock) * 0.96f ? 0.7f : 0.f), 0.f, 1.f), Dt, 7.f);
+	const float Turning_ = FMath::Abs(Wheel_ - SteerWas) / FMath::Max(Dt, 0.004f); SteerWas = Wheel_; Lean = FMath::FInterpTo(Lean, FMath::Clamp(Turning_ * 1.6f + (FMath::Abs(Wheel_) > FMath::DegreesToRadians(R.Lock) * 0.96f ? 0.7f : 0.f), 0.f, 1.f), Dt, 7.f);
 	Run_(TEXT("Pompa"), FVector(30, -55, 90), (0.03f + 0.22f * Lean) * On, Rpm / 1500.f * (1.f - 0.05f * Lean));
 	Run_(TEXT("CamTitre"), FVector(-118, -92, 175), 0.30f * On * FMath::Exp(-FMath::Square((Rpm - 590.f) / 90.f)) + 0.10f * On * FMath::Exp(-FMath::Square((Rpm - 1180.f) / 60.f)), Rpm / 560.f);      // cam kendi titreşiminde öter
 	Run_(TEXT("FrenSur"), FVector(-380, 0, 50), 0.34f * Foot * FMath::Clamp(V / 5.f, 0.f, 1.f), 0.6f + V / 25.f);
-	Run_(TEXT("LastikSur"), FVector(-426, 100, 10), 0.40f * FMath::Clamp((FMath::Abs(Steer) - 0.22f) / 0.3f, 0.f, 1.f) * FMath::Clamp(V / 1.2f, 0.f, 1.f) * FMath::Clamp((9.f - V) / 5.f, 0.f, 1.f), 0.8f + V / 20.f);
+	Run_(TEXT("LastikSur"), FVector(-426, 100, 10), 0.40f * FMath::Clamp((FMath::Abs(Wheel_) - 0.22f) / 0.3f, 0.f, 1.f) * FMath::Clamp(V / 1.2f, 0.f, 1.f) * FMath::Clamp((9.f - V) / 5.f, 0.f, 1.f), 0.8f + V / 20.f);
 	// Pedallar ve hava.
 	if (Foot > FootWas + 0.10f) { if (FootWas < 0.05f && BlowIn <= 0.f) { BlowIn = 0.35f; Say(TEXT("HavaBas"), 0.30f, 1.f, FVector(-112, 10, 60)); } FootWas = Foot; } else if (Foot < FootWas) { FootWas = Foot; } BlowIn -= Dt;
 	if ((Clutch > 0.5f) != (ClutchWas > 0.5f)) { Say(TEXT("Debriyaj"), Clutch > 0.5f ? 0.28f : 0.36f, Clutch > 0.5f ? 1.08f : 0.94f, FVector(-108, -48, 60)); } ClutchWas = Clutch;

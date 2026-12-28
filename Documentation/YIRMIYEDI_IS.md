@@ -19,7 +19,7 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 13 | Montaj salonu ve laboratuvar | NOT STARTED |  |
 | 14 | Görevin tamamı pakette, oyunun açılışı | NOT STARTED | `a9.AcilisGorevi` 0 |
 | 15 | Connie ve Eddie | IN PROGRESS | sahibin onayını bekleyecek |
-| 16 | Evi Alia ve ilk sahnesi | IN PROGRESS | ses seçildi (C); İngilizce metinde "Alia's house" çeviri hatasıdır |
+| 16 | Evi Alia ve ilk sahnesi | IN PROGRESS | sahip 16:27: "Evi Alia da Connie gibi kusursuz görünmeli", aynı sınav; ses seçildi (C); İngilizce metinde "Alia's house" çeviri hatasıdır |
 | 17 | Öteki kişiler, Ömeriye | NOT STARTED | 15 onaylanmadan seri üretim yok (28 Aralık 14:56) |
 | 18 | Işık ve yüzey denetimi | IN PROGRESS | GORSEL_DENETIM.md |
 | 19 | 18 hayvan levhası | IN PROGRESS | pelikan, martı oyunda; geyik kodda |
