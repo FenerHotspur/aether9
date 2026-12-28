@@ -1,0 +1,19 @@
+# İnsan levhaları (sahipten, 28 Aralık 2026 14:19) ve hazır istemler
+Yapay zekâ resimleridir (Gemini, sahibin yönetiminde); hiçbiri gerçek kişi ya da arşiv değildir. `hazir_istemler.txt` sahibin kendi dosyasıdır.
+
+| Dosya | Oyunda kim | Nerede |
+|---|---|---|
+| 02_ustabasi | **Gus**, vinç ustası (Ağır Kurtarma) | rıhtım |
+| 08_sevk_sorumlusu | **Ruth**, sevk sorumlusu, telsizdeki ses | teslim yeri |
+| 01_elektronik_teknisyeni | montaj binasının ölçü teknisyeni; elindeki ibreli ölçü aleti çalışan eşya olur | montaj |
+| 09_kidemli_muhendis, 03_genc_muhendis | motor muayenesini imzalayan ve hesabı yapan | montaj |
+| 04_telsizci, 07_yorgun_kontrolor | siren odası ve kalkış denetimi | üs |
+| 05_hekim | üs hekimi | üs |
+| 06_ucus_yoneticisi_beyaz_yelek | beklemede | |
+
+## Kararlar
+- 05: göğüsteki kurum amblemi bu kopyada silindi; oyunda kurgusal Cape Halcyon kartı olur. Kartlardaki yazılar okunmaz, kendi kartımız yapılır.
+- 06: beyaz yelek ve kulaklık, Apollo döneminin tanınmış bir gerçek uçuş yöneticisini çağrıştırır. Gerçek kişi canlandırılmaz: yelek lacivert hırkaya döner ya da yelek başka bir kişiye verilir. Yüz kullanılmadan önce sahibe sorulur.
+- Hepsi önce **Connie'nin bitmesini bekler** (sahip, 28 Aralık 00:36): aynı beden, malzeme ve hareket sistemi; saç, giysi, göz ve yüz farkı bu levhalardan.
+- İstemlerdeki düzeltmeler: 1968 temiz oda işçisinde nitril eldiven yoktur (dönem: lateks ya da vinil); "NASA" sözcüğü amblem çizdirdiği için "fictional Cape Halcyon space base, no agency insignia" yazılır.
+- Ay giysisi, LRV ve Lunokhod levhaları korunan dünyaya aittir: çizilebilir, oyuna sahibin açık onayıyla girer.

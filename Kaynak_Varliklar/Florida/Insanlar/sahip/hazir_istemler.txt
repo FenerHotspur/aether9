@@ -1,0 +1,49 @@
+=== AETHER9 MASTER PROMPTS (1960–1978 SPACE COAST & LUNAR LIBRARY) ===
+
+[MASTER 1: HUMAN NPC TURNAROUND]
+Photorealistic [YEAR] [OCCUPATION] character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a [AGE]-year-old [IDENTITY/BUILD] wearing [PERIOD CLOTHING, FOOTWEAR & PROPS], natural skin pores and imperfections, period-accurate hair, realistic fabric texture, clean even studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons, no modern devices
+
+[MASTER 2: FLORIDA WILDLIFE TECHNICAL SHEET]
+Photorealistic wildlife production reference sheet of a single [SPECIES NAME], neutral mid-gray studio background, front view, side profile view, rear view, three-quarter view, head close-up, and [FUR/FEATHER/SCALE] detail patch, anatomically accurate proportions and natural coloration, alert neutral stance, sharp eye detail, natural diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[MASTER 3: APOLLO ASTRONAUT & LUNAR HARDWARE]
+Photorealistic [1969-1972] NASA [A7L/A7LB SUIT OR HARDWARE] technical turnaround reference sheet, neutral mid-gray studio background, front view, side view, rear view, and close-up joint, visor, connector and lunar regolith dust detail views, authentic beta cloth, anodized aluminum, woven steel mesh, scuffs and surface wear, clean studio lighting, 16:9 widescreen, no text, no watermarks, no sci-fi neon
+
+[BATCH 02: APOLLO ASTRONAUT (FLIGHT SUIT)]
+Photorealistic 1969 Apollo-era NASA astronaut character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a 37-year-old man wearing a royal blue period flight suit with zippered pockets, black leather aviator boots, stainless steel chronograph wristwatch, short military haircut, natural skin pores, subtle smile lines, clean studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons
+
+[BATCH 02: SPACECRAFT PROCESSING TECHNICIAN (CLEANROOM)]
+Photorealistic 1968 NASA cleanroom spacecraft processing technician character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a 31-year-old woman wearing a white lint-free bunny suit coverall, hood, white anti-static booties, thin nitrile gloves, clear safety glasses, natural skin texture, focused expression, clean studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons
+
+[BATCH 03: VAB STEEL WELDER (NIGHT SHIFT)]
+Photorealistic 1964 Kennedy Space Center VAB construction steel welder character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a 44-year-old man wearing grease-stained denim work overalls, heavy leather welding apron and gauntlets, steel-toe work boots, flipped-up vintage fiber welding helmet, weathered sweaty skin, realistic grime, clean studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons
+
+[BATCH 04: KSC SECURITY GUARD]
+Photorealistic 1967 Kennedy Space Center security officer character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a 40-year-old man wearing a pressed slate-gray short-sleeved uniform shirt, dark uniform trousers, polished Sam Browne leather belt, brass badge blank, dark cap, leather oxfords, realistic skin pores, stern calm posture, clean studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons
+
+[BATCH 05: INDIAN RIVER CITRUS FARMER]
+Photorealistic 1965 Florida Indian River citrus farmer character turnaround production reference sheet, neutral mid-gray studio background, front view, side view, three-quarter view, and head close-up of a 54-year-old sun-tanned man wearing a faded sweat-stained chambray shirt with rolled sleeves, worn khaki work pants, dusty leather boots, woven straw sun hat, weathered hands, natural wrinkles, clean studio lighting, 16:9 widescreen, no text, no watermarks, no cartoons
+
+[BATCH 06: FLORIDA PANTHER (RARE DISPERSER)]
+Photorealistic wildlife production reference sheet of a single adult Florida panther (Puma concolor coryi), neutral mid-gray studio background, front view, side profile view, rear view, three-quarter view, head close-up, and tawny short fur and amber eye detail patch, lean muscular anatomy, crooked tail tip characteristic of subspecies, alert calm posture, natural diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[BATCH 06: WHITE-TAILED DEER]
+Photorealistic wildlife production reference sheet of a single Florida white-tailed deer buck, neutral mid-gray studio background, front view, side profile view, rear view, three-quarter view, head close-up, and reddish-brown short summer coat texture patch, accurate slender leg anatomy, hooves, natural antlers, dark wet nose, alert ears, diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[BATCH 07: AMERICAN ALLIGATOR]
+Photorealistic wildlife production reference sheet of a single adult American alligator, neutral mid-gray studio background, top-three-quarter view, side profile view, front snout view, rear tail view, head and eye close-up, and osteoderm dorsal scale detail patch, anatomically accurate broad rounded snout, dark charcoal-olive wet skin, heavy clawed feet, natural diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[BATCH 08: GREAT BLUE HERON]
+Photorealistic wildlife production reference sheet of a single great blue heron, neutral mid-gray studio background, front view, side profile view, rear view, three-quarter view, head and dagger-bill close-up, and slate-blue feather detail patch, long slender legs, S-curved neck, crisp yellow eye, accurate plume anatomy, natural diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[BATCH 08: BALD EAGLE]
+Photorealistic wildlife production reference sheet of a single adult bald eagle, neutral mid-gray studio background, front view, side profile view, rear view, perched three-quarter view, head and hooked yellow beak close-up, and dark brown/white feather detail patch, intense pale yellow eye, strong yellow talons, accurate wing-fold anatomy, diffused studio lighting, 16:9 widescreen, no text, no watermarks, no other species
+
+[BATCH 11: APOLLO A7L SPACESUIT & PLSS]
+Photorealistic 1969 NASA Apollo A7L pressurized spacesuit and PLSS backpack technical turnaround reference sheet, neutral mid-gray studio background, front view, side view, rear PLSS backpack view, and close-up helmet gold visor, neck ring, blue/red wrist connectors, accordion elbow joints and lunar regolith dust staining on boots, authentic white beta cloth and aluminum hardware, clean studio lighting, 16:9 widescreen, no text, no watermarks, no sci-fi neon
+
+[BATCH 12: APOLLO LUNAR ROVING VEHICLE (LRV)]
+Photorealistic 1971 NASA Apollo Lunar Roving Vehicle (LRV) technical turnaround reference sheet, neutral mid-gray studio background, front view, side profile view, rear view, elevated three-quarter view, and close-up zinc-coated woven steel mesh wheel with titanium chevrons, aluminum tubular chassis, control console, high-gain dish antenna and dust fenders, authentic aerospace wear, clean studio lighting, 16:9 widescreen, no text, no watermarks
+
+[BATCH 12: LUNOKHOD 2 TELEOPERATED ROVER]
+Photorealistic 1973 Soviet Lunokhod 2 lunar rover technical turnaround reference sheet, neutral mid-gray studio background, front view, side profile view, rear view, three-quarter view, and close-up eight-wheel spoked titanium suspension, hinged solar-panel lid, front stereoscopic TV cameras and fine gray lunar dust accumulation, authentic period metal engineering, clean studio lighting, 16:9 widescreen, no text, no watermarks
