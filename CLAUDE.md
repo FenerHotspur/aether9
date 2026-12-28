@@ -136,3 +136,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 - Oak road: "o ağaçlar hiç olmamış ... daha renkli açık yeşil ince ağaçlar koy. Yolun ortasına kadar yaprakları var": slender light green trees, nothing hangs over the road.
 - "roket rampasının bir kopyasını yeni haritaya kur, zenginleştirilmiş": `Tools/a9_rp_arazi.py`, `a9_rp_mesh.py`, `a9_rp_kur.py` at (1020, -900); the original pad stays.
 - Menu: "Play Game içinde iki dal olsun sadece" and the main screen shows the world the character is on (Earth, Moon or Mars). This is his permission for exactly these two menu changes.
+
+## The first mission comes first (owner, 2026-12-28 13:23)
+"Unutma ilk görev uçtan uca kusursuz ve AAA Half-Life Alyx seviyesinde olmalı. Tâbi ki oyunun tamamı Half-Life Alyx seviyesinde olmalı." Heavy Recovery is finished end to end before further town buildings (after the siren room and the grocery). Order: playable from beginning to end first, then every moment is worked over: light, sound, touch, story. It is not called finished before a complete run in the game, and the packaged game, has passed. The petrol station generator (`Tools/a9_bz_oda.py`) waits as a draft.
