@@ -31,3 +31,18 @@ Kalkmayan sınırlar: Ay ve Mars'a dokunulmaz, satın alma ve izinsiz indirme yo
 | 25 | v45 ve ölçüm | NOT STARTED |  |
 | 26 | Site ve günlük | NOT STARTED |  |
 | 27 | Yayın öncesi hukuk listesi | NOT STARTED | dış izin gerekenler yazılacak |
+
+## Eklenenler ve önceki isteklerin yeri (sahip, 28 Aralık 16:37: "herşeyi ben mi hatırlamalıyım sana? Bunları da sıraya eklersin artık")
+Her iş bitince bu tablo okunur; hiçbir istek yalnız sohbette kalmaz.
+
+| Nereye | İstek | Durum |
+|---|---|---|
+| 9 | **Farlar:** ağır çekici ve kamyonette iki gerçek ışık demeti, düğmesi var; gece oyunda görülüp denenecek (uzun/kısa far, stop, sinyal, dorsenin lambaları) | IMPLEMENTED |
+| 22 | **Öteki araçların farları:** sedan, steyşın, polis, minibüs, otobüs, motosiklet: far, stop, sinyal; karanlıkta kasabalı yakar | NOT STARTED |
+| 9 | Kapıda bariyeri kaldıran bekçi: önce kusursuz erkek (15) | NOT STARTED |
+| 15-17 | **NPC, kapsamlı sistem:** göz-baş-gövde sırası, nefes, ağırlık değiştirme, araçtan kaçma ve farı izleme, yanından geçerken kısa söz, 8 olaylık bellek (YASAYAN_DUNYA 1-4, 6); kendi günü olan kişi: ev, iş, yemek, uyku, 80 m'de beden (8); hava ve sirene tepki (9, 24); saç paketleri; 28 levhanın kişileri; kimse ikiz değil | IN PROGRESS |
+| 19 | Öteki kuş ve hayvan sesleri, gerçek martı çığlığı (CC0) | NOT STARTED |
+| 18 | Göz uyumu, temas gölgesi, renk denetimi (ISIK_KITABI 2) | IN PROGRESS |
+| 24 | Dört siren videosu gelince ses birleştirme; haber 3-6 | sahibini bekliyor |
+| 25 | DX11/DX12, iki geçişli takılma sınaması, ayna maliyeti, .pdb arşivi | NOT STARTED |
+| 22 | Minibüs giydirme (03:40), arabaların ortak malzemesi | NOT STARTED |
