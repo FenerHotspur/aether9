@@ -29,7 +29,7 @@ Kural: görev oyuncuyu hiçbir yerde tutmaz; iş, bırakıldığı yerde bekler.
 | Oyuncu uzaklaşınca telsiz her kırk saniyede bir söyleniyordu | 90 m'den uzaktaki oyuncuya kimse söylenmez | kodda, denenmedi |
 | Uzakta bırakılan aracın altındaki arazi bellekten çıkınca araç düşebilirdi | Duran araç yerinde bekler, zemin geri gelince bırakılır | kodda, denenmedi |
 | Haritadan aynı göreve basmak işi baştan başlatıyordu | İğne işin beklediği yere taşınır, basınca kalemle işaretlenir | kodda, denenmedi |
-| Beyaz haritada bir yeri seçmek oraya ışınlıyordu | Yalnız kalem halkası; yol oyuncunundur | kodda, denenmedi |
+| Beyaz haritada bir yeri seçmek oraya ışınlıyordu | Yalnız kalem halkası; yol oyuncunundur | geçti (hr1, ad1) |
 | El değişiminde (telsiz, telefon) oyuncu yeni kişinin yerine geçer | Oyunun kararı (ELDEN ELE), yalnız iş bitince ve oyuncu işin başındayken olur | kalır |
 
 Sınama: `A9S_ad1` (işi zincirin ortasında bırak, 1,7 km uzaklaş, geri dön, araçların yerini ölç).
