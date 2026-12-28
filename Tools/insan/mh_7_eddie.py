@@ -59,7 +59,7 @@ def son():
             try: MS.build_meta_human(character=c, params=q)
             except RuntimeError as e: R['kurulum_uyari'] = str(e)[:300]
             unreal.EditorLoadingAndSavingUtils.save_dirty_packages(False, True); R['varlik'] = [str(x) for x in eal.list_assets('/Game/MHM/'+AD, recursive=True)]
-W, RT, K = studyo(); os.makedirs(P+'Saved/foto', exist_ok=True)
+W, RT, K = studyo(); os.makedirs(P+'Saved/foto', exist_ok=True); R['adim'].append('studyo')
 D['a'] = MS.spawn_meta_human_actor(c, True); PLAN = [(0, 0.), (0, 38.), (0, 80.)]+[(k, a) for k in (1, 2, 3) for a in (0., 38.)]; D['t'] = time.time(); kare(K, c)
 def tik(dt):
     try:

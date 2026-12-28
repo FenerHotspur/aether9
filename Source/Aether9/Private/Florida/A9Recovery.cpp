@@ -272,6 +272,13 @@ namespace A9Dawn
 	const FLine Lines[] = { { AA9Farmhouse::Woke, TEXT("EarlSaat") }, { AA9Farmhouse::Coffee, TEXT("EarlKahve") }, { AA9Farmhouse::Pumped, TEXT("EarlTulumba") }, { AA9Farmhouse::Fed, TEXT("EarlTavuk") }, { AA9Farmhouse::Watered, TEXT("EarlBostan") }, { AA9Farmhouse::Read, TEXT("EarlGazete") } };
 }
 
+bool UA9Recovery::EddieAt(FVector& At, double& Yaw, bool& bSit) const
+{
+	if (!One || Step < EA9Haul::Second || Step > EA9Haul::Home) { return false; }      // öncesinde Eddie oyuncunun kendisidir
+	const FTransform T(FRotator(0.0, One->GetActorRotation().Yaw, 0.0), One->Skin->GetComponentLocation()); bSit = Step == EA9Haul::Clear && FMath::Abs(One->Pace()) > 0.05;
+	At = T.TransformPosition(bSit ? FVector(-172.0, -42.0, 158.0) : FVector(40.0, -205.0, 30.0)); Yaw = T.Rotator().Yaw + (bSit ? 0.0 : 28.0); return true;
+}
+
 FVector UA9Recovery::Waits() const
 {
 	const AActor* A = nullptr;

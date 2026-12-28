@@ -79,6 +79,8 @@ public:
 	void End();
 	/** Sınama: görevi doğrudan bir bölümden başlatır (5 telsiz öncesi, 6 ikinci şoför, 7 yolu aç, 8 aktarma). */
 	void Jump(int32 To);
+	/** Oyuncu Walt iken Eddie'nin yeri: bozulan kamyonun ön sol tekerinin yanı; kamyon çekilirken kendi direksiyonu. */
+	bool EddieAt(FVector& At, double& Yaw, bool& bSit) const;
 	bool Running() const { return Step != EA9Haul::Off && Step != EA9Haul::Done; }
 	FString State() const;
 	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */

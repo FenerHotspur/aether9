@@ -18,3 +18,21 @@
 3. Oyunda: yakında tam yüz, uzakta küçük model; ayrı deri, göz, saç malzemesi.
 ## Sınav (her insan için, oyunun içinden 1,5 m'den çekilen karede)
 Yüz benziyor mu; deri plastik mi; gözler canlı mı; saç kask gibi mi; giysi dönemine uyuyor mu; dururken nefes alıyor mu; bana bakıyor mu.
+
+## Sahibin karakter ve hareket raporu (29 Aralık 2026 02:20, 15 sayfa, tamamı okundu)
+Kaynak: `Documentation/El_Kitaplari/Aether9_AAA_Character_Animation_Report.pdf` (yalnız laptopta, depoya girmez). Ana cümlesi: inandırıcılık kaba çizim gücünden değil; bakıştan, zamanlamadan ve yere basmadan gelir.
+| Rapor ne diyor | Bizde |
+|---|---|
+| MetaHuman yalnız 1-2 yakın kahraman; en ayrıntılı LOD kapalı, kart saç, 1K-2K doku | KULLANILIYOR: Eddie Optimized Medium, kart saç |
+| Yakında Subsurface Profile derisi, uzakta Preintegrated; opaklığı 0 olan yer pahalı geçişe girmez | KULLANILIYOR: önce Preintegrated ölçülür, kart izin verirse yakında Subsurface |
+| Göz: titrek küçük bakış (0,1-0,5 derece, 0,3-1,2 sn), 2-6 sn'de göz kırpma, sol-sağ farklı kaş | bakış ve göz kırpma vardı; küçük titreme `A9People`'a eklendi; kaş farkı AÇIK |
+| Ayak kayması: adım uzunluğu hıza uyar, ayak yere kilitlenir | beden sınıfında var (iki kemikli çözüm, yürüyüş eğrisi); Florida'da yürüme AÇIK |
+| 5-8 hazır parmak kavrayışı | bir kavrama değeri var; düğme, vana, kapı, alet, yazı altlığı kavrayışı AÇIK |
+| Kumaş: kıvrım haritası, benzetim yalnız yakında ve ceket gibi parçalarda | tulum hazır kıvrımlı dokuyla; dirsek ve dizde kıvrım haritası AÇIK |
+| Uzaktaki kişi 2-4 karede bir hesaplanır | `A9People`: 170 m'den sonra kapalı; ara basamak AÇIK |
+| Yürüyüş için Game Animation Sample | sahibin kütüphanesinde; büyük indirme, yürüme sırası gelince |
+| Tel saç, sinir ağlı deformasyon, en ayrıntılı MetaHuman kalabalığı | KULLANILMAZ (rapor da D veriyor) |
+| Çok oyunculu, GAS | KULLANILMAZ: oyun tek kişilik |
+Dönem kuralları: işçi kıyafeti 1960'ların genel iş giysisi; modern kapüşonlu, dar eşofman, yanları kazınmış saç yok. Kontrol merkezi: kısa kollu beyaz gömlek, ince koyu kravat, kalın çerçeveli gözlük. Raporun doğrulanmamış dedikleri (rampa tamircisi başlığı, liman ceketi kalıbı) bizde de "genel dönem giysisi" diye yazılır.
+Kabul ölçüleri: yerde ayak hatası en çok 1 cm; duran ayak kayması en çok 2 cm/sn; oturuşta en çok 1,5 cm; el hedefi kaçırmaz; tek karelik T duruşu görülmez.
+Raporun oyun bilgileri (başka oyunların sayıları) ayrıca doğrulanmadı; bizde karar dayanağı yalnız kendi ölçümümüzdür.
