@@ -35,9 +35,9 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 
 | Ne | Eski dünyada | Yeni haritada | Durum |
 |---|---|---|---|
-| Postacı | yok | yalnız posta kutuları | açık: sabah turu, kutunun bayrağı (giden mektup için oyuncu kaldırır, postacı indirir), okunan mektup. Bedeni insanlar onaylanınca |
+| Postacı | yok | yalnız posta kutuları | açık. Sahip 29 Aralık 00:46: **iki postacı, biri genç biri yaşlı** (`Florida/Posta/sahip/03, 04`); bedenleri Eddie onaylanınca. Yaşlı kasabayı yürür, genç kırı araçla dolaşır; kutunun bayrağını oyuncu kaldırır, postacı indirir |
 | Gazeteci çocuk | yok (gazete var) | gazete okunuyor, getiren yok | gazetenin kendisi yazıldı (A9Rounds: sabah sundurmaya düşer, 14-16 Temmuz sayıları), denenmedi. Bedeni sonra |
-| İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | yalnız eski şehrin kopyasında | açık, sahip 29 Aralık 00:28: üç araç, şehirde gerçekten dolaşır, durur, satar; dondurma alınır ve yenir. Sahil öğlen, okul çıkışı, liman akşam; yağmurda satış yok; güneşte erir |
+| İsmænd (dondurma arabası) | sürülüyor, çanı çalıyor, satış penceresi var | üç araç, turları, levha, altı dondurma yazıldı | YAZILDI, oyunda denenmedi (`A9IceCream.cpp`, is1). Sahil 10.30-17.30, okul 11-18, liman 13-20; kapalı havada satış yok; güneşte erir. Şoför insanlar onaylanınca |
 | Otobüs ve durağı | sürülüyor | yok | açık: tek hat, ev, okul, liman, üs |
 | Traktör ve römork | sürülüyor | yok | açık; Earl'ün tarlasına |
 | Polis arabası, minibüs, sedan, steyşın | var | geçen araç olarak kısmen | açık: park eden, evinden işine giden |
@@ -60,4 +60,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Resimler (sahip 29 Aralık 00:30: "eksik tüm assetleri yaz bana") | bir kısmı | eksik | 23 resim istendi, istemleri `EKSIK_RESIMLER.txt`; eldeki polis arabası resimleri 1970'lerin ortasındandır, 1969'a uymaz |
 | Sevdiği araçlar (sahip 29 Aralık 00:40: "fırsat buldukça mükemmelleştir") | var | var | sürekli iş: her boşlukta bir araç, bir parça |
 | Evin önündeki kamyonet (sahip 29 Aralık 00:38: "en son ürettiğimiz truck neden orada değil") | yeni model var | eski model duruyordu | düzeltildi, oyunda görülecek (`a9_mp_ev.py`; `a9_fl_kur.py` de artık yenisini koyar) |
-| Dondurma (3), okul (4), karakol (4) ve SILO-4 (3) resimleri | yok | geldi, 29 Aralık 00:34-00:39 | `Florida/Ismaend/sahip`, `Florida/Okul/sahip`, `Florida/Karakol/sahip`; sırası gelince kullanılır |
+| Dondurma (3), okul (4), karakol (4), SILO-4 (3), posta (4) resimleri | yok | geldi, 29 Aralık 00:34-00:46 | dondurma kullanıldı; ötekiler sırasını bekler. Posta kutuları resmi gelmedi |
