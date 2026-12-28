@@ -9,6 +9,7 @@
 
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -97,6 +98,13 @@ void AA9Farmhouse::BeginPlay()
 			for (const TSharedPtr<FJsonValue>& V : L) { const TArray<TSharedPtr<FJsonValue>>& X = V->AsArray(); if (X.Num() > 6) { AA9Loose::Put(this, TEXT("Kasaba/Ciftlik"), *X[0]->AsString(), FVector(X[1]->AsNumber(), X[2]->AsNumber(), X[3]->AsNumber()), FRotator(X[4]->AsNumber(), X[5]->AsNumber(), X[6]->AsNumber())); } }
 		}
 		else { UE_LOG(LogTemp, Error, TEXT("[A9] CIFTLIK esya listesi okunamadi")); }
+	}
+	// Portakal ağaçlarının gövdesi katıdır, tacı değildir (Tools/a9_cv_meyve.py yazar).
+	{
+		FString T; TArray<TSharedPtr<FJsonValue>> L; if (FFileHelper::LoadFileToString(T, *(FPaths::ProjectContentDir() / TEXT("Data/Florida/meyve_ciftlik.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(T), L))
+		{
+			int32 k = 0; for (const TSharedPtr<FJsonValue>& V : L) { const TArray<TSharedPtr<FJsonValue>>& X = V->AsArray(); if (X.Num() < 3) { continue; } UCapsuleComponent* C = NewObject<UCapsuleComponent>(this, *FString::Printf(TEXT("Agac%d"), k++)); C->SetupAttachment(Body); C->InitCapsuleSize(15.f, 70.f); C->SetRelativeLocation(FVector(X[0]->AsNumber(), -X[1]->AsNumber(), X[2]->AsNumber() + 0.6) * 100.0); C->SetCollisionProfileName(TEXT("BlockAll")); C->RegisterComponent(); }
+		}
 	}
 	Lamps(0.f);
 }

@@ -811,7 +811,7 @@ static FAutoConsoleCommandWithWorldAndArgs GWallScan(TEXT("a9.Duvar"), TEXT("Gor
 	};
 	auto Seen = [&](const FHitResult& H)
 	{
-		UPrimitiveComponent* K = H.GetComponent(); const AActor* O = H.GetActor(); if (!K || !O || K->GetClass()->GetName().Contains(TEXT("Landscape"))) { return true; }
+		UPrimitiveComponent* K = H.GetComponent(); const AActor* O = H.GetActor(); if (!K || !O || K->GetClass()->GetName().Contains(TEXT("Landscape")) || K->GetName().StartsWith(TEXT("Agac"))) { return true; }
 		TInlineComponentArray<UPrimitiveComponent*> All(O);
 		for (UPrimitiveComponent* P : All)
 		{

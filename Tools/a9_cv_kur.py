@@ -15,13 +15,17 @@ def _():
     for d in('CvTulumbaKol','CvYemKova','CvTelKapi','CvKapiArka'): model(KSO+'SM_FL_%s.fbx'%d,'SM_FL_'+d,'Kasaba/Ciftlik',E9,False)
     # bostan ve tavuklar (a9_cv_canli.py): bitkinin ışığı ve rüzgârı ağaçlarınkiyle aynı malzemeden kopyadır
     FY='Kasaba/Ciftlik'
-    for ad in('T_CV_Bostan','T_CV_Tavuk'):
+    for ad in('T_CV_Bostan','T_CV_Tavuk','T_CV_Meyve'):
         t=iceri(KSO+ad+'.png',FY,ad)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t,False)
+    ham=_k[_k.index("    global MBI,MCI;F1="):];ham=ham[ham.index('F1='):ham.index('MBI=m.m')]
     b=_k[_k.index("    global MBI,MCI;F1="):];b=b[b.index('F1='):b.index('MBI=m.m')];b=b.replace("eal.load_asset(ESK+'Textures/T_KB_Bitki')","unreal.load_asset(G+'Kasaba/Ciftlik/T_CV_Bostan')").replace("MatF('M_FL_Bitki','Bitki'","MatF('M_CV_Bostan','Kasaba/Ciftlik'").replace('lerp(saturate(uv.x*5./9.),1.,kb)','lerp(saturate(uv.x*4.+.22),1.,kb)').replace('min(h*h*9.,h*16.)','min(h*h*70.,h*16.)')
     assert "M_CV_Bostan" in b and 'uv.x*4.' in b and 'h*h*70.' in b
     y9=dict(globals());y9['F1']=F1;exec('if 1:\n    '+b,y9);MB=unreal.load_asset(G+'Kasaba/Ciftlik/M_CV_Bostan');model(KSO+'SM_CV_Bostan.fbx','SM_CV_Bostan',FY,MB,False)
+    # portakal ağaçları (a9_cv_meyve.py): aynı malzeme, kendi atlası; küçük ağaç, az sallanır
+    b=ham.replace("eal.load_asset(ESK+'Textures/T_KB_Bitki')","unreal.load_asset(G+'Kasaba/Ciftlik/T_CV_Meyve')").replace("MatF('M_FL_Bitki','Bitki'","MatF('M_CV_Meyve','Kasaba/Ciftlik'").replace('min(h*h*9.,h*16.)','min(h*h*1.2,h*2.2)');assert 'M_CV_Meyve' in b and 'h*h*1.2' in b
+    exec('if 1:\n    '+b,y9);model(KSO+'SM_CV_Meyve.fbx','SM_CV_Meyve',FY,unreal.load_asset(G+'Kasaba/Ciftlik/M_CV_Meyve'),False)
     m=MatF('M_CV_Tavuk',FY,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');s=m.n('TextureSample',texture=unreal.load_asset(G+'Kasaba/Ciftlik/T_CV_Tavuk'));c=m.h('return max(s.rgb*1.04,0.);',s=(s,'RGB'))
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.62),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.28),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False)
     for ad in('Tavuk','TavukBoyun','TavukBacak','Horoz','HorozBoyun','HorozBacak'): model(KSO+'SM_CV_%s.fbx'%ad,'SM_CV_'+ad,FY,m.m,False)
@@ -63,7 +67,7 @@ def kur():
     n=0
     for a in ea.get_all_level_actors():
         if str(a.get_actor_label()).startswith('Ciftlik'): ea.destroy_actor(a);n+=1
-    R['eski']=n;kasaba_koy();Y9=BY_AYRI['Ciftlik'];koy(G+'Kasaba/Ciftlik/SM_CV_Bostan',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Bostan',carp=False);a9=koy(G+'Kasaba/Ciftlik/SM_FL_CvTel',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Tel',carp=False);a9.static_mesh_component.set_cast_shadow(False);say={}
+    R['eski']=n;kasaba_koy();Y9=BY_AYRI['Ciftlik'];koy(G+'Kasaba/Ciftlik/SM_CV_Bostan',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Bostan',carp=False);koy(G+'Kasaba/Ciftlik/SM_CV_Meyve',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Meyve',carp=False);a9=koy(G+'Kasaba/Ciftlik/SM_FL_CvTel',Y9['x'],Y9['y'],Y9['z'],Y9['yaw'],'Ciftlik_Tel',carp=False);a9.static_mesh_component.set_cast_shadow(False);say={}
     for a in ea.get_all_level_actors():      # binanın ve avlunun üstünde bitki durmaz
         if not isinstance(a,unreal.A9PlantField) or not str(a.get_actor_label()).startswith('FL_Bitki'): continue      # yapı alanlarına (AG_, RP_) dokunulmaz
         for m in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
