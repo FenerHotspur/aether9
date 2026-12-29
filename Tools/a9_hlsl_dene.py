@@ -27,7 +27,7 @@ def isikla(m,c,wp,cam,nw,yan="",carp="",gol="1.",**ek):      # malzemenin ekledi
     if not yan and not carp and gol=="1.": return
     k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ.replace("GOLP",gol)+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
-b['isikla']=isikla;b.update(ZEMIN=dict.fromkeys(('Yaprak','KuruOt','Cim','Kum')),EVLI=False,YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
+b['GH']=GH;b['isikla']=isikla;b.update(ZEMIN=dict.fromkeys(('Yaprak','KuruOt','Cim','Kum')),EVLI=False,YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
     if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=','KB_=','TEN=','YAN=')): exec(t,b);b['MA']=b['MA'] or __import__('collections').defaultdict(Bos)
@@ -42,6 +42,7 @@ import slangpy as sp
 f=lambda n:'float' if n==1 else 'float%d'%n;D=sp.Device(type=sp.DeviceType.cpu) if hasattr(sp.DeviceType,'cpu') else sp.Device();kot=0
 for k,(kod,tur,g) in enumerate(KOD):
     kod=kod.replace('View.GameTime','.7')
+    if 'lt.SampleLevel' in kod and 'struct LT_' not in kod: kod='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI if q not in g)+kod      # deniz: ortak ışığı kendi içinde kullanır (29 Aralık: sınanmadığı için kapkara kalmıştı)
     if 'MaterialCollection' in kod or 'View.' in kod or 'Parameters' in kod: print(k,'motor işlevi var, atlandı');continue
     s='SamplerState S0;struct W_{SamplerState MaterialTextureBilinearWrapedSampler;};cbuffer c_{float4 ga_,ir_,ev_;}\n%s fn(%s){%s}\n[shader("compute")][numthreads(1,1,1)]void main(uint3 i:SV_DispatchThreadID,uniform RWStructuredBuffer<float> o){o[0]=dot(float4(fn(%s)%s),1.);}'%(f(tur),','.join('%s %s'%(f(v),a) for a,v in g.items()),kod+'\n',','.join('%s(i.x)'%f(v) for v in g.values()),{1:',0,0,0',2:',0,0',3:',0',4:''}[tur])
     try: D.load_module_from_source('m%d'%k,s);print(k,'derlendi',f(tur),len(kod))

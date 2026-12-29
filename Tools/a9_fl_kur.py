@@ -67,8 +67,9 @@ float g=saturate(w.w+w.y*.60+w.z*.30+w.x*.35)*(1.-smoothstep(2200.,2900.,uz));re
     dal='float2 p=wp.xy*.01;float ya=saturate(1.-length(wp-cam)/60000.);float2 e=0.;float2 y[5]={float2(.9,.43),float2(-.5,.86),float2(.2,-.98),float2(-.97,-.2),float2(.7,-.71)};float l[5]={7.3,4.1,2.3,1.1,.53};float a[5]={.030,.028,.024,.018,.012};for(int i=0;i<5;i++){float k=6.283/l[i];float f=dot(p,y[i])*k-t*sqrt(9.81*k);e+=y[i]*k*l[i]*a[i]*.16*cos(f);}float3 n=normalize(float3(-e*ya,1.));'
     m.cik(m.h(dal+'return n;',wp=wp,cam=cam,t=tm),'MP_NORMAL') if False else None
     m.cik(m.h('return float3(.020,.060,.068)*exp(-length(wp-cam)/bl2.z);',wp=wp,cam=cam),'MP_BASE_COLOR')
+    # c ve nw ıslaklık bölümü içindir: tanımsızdı, deniz gece boyu kapkara kaldı (yg2, 29 Aralık 06:46)
     # su: gövdesinin rengi gelen ışığa bağlı, yüzü göğün haritasını yansıtır, güneşin ve Ay'ın yolu parlar
-    m.cik(m.h(GH.YUZ.replace('nw.z','1.').replace('GOLP','0.')+dal+'''float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);r.z=abs(r.z)+.01;r=normalize(r);float3 gk=lt.SampleLevel(sm,H.uv(r),0.);float3 gun=ir.xyz*max(iy.z,0.);
+    m.cik(m.h('float3 c=float3(1.,1.,1.);float3 nw=float3(0.,0.,1.);'+GH.YUZ.replace('nw.z','1.').replace('GOLP','0.')+dal+'''float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);r.z=abs(r.z)+.01;r=normalize(r);float3 gk=lt.SampleLevel(sm,H.uv(r),0.);float3 gun=ir.xyz*max(iy.z,0.);
 float3 su=lerp(float3(.075,.215,.215),float3(.040,.125,.165),smoothstep(0.,40000.,wp.x-100000.))*(am+gun*.55);float rl=saturate(dot(r,normalize(iy.xyz)));float pa=pow(rl,420.)*9.+pow(rl,46.)*.16;return ((su*(1.-fr)+gk*fr+pa*ir.xyz*.75)*T+pus*(1.-T))*17000.;''',wp=wp,cam=cam,t=tm),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
 def cizgi_kal(m,wp,cam,t1):
     # Boya çizgisi 10 cm'dir; 60 m'de bir pikselden ince kalır, asfaltın 6 mm üstünde durduğu için uzakta kaybolup yaklaşınca belirir. İki çare, ikisi de köşe noktasında: en az 1,3 piksel genişlik; ve göze doğru, bakış çizgisi üstünde küçük bir öne alma (ekrandaki yeri değişmez).
