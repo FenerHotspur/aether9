@@ -73,7 +73,7 @@ for s in(0,NX):
 # avluda duranlar: yağ varilleri, eski kamyon lastiği saksı, iki parça ray, posta kutusu
 for x,y in((-7.9,-9.4),(-7.25,-9.2)): z=zz(x,y);tor((x,y,z),(0,0,1),[(0,.0),(.001,.285),(.29,.285),(.30,.295),(.31,.285),(.58,.285),(.59,.295),(.60,.285),(.87,.285),(.88,.292),(.885,.27),(.87,.268),(.8701,0)],'kirmizi' if x<-7.5 else 'turkuaz',20)
 tor((8.05,-9.6,zz(8.05,-9.6)),(0,0,1),[(0,.30),(.0,.46),(.06,.52),(.22,.52),(.27,.46),(.27,.30),(.20,.27),(.2001,0,'cati')],'koyu',24)
-x,y=9.6,-29.5;z=zz(8.,-29.);boru([(x,y,z-.4),(x,y,z+1.05)],.045,'dograma',6);ku((x,y,z+1.16),(.18,.48,.20),'celik',pah=.03);ku((x-.10,y+.18,z+1.24),(.01,.03,.16),'kirmizi')
+POSTA_=(9.6,-28.6);print('posta zemini',zz(*POSTA_) if abs(POSTA_[0])<8.6 else kot(*POSTA_))      # Walt'ın posta kutusu artık çalışan kutudur (AA9Mailbox, A9Garage.cpp): çekici bankete kayınca buna takılıp kalıyordu (tam2, 29 Aralık)
 yaz('HgYol')
 # yazıhanenin sokak kapısı: menteşe x -5,0
 for x in(.05,.90): ku((x,0,1.05),(.10,.05,2.08),'turkuaz')

@@ -1,5 +1,6 @@
 // A9Garage.cpp : bkz. A9Garage.h
 #include "Florida/A9Garage.h"
+#include "Florida/A9Mailbox.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -44,6 +45,8 @@ void AA9Garage::BeginPlay()
 	LampWant[0] = LampWant[1] = 1.f; bLampDirty = true;
 	for (const TCHAR* N : { TEXT("LmbSalon"), TEXT("LmbGaraj") }) { if (const int32 S = Find(N); S != INDEX_NONE) { Moves[S].bOn = true; Moves[S].At = Moves[S].Want = Parts[S].Amount; Pose(S); } }
 	Lamps(0.f);
+	// Walt'ın posta kutusu, yolun kenarında, ağzı yola bakar (zemin: Tools/a9_hg_dis.py).
+	const FTransform At = FTransform(FRotator(0.0, 90.0, 0.0), FVector(960.0, 2860.0, 39.3)) * GetActorTransform(); if (AA9Mailbox* B = GetWorld()->SpawnActorDeferred<AA9Mailbox>(AA9Mailbox::StaticClass(), At)) { B->Whose = TEXT("Walt"); B->bStake = true; B->FinishSpawning(At); }
 }
 
 void AA9Garage::Hear(const TCHAR* Name, const FVector& At, float Level, float Pitch, float Loud) const
