@@ -91,7 +91,9 @@ void AA9Farmhouse::BeginPlay()
 		{
 			if (Bucket < 1 || (Rows & (1 << r))) { Hear(TEXT("Kapak"), A->GetActorLocation(), 0.35f, 0.7f); return; }
 			--Bucket; Rows |= 1 << r; Hear(TEXT("CvFiskir"), A->GetActorLocation(), 0.7f, 0.85f); Mark(Watered, TEXT("bostan sulandi"));
-			for (int32 k = 0; k < 12; ++k) { const FVector L(-1000.0 - 80.0 * k, 1610.0 - 170.0 * r, 0.0); const FVector W = GetActorTransform().TransformPosition(L); FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(A); if (GetWorld()->LineTraceSingleByChannel(Hit, W + FVector(0, 0, 200), W - FVector(0, 0, 300), ECC_Visibility, Q)) { Wet->AddInstance(FTransform(FQuat::FindBetweenNormals(FVector::UpVector, Hit.ImpactNormal) * FQuat(FVector::UpVector, k * 1.3), Hit.ImpactPoint + Hit.ImpactNormal * 0.8, FVector(0.95, 0.55, 1.0)), true); } }
+			for (int32 k = 0; k < 12; ++k) { const FVector L(-1000.0 - 80.0 * k, 1610.0 - 170.0 * r, -36.0);      // yaprakların altından: yukarıdan inen ışın domates yaprağına çarpıyordu, toprak kuru kalıyordu (cva, 29 Aralık)
+				 const FVector W = GetActorTransform().TransformPosition(L); FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(A); if (GetWorld()->LineTraceSingleByChannel(Hit, W, W - FVector(0, 0, 120), ECC_Visibility, Q)) { Soak.Add(FTransform(FQuat::FindBetweenNormals(FVector::UpVector, Hit.ImpactNormal) * FQuat(FVector::UpVector, k * 1.3), Hit.ImpactPoint + Hit.ImpactNormal * 1.2, FVector(1.15, 0.80, 1.0))); } }
+			UE_LOG(LogA9Farm, Display, TEXT("[A9] CIFTLIK bostan sirasi %d: %d islak yer"), r, Soak.Num());
 		});
 	}
 	// Yol ağzındaki gazete borusu: kır evine gazete kapıya değil boruya bırakılır. Çekilen gazete gerçekten okunur (Tools/a9_gz_sayfa.py, 14 Temmuz sayısı).
@@ -197,6 +199,7 @@ void AA9Farmhouse::Tick(float Dt)
 		else if (Boil > 0.05f) { LidT += Dt * (18.f + 14.f * Boil); const double J = FMath::Max(0.f, FMath::Sin(LidT) * FMath::Sin(LidT * 0.31f + 1.f)) * Boil; Comps[PPot]->SetRelativeLocation(Parts[PPot].At + FVector(0, 0, 0.18 * J)); }
 	}
 	if (Shiver > 0.f) { Shiver -= Dt; if (const int32 D = Find(TEXT("KapiKapali")); Comps.IsValidIndex(D)) { Comps[D]->SetRelativeLocation(Parts[D].At + FVector(Shiver > 0.f ? 0.25 * FMath::Sin(Shiver * 60.0) : 0.0, 0, 0)); } }      // kilitli kapı yalnız titrer
+	if (Wet && Soaked < Soak.Num() && (SoakT -= Dt) <= 0.f) { SoakT = 0.11f; Wet->AddInstance(Soak[Soaked++], true); }      // su sıra boyunca yürür, toprak arkasından koyulaşır
 	if (StrokeT >= 0.f)
 	{
 		StrokeT += Dt; const double A = StrokeT < 0.55f ? FMath::SmoothStep(0.f, 0.55f, StrokeT) : 1.0 - FMath::SmoothStep(0.55f, 1.0f, StrokeT); if (Lever) { Lever->SetRelativeRotation(FRotator(0.0, 0.0, 34.0 * A)); }

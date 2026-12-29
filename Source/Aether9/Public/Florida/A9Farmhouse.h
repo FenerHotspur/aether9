@@ -56,6 +56,7 @@ private:
 	bool bRing = false, bFull = false;
 	uint32 Done = 0;
 	float RingIn = 0.f, Heat = 0.f, LidT = 0.f, StrokeT = -1.f, Shiver = 0.f, PourT = -1.f; int32 Strokes = 0, Bucket = 0, Rows = 0;
+	TArray<FTransform> Soak; float SoakT = 0.f; int32 Soaked = 0;      // sulanan sıranın ıslak yerleri ve kaçının toprağa düştüğü
 	int32 PHammer = -1, PPot = -1, PCup = -1, PSpout = -1, Hand[4] = { -1, -1, -1, -1 }, Knob[4] = { -1, -1, -1, -1 };
 	UPROPERTY(Transient) TArray<TObjectPtr<AA9Handy>> Spots;
 	UPROPERTY(Transient) TObjectPtr<class AA9Flock> Flock;
