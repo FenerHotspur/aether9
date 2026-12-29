@@ -100,7 +100,7 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 |---|---|---|---|
 | 1 | Oyunun açılışı: gazeteci çocuk | çıplak kol, sundurmaya düşen gazete, Earl'ün o sesle uyanması, şafak ışıkları | YAPILIYOR (iş 131) |
 | 2 | Eddie | yaka, yürüyüş paketi, konuşan yüz, göz | YAPILIYOR (iş 131) |
-| 3 | BAY 3 | motor, araba, boş duvarlar, düz ışık (kabartmalı duvar söküldü: sahip 05:16) | YAPILIYOR (iş 131) |
+| 3 | BAY 3 | motor ve ışık düzeldi (ba3, 05:56). Kalan: arka duvardaki iki mavi çizimin çizgileri görünmüyor (ince boruyla çizilmiş, resim olacak) | YAPILIYOR (iş 131) |
 | 4 | Earl'ün evi ve çiftliği | yem kovası, posta kutusu, tulumba, bostan bir bir denenecek | YAPILIYOR (iş 131) |
 | 5 | İsmænd | dondurma satın alma ve yeme oyunda görülmedi | YAPILIYOR (iş 131) |
 | 6 | Garaj, siren odası, işçi kulübesi | telsizler, düz ışık, kutu eşyalar | YAPILIYOR (iş 131) |
