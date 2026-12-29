@@ -34,6 +34,11 @@ def PANO_DOKU():
     for x0,x1 in((385,560),(620,770)): w9=x1-x0;t[170:292,x0:x1]=np.tile(np.concatenate([tm,tm[:,::-1]],1),(1,3,1))[:,:w9]
     kg=t[600:640,360:460].mean((0,1));t[292:648,336:816]=kg;L.append(('ky_yuz',cv2.resize(t[75:805,75:1077],(640,466),interpolation=cv2.INTER_AREA),114))
     L+=[('bakir',kes9(4,1199,300,1232,480,33,180),92),('pn_cel',dokuma(kes9(3,110,180,120,700,20,300),120,120) if 0 else kes9(3,122,150,146,740,24,300),128)]
+    kh,kw=364,463;kp=np.float32(kg)*(1+.015*gr(kh,kw,30)+.01*gr(kh,kw,1.))[...,None];im=Image.fromarray(kp.clip(0,255).astype('uint8')[...,::-1].copy());dr=ImageDraw.Draw(im)      # kâğıt: 2 piksel = 1 mm; 1 mm çizgi, 5 mm kalın çizgi, kenarda 1 cm'de bir dişli deliği: 1 cm kayınca aynı görünür
+    for i in range(20,kw-20,2): dr.line([i,0,i,kh],fill=(186,202,184) if (i-20)%10 else (120,160,130))
+    for j in range(0,kh,2): dr.line([20,j,kw-20,j],fill=(200,210,196) if j%10 else (128,166,136))
+    for j in range(5,kh,20): [dr.ellipse([x-3,j-3,x+3,j+3],fill=(40,38,36)) for x in(9,kw-10)]
+    L.append(('ky_kag',np.asarray(im)[...,::-1].astype('f'),205));L+=[('iz_kir',duz((40,34,190),24,24),150),('iz_mav',duz((150,60,30),24,24),150),('iz_yes',duz((150,255,140),24,24),90)]
     # tenekeler
     eg=lambda P,w,h:cv2.warpPerspective(PF_[6],cv2.getPerspectiveTransform(np.float32(P),np.float32([(0,0),(w,0),(w,h),(0,h)])),(w,h),flags=cv2.INTER_AREA).astype('f')
     L+=[('tn_mon',eg([(200,226),(443,205),(449,604),(205,655)],230,390),110),('tn_myn',eg([(103,206),(196,226),(200,655),(116,615)],150,390),110),('tn_must',eg([(110,200),(300,178),(440,196),(215,222)],160,90),130),('tn_kir',kes9(6,516,352,830,645,300,280),104),('tn_kub',kes9(6,560,275,790,330,220,54),104),('tn_sar',kes9(6,915,270,1228,545,300,264),112),('tn_skp',eg([(930,215),(1070,192),(1220,205),(1080,238)],160,160),112)]
@@ -85,6 +90,7 @@ def dolap19(dz,kayit=False):      # 19 inçlik dolap; dz: pano sırası (alttan 
         dg=lambda x,y,r,h_=.016:(tor((X(x),yf,Z(y)),(0,-1,0),[(0,r*1.12),(h_*.35,r*1.10),(h_*.36,r*.86),(h_,r*.80),(h_+.0005,0)],'siyah',18))
         vd=lambda x,y:(tor((X(x),yf,Z(y)),(0,-1,0),[(0,.0085),(.003,.0075),(.0045,0)],'krom',9))
         if ad=='rk1':
+            ZS9.append(Z(255))
             tor((X(415),yf,Z(259)),(0,-1,0),[(0,.090),(.012,.090),(.016,.086),(.022,.080),(.022,.073),(.004,.069)],'siyah',40);[dg(*a) for a in((271,268,.017,.024),(560,268,.017,.024),(531,204,.011),(531,335,.010),(299,335,.010))];[tor((X(x),yf,Z(y)),(0,-1,0),[(0,.011),(.004,.011),(.0041,.008),(.012,.008),(.0121,.004,'siyah'),(.006,.0035,'siyah'),(.0061,0,'siyah')],'krom',14) for x,y in((242,335),(588,204),(588,335))];[vd(x,y) for x in(196,636) for y in(201,323)]
         elif ad=='rk2':
             for k,cx in enumerate((284,417,551)):
@@ -96,7 +102,7 @@ def dolap19(dz,kayit=False):      # 19 inçlik dolap; dz: pano sırası (alttan 
         elif ad=='rk4': [ku((X(x),yf-.004,Z(y)),(w,.010,h),'hm_gri',pah=.003,olc=.5) for x,y,w,h in((415,732,.402,.020),(415,908,.402,.018),(237,820,.036,.190),(594,820,.036,.190))];[tor((X(x),yf-.009,Z(824)),(0,-1,0),[(0,.006),(.006,.010),(.012,.010),(.0121,0)],'celik',14) for x in(230,601)];[vd(x,y) for x in(196,636) for y in(755,888)]
         else: [ku((X(x),yf-.003,Z(y)),(.104,.012,.010),'hm_gri',don(.35,0),pah=.003,olc=.5) for x in(287,416,545) for y in(968,988,1008,1027,1047,1067)];[vd(x,y) for x in(196,636) for y in(977,1058)]
         z+=h9
-KY9=[];RKN=[]
+KY9=[];RKN=[];ZS9=[]
 def kayit9(z,yf):      # kaydedicinin krom kapağı ve düğmeleri
     X=lambda px:(px-576)*KYS;Z=lambda py:z+(805-py)*KYS;[ku((X(x),yf-.006,Z(y)),(w*KYS,.014,h*KYS),'krom',pah=.002) for x,y,w,h in((576,154,688,22),(576,674,688,20),(242,414,20,500),(910,414,20,500))]
     for x in(300,860): boru([(X(300),yf-.002,Z(234)),(X(860),yf-.002,Z(234))],.0030,'celik',8) if x==300 else boru([(X(300),yf-.002,Z(268)),(X(860),yf-.002,Z(268))],.0030,'celik',8)
@@ -120,7 +126,12 @@ def PANO_SEKIL():
     o=np.array((-11.30,RKY[1],0.));Q=lambda x,y,z:o+P9R@np.array((x,y,z))
     for i,(x,y,z) in enumerate(RKN): p=Q(x,y-.002,z);par('RkN%d'%i,'Ibre',p,n9,0,lambda p=p:yer(lambda:ibre9(.050,0.),*p,math.pi/2))
     z=KY9[0];yf=-.56/2+.004;KX=lambda px:(px-576)*KYS;KZ=lambda py:z+(805-py)*KYS
-    p=Q(KX(576),yf-.0035,KZ(470));par('KyKagit','Kayit',p,n9,0,lambda:yer(lambda:res('kagit',(0,0,0),(1,0,0),(0,0,1),480*KYS,356*KYS),*p,math.pi/2))
+    H9=356*KYS+.010;p=Q(KX(576),yf-.0035,KZ(470)+0.);par('KyKagit','Kayit',p,n9,0,lambda:yer(lambda:res('ky_kag',(0,0,0),(1,0,0),(0,0,1),480*KYS,H9),*p,math.pi/2))      # 1 cm fazla: oyun kâğıdı 1 cm kaydırıp başa alır, fazlası iki çubuğun ardında kalır
+    yer(lambda:[ku((KX(576),yf-.0065,KZ(y)),(500*KYS,.004,.0115),'celik',pah=.001,olc=.5) for y in(281,659)],-11.30,RKY[1],0.,math.pi/2)
+    for k,c in enumerate(('iz_kir','iz_mav')): p9=Q(KX(576),yf-.0042,KZ(440));par('KyIz%d'%k,'Rakam',p9,n9,0,lambda p9=p9,c=c:yer(lambda:res(c,(0,0,0),(1,0,0),(0,0,1),.01,.01),*p9,math.pi/2))
+    rn=np.random.RandomState(4)
+    for k,yy in enumerate((RKY[0],RKY[2])):      # osiloskobun çizgisi: basınç algılayıcısının gürültüsü; oyun yüksekliğini akışa göre değiştirir
+        zz=[z for z in ZS9][k];p9=np.array((-11.30,yy,0.))+P9R@np.array((0,yf-.0075,zz));X9=np.linspace(-.058,.058,59);Z9=.012*rn.normal(0,1,59)*(1-(X9/.062)**2);par('RkIz%d'%k,'Kayit',p9,n9,0,lambda p9=p9,Z9=Z9:yer(lambda:[q([(X9[i],0,Z9[i]-.0007),(X9[i+1],0,Z9[i+1]-.0007),(X9[i+1],0,Z9[i+1]+.0007),(X9[i],0,Z9[i]+.0007)],[bol('iz_yes',*t) for t in T4]) for i in range(58)],*p9,math.pi/2))
     for i,(px,c) in enumerate(((360,'kirmizi'),(590,'mavi'))):      # sıfır yeri; oyun x boyunca kaydırır (200 piksel = 500 psi)
         p=Q(KX(px),yf-.004,KZ(440));par('KyKalem%d'%i,'Kayit',p,n9,0,lambda p=p,c=c:yer(lambda:(ku((0,-.004,(440-250)*KYS),(.026,.010,.032),'gri',pah=.002),ku((0,-.011,(440-300)*KYS),(.0055,.0016,.088),'celik',pah=0.),tor((0,-.010,(440-240)*KYS),(0,-1,0),[(0,.004),(.003,.004),(.0031,0)],'pirinc',10),tor((0,-.009,(440-396)*KYS),(0,.10,-1),[(0,.0036),(.012,.0036),(.017,.0020),(.0205,.0006)],c,10)),*p,math.pi/2))
     p=Q((415.5-415.5)*RK,0,0);sandal9(-6.0,2.55)
