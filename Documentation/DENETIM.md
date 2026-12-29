@@ -32,3 +32,11 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **28.12 22:10 Titreşim takılı kalıyordu.** Sebep: sürekli titreşim yalnız büyüyebiliyordu, yeni vuruş eskisini kesiyordu, dur komutu yazılamazsa kayboluyordu. Düzeltme: tek dokunma motoru. Çıktı oyunda ölçüldü (tk1); elde nasıl durduğu sahibin kararı.
 - **28.12 22:11 Bisiklet ve motosiklette gidonun ortası ölüydü.** Sebep: iki ölü bölge üst üste (çubuğun yaklaşık %30'u). Düzeltme: ikincisi kalktı. Bisiklet **geçti** (bs1: 950 m, 3 dk 24 sn, 13 vuruş). Motosikletin dengesi masada geçti (800 sürüşte 0 düşme), oyunda henüz değil.
 - **28.12 22:28 Yeni .cpp eklenince eski dosyalar derlenmiyor.** Sebep: birleşik derlemede komşunun başlığına yaslanan dosyalar. Düzeltme: üç başlık; `Tools/a9_basliklar.py` derlemeden önce arar.
+
+## 29 Aralık 2026 sabahı (iş 133-134)
+- **05:00-06:46 Deniz kapkara.** Sebep: ıslaklık eklenirken denizin gölgelendiricisinde iki ad (`c`, `nw`) tanımsız kaldı; motor sessizce yedek malzemeye geçti. Düzeltme: adlar tanımlandı; `a9_hlsl_dene.py` artık zemini ve denizi de derler; iş dosyası her sınamadan sonra bozuk malzemeyi adıyla yazar (`MALZEME HATASI`). Durum: dz1 koşusunda sınanıyor.
+- **06:02 ve 06:36 Motosiklet Earl'ün bahçesinde takıldı, sonra 115 m/sn'ye çıktı.** Sebep: tekerin altında zemin bulunamayınca aracın kendi yüksekliği zemin sayılıyordu; burnu eğilen araç kendi kendini itti. Düzeltme: önce yukarıdan bakılır, yoksa son bilinen zemin kullanılır; kayıp yer günlüğe yazılır. Durum: mt3 koşusunda sınanıyor.
+- **06:32 İş başlarken 2,8 sn donma.** Sebep: vinç, çekici ve dorse aynı karede diskten geliyordu. Düzeltme: gazeteci bölümü sürerken arkadan yüklenir. Durum: gz5'te ölçülüyor.
+- **06:34 Gazetenin hedefi evlerden 15 m uzaktaydı**, sundurmaya hiç düşmüyordu. Düzeltme: noktalar evlerin kendi ölçüsünden. Durum: gz5.
+- **06:08 İki derleme hatası** 6 dakikalık derlemeyi boşa çalıştırdı (fazla `}`, özel üye). Düzeltme: `a9_basliklar.py` parantezleri sayar.
+**Geçen (oyundan kare var):** yem kovası, tavuklar, posta kutusu (cv8); dondurmayı tutan el (is5); Eddie'nin konuşurken oynayan ağzı (ed6); gece far, stop, sinyal (ge2); şimşek (yg2); kumda ayak izi, soluk (iz2); SILO-4 varilleri ve su birikintisi (sl7).

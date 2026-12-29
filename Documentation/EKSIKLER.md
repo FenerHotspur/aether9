@@ -98,17 +98,17 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 
 | Sıra | Yarım iş | Eksiği | Durum |
 |---|---|---|---|
-| 1 | Oyunun açılışı: gazeteci çocuk | çıplak kol, sundurmaya düşen gazete, Earl'ün o sesle uyanması, şafak ışıkları | YAPILIYOR (iş 131) |
-| 2 | Eddie | yaka, yürüyüş paketi, konuşan yüz, göz | YAPILIYOR (iş 131) |
+| 1 | Oyunun açılışı: gazeteci çocuk | çıplak el GÖRÜLDÜ, Earl kapıya vuran gazeteyle uyanıyor (gz4). Bilek ve ten düzeltildi, sundurma noktaları yeniden ölçüldü | YAPILIYOR (iş 135) |
+| 2 | Eddie | konuşma ve ağız GÖRÜLDÜ (ed6). Saç kenarı ve kirpik yumuşatıldı | YAPILIYOR (iş 135) |
 | 3 | BAY 3 | motor, ışık ve düz duvar oyunda görüldü (ba3, 05:56). İki mavi çizim resim olarak yeniden yapıldı; ışığı pişiyor | YAPILIYOR (pişirme sırada) |
-| 4 | Earl'ün evi ve çiftliği | yem kovası, posta kutusu, tulumba, bostan bir bir denenecek | YAPILIYOR (iş 131) |
-| 5 | İsmænd | satın alma ve yeme oyunda GÖRÜLDÜ (is4, 05:31). Kalan: tutan el, daha yüksek duruş (iş 134) | YAPILIYOR (iş 134) |
-| 6 | Garaj, siren odası, işçi kulübesi | telsizler, düz ışık, kutu eşyalar | YAPILIYOR (iş 131) |
+| 4 | Earl'ün evi ve çiftliği | yem kovası, tavuklar, posta kutusu GÖRÜLDÜ (cv8). Kalan: tulumba ve bostan | YAPILIYOR (iş 135) |
+| 5 | İsmænd | satın alma, yeme ve tutan el GÖRÜLDÜ (is5). Isırırken kol gözden geçiyordu, düzeltildi | YAPILIYOR (iş 135) |
+| 6 | Garaj, siren odası, işçi kulübesi | üç odanın bugünkü hâli çekiliyor (od1); sonra eşya eşya | YAPILIYOR (iş 135) |
 | 7 | Oyuncunun evi | yeniden pişiyor (banyodaki yeşil lekeler); tezgâhtaki gri kutu açılan bir ekmek kutusu oldu | YAPILIYOR (pişirme) |
-| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | temas gölgesi 0,03 olarak açık, maliyeti 0,16 ms (iz1); iz gerçek kumda deneniyor (iz2) | YAPILIYOR (iş 134) |
-| 9 | İlk görev baştan sona, tek koşu, sonra paketli | tam1 (05:59): gazeteci bölümü ve Earl'ün uyanışı geçti; motosiklet bahçede çimde takıldı, koşu yarım kaldı. Engelin adını yazan ve kendini kurtaran kod iş 134'te | KALDI, düzeltiliyor |
-| 10 | Teslimden sonra: uyanış, telefon, montaj salonu | O4 | SIRADA |
-| 11 | Araç farları, stop, sinyal; park eden arabalar | far camı, stop, sinyal ve sapan araç yazıldı (ge2); park eden arabalar iyi bir sedan modeli bekliyor | YAPILIYOR (iş 134) |
-| 12 | Yağmur, ıslak yol, gece kasabası | su birikintisi çok, halkalar büyüktü (yg1); düzeltildi, şimşek ve gecikmeli gök gürültüsü eklendi | YAPILIYOR (iş 134) |
+| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | ayak izi kumda GÖRÜLDÜ, soluktu (iz2), iki katına çıktı; temas gölgesi 0,16 ms | YAPILIYOR (iş 135) |
+| 9 | İlk görev baştan sona, tek koşu, sonra paketli | motosikletin takılması ve uçması bulundu, düzeltildi; koşu yeniden denenecek | KALDI, düzeltiliyor |
+| 10 | Teslimden sonra: uyanış, telefon, montaj salonu | kod hazır, otomatik el sonuna kadar oynuyor (sn1). Montaj salonu yeni binadır, bekler | YAPILIYOR (iş 135) |
+| 11 | Araç farları, stop, sinyal; park eden arabalar | far, stop, sinyal gece GÖRÜLDÜ (ge2). Park eden arabalar iyi bir sedan modeli bekliyor | GEÇTİ, park edenler açık |
+| 12 | Yağmur, ıslak yol, gece kasabası | şimşek ve ıslak yol GÖRÜLDÜ (yg1, yg2); birikinti azaltıldı, gece yaprak rengi düzeltildi | YAPILIYOR (iş 135) |
 | 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
 | 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
