@@ -8,6 +8,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/PoseableMeshComponent.h"
+#include "Animation/Skeleton.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
@@ -229,7 +230,7 @@ void AA9TwoWheel::Enter(AA9Walker* Who)
 		const FString N = FString::Printf(TEXT("SK_HD_Ic_%s"), s ? TEXT("Sol") : TEXT("Sag"));
 		USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Hands/Meshes/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		// Gazete dağıtan çocuk eldivensizdir: aynı iskelete oturan çıplak el (Tools/insan/cocuk_el.py)
-		const FString Bare = FString::Printf(TEXT("SK_BK_El_%s"), s ? TEXT("Sol") : TEXT("Sag")); USkeletalMesh* Skin = Child > 0.5f ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/Bisiklet/%s.%s"), *Bare, *Bare), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (Skin) { Mesh = Skin; }
+		const FString Bare = FString::Printf(TEXT("SK_BK_El_%s"), s ? TEXT("Sol") : TEXT("Sag")); USkeletalMesh* Skin = Child > 0.5f ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/Bisiklet/%s.%s"), *Bare, *Bare), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (Skin && !Skin->GetSkeleton()) { UE_LOG(LogA9Two, Error, TEXT("[A9] El modelinin iskeleti yok: %s"), *Bare); Skin = nullptr; } if (Skin) { Mesh = Skin; }
 		if (!Mesh) { UE_LOG(LogA9Two, Warning, TEXT("[A9] El modeli yok: %s"), *N); break; }
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(this);
 		C->SetupAttachment(Parts[bMotor ? static_cast<int32>(MFork) : static_cast<int32>(BFork)]); C->SetSkinnedAssetAndUpdate(Mesh);

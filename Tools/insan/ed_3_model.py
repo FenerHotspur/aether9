@@ -29,8 +29,10 @@ d("fz = on & (z > J['pelvis'][2]-6) & govde; h += cz(x, .5)*.12*fz; boya(cz(x, .
 # yağ ve toz: önde, uylukta ve dizde; sebebi elini oraya silmesi
 d("for b in ('calf_l', 'calf_r', 'lowerarm_l', 'lowerarm_r'):", "GR_ = sum(gurultu(p, f_, t_)*g_ for f_, t_, g_ in ((.35, 21, .5), (.8, 22, .32), (1.9, 23, .2), (4.3, 24, .13))); LK = np.clip(GR_*2.2+.28, 0, 1)**1.4; YR = (cz(np.linalg.norm(p-(J['thigh_l']*.55+J['calf_l']*.45+[3, -9, 0]), axis=1), 13)+cz(np.linalg.norm(p-(J['thigh_r']*.55+J['calf_r']*.45+[-3, -9, 0]), axis=1), 13)+.55*cz(np.linalg.norm(p-(J['spine_02']+[0, -14, 0]), axis=1), 11)+.7*cz(np.linalg.norm(p-J['calf_r'], axis=1), 9))*(~corap); boya(np.clip(LK*YR*.9, 0, .62), (.060, .052, .044)); boya(np.clip(cz(z-J['foot_l'][2]-6, 11)*(.35+.4*gurultu(p, .8, 23)), 0, .5)*(~corap), (.26, .21, .15))\nfor b in ('calf_l', 'calf_r'):")
 d("YM = [yama(GX, GZ+7.8, 4.5, 1.12, 6/512, 2/256, 506/512, 126/256, 9, 3), yama(-GX, GZ+8.7, 2.5, 2.5, 0, 129/256, 126/512, 255/256, 6, 6)]", "YM = [yama(GX, GZ+7.8, 3.6, 1.0, 6/512, 2/256, 506/512, 126/256, 9, 3)]")
+# paça botun üstüne düşer: ağzı bileğin altındadır (ed4: bilekte büzülüp şalvar gibi duruyordu)
+d("AY = J['foot_l'][2]+3.5", "AY = J['foot_l'][2]-1.6"); d("[0, taban+4, J['foot_l'][2]+5, J['foot_l'][2]+9,", "[0, J['foot_l'][2]-3.2, J['foot_l'][2]-1.0, J['foot_l'][2]+6,")
 # ---- iş pantolonu bol iner; cepler kalçada; dokuma deseni renge değil kabartmaya
-d("[.9, .8, .7, 1.3, 1.7, 1.5, 1.4, 1.0, 1.1, 1.8, 1.1, .45]", "[.9, .8, 3.1, 3.9, 4.3, 3.6, 2.8, 1.9, 1.7, 2.4, 1.6, .45]")
+d("[.9, .8, .7, 1.3, 1.7, 1.5, 1.4, 1.0, 1.1, 1.8, 1.1, .45]", "[.9, .8, 3.7, 4.0, 4.0, 4.1, 3.3, 2.3, 1.8, 1.7, .95, .45]")
 d("kutu(s*(J['thigh_l'][0]+2.2), (J['thigh_l'][2]+J['calf_l'][2])/2+2, 5.0, 7.5, on*1.)", "kutu(s*(J['thigh_l'][0]+3.4), J['thigh_l'][2]-3, 4.6, 6.6, on*1., False)")
 d("kutu(-J['calf_l'][0]*1.02, (J['calf_l'][2]+J['foot_l'][2])/2+4, 3.6, 5.5, on*1.)", "[kutu(s_*8.2, J['pelvis'][2]-6, 5.4, 6.2, arka*1., False) for s_ in (1, -1)]")
 d("renk *= (1+.07*doku+.10*gurultu(p, .5, 8)+.10*kv)", "renk *= (1+.05*gurultu(p, 3.1, 9)+.10*gurultu(p, .5, 8)+.16*kv)")
@@ -69,13 +71,13 @@ d("P += n*(KS*kivrim(P)*(.95 if tam", """def kat(P, ince=1.):      # kumaşın g
             hat([s_*3.0, on_*8, Z('pelvis')-13], [J['calf_'+ka][0]*1.25, on_*8, Z('calf_'+ka)+13], 5., 3.6, .45, .6)
         bz = P[:, 2]; bc = (np.sign(P[:, 0]) == s_); q = P-J['calf_'+ka]; ac = np.arctan2(q[:, 0], -q[:, 1])
         y += bc*.34*np.exp(-((q[:, 2]+3)/7.)**2)*sirt((q[:, 2]+2.2*np.cos(ac)*np.sign(q[:, 1]))/3.7*ince+g1*1.2+g2*.3)*(np.abs(bz-Z('calf_'+ka)) < 22)      # diz: arkada toplanır
-        f = P-J['foot_'+ka]; y += bc*.62*np.clip((f[:, 2]-3.)/3., 0, 1)*np.clip((15-f[:, 2])/9., 0, 1)*sirt((f[:, 2]+1.6*np.sin(np.arctan2(f[:, 0], -f[:, 1])+g1*2))/4.1*ince+g1*1.3)      # paça botun üstünde yığılır
+        f = P-J['foot_'+ka]; y += bc*.62*np.clip((f[:, 2]+1.5)/3., 0, 1)*np.clip((15-f[:, 2])/9., 0, 1)*sirt((f[:, 2]+1.6*np.sin(np.arctan2(f[:, 0], -f[:, 1])+g1*2))/4.1*ince+g1*1.3)      # paça botun üstünde yığılır
     a_ = np.arctan2(P[:, 0], -P[:, 1]); gv = np.abs(P[:, 0]) < 24; dz = P[:, 2]-BL-3.2
     y += gv*(.42*np.exp(-((dz-3.2)/4.2)**2)+.34*np.exp(-((dz+7)/3.6)**2))*sirt(a_*2.35*ince+g1*.7+g2*.35)*(np.linalg.norm(P-J['hand_l'], axis=1) > 14)*(np.linalg.norm(P-J['hand_r'], axis=1) > 14)      # kemerin üstünde ve altında büzgü
     return y
 _bl = J['spine_01'][2]+1; _gv = (np.abs(P[:, 0]) < 24)*(np.linalg.norm(P-J['hand_l'], axis=1) > 14)*(np.linalg.norm(P-J['hand_r'], axis=1) > 14); _dz = P[:, 2]-_bl
 P += n*(_gv*(1.0*np.exp(-((_dz-7.5)/4.0)**2)-.55*np.exp(-((_dz-1.6)/2.2)**2)+.35*np.exp(-((_dz+5)/3.5)**2)))[:, None]      # kemer beli sıkar, tulum üstünden taşar
-P += n*(np.clip(.25+KS, 0, 1)*kat(P)*(P[:, 2] > J['foot_l'][2]+2.5))[:, None]
+P += n*(np.clip(.25+KS, 0, 1)*kat(P)*(P[:, 2] > J['foot_l'][2]-1.4))[:, None]
 P += n*(KS*kivrim(P)*(.55 if tam""")
 d("h += np.where(corap, 0, kv*.42);", "h += np.where(corap, 0, kv*.30+kat(p, 1.9)*.34+kat(p+[.7, .3, .5], 3.1)*.10);")
 # yaka: gömlek yakası gibi devrik iki kanat, önde açık; tulumun yüzeyinde yürünerek kurulur, boyu ve ucu ölçülüdür
@@ -92,8 +94,8 @@ d("astar() if tam else", """def devrik():
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .35*rc_+.65*(BR+.35); boy_ = 1.55-1.25*on_
-        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.9+2.5*on_
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30); boy_ = 1.55-1.25*on_
+        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.35+2.7*on_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
         m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
         for k in range(1, NB):

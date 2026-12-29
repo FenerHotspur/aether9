@@ -336,10 +336,19 @@ void AA9Walker::Tick(float Dt)
 	}
 	// Elle tutulan yer (zincir, takoz, kelepçe) aracın üstündedir: araçtan önce sorulur, bakışa en yakın olan alınır.
 	{ double Best = 0.90; for (const FHitResult& H : Hits) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const double Near = FVector::DotProduct((G->GetActorLocation() - A).GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; } }
-	// Süpürme yeri kaçırırsa (dondurma levhası, posta kutusu, yemlik: 29 Aralık denemeleri) uzanılan yerde bir daha aranır; önündeki duvarın arkası alınmaz.
+	// Fizik sorgusu bu kutuları kaçırıyor (dondurma levhası, posta kutusu, yemlik: 29 Aralık, is4: 95 cm önde, bakışın tam üstünde, yine de boş). Hesap kendi geometrimizle: bakış çizgisi kutudan geçiyor mu, geçmiyorsa ne kadar yakın. Önündeki duvarın arkası alınmaz.
 	{
-		double Best = 0.94; const double Reach = Hits.Num() && Hits.Last().bBlockingHit ? Hits.Last().Distance + 40.0 : 240.0; TArray<FOverlapResult> O; GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldDynamic), FCollisionShape::MakeSphere(130.f), Q);
-		for (const FOverlapResult& H : O) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const FVector To = G->GetActorLocation() - A; const double Near = FVector::DotProduct(To.GetSafeNormal(), (B - A).GetSafeNormal()); if (To.Size() < Reach && Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; }
+		const FVector Ray = (B - A).GetSafeNormal(); double Best = 1.0e9; const double Wall = Hits.Num() && Hits.Last().bBlockingHit ? Hits.Last().Distance + 40.0 : 240.0;
+		for (TActorIterator<AA9Handy> It(GetWorld()); It; ++It)
+		{
+			if (!It->Box || It->Box->GetCollisionEnabled() == ECollisionEnabled::NoCollision) { continue; }
+			const FVector To = It->GetActorLocation() - A; const double Along = FVector::DotProduct(To, Ray); if (Along < 8.0 || To.SizeSquared() > 90000.0) { continue; }
+			const FTransform X = It->Box->GetComponentTransform(); const FVector E = It->Box->GetUnscaledBoxExtent(), L = X.InverseTransformPosition(A + Ray * Along);      // bakışın kutuya en yakın noktası, kutunun ekseninde
+			const FVector Out(FMath::Max(FMath::Abs(L.X) - E.X, 0.0), FMath::Max(FMath::Abs(L.Y) - E.Y, 0.0), FMath::Max(FMath::Abs(L.Z) - E.Z, 0.0)); const double Miss = Out.Size(), Near = FMath::Max(Along - E.GetMax(), 0.0);
+			if (Miss > 4.0 + 0.06 * Along || Near > FMath::Min(Wall, 230.0)) { continue; }
+			const double Rank = Miss * 4.0 + FVector::Dist(To, Ray * Along) + Along * 0.05; if (Rank < Best) { Best = Rank; Look = *It; }
+		}
+		if (Look.IsValid()) { return; }
 	}
 	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>() || H.GetActor()->IsA<AA9TwoWheel>())) { Look = H.GetActor(); break; } }
 	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9TwoWheel>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } } } }

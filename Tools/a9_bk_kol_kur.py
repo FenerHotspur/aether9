@@ -39,7 +39,8 @@ def _():
     unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Import.FBX 0')
     for ad in('SK_BK_El_Sag','SK_BK_El_Sol'):
         o=unreal.FbxImportUI();o.import_mesh=True;o.import_as_skeletal=True;o.mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH;o.import_materials=False;o.import_textures=False;o.import_animations=False;o.create_physics_asset=False;o.skeletal_mesh_import_data.normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS
+        ES=eal.load_asset('/Game/Aether9/Hands/Meshes/'+ad.replace('SK_BK_El','SK_HD_Ic'));o.skeleton=ES.get_editor_property('skeleton')      # aynı kemikler: eldivenli elin iskeleti (kendi iskeleti kaydedilmemişti, gz3 çöktü)
         t=unreal.AssetImportTask();t.filename=KF+'Bisiklet/%s.fbx'%ad;t.destination_path=G+KB_;t.destination_name=ad;t.automated=True;t.replace_existing=True;t.save=True;t.options=o;at.import_asset_tasks([t]);x=eal.load_asset(G+KB_+'/'+ad);L=[]
         for s in x.get_editor_property('materials'): s.set_editor_property('material_interface',MA['El']);L.append(s)
-        x.set_editor_property('materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R['kutu'][ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+        x.set_editor_property('materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('iskelet',{})[ad]=str(x.get_editor_property('skeleton'));R['kutu'][ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
