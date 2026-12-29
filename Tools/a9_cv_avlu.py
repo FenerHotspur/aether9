@@ -101,7 +101,7 @@ for s in(-1,1):
         for h9 in(.35,.65,.95,1.22): P=[(xa+(xb-xa)*t,RYL-.066,za+(zb-za)*t+h9-.05*math.sin(t*math.pi)) for t in(0,.33,.67,1)];boru(P,.0028,'pas',4);[ (boru([(x-.02,RYL-.066,z-.02),(x+.02,RYL-.066,z+.02)],.0018,'pas',3),boru([(x-.02,RYL-.05,z+.02),(x+.02,RYL-.08,z-.02)],.0018,'pas',3)) for t in np.linspace(.08,.92,8) for x,z in((xa+(xb-xa)*t,za+(zb-za)*t+h9-.05*math.sin(t*math.pi)),)]
 def ckapi(): [ku((1.75,0,z),(3.4,.028,.13),'eski',olc=1.4) for z in(.25,.52,.79,1.06,1.33)];[ku((x,.03,.79),(.13,.03,1.24),'eski',olc=1.4) for x in(.12,3.38)];ku((1.75,.03,.79),(3.45,.028,.11),'eski',don(-.32,1),olc=1.4);[ku((.25,-.02,z),(.55,.012,.05),'pas') for z in(.30,1.30)]
 yer(ckapi,LX9-2.02,RYL+.02,kot(LX9-2.,RYL+1.),1.42)
-MXB,MYB=LX9+3.4,RYL-3.4;zm=direk9(MXB,MYB,1.02);ku((MXB,MYB,zm+1.03),(.16,.50,.05),'eski',olc=1.)
+MXB,MYB=LX9+3.4,RYL-3.4;zm=kot(MXB,MYB)      # direği artık kutunun kendi parçasıdır (SM_PK_Direk): kamyon çarpınca birlikte devrilir
 def posta():
     n9=9;P=[(-.085,0.)]+[(.085*-math.cos(a),.13+.085*math.sin(a)) for a in np.linspace(0,math.pi,n9)]+[(.085,0.)]
     for (x0_,z0),(x1_,z1) in zip(P,P[1:]): q([(x1_,-.24,z1),(x1_,.24,z1),(x0_,.24,z0),(x0_,-.24,z0)][::-1],[bol('celik',*t) for t in T4])

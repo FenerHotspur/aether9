@@ -108,7 +108,7 @@ void AA9Farmhouse::BeginPlay()
 		News->Use(W); Hear(TEXT("CvKagit"), A->GetActorLocation(), 0.8f); Mark(Read, TEXT("gazete okundu"));
 	});
 	// Posta kutusu: direğin tablasında, ağzı yola bakar (yeri Tools/a9_cv_avlu.py'nin ölçtüğü zemindendir: avlu.json).
-	{ const FTransform At = FTransform(FRotator(0.0, 90.0, 0.0), FVector(640.0, 12564.0, 133.5)) * GetActorTransform(); if (AA9Mailbox* B = GetWorld()->SpawnActorDeferred<AA9Mailbox>(AA9Mailbox::StaticClass(), At)) { B->Whose = TEXT("Earl"); B->FinishSpawning(At); } }
+	{ const FTransform At = FTransform(FRotator(0.0, 90.0, 0.0), FVector(640.0, 12564.0, 133.5)) * GetActorTransform(); if (AA9Mailbox* B = GetWorld()->SpawnActorDeferred<AA9Mailbox>(AA9Mailbox::StaticClass(), At)) { B->Whose = TEXT("Earl"); B->bStake = true; B->FinishSpawning(At); } }
 	Flock = GetWorld()->SpawnActor<AA9Flock>(AA9Flock::StaticClass(), GetActorTransform());
 	// Elde tutulan eşyalar (Tools/a9_cv_el.py yazar): her birinin yeri ve sebebi YERLESIM_DEFTERI.csv'de.
 	{

@@ -20,7 +20,7 @@ public:
 	virtual void Tick(float Dt) override;
 	/** Kimin kutusu: Earl ya da Ev. Gelen mektuplar buna göredir. */
 	FName Whose = TEXT("Earl");
-	/** Kendi direği var (Earl'ünkü çitin direğindedir). */
+	/** Kendi direği var. */
 	bool bStake = false;
 	void Work();
 	void Flag();
