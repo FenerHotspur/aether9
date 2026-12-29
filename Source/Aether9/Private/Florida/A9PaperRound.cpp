@@ -95,6 +95,7 @@ bool UA9PaperRound::Start()
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
 	if (!W || !AA9Farmhouse::Get(GetWorld()) || !LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Insan/SM_GZ_Rulo.SM_GZ_Rulo"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { return false; }
 	Stop(); if (W->Resting()) { W->Stir(); }
+	if (AA9FloridaMode* M = GetWorld()->GetAuthGameMode<AA9FloridaMode>()) { M->WarmJob(); }
 	if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 14; S->Hour = 6.35; S->Pass(0.0); }      // 14 Temmuz'da burada güneş 6.35 dolayında doğar
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 1.f, 0.1f, FLinearColor::Black, true, true); }
 	W->GetCharacterMovement()->DisableMovement(); W->SetActorLocation(FVector(A9Round::Begin.X * 100.0, A9Round::Begin.Y * 100.0, 900.0), false, nullptr, ETeleportType::TeleportPhysics);

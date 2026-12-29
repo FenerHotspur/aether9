@@ -133,6 +133,11 @@ private:
 	void Outside(float Dt);
 	/** Dünya haritasının bütün sesleri siyah ekranın arkasında yüklenir ve bellekte tutulur; ilk çalışta oyun durmaz. */
 	void WarmSounds();
+public:
+	/** İlk görevin modelleri gazeteci bölümü sürerken arkadan yüklenir; iş başlarken oyun 1,3 sn donuyordu (tam1, 29 Aralık). */
+	void WarmJob();
+private:
+	TSharedPtr<struct FStreamableHandle> WarmHaul;
 	TSharedPtr<struct FStreamableHandle> Warm;
 	UPROPERTY() TObjectPtr<class AA9Sky> Sky;
 	/** Açık havanın sesi: rüzgâr, böcekler, dalga. Yere göre değişir, evin içinde kısılır ve boğulur. */
