@@ -28,6 +28,9 @@ def yarim(q, yon, rng):      # yon +1 sağ, -1 sol
         Z = tepe(X, W, h)+z0+(kalk*kose+.4*kalk*ustk+dal*(X/W))*(n > 0); C = golge(X)*(1 if n == 3 else .72)
         A.izgara(np.stack([yon*X, Y, Z], -1), Uof(X, Y), C, 1, ters)
         if n == 0: B0 = (X, Y, Z)
+    if q.get('kurdele') and yon > 0:      # kurdele: dikişte duran, hafif kabaran ince şerit; altta sayfadan taşar
+        k = np.load(K+'kurdele_%s.npy' % q['kurdele_ad']); a = np.linspace(0, 1, 9); u = k[:, 1:2]+(k[:, 2:3]-k[:, 1:2])*a; X = (u-.5)*2*W; Y = np.repeat((.5-k[:, :1])*H, 9, 1); Z = tepe(X, W, h)+.05+.05*np.sin(a*math.pi)[None]+.05*np.sin(Y*.9); U = np.stack([u, .5+Y/H], -1); P = np.stack([X, Y, Z], -1)
+        uc = P[-1:]+np.array([[[.10, -.7, -.35]], [[.22, -1.5, -1.0]], [[.30, -2.4, -1.9]]]); P = np.concatenate([P, uc]); U = np.concatenate([U, U[-6:-3][::-1]]); A.izgara(P, U, np.ones(P.shape[:2]), 1, False)
     # bloğun kenarı: ön ağız, üst ve alt. Yelpaze gibi açılır: altta kapağa doğru biraz geri çekilir
     X, Y, Z = B0; yol = [(X[0, i], Y[0, i], Z[0, i]) for i in range(len(t))]+[(X[j, -1], Y[j, -1], Z[j, -1]) for j in range(1, len(ys))]+[(X[-1, i], Y[-1, i], Z[-1, i]) for i in range(len(t)-2, -1, -1)]; yol = np.array(yol); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(yol[:, :2], axis=0), axis=1))]); ka = np.linspace(0, 1, 6); P = np.zeros((6, len(yol), 3)); U = np.zeros((6, len(yol), 2)); C = np.zeros((6, len(yol)))
     for k, a in enumerate(ka):
@@ -52,8 +55,10 @@ def yarim(q, yon, rng):      # yon +1 sağ, -1 sol
 def sirt(q):
     W, H, T = q['olcu']; s = T/2; d = q['tahta']; Hk = H+(.6 if d > .1 else .06); A = M(); x = np.linspace(-s-.05, s+.05, 14); y = np.linspace(-Hk/2, Hk/2, 24); X, Y = np.meshgrid(x, y); f = (X/(s+.05)); U = np.stack([(.5+Y/Hk)*.98+.01, .25-(.5+f*.5)*.12-.0025], -1)
     A.izgara(np.stack([X, Y, -d-.10*(1-f**2)], -1), U, np.ones_like(X), 0, True); A.izgara(np.stack([X, Y, -d*.4-.10*(1-f**2)], -1), U, np.full_like(X, .35), 0, False); return A
+def yaprak(q):      # çevrilen tek yaprak: dikişten (x=0) dışarı düz durur, oyunda malzeme büker
+    W, H, T = q['olcu']; r = q['kose']; W -= .06; ys = satirlar(H, r, 6); t = np.linspace(0, 1, 26); A = M(); X = np.outer(ucx(ys, W, H, r), t); Y = np.tile(ys[:, None], (1, 26)); A.izgara(np.stack([X, Y, np.zeros_like(X)], -1), np.stack([X/W, .5+Y/H], -1), np.ones_like(X), 0, False); return A
 def kur(ad):
-    q = KISI[ad]; rg = np.random.default_rng(3); s = q['olcu'][2]/2; R = {}
+    q = dict(KISI[ad], kurdele_ad=ad); rg = np.random.default_rng(3); s = q['olcu'][2]/2; R = {}
     for p, a, piv in (('Sag', yarim(q, 1, rg), 0.), ('Sol', yarim(q, -1, rg), -s), ('Sirt', sirt(q), s)):
         for v in a.v: v[0] -= piv
         o = a.yap('SM_DF_%s_%s' % (ad, p)); o.location.x = piv; R[p] = o
@@ -63,9 +68,9 @@ def katla(R, s, fi):      # oyundaki hesabın aynısı (UA9Notebook)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if sys.argv[1] == 'yap':
     for ad in KISI:
-        R, s = kur(ad)
+        R, s = kur(ad); R['Yaprak'] = yaprak(KISI[ad]).yap('SM_DF_%s_Yaprak' % ad)
         for p, o in R.items():
-            for n in ('Kap', 'Sayfa'): o.data.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
+            for n in (('Kap', 'Sayfa') if p != 'Yaprak' else ('Yaprak',)): o.data.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
             o.location = (0, 0, 0); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
             bpy.ops.export_scene.fbx(filepath=K+o.name+'.fbx', use_selection=True, axis_forward='-Y', axis_up='Z', global_scale=.01, apply_unit_scale=False, apply_scale_options='FBX_SCALE_NONE', mesh_smooth_type='FACE', bake_anim=False, path_mode='STRIP', colors_type='LINEAR'); print(o.name, len(o.data.polygons)*2)
 else:

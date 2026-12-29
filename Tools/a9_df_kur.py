@@ -33,20 +33,36 @@ float k=max(w.r*s,w.g*c);return float4(lerp(a.rgb,kl.rgb,saturate(k)),k);''',F4,
         m.cik(nm,'MP_NORMAL');m.cik(m.n('Constant',r=.28),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
         # çatı altında gökten gelen ışık azalır; gece kâğıt, göz alışınca seçilecek kadar okunur
         isikla(m,c,wp,cam,nw,yan='float gu=dot(am,float3(.3,.59,.11));yan_=-c*am*.55*ko+c*max(0.,.030-gu)*float3(.80,.90,1.10);',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False);MD[tur]=m.m
+@adim('Çevrilen yaprak')
+def _():      # yaprak dikişten başlayıp sabit eğrilikle bükülür: Aci dipteki açı, Bukum uca kadar eklenen açı. Eksenleri oyun verir (UA9Notebook)
+    m=MatF('M_DF_Yaprak',FD,two_sided=True,tangent_space_normal=False);wp,cam,cv=m.n('WorldPosition'),m.n('CameraPositionWS'),m.n('CameraVectorWS');uv=m.n('TextureCoordinate');s=lambda a,v:m.n('ScalarParameter',parameter_name=a,default_value=v);v=lambda a,q:m.n('VectorParameter',parameter_name=a,default_value=unreal.LinearColor(*q));A,B,En,ko=s('Aci',0.),s('Bukum',0.),s('En',10.),s('Kapali',0.);ex,ez=v('EksenX',(1.,0.,0.,0.)),v('EksenZ',(0.,0.,1.,0.))
+    m.cik(m.h('float t=uv.x;float b=abs(b_)<.002?.002:b_;float x=en/b*(sin(a+b*t)-sin(a)),z=en/b*(cos(a)-cos(a+b*t));return ex.xyz*(x-t*en)+ez.xyz*z;',uv=uv,a=A,b_=B,en=En,ex=ex,ez=ez),'MP_WORLD_POSITION_OFFSET')
+    n=m.h('float f=a+b_*uv.x;float3 n=normalize(ez.xyz*cos(f)-ex.xyz*sin(f));return n*(dot(n,cv)<0.?-1.:1.);',uv=uv,a=A,b_=B,ex=ex,ez=ez,cv=cv);m.cik(n,'MP_NORMAL')
+    tx=m.n('TextureObjectParameter',parameter_name='Resim',texture=dk('T_DF_Eddie_Sayfa'),sampler_type=S.SAMPLERTYPE_COLOR)
+    c=m.h('float f=a+b_*uv.x;float on=dot(ez.xyz*cos(f)-ex.xyz*sin(f),cv)>0.?1.:0.;float u=.565+.43*uv.x;float3 c=t.Sample(tSampler,float2(on>.5?u:1.-u,uv.y)).rgb;return c*lerp(.45,1.,smoothstep(0.,.16,uv.x));',t=tx,uv=uv,a=A,b_=B,ex=ex,ez=ez,cv=cv)
+    m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.28),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
+    # ince kâğıt: arkasından gelen ışık biraz geçer
+    isikla(m,c,wp,cam,n,yan='yan_=-c*am*.55*ko+c*c*float3(ga.x,ga.y,ga.z)*.16*(1.-ko);',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False);MD['Yaprak']=m.m
+@adim('Defter sesleri')
+def _():
+    for f in sorted(os.listdir(KF+'Defter/ses')):
+        if f.endswith('.wav'): w=iceri(KF+'Defter/ses/'+f,FD,f[:-4]);w.set_editor_property('looping',False);eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(f[:-4])
 @adim('Defter modelleri')
 def _():
     for ad,q in KISI.items():
         M={}
-        for tur in('Kap','Sayfa'):
-            n='MI_DF_%s_%s'%(ad,tur);yol=G+FD+'/'+n;mi=eal.load_asset(yol) if eal.does_asset_exist(yol) else at.create_asset(n,G+FD,unreal.MaterialInstanceConstant,unreal.MaterialInstanceConstantFactoryNew());mel.set_material_instance_parent(mi,MD[tur]);mel.set_material_instance_texture_parameter_value(mi,'Resim',dk('T_DF_%s_%s'%(ad,tur)))
+        for tur in('Kap','Sayfa','Yaprak'):
+            n='MI_DF_%s_%s'%(ad,tur);yol=G+FD+'/'+n;mi=eal.load_asset(yol) if eal.does_asset_exist(yol) else at.create_asset(n,G+FD,unreal.MaterialInstanceConstant,unreal.MaterialInstanceConstantFactoryNew());mel.set_material_instance_parent(mi,MD[tur]);mel.set_material_instance_texture_parameter_value(mi,'Resim',dk('T_DF_%s_%s'%(ad,'Kap' if tur=='Kap' else 'Sayfa')))
             if tur=='Sayfa':
                 mel.set_material_instance_texture_parameter_value(mi,'Yazi',dk('T_DF_%s_Yazi_EN'%ad))
                 for a,v in(('Ust',q['ust']),('Ara',q['ara']),('Sol',.5+q['sol'])): mel.set_material_instance_scalar_parameter_value(mi,a,v)
                 mel.set_material_instance_vector_parameter_value(mi,'Kalem',unreal.LinearColor(*q.get('kalem',(.036,.034,.038)),1.))
             mel.update_material_instance(mi);eal.save_loaded_asset(mi,False);M[tur]=mi
-        for p in('Sag','Sol','Sirt'):
+        for p in('Sag','Sol','Sirt','Yaprak'):
             n='SM_DF_%s_%s'%(ad,p);x=model(KD+n+'.fbx',n,FD,M['Kap'],False);L=list(x.get_editor_property('static_materials'));Y=[]
             for s in L:
-                y=str(s.get_editor_property('imported_material_slot_name'));s.set_editor_property('material_interface',M['Sayfa' if 'Sayfa' in y else 'Kap']);Y.append(y)
-            x.set_editor_property('static_materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds().box_extent;R.setdefault('model',{})[n]=[Y,round(b.x,2),round(b.y,2),round(b.z,2)]
+                y=str(s.get_editor_property('imported_material_slot_name'));s.set_editor_property('material_interface',M['Sayfa' if 'Sayfa' in y else 'Yaprak' if p=='Yaprak' else 'Kap']);Y.append(y)
+            x.set_editor_property('static_materials',L);
+            if p=='Yaprak': x.set_editor_property('positive_bounds_extension',unreal.Vector(4,4,q['olcu'][0]+4));x.set_editor_property('negative_bounds_extension',unreal.Vector(2*q['olcu'][0]+4,4,q['olcu'][0]+4))
+            eal.save_loaded_asset(x,False);b=x.get_bounds().box_extent;R.setdefault('model',{})[n]=[Y,round(b.x,2),round(b.y,2),round(b.z,2)]
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

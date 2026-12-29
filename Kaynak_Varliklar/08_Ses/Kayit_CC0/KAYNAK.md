@@ -20,3 +20,6 @@ bookFlip1-3.ogg (18, 12, 9 KB). kenney.nl'ye kabuktan ulaşılamadığı için i
 
 ## ESC50/ (tavuk ve horoz, 28 Aralık 2026 indirildi)
 github.com/karolpiczak/ESC-50 içinden dokuz klip. Derlemenin bütünü CC BY-NC'dir, bütünü alınmadı; alınan kliplerin her birinin kendi lisansı LICENSE dosyasında tek tek **CC0** yazılıdır (freesound numarası dosya adındadır): 187549 felix.blume, 197103 musicradiocreative, 200330 jsbarrett, 232495 eksaa, 234879 leosalom, 164859 bob58, 208021 cocoricosound, 233160 JarredGibb. Kullanım: Earl'ün tavukları ve horozu (`Tools/a9_cv_tavuk_ses.py`).
+
+## Kenney, RPG Audio, CC0, kitap, kumaş ve deri (29 Aralık 2026)
+Kenney/Kitap/*.ogg: bookOpen, bookClose, bookFlip1-3, bookPlace1-3, cloth1-4, clothBelt1-2, dropLeather, handleSmallLeather1-2, beltHandle1-2. Açık GitHub deposu iwenzhou/kenney içinden. Kullanım: cep defterleri (SW_DF_*, Tools/a9_df_ses.py).

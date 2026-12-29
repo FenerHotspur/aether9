@@ -83,7 +83,7 @@ public:
 	mutable double Rolled = -100.0;      // arızalı kamyonun son kıpırdadığı an, sn
 	bool EddieAt(FVector& At, double& Yaw, bool& bSit) const;
 	bool Running() const { return Step != EA9Haul::Off && Step != EA9Haul::Done; }
-	EA9Haul Now() const { return Step; }
+	EA9Haul Now() const { return Step; } int32 Part() const { return Sub; }
 	/** İş bitti mi, dört numara zamanında durdu mu: Eddie bunu sonra anlatır (A9People). */
 	bool Over() const { return Step == EA9Haul::Done; }
 	bool Saved() const { return bSaved; }

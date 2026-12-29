@@ -36,7 +36,12 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Right;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Left;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Spine;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Leaf;      // kapak dönerken ardından çevrilen yapraklar
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Skins;
+	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Thin;
+	/** Bir olayın sesi: üç çekimden biri, defterin yerinden. */
+	void Foley(const FString& What, float Volume, float Pitch = 1.f) const;
+	float Turned = 0.f, Settle = 9.f; int32 Heard = 0; FString Stuff;
 	FString Worn, Forced; int32 Tongue = -1, ForcedLines = 0, ForcedStruck = 0;
 	/** Kişi başına en son görülen yazı: yeni satır, defter açılınca gözün önünde yazılır. */
 	TMap<FString, FIntPoint> Seen;
