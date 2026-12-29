@@ -98,17 +98,17 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 
 | Sıra | Yarım iş | Eksiği | Durum |
 |---|---|---|---|
-| 1 | Oyunun açılışı: gazeteci çocuk | çıplak el GÖRÜLDÜ, Earl kapıya vuran gazeteyle uyanıyor (gz4). Bilek ve ten düzeltildi, sundurma noktaları yeniden ölçüldü | YAPILIYOR (iş 135) |
-| 2 | Eddie | konuşma ve ağız GÖRÜLDÜ (ed6). Saç kenarı ve kirpik yumuşatıldı | YAPILIYOR (iş 135) |
+| 1 | Oyunun açılışı: gazeteci çocuk | eller doğal, 3 sundurma da vuruldu, Earl kapıya vuran gazeteyle uyanıyor: hepsi oyunda GÖRÜLDÜ (gz5). Oda gün doğumunda fazla pembeydi, azaltıldı | GEÇTİ (pembelik iş 136'da bakılacak) |
+| 2 | Eddie | konuşma, ağız (ed6), saç telleri ve kirpik (ed7) GÖRÜLDÜ. Yaka altı kenarı tırtıklı | YAPILIYOR, bitti sözü sahibinin |
 | 3 | BAY 3 | motor, ışık ve düz duvar oyunda görüldü (ba3, 05:56). İki mavi çizim resim olarak yeniden yapıldı; ışığı pişiyor | YAPILIYOR (pişirme sırada) |
-| 4 | Earl'ün evi ve çiftliği | yem kovası, tavuklar, posta kutusu GÖRÜLDÜ (cv8). Kalan: tulumba ve bostan | YAPILIYOR (iş 135) |
-| 5 | İsmænd | satın alma, yeme ve tutan el GÖRÜLDÜ (is5). Isırırken kol gözden geçiyordu, düzeltildi | YAPILIYOR (iş 135) |
-| 6 | Garaj, siren odası, işçi kulübesi | üç odanın bugünkü hâli çekiliyor (od1); sonra eşya eşya | YAPILIYOR (iş 135) |
+| 4 | Earl'ün evi ve çiftliği | tulumbadan su akıyor, kol oynuyor, kova doluyor (cv9); yem kovası, tavuklar, posta kutusu (cv8) GÖRÜLDÜ. Yeni tulumba modeli ve bostan sulama bekliyor | YAPILIYOR (iş 136) |
+| 5 | İsmænd | satın alma, yeme, ısırık, tutan el ve bardak GÖRÜLDÜ (is6) | GEÇTİ |
+| 6 | Garaj, siren odası, işçi kulübesi | Walt'ın ofisi ve siren odası iyi (od1). Garaj gözündeki eşyalar düz kutuydu: dolap, tezgâh, mengene, V8, variller, kompresör resimlerinden yeniden yapılıyor. İşçi kulübesinin içi çekilmedi | YAPILIYOR |
 | 7 | Oyuncunun evi | yeniden pişiyor (banyodaki yeşil lekeler); tezgâhtaki gri kutu açılan bir ekmek kutusu oldu | YAPILIYOR (pişirme) |
 | 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | ayak izi kumda GÖRÜLDÜ, soluktu (iz2), iki katına çıktı; temas gölgesi 0,16 ms | YAPILIYOR (iş 135) |
-| 9 | İlk görev baştan sona, tek koşu, sonra paketli | motosikletin takılması ve uçması bulundu, düzeltildi; koşu yeniden denenecek | KALDI, düzeltiliyor |
-| 10 | Teslimden sonra: uyanış, telefon, montaj salonu | kod hazır, otomatik el sonuna kadar oynuyor (sn1). Montaj salonu yeni binadır, bekler | YAPILIYOR (iş 135) |
+| 9 | İlk görev baştan sona, tek koşu, sonra paketli | motosikletin takılma sebebi bulundu (binince yükseklik sıfırlanıyordu), masada bütün yol 152 saniyede geçti; oyunda denenecek | KALDI (mt3), düzeltme iş 136'da |
+| 10 | Teslimden sonra: uyanış, telefon, montaj salonu | vinç helikopteri, koni halkaya, atölye, kayıt defteri: adım adım sona kadar oyunda GÖRÜLDÜ (sn1, otomatik el). Montaj salonu yeni binadır, bekler | GEÇTİ, salon bekler |
 | 11 | Araç farları, stop, sinyal; park eden arabalar | far, stop, sinyal gece GÖRÜLDÜ (ge2). Park eden arabalar iyi bir sedan modeli bekliyor | GEÇTİ, park edenler açık |
-| 12 | Yağmur, ıslak yol, gece kasabası | şimşek ve ıslak yol GÖRÜLDÜ (yg1, yg2); birikinti azaltıldı, gece yaprak rengi düzeltildi | YAPILIYOR (iş 135) |
+| 12 | Yağmur, ıslak yol, gece kasabası | yağmur, birikinti ve deniz GÖRÜLDÜ (yg3, dz1; deniz siyahtı, düzeldi). Gece ağaçları hâlâ zümrüt yeşili | YAPILIYOR (iş 136) |
 | 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
 | 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
