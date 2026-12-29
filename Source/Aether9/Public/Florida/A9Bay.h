@@ -35,7 +35,7 @@ public:
 	int32 Verdict() const { return Slip; }
 	double Worst() const { return Peak; }
 	/** Hattın ucundaki basınç, psi; sert yolculuktan gelen motorun dördüncü hattı kaçırır. */
-	double Psi(int32 k) const { return k >= 0 && k < 5 ? Line[k].P2 : Header; }
+	double Psi(int32 k) const { return k >= 0 && k < 5 ? Duct[k].P2 : Header; }
 	void Door(bool bOpen);
 	static AA9Bay* Get(const UWorld* World);
 
@@ -57,10 +57,10 @@ private:
 	void Chart(float Dt);
 	/** Beş hat: üst çark doldurur, alt çark boşaltır. P1 hattın başı, P2 ucu (psi); Open 0-1. */
 	struct FLine { double P1 = 0.0, P2 = 0.0, Open[2] = { 0.0, 0.0 }, Want[2] = { 0.0, 0.0 }; };
-	FLine Line[5];
+	FLine Duct[5];
 	struct FNeedle { int32 Part = -1; double At = 0.0, V = 0.0, Aim = 0.0; };
 	FNeedle Hand[15];
-	int32 PWheel[10], PPen[2] = { -1, -1 }, PPaper = -1, PInk[2] = { -1, -1 }, PScope[2] = { -1, -1 }, Busy = 0;
+	int32 PWheel[10], PPen[2] = { -1, -1 }, PPaper = -1, PStroke[2] = { -1, -1 }, PScope[2] = { -1, -1 }, Busy = 0;
 	double Bottle = 2200.0, Header = 400.0, Flow = 0.0, Paper = 0.0, Pen[2] = { 0.0, 0.0 }, Drawn[2] = { 0.0, 0.0 };
 	struct FInk { TArray<TObjectPtr<UStaticMeshComponent>> Seg; TArray<FVector2D> A, B; int32 Next = 0; };      // bileşenler Strokes'ta tutulur
 	FInk Ink2[2]; float ScopeT = 0.f, TickT = 0.f;

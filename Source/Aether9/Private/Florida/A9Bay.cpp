@@ -144,7 +144,7 @@ void AA9Bay::Use(int32 i, const APawn* Who)
 	}
 	if (K == TEXT("Pvana"))
 	{
-		for (int32 n = 0; n < 10; ++n) { if (PWheel[n] == i) { FLine& L = Line[n % 5]; double& W = L.Want[n / 5]; W = W > 0.5 ? 0.0 : 1.0; Busy = n % 5; Hear(TEXT("Vana"), At, 0.7f, W > 0.5 ? 1.f : 0.92f); UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY hat %d %s cark %s, hat %.0f psi"), n % 5 + 1, n < 5 ? TEXT("dolum") : TEXT("bosaltma"), W > 0.5 ? TEXT("acik") : TEXT("kapali"), L.P2); } }
+		for (int32 n = 0; n < 10; ++n) { if (PWheel[n] == i) { FLine& L = Duct[n % 5]; double& W = L.Want[n / 5]; W = W > 0.5 ? 0.0 : 1.0; Busy = n % 5; Hear(TEXT("Vana"), At, 0.7f, W > 0.5 ? 1.f : 0.92f); UE_LOG(LogA9Bay, Display, TEXT("[A9] BAY hat %d %s cark %s, hat %.0f psi"), n % 5 + 1, n < 5 ? TEXT("dolum") : TEXT("bosaltma"), W > 0.5 ? TEXT("acik") : TEXT("kapali"), L.P2); } }
 		return;
 	}
 	if (K == TEXT("Uc")) { On = -1; HoldT = 0.f; Hear(TEXT("Dugme"), At, 0.4f, 1.3f); return; }      // uçlar yerine
@@ -214,7 +214,7 @@ void AA9Bay::Tick(float Dt)
 void AA9Bay::Hang()
 {
 	auto Set = [this](int32 n, const FString& Name) { Hand[n].Part = Find(*Name); };
-	for (int32 n = 0; n < 2; ++n) { Set(n, FString::Printf(TEXT("PnB%d"), n)); PPen[n] = Find(*FString::Printf(TEXT("KyKalem%d"), n)); PInk[n] = Find(*FString::Printf(TEXT("KyIz%d"), n)); PScope[n] = Find(*FString::Printf(TEXT("RkIz%d"), n)); }
+	for (int32 n = 0; n < 2; ++n) { Set(n, FString::Printf(TEXT("PnB%d"), n)); PPen[n] = Find(*FString::Printf(TEXT("KyKalem%d"), n)); PStroke[n] = Find(*FString::Printf(TEXT("KyIz%d"), n)); PScope[n] = Find(*FString::Printf(TEXT("RkIz%d"), n)); }
 	for (int32 n = 0; n < 10; ++n) { Set(2 + n, FString::Printf(TEXT("PnK%d"), n)); PWheel[n] = Find(*FString::Printf(TEXT("PnV%d"), n)); }
 	for (int32 n = 0; n < 3; ++n) { Set(12 + n, FString::Printf(TEXT("RkN%d"), n)); }
 	PPaper = Find(TEXT("KyKagit"));
@@ -223,10 +223,10 @@ void AA9Bay::Hang()
 	for (FNeedle& N : Hand) { N.At = 1.0e9; }      // ilk karede yerine oturur, zıplamaz
 	for (int32 p = 0; p < 2; ++p)
 	{
-		if (!Parts.IsValidIndex(PInk[p]) || !Parts[PInk[p]].Mesh) { continue; }
+		if (!Parts.IsValidIndex(PStroke[p]) || !Parts[PStroke[p]].Mesh) { continue; }
 		for (int32 n = 0; n < 40; ++n)
 		{
-			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[PInk[p]].Mesh); C->SetMaterial(0, Comps[PInk[p]]->GetMaterial(0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(350.f); C->LDMaxDrawDistance = 350.f; C->SetVisibility(false); C->RegisterComponent();
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetupAttachment(Body); C->SetStaticMesh(Parts[PStroke[p]].Mesh); C->SetMaterial(0, Comps[PStroke[p]]->GetMaterial(0)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(350.f); C->LDMaxDrawDistance = 350.f; C->SetVisibility(false); C->RegisterComponent();
 			Strokes.Add(C); Ink2[p].Seg.Add(C); Ink2[p].A.Add(FVector2D::ZeroVector); Ink2[p].B.Add(FVector2D::ZeroVector);
 		}
 	}
@@ -238,28 +238,28 @@ void AA9Bay::Gas(float Dt)
 	if (Hand[0].Part == INDEX_NONE) { return; }
 	constexpr double Air = 14.7; auto Run = [](double A, double B) { const double Hi = FMath::Max(A, B) + Air, Lo = FMath::Min(A, B) + Air, r = Lo / Hi; return (A >= B ? 1.0 : -1.0) * Hi * (r < 0.53 ? 1.0 : FMath::Sqrt(FMath::Max(0.0, 1.0 - FMath::Square((r - 0.53) / 0.47)))); };
 	double Out = 0.0; const int32 Steps = 6; const double h = FMath::Min(static_cast<double>(Dt), 0.1) / Steps;
-	for (int32 k = 0; k < 5; ++k) { for (int32 e = 0; e < 2; ++e) { Line[k].Open[e] = FMath::FInterpConstantTo(Line[k].Open[e], Line[k].Want[e], static_cast<double>(Dt), 0.8); } }
+	for (int32 k = 0; k < 5; ++k) { for (int32 e = 0; e < 2; ++e) { Duct[k].Open[e] = FMath::FInterpConstantTo(Duct[k].Open[e], Duct[k].Want[e], static_cast<double>(Dt), 0.8); } }
 	for (int32 s = 0; s < Steps; ++s)
 	{
 		const double Feed = FMath::Clamp((400.0 - Header) * 9.0, 0.0, 420.0) * (Bottle > Header ? 1.0 : 0.0); double Take = 0.0;
 		for (int32 k = 0; k < 5; ++k)
 		{
-			FLine& L = Line[k]; const double In = 0.55 * L.Open[0] * Run(Header, L.P1), Mid = 0.62 * Run(L.P1, L.P2), Vent = 0.50 * L.Open[1] * Run(L.P2, 0.0), Leak = k == 3 && Peak > A9Bay::Gate ? 0.020 * Run(L.P2, 0.0) : 0.0;
+			FLine& L = Duct[k]; const double In = 0.55 * L.Open[0] * Run(Header, L.P1), Mid = 0.62 * Run(L.P1, L.P2), Vent = 0.50 * L.Open[1] * Run(L.P2, 0.0), Leak = k == 3 && Peak > A9Bay::Gate ? 0.020 * Run(L.P2, 0.0) : 0.0;
 			L.P1 = FMath::Max(0.0, L.P1 + (In - Mid) / 0.7 * h); L.P2 = FMath::Max(0.0, L.P2 + (Mid - Vent - Leak) / 1.0 * h); Take += In; Out += (Vent + Leak * 4.0) * h;
 		}
 		Header = FMath::Clamp(Header + (Feed - Take) / 2.2 * h, 0.0, 400.0); Bottle = FMath::Max(0.0, Bottle - Feed * 0.012 * h);
 	}
 	const double Now = Out / FMath::Max(1.0e-4, h * Steps); Flow = FMath::FInterpTo(Flow, Now, static_cast<double>(Dt), 12.0);
-	auto Dial = [](double P, double Full) { return -135.0 + 270.0 * FMath::Clamp(P / Full, 0.0, 1.04); };
-	Hand[0].Aim = Dial(Bottle, 3000.0); Hand[1].Aim = Dial(Header, 500.0); for (int32 k = 0; k < 5; ++k) { Hand[2 + k].Aim = Dial(Line[k].P1, 500.0); Hand[7 + k].Aim = Dial(Line[k].P2, 500.0); }
-	Hand[12].Aim = -47.0 + 94.0 * Header / 500.0; Hand[13].Aim = -47.0 + 94.0 * Line[Busy].P2 / 500.0; Hand[14].Aim = -47.0 + 94.0 * FMath::Clamp(Flow / 220.0, 0.0, 1.0);
+	auto Face = [](double P, double Full) { return -135.0 + 270.0 * FMath::Clamp(P / Full, 0.0, 1.04); };
+	Hand[0].Aim = Face(Bottle, 3000.0); Hand[1].Aim = Face(Header, 500.0); for (int32 k = 0; k < 5; ++k) { Hand[2 + k].Aim = Face(Duct[k].P1, 500.0); Hand[7 + k].Aim = Face(Duct[k].P2, 500.0); }
+	Hand[12].Aim = -47.0 + 94.0 * Header / 500.0; Hand[13].Aim = -47.0 + 94.0 * Duct[Busy].P2 / 500.0; Hand[14].Aim = -47.0 + 94.0 * FMath::Clamp(Flow / 220.0, 0.0, 1.0);
 	for (FNeedle& N : Hand)      // burdon borusu ve ibre: 2 Hz, sönüm 0,5; hafifçe geçer, geri oturur
 	{
 		if (N.At > 1.0e8) { N.At = N.Aim; Turn(N.Part, N.At); continue; }
 		if (FMath::Abs(N.Aim - N.At) + FMath::Abs(N.V) < 0.02) { continue; }
 		N.V += ((N.Aim - N.At) * 150.0 - N.V * 12.0) * FMath::Min(Dt, 0.05f); N.At += N.V * FMath::Min(Dt, 0.05f); Turn(N.Part, N.At);
 	}
-	for (int32 n = 0; n < 10; ++n) { const double O = Line[n % 5].Open[n / 5], W = Line[n % 5].Want[n / 5]; if (FMath::Abs(O - W) > 1.0e-6 || FMath::Abs(O - FMath::RoundToDouble(O)) > 1.0e-6) { Turn(PWheel[n], -540.0 * O); } else if (O > 0.5) { Turn(PWheel[n], -540.0); } else { Turn(PWheel[n], 0.0); } }      // vana sola açılır, bir buçuk tur
+	for (int32 n = 0; n < 10; ++n) { const double O = Duct[n % 5].Open[n / 5], W = Duct[n % 5].Want[n / 5]; if (FMath::Abs(O - W) > 1.0e-6 || FMath::Abs(O - FMath::RoundToDouble(O)) > 1.0e-6) { Turn(PWheel[n], -540.0 * O); } else if (O > 0.5) { Turn(PWheel[n], -540.0); } else { Turn(PWheel[n], 0.0); } }      // vana sola açılır, bir buçuk tur
 	const float Loud = static_cast<float>(FMath::Clamp(FMath::Sqrt(Flow / 260.0), 0.0, 1.0));
 	if (!Hiss && Loud > 0.02f && Comps.IsValidIndex(Hand[1].Part)) { Hiss = Voice(TEXT("Buhar"), Comps[Hand[1].Part], 0.001f); }
 	if (Hiss) { Hiss->SetVolumeMultiplier(FMath::Max(0.001f, 0.75f * Loud)); Hiss->SetPitchMultiplier(1.15f + 0.45f * Loud); }
@@ -271,7 +271,7 @@ void AA9Bay::Chart(float Dt)
 	if (!Parts.IsValidIndex(PPaper) || !Parts.IsValidIndex(PPen[0]) || !Parts.IsValidIndex(PPen[1])) { return; }
 	const APawn* Near1 = GetWorld()->GetFirstPlayerController() ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr; if (!Near1 || FVector::DistSquared(Near1->GetActorLocation(), Comps[PPaper]->GetComponentLocation()) > FMath::Square(1400.0)) { return; }
 	constexpr double Speed = 0.25, Span = 9.64, Down = 10.0; Paper += Speed * Dt; Comps[PPaper]->SetRelativeLocation(Parts[PPaper].At - FVector(0.0, 0.0, FMath::Fmod(Paper, 1.0) - 0.5));
-	const double Now[2] = { Header, Line[Busy].P2 };
+	const double Now[2] = { Header, Duct[Busy].P2 };
 	for (int32 p = 0; p < 2; ++p)
 	{
 		Pen[p] = FMath::FInterpTo(Pen[p], Now[p] / 500.0 * Span, static_cast<double>(Dt), 9.0); Comps[PPen[p]]->SetRelativeLocation(Parts[PPen[p]].At - FVector(0.0, Pen[p], 0.0));
@@ -300,7 +300,7 @@ int32 AA9Bay::RoomAt(const FVector& World) const { const FVector L = GetActorTra
 
 float AA9Bay::Openness(const FVector& World) const { return RoomAt(World) < 0 ? 1.f : 0.10f + 0.65f * DoorAt; }
 
-FString AA9Bay::Report() const { return FString::Printf(TEXT("BAY kapi %.2f, kopru %.0f cm, degis %.2f, okundu %d, devreler %d %d %d, ibre %.0f, onarildi %d, karar %d | tup %.0f, dagitim %.0f, hatlar %.0f %.0f %.0f %.0f %.0f psi, akis %.0f"), DoorAt, Bridge, Peak, bRead ? 1 : 0, Seen[0], Seen[1], Seen[2], Ohm, bMended ? 1 : 0, Slip, Bottle, Header, Line[0].P2, Line[1].P2, Line[2].P2, Line[3].P2, Line[4].P2, Flow); }
+FString AA9Bay::Report() const { return FString::Printf(TEXT("BAY kapi %.2f, kopru %.0f cm, degis %.2f, okundu %d, devreler %d %d %d, ibre %.0f, onarildi %d, karar %d | tup %.0f, dagitim %.0f, hatlar %.0f %.0f %.0f %.0f %.0f psi, akis %.0f"), DoorAt, Bridge, Peak, bRead ? 1 : 0, Seen[0], Seen[1], Seen[2], Ohm, bMended ? 1 : 0, Slip, Bottle, Header, Duct[0].P2, Duct[1].P2, Duct[2].P2, Duct[3].P2, Duct[4].P2, Flow); }
 
 static FAutoConsoleCommandWithWorldAndArgs GBay(TEXT("a9.Bay"), TEXT("BAY 3 denemesi: a9.Bay motor <degis> | ac | kapa | kullan <parca> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
