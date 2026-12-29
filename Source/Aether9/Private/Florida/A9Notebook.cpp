@@ -191,7 +191,8 @@ void AA9Notebook::Tick(float Dt)
 			const double Slip = bStrap ? 0.0 : Free * Free, Fall = bStrap ? 0.0 : FMath::Max(0.0, Free - 0.62) / 0.38;
 			Wrap->SetRelativeLocationAndRotation(FVector(0.0, Slip * (Tall * 0.62 + 4.0) + Fall * Fall * 9.0, -Fall * Fall * 3.0), FRotator(Fall * 26.0, Fall * -14.0, 0.0));
 		}
-		Show(Lead, true);
+		if (Show(Lead, true) && Worn == TEXT("Evi")) { static const FTransform Shut(Bend(UE_DOUBLE_PI), FVector(0.0, 0.0, 1.0)); FTransform Lid = Shut; Lid.SetTranslation(FVector(0.0, 0.0, Thick)); Lead->SetRelativeTransform(Lid.Inverse() * Left->GetRelativeTransform()); }      // Evi'nin kalemi ön kapağa takılıdır, kapakla döner
+		else { Lead->SetRelativeTransform(FTransform::Identity); }
 		if (Show(Glass, true) && Glow)
 		{
 			const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Dark = Sky ? Sky->Night() : 0.f;
