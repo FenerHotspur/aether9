@@ -45,6 +45,8 @@ public:
 	bool Start();
 	void Stop();
 	bool Running() const { return Stage > 0; }
+	/** Sıradaki evin sundurması; kalmadıysa false. */
+	bool Where(FVector& Out) const;
 	bool Throw();
 	FString State() const;
 	/** Sınama: gazeteyi sıradaki eve atacak yerden, eve bakarak fırlatır. */

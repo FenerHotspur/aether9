@@ -101,4 +101,17 @@ def _():      # sekiz panel ve on iki iğne (Tools/defter/harita.py). Murekkep: 
         x=model(KD+n+'.fbx',n,FD,MH['Harita'],False);L=list(x.get_editor_property('static_materials'));Y=[]
         for s in L: y=str(s.get_editor_property('imported_material_slot_name'));s.set_editor_property('material_interface',MH['Igne' if 'Igne' in n else 'Arka' if 'Arka' in y else 'Harita']);Y.append(y)
         x.set_editor_property('static_materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('harita',{})[n]=[Y]+[round(float(v),2) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+@adim('Cep pusulası')
+def _():      # sahibin resmi 12 (Tools/defter/pusula.py). Boyanın kalktığı yer pirinçtir: parlaklığı dokunun saydamlığındadır; gök, camda ve pirinçte küçük haritadan yansır
+    for n,s in(('T_PS_Pusula',True),('T_PS_Cizik',False)):
+        t=iceri(KD+n+'.png',FD,n)
+        for k,v in dict(srgb=s,compression_settings=TC.TC_BC7,max_texture_size=2048,lod_group=unreal.TextureGroup.TEXTUREGROUP_WORLD).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t,False)
+    m=MatF('M_PS_Pusula',FD);wp,cam,cv=m.n('WorldPosition'),m.n('CameraPositionWS'),m.n('CameraVectorWS');uv=m.n('TextureCoordinate');vc=m.n('VertexColor');nw=m.n('PixelNormalWS');ko=m.n('ScalarParameter',parameter_name='Kapali',default_value=0.);tx=m.n('TextureObject',texture=dk('T_PS_Pusula'),sampler_type=S.SAMPLERTYPE_COLOR)
+    x=m.h('return t.Sample(tSampler,uv);',F4,t=tx,uv=uv);c=m.h('return x.rgb*lerp(.34,1.,v);',x=x,v=(vc,'R'));m.cik(m.h('return x.a;',F1,x=x),'MP_ROUGHNESS');m.cik(m.h('return lerp(.85,.34,smoothstep(.30,.52,x.a));',F1,x=x),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
+    m.cik(m.h('float2 e=float2(1.3/2048.,0.);float3 L=float3(.3,.59,.11);float a=dot(t.Sample(tSampler,uv).rgb,L),b=dot(t.Sample(tSampler,uv+e.xy).rgb,L),d=dot(t.Sample(tSampler,uv+e.yx).rgb,L);return normalize(float3((a-b)*1.8,(a-d)*1.8,1.));',t=tx,uv=uv),'MP_NORMAL')
+    isikla(m,c,wp,cam,nw,yan='float gu=dot(am,float3(.3,.59,.11));yan_=-c*am*.55*ko+c*max(0.,.030-gu)*float3(.80,.90,1.10);',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False)
+    g=MatF('M_PS_Cam',FD,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,shading_model=unreal.MaterialShadingModel.MSM_UNLIT);nw=g.n('VertexNormalWS');cv=g.n('CameraVectorWS');uv=g.n('TextureCoordinate');ci=g.n('TextureObject',texture=dk('T_PS_Cizik'),sampler_type=S.SAMPLERTYPE_LINEAR_COLOR);ko=g.n('ScalarParameter',parameter_name='Kapali',default_value=0.)
+    g.cik(g.h(GH.HA+'float3 N=normalize(nw),V=normalize(cv),r=reflect(-V,N);float k=t.Sample(tSampler,uv).r,fr=.04+.96*pow(1.-saturate(dot(N,V)),5.),q=saturate(dot(r,normalize(iy.xyz)));r.z=max(r.z,.02);float3 s=lt.SampleLevel(sm,H.uv(normalize(r)),0.);return (s*fr*(1.-.85*ko)+ir.xyz*(pow(q,900.)*2.+pow(q,20.)*k*.12+k*.010)*(1.-ko)+float3(ga.x,ga.y,ga.z)*k*.05)*17000.;',nw=nw,cv=cv,uv=uv,t=ci,ko=ko,wp=g.n('WorldPosition')),'MP_EMISSIVE_COLOR');g.bit();eal.save_loaded_asset(g.m,False)
+    for f in('Govde','Kadran','Igne','Bilezik','Kapak','Cam'): x=model(KD+'SM_PS_%s.fbx'%f,'SM_PS_'+f,FD,g.m if f=='Cam' else m.m,False);b=x.get_bounds();R.setdefault('pusula',{})[f]=[round(float(v),2) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

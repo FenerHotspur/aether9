@@ -111,6 +111,8 @@ void UA9PaperRound::Stop()
 
 int32 UA9PaperRound::Next() const { for (int32 k = 0; k < UE_ARRAY_COUNT(A9Round::Homes); ++k) { if (!(Got & (1u << k))) { return k; } } return -1; }
 
+bool UA9PaperRound::Where(FVector& Out) const { const int32 k = Next(); if (k < 0) { return false; } Out = FVector(A9Round::Homes[k].Aim * 100.0, 0.0); return true; }
+
 bool UA9PaperRound::Throw()
 {
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const APawn* Me = PC ? PC->GetPawn() : nullptr; if (!Me || !PC->PlayerCameraManager || Left <= 0 || Stage != 2) { return false; }

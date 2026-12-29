@@ -350,3 +350,10 @@ Every row marked wrong or decorative is work, not a feature.
 
 ### Florida kompleksi: Ay ekipmanının üretildiği yer (kurgu, 2026-12-29)
 Gerçekte Ay modülü New York'ta (Grumman), giysiler Delaware'de (ILC) üretildi; Florida'da birleştirme, test ve yükleme yapıldı. Oyunda üretim de buraya toplanır: kurgudur, öyle etiketlenir. Ağırlığı kaynaktan bilinmeyen her nesnenin kartında 'tahmin' yazar.
+
+## Cep pusulası (29 Aralık 2026)
+- **Model:** iğne, dünyanın alanında dönen sönümlü salınım (periyot 1,25 sn, sönüm oranı 0,16). Kapak kapalıyken kilitlidir, açılınca serbest kalır. Gövde dönerse mil sürtünmesi iğneyi biraz sürükler.
+- **Kullanım:** gerçekteki gibi: gövde, N mavi ucun altına gelene kadar döndürülür; bileziğin kırmızı işareti hedefin kerterizine ayarlanır ve yönü gösterir.
+- **Basitleştirmeler:** manyetik kuzey gerçek kuzeyle aynı sayılır (sapma yazılmadı: bölgenin 1969 değeri kaynaktan doğrulanmadı). Araçların çeliği iğneyi şaşırtmaz; gerçekte şaşırtır. Pusula göze 47 derece yatık tutulur; gerçek iğne bu eğimde kapağa sürterdi. Periyot ve sönüm tahmindir, ölçülmüş bir pusuladan alınmadı.
+- **Sınama:** `a9.Pusula durum`; pu1.
+

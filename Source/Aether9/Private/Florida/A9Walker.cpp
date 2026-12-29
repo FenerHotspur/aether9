@@ -8,6 +8,7 @@
 #include "Sound/SoundWave.h"
 #include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
+#include "Florida/A9Compass.h"
 #include "Florida/A9Notebook.h"
 #include "Florida/A9PaperMap.h"
 #include "Florida/A9Recovery.h"
@@ -578,6 +579,8 @@ bool AA9FloridaMode::TickMap(float Dt)
 	// Cep defteri: ilk basış defteri çıkarır (araçta da), ikincisi yayayken haritayı açar, araçtayken defteri cebe koyar.
 	if (PC && !bOpen && !(Menu && Menu->IsMenuOpen()) && !(W && W->Resting()))
 	{
+		// Cep pusulası: yürürken de sürerken de çıkar; defter açılınca cebe girer.
+		{ const bool bNorth = PC->WasInputKeyJustPressed(EKeys::G) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up), bPage = PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down); if (bNorth || bPage) { if (AA9Compass* N = AA9Compass::Get(GetWorld(), bNorth)) { if (bNorth) { N->Toggle(); if (N->IsOpen()) { if (AA9Notebook* B = AA9Notebook::Get(GetWorld(), false)) { B->Close(); } } } else { N->Close(); } } } }
 		const bool bKey = PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down); AA9Notebook* Book_ = AA9Notebook::Get(GetWorld(), bKey);
 		if (Book_ && Book_->IsOpen()) { if (bKey) { Book_->Close(); if (!W) { return false; } } else { if (PC->WasInputKeyJustPressed(EKeys::Q) || PC->WasInputKeyJustPressed(EKeys::BackSpace)) { Book_->Close(); } return false; } }
 		else if (bKey && Book_ && Book_->Ready()) { Book_->Open(); return false; }
