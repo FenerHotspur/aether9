@@ -314,7 +314,14 @@ bool AA9House::Radio(int32 i)
 		if (Dial.Num() < 3) { C->SetMaterial(0, Mat); Dress(C, true); } else { C->SetVisibility(false); }
 		Dial.Add(C);
 	}
-	DialOf = i; DialWas = -1.0; return true;
+	Under(Dial[0]); DialOf = i; DialWas = -1.0; return true;
+}
+
+void AA9House::Under(UStaticMeshComponent* C)
+{
+	UStaticMesh* Flat = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")); UMaterialInterface* S = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Kasaba/M_FL_EsyaGolge.M_FL_EsyaGolge"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!C || !C->GetStaticMesh() || !Flat || !S) { return; }
+	const FBox B = C->GetStaticMesh()->GetBoundingBox(); UStaticMeshComponent* P = NewObject<UStaticMeshComponent>(this); P->SetMobility(EComponentMobility::Movable); P->SetStaticMesh(Flat); P->SetMaterial(0, S); P->SetupAttachment(C);
+	P->SetRelativeLocation(FVector(B.GetCenter().X, B.GetCenter().Y, B.Min.Z - 0.05)); P->SetRelativeScale3D(FVector(B.GetExtent().X * 3.6, B.GetExtent().Y * 3.2, 100.0) * 0.01); P->SetCollisionEnabled(ECollisionEnabled::NoCollision); P->SetCastShadow(false); P->SetCachedMaxDrawDistance(1500.f); P->SetCustomPrimitiveDataFloat(0, 1.3f); P->RegisterComponent();
 }
 
 void AA9House::Wireless(int32 i)
@@ -329,7 +336,7 @@ void AA9House::Wireless(int32 i)
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(S); C->SetupAttachment(On); C->SetRelativeTransform(T); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(4500.f); C->RegisterComponent(); if (M) { C->SetMaterial(0, M); Dress(C, true); } return C;
 	};
 	UStaticMeshComponent* Set = Put(TEXT("SM_FR_Telsiz"), Seat, Mat, Body); if (!Set) { return; }
-	Put(TEXT("SM_FR_Mikrofon"), FTransform(FRotator(0.0, -14.0, 0.0), FVector(21.0, -30.0, 0.0)), Mat, Set);      // mikrofon öne ve yana: konuşan elini uzatır
+	Under(Set); Under(Put(TEXT("SM_FR_Mikrofon"), FTransform(FRotator(0.0, -14.0, 0.0), FVector(21.0, -30.0, 0.0)), Mat, Set));      // mikrofon öne ve yana: konuşan elini uzatır
 	if (UStaticMeshComponent* L = Put(TEXT("SM_FR_TelsizLamba"), FTransform(FVector(13.7, 16.5, 9.56)), nullptr, Set)) { L->SetCustomPrimitiveDataFloat(1, 0.7f); }
 	if (Comps.IsValidIndex(i) && Comps[i]) { Comps[i]->SetVisibility(false); }
 }

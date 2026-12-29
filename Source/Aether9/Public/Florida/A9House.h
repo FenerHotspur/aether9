@@ -104,6 +104,8 @@ protected:
 	bool Radio(int32 i);
 	/** Telsiz kutusu: kendi modeli, masa mikrofonu ve hazır lambası; eski kutu yalnız dokunulan yer olarak kalır. */
 	void Wireless(int32 i);
+	/** Masadaki sabit eşyanın altındaki yumuşak temas gölgesi. */
+	void Under(UStaticMeshComponent* C);
 	void RadioTick(float Dt);
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Skin;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
