@@ -3,12 +3,14 @@
 #include "Florida/A9Notebook.h"
 
 #include "Camera/PlayerCameraManager.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Florida/A9PaperRound.h"
 #include "Florida/A9Recovery.h"
+#include "Florida/A9Sky.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/PawnMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -24,7 +26,7 @@ namespace A9Notebook
 {
 	/** Ölçüler Tools/defter/kisiler.py ile aynıdır (cm): sayfa eni, boyu, defterin kalınlığı. Satır sayısı yazılabilecek en çok satır. */
 	struct FBook { const TCHAR* Name; double Wide, Tall, Thick; int32 Lines; const TCHAR* Stuff; double Board; };      // Stuff: kapağın malzemesi, sesi ondan seçilir
-	const FBook Books[] = { { TEXT("Gazeteci"), 9.0, 14.0, 1.1, 3, TEXT("Karton"), 0.06 }, { TEXT("Earl"), 9.0, 15.0, 2.0, 4, TEXT("Bez"), 0.22 }, { TEXT("Eddie"), 10.0, 15.5, 1.8, 6, TEXT("Bez"), 0.22 }, { TEXT("Walt"), 13.0, 20.0, 2.6, 5, TEXT("Bez"), 0.28 }, { TEXT("Kanca"), 11.0, 18.0, 2.4, 3, TEXT("Bez"), 0.26 }, { TEXT("Evi"), 19.0, 24.0, 2.6, 3, TEXT("Bez"), 0.28 }, { TEXT("Oyuncu"), 9.6, 15.6, 2.4, 5, TEXT("Deri"), 0.30 } };
+	const FBook Books[] = { { TEXT("Gazeteci"), 9.0, 14.0, 1.1, 3, TEXT("Karton"), 0.06 }, { TEXT("Earl"), 9.0, 15.0, 2.0, 4, TEXT("Bez"), 0.22 }, { TEXT("Eddie"), 10.0, 15.5, 1.8, 6, TEXT("Bez"), 0.22 }, { TEXT("Walt"), 13.0, 20.0, 2.6, 5, TEXT("Bez"), 0.28 }, { TEXT("Kanca"), 11.0, 18.0, 2.4, 3, TEXT("Bez"), 0.26 }, { TEXT("Evi"), 19.0, 24.0, 2.6, 3, TEXT("Bez"), 0.28 }, { TEXT("Pilot"), 14.0, 23.5, 2.2, 3, TEXT("Metal"), 0.0 }, { TEXT("Oyuncu"), 9.6, 15.6, 2.4, 5, TEXT("Deri"), 0.30 } };
 	const FBook* Find(const FString& Who) { for (const FBook& B : Books) { if (Who == B.Name) { return &B; } } return nullptr; }
 	const TCHAR* Home = TEXT("/Game/Florida/Defter/");
 }
@@ -34,7 +36,8 @@ AA9Notebook::AA9Notebook()
 	PrimaryActorTick.bCanEverTick = true; PrimaryActorTick.TickGroup = TG_PostUpdateWork;      // kamera bu karedeki yerini almış olur: defter gözün arkasından titremez
 	Base = CreateDefaultSubobject<USceneComponent>(TEXT("Base")); RootComponent = Base;
 	auto Make = [this](const TCHAR* Name) { UStaticMeshComponent* C = CreateDefaultSubobject<UStaticMeshComponent>(Name); C->SetupAttachment(Base); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetGenerateOverlapEvents(false); C->SetCanEverAffectNavigation(false); C->bCastInsetShadow = true; C->bReceivesDecals = false; C->SetVisibility(false); return C; };
-	Right = Make(TEXT("Right")); Left = Make(TEXT("Left")); Spine = Make(TEXT("Spine")); Wrap = Make(TEXT("Wrap")); Cord = Make(TEXT("Cord")); Lead = Make(TEXT("Lead")); for (int32 i = 0; i < 4; ++i) { Leaf.Add(Make(*FString::Printf(TEXT("Leaf%d"), i))); }
+	Right = Make(TEXT("Right")); Left = Make(TEXT("Left")); Spine = Make(TEXT("Spine")); Wrap = Make(TEXT("Wrap")); Cord = Make(TEXT("Cord")); Lead = Make(TEXT("Lead")); Glass = Make(TEXT("Glass"));
+	Red = CreateDefaultSubobject<UPointLightComponent>(TEXT("Red")); Red->SetupAttachment(Base); Red->SetMobility(EComponentMobility::Movable); Red->SetIntensityUnits(ELightUnits::Candelas); Red->SetIntensity(0.f); Red->SetAttenuationRadius(70.f); Red->SetSourceRadius(0.6f); Red->SetLightColor(FLinearColor(1.f, 0.10f, 0.04f)); Red->SetCastShadows(false); Red->SetVisibility(false); for (int32 i = 0; i < 4; ++i) { Leaf.Add(Make(*FString::Printf(TEXT("Leaf%d"), i))); }
 }
 
 AA9Notebook* AA9Notebook::Get(UWorld* World, bool bMake)
@@ -62,11 +65,12 @@ void AA9Notebook::Ask(FString& Who, int32& Lines, int32& Struck) const
 	case EA9Haul::Clear: Set(TEXT("Walt"), 3, 0b0010); break;
 	case EA9Haul::Hitch: Set(TEXT("Walt"), 4, 0b0110); break;
 	case EA9Haul::Home: Set(TEXT("Walt"), 5, 0b1110); break;
+	case EA9Haul::Sky: Set(TEXT("Pilot"), 3, 0); break;
 	case EA9Haul::Cone: Set(TEXT("Kanca"), 3, Job->Part() >= 2 ? 0b011 : 0); break;
 	case EA9Haul::Bay: Set(TEXT("Evi"), 3, Job->Part() >= 4 ? 0b111 : Job->Part() == 3 ? 0b011 : Job->Part() == 2 ? 0b001 : 0); break;
 	case EA9Haul::Next: Set(TEXT("Oyuncu"), 5, 0b0110); break;
 	case EA9Haul::Off: case EA9Haul::Done: Set(TEXT("Oyuncu"), 3, 0); break;
-	default: Who.Reset(); Lines = Struck = 0; break;      // pilot (diz tahtası) ve meteorolog: kendi modelleri gelince
+	default: Who.Reset(); Lines = Struck = 0; break;      // meteorolog: defteri yok, dürbünü ve zili var
 	}
 }
 
@@ -77,16 +81,17 @@ bool AA9Notebook::Wear(const FString& Who)
 	if (Worn == Who && Tongue == Now && Skins.Num()) { return true; }
 	auto Mesh = [&Who](const TCHAR* P) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%sSM_DF_%s_%s.SM_DF_%s_%s"), A9Notebook::Home, *Who, P, *Who, P), nullptr, LOAD_NoWarn | LOAD_Quiet); };
 	UStaticMesh* const M[3] = { Mesh(TEXT("Sag")), Mesh(TEXT("Sol")), Mesh(TEXT("Sirt")) };
-	if (!M[0] || !M[1] || !M[2]) { UE_LOG(LogA9Notebook, Warning, TEXT("[A9] DEFTER modeli yok: %s"), *Who); return false; }
+	if (!M[0] || !M[1]) { UE_LOG(LogA9Notebook, Warning, TEXT("[A9] DEFTER modeli yok: %s"), *Who); return false; }
 	const TCHAR* const Code[3] = { TEXT("EN"), TEXT("DA"), TEXT("TR") };
 	UTexture* Text = LoadObject<UTexture>(nullptr, *FString::Printf(TEXT("%sT_DF_%s_Yazi_%s.T_DF_%s_Yazi_%s"), A9Notebook::Home, *Who, Code[Now], *Who, Code[Now]), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	Skins.Reset(); UStaticMeshComponent* const C[3] = { Right, Left, Spine };
 	for (int32 i = 0; i < 3; ++i)
 	{
-		C[i]->SetStaticMesh(M[i]); C[i]->EmptyOverrideMaterials(); C[i]->SetForcedLodModel(1); C[i]->bForceMipStreaming = true;
+		C[i]->SetStaticMesh(M[i]); C[i]->EmptyOverrideMaterials(); if (!M[i]) { continue; } C[i]->SetForcedLodModel(1); C[i]->bForceMipStreaming = true;
 		for (int32 n = 0; n < C[i]->GetNumMaterials(); ++n) { if (UMaterialInstanceDynamic* D = C[i]->CreateDynamicMaterialInstance(n)) { if (Text) { D->SetTextureParameterValue(TEXT("Yazi"), Text); } Skins.Add(D); } }
 	}
 	Thin.Reset();
+	Glass->SetStaticMesh(Mesh(TEXT("Isik"))); Glass->EmptyOverrideMaterials(); Glow = Glass->GetStaticMesh() ? Glass->CreateDynamicMaterialInstance(0) : nullptr; for (UStaticMeshComponent* K : Leaf) { K->SetStaticMesh(nullptr); }
 	if (UStaticMesh* Sheet = Mesh(TEXT("Yaprak"))) { for (UStaticMeshComponent* K : Leaf) { K->SetStaticMesh(Sheet); K->EmptyOverrideMaterials(); K->bForceMipStreaming = true; if (UMaterialInstanceDynamic* D = K->CreateDynamicMaterialInstance(0)) { Thin.Add(D); } } }
 	Bits.Reset(); const TCHAR* const Extra[3] = { TEXT("Ek"), TEXT("Ip"), TEXT("Kalem") }; UStaticMeshComponent* const Slot[3] = { Wrap, Cord, Lead };
 	for (int32 i = 0; i < 3; ++i) { Slot[i]->SetStaticMesh(Mesh(Extra[i])); Slot[i]->EmptyOverrideMaterials(); if (Slot[i]->GetStaticMesh()) { if (UMaterialInstanceDynamic* D = Slot[i]->CreateDynamicMaterialInstance(0)) { Bits.Add(D); } } }
@@ -135,7 +140,7 @@ void AA9Notebook::Tick(float Dt)
 	if (bUp) { if (Once(1, Turned > 0.03f)) { Foley(TEXT("Ac_") + Stuff, 0.62f); } if (Once(2, Turned > 0.36f)) { Foley(TEXT("Yaprak"), 0.42f); } if (Once(4, Turned >= 0.93f)) { Foley(TEXT("Otur"), 0.34f); Settle = 0.f; } }
 	else if (Lift > 0.f) { if (Once(8, Turned < 0.80f && Turned > 0.05f)) { Foley(TEXT("Yaprak"), 0.36f, 1.12f); } if (Once(16, Turned <= 0.03f)) { Foley(TEXT("Kapa_") + Stuff, 0.60f); Settle = 0.f; } if (Once(32, Lift < 0.62f)) { Foley(TEXT("Cep"), 0.36f, 0.92f); } }
 	Settle += D; const bool bSee = Lift > 0.f; for (UStaticMeshComponent* C : { Right.Get(), Left.Get(), Spine.Get() }) { if (C->GetVisibleFlag() != bSee) { C->SetVisibility(bSee); } }
-	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!bSee || !PC || !PC->PlayerCameraManager) { for (UStaticMeshComponent* C : Leaf) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } for (UStaticMeshComponent* C : { Wrap.Get(), Cord.Get(), Lead.Get() }) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } return; }
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!bSee || !PC || !PC->PlayerCameraManager) { for (UStaticMeshComponent* C : Leaf) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } for (UStaticMeshComponent* C : { Wrap.Get(), Cord.Get(), Lead.Get(), Glass.Get() }) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } Red->SetVisibility(false); return; }
 	FString Who; int32 L = 0, S = 0; Ask(Who, L, S); if (bUp && Who != Worn) { Close(); }      // el değişti: herkes kendi defterini kendi açar
 
 	// Yazı: yeni satır soldan sağa yazılır, biten işin üstü çizilir; önce çizer, sonra yazar.
@@ -187,6 +192,11 @@ void AA9Notebook::Tick(float Dt)
 			Wrap->SetRelativeLocationAndRotation(FVector(0.0, Slip * (Tall * 0.62 + 4.0) + Fall * Fall * 9.0, -Fall * Fall * 3.0), FRotator(Fall * 26.0, Fall * -14.0, 0.0));
 		}
 		Show(Lead, true);
+		if (Show(Glass, true) && Glow)
+		{
+			const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Dark = Sky ? Sky->Night() : 0.f;
+			Burn = FMath::FInterpTo(Burn, Turned > 0.55f ? Dark : 0.f, D, 9.f); Glow->SetScalarParameterValue(TEXT("Yanik"), Burn); Red->SetVisibility(Burn > 0.01f); Red->SetIntensity(Burn * 0.55f); Red->SetRelativeLocation(FVector(7.5, -12.3, 3.2));
+		}
 		if (Show(Cord, true))
 		{
 			const FTransform L = Left->GetRelativeTransform(); const FVector Hole = L.TransformPosition(FVector(-0.85, -(Tall * 0.5 - 1.05), -Board)); const FVector HoleW = GetActorTransform().TransformPosition(Hole);      // delik ön kapağın sırt köşesindedir

@@ -25,6 +25,10 @@ def yap(ad):
     temiz(ad, kap); x0, y0, x1, y1 = q['sirt']; s = a[y0:y1, x0:x1]; s = s if q.get('sirtdik') else cv2.rotate(s, cv2.ROTATE_90_CLOCKWISE); kap[1536:1792] = cv2.resize(cv2.rotate(s, cv2.ROTATE_90_COUNTERCLOCKWISE), (N, 256), interpolation=cv2.INTER_CUBIC)
     r = np.random.default_rng(7); x0, y0, x1, y1 = q['kenar']; e = np.ones((256, N, 3), 'f')*np.median(a[y0:y1, x0:x1].reshape(-1, 3), 0).astype('f')*(1+.05*cv2.resize(r.normal(0, 1, (3, 14)).astype('f'), (N, 256), interpolation=cv2.INTER_CUBIC))[..., None]; L = np.cumsum(r.normal(0, 1, 256)); lif = (r.normal(0, 1, (256, 1))*np.ones((1, N))+cv2.resize(r.normal(0, 1, (256, 40)).astype('f'), (N, 256))*.6); e = cv2.GaussianBlur(e, (0, 0), 9)*(1+.075*lif[..., None]); kap[1792:] = np.clip(e, 0, 255)
     g = cv2.cvtColor(kap, 6).astype('f'); hf = g-cv2.GaussianBlur(g, (0, 0), 6); pr = np.clip(q['puruz']+hf*.006, .25, .97); pr[1792:] = .9; cv2.imwrite(C_+'T_DF_%s_Kap.png' % ad, np.dstack([kap, (pr*255).astype('uint8')]))
+    sayfa_yap(ad, q)
+def sayfa_yap(ad, q):
+    P = cv2.imread(S+q['sayfa']); H = P.shape[0]; en, boy, _ = q['olcu']
+    if 'kagit' in q: en, boy = q['kagit'][1]-q['kagit'][0], q['kagit'][3]-q['kagit'][2]
     w = int(H*2*en/boy); k = q.get('kirp', 0); P = P[k:H-k, k:P.shape[1]-k]; p = P[:, P.shape[1]//2-w//2:P.shape[1]//2+w//2] if q.get('kareli') else pay(P, w)
     p = cv2.resize(p, (N, N), interpolation=cv2.INTER_CUBIC).astype('f'); P0 = p.copy(); kr = cv2.GaussianBlur(p, (0, 0), 60); ort = np.median(p.reshape(-1, 3), 0); p = p*(1-.55*(1-np.clip(ort/np.maximum(kr, 1), .7, 1.6)*1.0))if 0 else p*np.power(ort/np.maximum(kr, 1), .45); p = np.clip(p, 0, 255) if not q.get('duz') else P0
     cv2.imwrite(C_+'T_DF_%s_Sayfa.png' % ad, np.dstack([p, np.full((N, N), 225, 'f')]).astype('uint8'))

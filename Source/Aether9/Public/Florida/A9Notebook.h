@@ -42,6 +42,11 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Cord;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Lead;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Bits;
+	/** Pilotun diz tahtasındaki kırmızı lamba: gece yanar, kâğıdı aydınlatır. */
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Glass;
+	UPROPERTY() TObjectPtr<class UPointLightComponent> Red;
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Glow;
+	float Burn = 0.f;
 	float Free = 0.f; FVector2D Sway = FVector2D::ZeroVector, SwayV = FVector2D::ZeroVector; FVector HungAt = FVector::ZeroVector, HungV = FVector::ZeroVector; double Board = 0.22;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Skins;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Thin;

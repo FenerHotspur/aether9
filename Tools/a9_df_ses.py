@@ -16,6 +16,11 @@ r0 = np.random.default_rng(4); YANKI = r0.normal(0, 1, int(.09*SR))*np.exp(-np.a
 def yaz(ad, x, tepe=-3.):
     x = x+fftconvolve(x, YANKI)[:len(x)]*.07; f = int(.03*SR); x[-f:] *= np.linspace(1, 0, f)**2; x *= 10**(tepe/20)/np.abs(resample_poly(x, 4, 1)).max(); b = np.nonzero(np.abs(x) > .01*np.abs(x).max())[0]; x = x[max(0, b[0]-90):]; wavfile.write(C+'SW_DF_%s.wav' % ad, SR, (x*32767).astype('i2'))
 ac, ka = al('bookOpen'), al('bookClose'); fl = [al('bookFlip%d' % i) for i in (1, 2, 3)]; ko = [al('bookPlace%d' % i) for i in (1, 2, 3)]; ku = [al('cloth%d' % i) for i in (1, 2, 3, 4)]; ke = [al('clothBelt'), al('clothBelt2')]; de = [al('handleSmallLeather'), al('handleSmallLeather2'), al('dropLeather')]; to = [al('beltHandle1'), al('beltHandle2')]
+def al2(f): x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', R+'08_Ses/Kayit_CC0/'+f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, 'f4').astype(float); b = np.nonzero(np.abs(x) > .012*np.abs(x).max())[0]; x = x[max(0, b[0]-60):]; return x/np.sqrt((x**2).mean()+1e-12)*.1
+me = [al2('impactMetal_light_00%d.ogg' % i) for i in range(5)]
+for i in range(3):
+    yaz('Ac_Metal_%d' % (i+1), kat((hiz(to[i % 2], 1.25), 0, 1.), (suz(hiz(me[i], 1.5), 900), .05, .30), (suz(hiz(ke[i % 2], 1.1), 700), .10, .30)), -8)
+    yaz('Kapa_Metal_%d' % (i+1), kat((suz(hiz(me[i+1], .92), 250, 6500)[:int(.22*SR)], 0, 1.), (hiz(ko[i], 1.25), .003, .55), (suz(hiz(to[(i+1) % 2], 1.5), 900), .055, .30)), -6)
 for i in range(3):
     j, k = (i+1) % 3, (i+2) % 3; p = (.94, 1., 1.07)[i]
     yaz('Cep_%d' % (i+1), kat((suz(ku[i], None, 5200), 0, 1.), (suz(ku[(i+2) % 4], 400, 4000), .12, .45)), -7)

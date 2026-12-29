@@ -5,7 +5,8 @@ _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=ope
 exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_DF_Kur'))
 import sys,os
 _b=open(_q+'Tools/a9_fl_bina.py',encoding='utf-8').read();exec(_b[_b.index('def model('):_b.index('def dis_mal(')])      # model(): FBX'i alır, Nanite kapalı
-sys.path.insert(0,P+'Tools/defter');from kisiler import KISI
+sys.path.insert(0,P+'Tools/defter');from kisiler import KISI,PILOT
+KISI=dict(KISI,Pilot=PILOT)
 KD=KF+'Defter/cikti/';FD='Defter';S=unreal.MaterialSamplerType;TC=unreal.TextureCompressionSettings;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4;MD={}
 def dk(n): return unreal.load_asset(G+FD+'/'+n)
 @adim('Defter dokuları')
@@ -54,6 +55,9 @@ def _():      # lastik, bağ, kalem, ip (Tools/defter/ek.py). G: bağın boyu, A
     m.cik(m.h('float2 e=float2(1./2048.,0.),f=float2(0.,1./1024.);float3 L=float3(.3,.59,.11);float a=dot(t.Sample(tSampler,uv).rgb,L),b=dot(t.Sample(tSampler,uv+e).rgb,L),d=dot(t.Sample(tSampler,uv+f).rgb,L);return normalize(float3((a-b)*2.4,(a-d)*2.4,1.));',t=tx,uv=uv),'MP_NORMAL')
     m.cik(m.n('Constant',r=.3),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');isikla(m,c,wp,cam,nw,yan='yan_=-c*am*.55*ko;',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False)
     for f in('Earl_Ek','Oyuncu_Ek','Oyuncu_Kalem','Walt_Ip','Kanca_Ip','Gazeteci_Ip'): model(KD+'SM_DF_%s.fbx'%f,'SM_DF_'+f,FD,m.m,False);R.setdefault('ek',[]).append(f)
+    # pilotun lambası: kırmızı cam. Yanik 0 sönük, 1 yanık
+    m=MatF('M_DF_Lamba',FD);wp,cam,cv=m.n('WorldPosition'),m.n('CameraPositionWS'),m.n('CameraVectorWS');nw=m.n('VertexNormalWS');ya=m.n('ScalarParameter',parameter_name='Yanik',default_value=0.);c=m.h('return float3(.16,.004,.006);');m.cik(m.n('Constant',r=.08),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.6),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
+    isikla(m,c,wp,cam,nw,yan='float fr=saturate(dot(normalize(nw),normalize(cv)));yan_=float3(1.,.05,.02)*ya*(.35+2.2*fr*fr);',gol='0.',cv=cv,ya=ya);m.bit();eal.save_loaded_asset(m.m,False);model(KD+'SM_DF_Pilot_Isik.fbx','SM_DF_Pilot_Isik',FD,m.m,False)
 @adim('Defter sesleri')
 def _():
     for f in sorted(os.listdir(KF+'Defter/ses')):
@@ -69,7 +73,7 @@ def _():
                 for a,v in(('Ust',q['ust']),('Ara',q['ara']),('Sol',.5+q['sol'])): mel.set_material_instance_scalar_parameter_value(mi,a,v)
                 mel.set_material_instance_vector_parameter_value(mi,'Kalem',unreal.LinearColor(*q.get('kalem',(.036,.034,.038)),1.))
             mel.update_material_instance(mi);eal.save_loaded_asset(mi,False);M[tur]=mi
-        for p in('Sag','Sol','Sirt','Yaprak'):
+        for p in(('Sag','Sol') if ad=='Pilot' else ('Sag','Sol','Sirt','Yaprak')):
             n='SM_DF_%s_%s'%(ad,p);x=model(KD+n+'.fbx',n,FD,M['Kap'],False);L=list(x.get_editor_property('static_materials'));Y=[]
             for s in L:
                 y=str(s.get_editor_property('imported_material_slot_name'));s.set_editor_property('material_interface',M['Sayfa' if 'Sayfa' in y else 'Yaprak' if p=='Yaprak' else 'Kap']);Y.append(y)
