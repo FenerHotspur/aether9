@@ -98,9 +98,9 @@ void AA9Passer::Lights(double Acc)
 			R->SetIntensityUnits(ELightUnits::Candelas); R->SetIntensity(0.f); R->SetAttenuationRadius(420.f); R->SetLightColor(FLinearColor(1.f, 0.045f, 0.02f)); R->SetCastShadows(false); R->RegisterComponent(); Rear.Add(R);
 		}
 	}
-	// 1960'ların mühürlü farı kısa huzmede 20 bin kandeladır; gece pozlamasıyla aynı oranda büyür (A9MotorPool08::Lamps). Kuyruk lambası 2, stop 80 kandela.
+	// 1960'ların mühürlü farı ışığı gece pozlamasıyla aynı oranda büyür (A9MotorPool08::Lamps). Kuyruk lambası 2, stop 80 kandela.
 	const float Gain = FMath::Pow(230.f, Night);
-	for (USpotLightComponent* L : Head) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(20000.f * Gain); } }
+	for (USpotLightComponent* L : Head) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(90000.f * Gain); } }
 	for (UPointLightComponent* R : Rear) { if (R->IsVisible() != bOn) { R->SetVisibility(bOn); } if (bOn) { R->SetIntensity((Acc < -0.35 || V < 0.05 ? 80.f : 8.f) * Gain); } }
 }
 
