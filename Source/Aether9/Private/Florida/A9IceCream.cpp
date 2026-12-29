@@ -54,7 +54,15 @@ void AA9Treat::Show()
 	const FString N = Kind == 0 && Melt >= 1.f && Stage >= 3 ? FString(TEXT("VanilyaErimis")) : FString::Printf(TEXT("%s%d"), A9Ice::Kinds[Kind], Stage);
 	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%sSM_IS_%s"), A9Ice::Home, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Ice, Error, TEXT("[A9] EKSIK MODEL: SM_IS_%s"), *N); return; } Shape->SetStaticMesh(M);
 }
-void AA9Treat::Give(int32 K) { Kind = FMath::Clamp(K, 0, 5); Stage = 0; Melt = 0.f; Show(); }
+void AA9Treat::Give(int32 K)
+{
+	Kind = FMath::Clamp(K, 0, 5); Stage = 0; Melt = 0.f; Show();
+	// Tutan el: çubuk için sıkı, külah ve kap için açık tutuş (Tools/blender/a9_tutan_el.py). Sıfırı çubuğun eksenindedir.
+	const bool bThin = Kind == 3 || Kind == 4; const TCHAR* N = bThin ? TEXT("/Game/Florida/Bisiklet/SM_BK_Tut_Ince.SM_BK_Tut_Ince") : TEXT("/Game/Florida/Bisiklet/SM_BK_Tut_Kalin.SM_BK_Tut_Kalin");
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, N, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Ice, Error, TEXT("[A9] EKSIK MODEL: %s"), N); return; }
+	if (!Hand) { Hand = NewObject<UStaticMeshComponent>(this); Hand->SetMobility(EComponentMobility::Movable); Hand->SetCollisionEnabled(ECollisionEnabled::NoCollision); Hand->SetCastShadow(false); Hand->SetupAttachment(Shape); Hand->RegisterComponent(); }
+	Hand->SetStaticMesh(M); Hand->SetRelativeLocation(FVector(0.0, 0.0, bThin ? 3.0 : 6.0)); Hand->SetRelativeScale3D(FVector(1.08));
+}
 void AA9Treat::Bite()
 {
 	if (Mouth >= 0.f || Up < 0.9f) { return; } Mouth = 0.f;

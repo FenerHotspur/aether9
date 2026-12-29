@@ -12,6 +12,7 @@
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -172,6 +173,18 @@ bool AA9TwoWheel::Fits(const FVector& P) const
 	if (GetWorld()->OverlapBlockingTestByChannel(Where, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(24.f), Q)) { return false; }
 	Q.bTraceComplex = true;      // basit çarpışması olmayan model de katıdır (sahip, 28 Aralık 20:48: bisiklet araçların içinden geçiyordu)
 	return !GetWorld()->OverlapBlockingTestByChannel(Where, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(20.f), Q);
+}
+
+/** Yolu kesen nesnenin adı: görünmeyen engel bulunabilsin (tam1, 29 Aralık 06:03: motosiklet Earl'ün bahçesinde boş çimde takıldı). */
+FString AA9TwoWheel::Blocker(const FVector& P) const
+{
+	int Kind = 0; const double Z = Road(P.X, P.Y, Kind); if (Z < -1.45 || Z > GetActorLocation().Z * 0.01 + 0.45) { return FString::Printf(TEXT("yer %.2f, arac %.2f"), Z, GetActorLocation().Z * 0.01); }
+	FString Out; for (const bool bFine : { false, true })
+	{
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiKim), bFine, this); if (Driver) { Q.AddIgnoredActor(Driver); } TArray<FOverlapResult> O; GetWorld()->OverlapMultiByChannel(O, FVector(P.X, -P.Y, Z + 0.72) * 100.0, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(bFine ? 20.f : 24.f), Q);
+		for (const FOverlapResult& R : O) { if (R.bBlockingHit) { Out += FString::Printf(TEXT("%s/%s "), *GetNameSafe(R.GetActor()), *GetNameSafe(R.GetComponent())); } }
+	}
+	return Out;
 }
 
 void AA9TwoWheel::Play(const TCHAR* Name, float Volume, float Pitch) const
@@ -384,14 +397,19 @@ void AA9TwoWheel::StepMoto(float Dt)
 		A9Moto::Step(M, In, H, (Steps++ & 3) == 0, Ground);
 		if (i % 8) { continue; }
 		const FVector Way(FMath::Cos(M.Yaw), FMath::Sin(M.Yaw), 0.0), Across(-Way.Y, Way.X, 0.0), At(M.X, M.Y, 0.0);
-		if (!Fits(At + Way * 0.36) || !Fits(At - Way * 1.95) || !Fits(At - Way * 0.62 + Across * 0.26) || !Fits(At - Way * 0.62 - Across * 0.26))
+		const FVector Edge[4] = { At + Way * 0.36, At - Way * 1.95, At - Way * 0.62 + Across * 0.26, At - Way * 0.62 - Across * 0.26 }; const FVector Back(Was.X - M.X, Was.Y - M.Y, 0.0); int32 Bad = -1;
+		// Zaten değdiği yerden kurtulmasına izin vardır: bir saniye gaz verip kıpırdayamayan, dokunduğu şeyin içinden değil, yanından çıkar.
+		for (int32 k = 0; k < 4 && Bad < 0; ++k) { if (!Fits(Edge[k]) && (Jam < 1.f || Fits(Edge[k] + Back * 6.0))) { Bad = k; } }
+		if (Bad >= 0)
 		{
+			if (Go > 0.2f && FMath::Abs(Was.U) < 0.4) { Jam += Dt; if (Jam > 1.f && Clock > JamSaid) { JamSaid = Clock + 4.f; UE_LOG(LogA9Two, Warning, TEXT("[A9] MOTOSIKLET takildi, nokta %d: %s"), Bad, *Blocker(Edge[Bad])); } }
 			const double Hard = FMath::Abs(Was.U);
 			M = Was; M.U = -0.12 * Hard; M.W = 0.0; M.R *= 0.2; bHit = true;
 			if (Hard > 1.0) { M.Hit = 60.0 + 40.0 * Hard; Play(TEXT("SW_DV_Carpma"), FMath::Clamp(static_cast<float>(Hard) / 9.f, 0.2f, 1.f), 1.12f); }
 			if (Hard > 9.0) { M.bDown = true; } else if (Hard < 0.6) { M.U = 0.0; }
 		}
 	}
+	if (!bHit && FMath::Abs(M.U) > 1.5) { Jam = 0.f; }
 	const FVector Way(FMath::Cos(M.Yaw), FMath::Sin(M.Yaw), 0.0);
 	if (FMath::Abs(M.U) < 0.25 && Stop > 0.5f && Since > Catch + 0.5f && Fall <= 0.f)      // dururken fren: sürücü ayaklarıyla geri iter
 	{

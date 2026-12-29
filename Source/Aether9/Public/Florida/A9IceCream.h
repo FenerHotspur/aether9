@@ -30,7 +30,7 @@ public:
 private:
 	void Show();
 	void Hear(const TCHAR* Name, float Volume, float Pitch) const;
-	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Shape;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Shape; UPROPERTY() TObjectPtr<UStaticMeshComponent> Hand;
 	float Up = 0.f, Mouth = -1.f, SunIn = 0.f, Sway = 0.f; bool bSun = false, bLast = false;
 };
 

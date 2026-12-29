@@ -32,9 +32,9 @@ def _():
 @adim('Modeller')
 def _():
     sm_=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['kutu']={}
-    for ad,L in(('SM_BK_OnKol',('Ten',)),('SM_BK_UstKol',('Ten','Tisort'))):
+    for ad,L in(('SM_BK_OnKol',('Ten',)),('SM_BK_UstKol',('Ten','Tisort')),('SM_BK_Tut_Ince',('El','Ten')),('SM_BK_Tut_Kalin',('El','Ten'))):      # Tut: dondurmayı tutan el (a9_tutan_el.py)
         o=iceri(KF+'Bisiklet/%s.fbx'%ad,KB_,ad);z=o.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z)
-        for i,q in enumerate(o.get_editor_property('static_materials')): a='Tisort' if 'Tisort' in str(q.get_editor_property('imported_material_slot_name'))+str(q.get_editor_property('material_slot_name')) else 'Ten';o.set_material(i,MA[a])
+        for i,q in enumerate(o.get_editor_property('static_materials')): n_=str(q.get_editor_property('imported_material_slot_name'))+str(q.get_editor_property('material_slot_name'));a='Tisort' if 'Tisort' in n_ else 'El' if 'BK_El' in n_ else 'Ten';o.set_material(i,MA[a])
         sm_.remove_collisions(o);eal.save_loaded_asset(o,False);b=o.get_bounding_box();R['kutu'][ad]=[round(v,1) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]
     unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Import.FBX 0')
     for ad in('SK_BK_El_Sag','SK_BK_El_Sol'):

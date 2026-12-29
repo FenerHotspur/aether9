@@ -52,6 +52,7 @@ private:
 	void Build();
 	double Road(double X, double Y, int& Kind) const;
 	bool Fits(const FVector& P) const;
+	FString Blocker(const FVector& P) const; float Jam = 0.f, JamSaid = 0.f;
 	void StepMoto(float Dt);
 	void StepBike(float Dt);
 	void Pose(float Dt);

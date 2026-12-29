@@ -662,7 +662,7 @@ void AA9FloridaMode::WarmSounds()
 	for (int32 i = 1; i <= 5; ++i) { Also(Old, FString::Printf(TEXT("SW_OY_Kus_%d"), i)); for (const TCHAR* G : { TEXT("Asfalt"), TEXT("Cakil"), TEXT("Cim"), TEXT("Tahta"), TEXT("Hali") }) { Also(Old, FString::Printf(TEXT("SW_AD_%s_y_%d"), G, i)); Also(Old, FString::Printf(TEXT("SW_AD_%s_k_%d"), G, i)); } }
 	for (const TCHAR* N : { TEXT("SW_EX_Yagmur"), TEXT("SW_DV_Korna_0"), TEXT("SW_DV_Korna_4"), TEXT("SW_BK_Tas") }) { Also(Old, N); }
 	for (const TCHAR* K : { TEXT("Vanilya"), TEXT("Iki"), TEXT("Yumusak"), TEXT("Cubuk"), TEXT("Buz"), TEXT("Kap") }) { for (int32 i = 0; i < 5; ++i) { Also(TEXT("/Game/Florida/Ismaend/"), FString::Printf(TEXT("SM_IS_%s%d"), K, i)); } }
-	Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Yagis")); Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Lamba")); Also(TEXT("/Game/Aether9/EarthSide/Meshes/"), TEXT("SM_DV_Ismaend")); if (!Paths.Num()) { return; }
+	Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Yagis")); Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Lamba")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Ince")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Kalin")); Also(TEXT("/Game/Aether9/EarthSide/Meshes/"), TEXT("SM_DV_Ismaend")); if (!Paths.Num()) { return; }
 	const double From = FPlatformTime::Seconds(); const int32 Num = Paths.Num();
 	Warm = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(Paths), FStreamableDelegate::CreateLambda([From, Num]() { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL sesler hazir: %d, %.1f sn"), Num, FPlatformTime::Seconds() - From); }), FStreamableManager::AsyncLoadHighPriority, false, false, TEXT("A9FloridaSes"));
 }
