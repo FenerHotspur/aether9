@@ -36,3 +36,12 @@ Kaynak: `Documentation/El_Kitaplari/Aether9_AAA_Character_Animation_Report.pdf` 
 Dönem kuralları: işçi kıyafeti 1960'ların genel iş giysisi; modern kapüşonlu, dar eşofman, yanları kazınmış saç yok. Kontrol merkezi: kısa kollu beyaz gömlek, ince koyu kravat, kalın çerçeveli gözlük. Raporun doğrulanmamış dedikleri (rampa tamircisi başlığı, liman ceketi kalıbı) bizde de "genel dönem giysisi" diye yazılır.
 Kabul ölçüleri: yerde ayak hatası en çok 1 cm; duran ayak kayması en çok 2 cm/sn; oturuşta en çok 1,5 cm; el hedefi kaçırmaz; tek karelik T duruşu görülmez.
 Raporun oyun bilgileri (başka oyunların sayıları) ayrıca doğrulanmadı; bizde karar dayanağı yalnız kendi ölçümümüzdür.
+
+## Eddie, oyundaki hâlleri
+| Saat (29 Aralık) | Ne | Sonuç |
+|---|---|---|
+| 02:57 | 1. hâl oyunda (iş 126, `ed1`) | GÖRÜLDÜ: gerçek güneş, gölge, gözenek, bakış çalışıyor. Kusurlar: ten turuncu, tulum düz, yaka yok, kirpik kalın, bez yok (içe alma hatası), saç takke gibi |
+| 03:06 | 2. hâl hazırlandı (Blender ışıklı ön izleme) | saç teli `CardsAtlas_Attribute` ilk kanalından; devrik yaka; kemer üstü taşma, diz ve paça kıvrımı; kol tonu boyunla eşitlendi. Oyunda henüz görülmedi |
+
+**Öğrenilen:** MetaHuman saç kartlarının tel deseni `*_CardsAtlas_Attribute.png` dosyasının kırmızı kanalıdır. `*_RootUVSeedCoverage.png` uzaktaki kabuk modele aittir; eski mürettebatın saçı yanlış desenle giydirilmişti (Ay üssü korumalı, orada değiştirilmedi).
+**Öğrenilen:** kurulum sırasında editör yeniden çizerken `register_slate_post_tick_callback` kendi içinden çağrılır; bayrakla korunmalıdır. Pencere açan editör işleri `-unattended` ile başlatılır.
