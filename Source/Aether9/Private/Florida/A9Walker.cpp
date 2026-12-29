@@ -672,7 +672,13 @@ void AA9FloridaMode::WarmSounds()
 	for (int32 i = 1; i <= 5; ++i) { Also(Old, FString::Printf(TEXT("SW_OY_Kus_%d"), i)); for (const TCHAR* G : { TEXT("Asfalt"), TEXT("Cakil"), TEXT("Cim"), TEXT("Tahta"), TEXT("Hali") }) { Also(Old, FString::Printf(TEXT("SW_AD_%s_y_%d"), G, i)); Also(Old, FString::Printf(TEXT("SW_AD_%s_k_%d"), G, i)); } }
 	for (const TCHAR* N : { TEXT("SW_EX_Yagmur"), TEXT("SW_DV_Korna_0"), TEXT("SW_DV_Korna_4"), TEXT("SW_BK_Tas"), TEXT("SW_BK_Asfalt"), TEXT("SW_BK_Cakil"), TEXT("SW_BK_Cimen"), TEXT("SW_BK_Ruzgar"), TEXT("SW_DV_Lastik"), TEXT("SW_MT_Surt"), TEXT("SW_DV_Yay_1"), TEXT("SW_DV_Yay_2"), TEXT("SW_DV_Yay_3"), TEXT("SW_DV_M5_Mars"), TEXT("SW_DV_M5_Dur"), TEXT("SW_DV_Yol"), TEXT("SW_DV_Carpma") }) { Also(Old, N); }
 	for (const TCHAR* K : { TEXT("Vanilya"), TEXT("Iki"), TEXT("Yumusak"), TEXT("Cubuk"), TEXT("Buz"), TEXT("Kap") }) { for (int32 i = 0; i < 5; ++i) { Also(TEXT("/Game/Florida/Ismaend/"), FString::Printf(TEXT("SM_IS_%s%d"), K, i)); } }
-	Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Yagis")); Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Lamba")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Ince")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Kalin")); Also(TEXT("/Game/Aether9/EarthSide/Meshes/"), TEXT("SM_DV_Ismaend")); if (!Paths.Num()) { return; }
+	Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Yagis")); Also(TEXT("/Game/Florida/Hava/"), TEXT("M_FL_Lamba")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Ince")); Also(TEXT("/Game/Florida/Bisiklet/"), TEXT("SM_BK_Tut_Kalin")); Also(TEXT("/Game/Aether9/EarthSide/Meshes/"), TEXT("SM_DV_Ismaend"));
+	// Cep defterleri ve kâğıt harita: harita ilk açılışta oyunu 0,8 sn donduruyordu (hr1, 29 Aralık 13:02).
+	{
+		FARFilter B; B.bRecursivePaths = true; B.ClassPaths.Add(UStaticMesh::StaticClass()->GetClassPathName()); B.PackagePaths.Add(TEXT("/Game/Florida/Defter")); TArray<FAssetData> Books; Reg.GetAssets(B, Books); for (const FAssetData& A : Books) { Paths.Add(A.GetSoftObjectPath()); }
+		const TCHAR* const Code[3] = { TEXT("EN"), TEXT("DA"), TEXT("TR") }; const TCHAR* const Lang = Code[FMath::Clamp(A9Language::Interface(), 0, 2)]; for (const TCHAR* K : { TEXT("Gazeteci"), TEXT("Earl"), TEXT("Eddie"), TEXT("Walt"), TEXT("Kanca"), TEXT("Evi"), TEXT("Pilot"), TEXT("Oyuncu") }) { Also(TEXT("/Game/Florida/Defter/"), FString::Printf(TEXT("T_DF_%s_Yazi_%s"), K, Lang)); }
+	}
+	if (!Paths.Num()) { return; }
 	const double From = FPlatformTime::Seconds(); const int32 Num = Paths.Num();
 	Warm = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(Paths), FStreamableDelegate::CreateLambda([From, Num]() { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL sesler hazir: %d, %.1f sn"), Num, FPlatformTime::Seconds() - From); }), FStreamableManager::AsyncLoadHighPriority, false, false, TEXT("A9FloridaSes"));
 }
