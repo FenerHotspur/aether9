@@ -61,8 +61,17 @@ for sg in(-1,1):
 # --- eskiden kalanlar: kemer, bot, fanila; yaka yalnız kumaş dokusu alır
 eg=eski.mean(1);sat=(eski.max(1)-eski.min(1))/np.maximum(eski.max(1),1);kahve=(sat>.17)|(eg<75);fan=(eg>172);yaka=(~kolm)&(Y<332)&(np.abs(X-310)<118)&(np.abs(X-310)>-1)
 yy=np.clip((334-Y)/16,0,1)*np.clip((124-np.abs(X-310))/14,0,1)*(~kolm)*1.
-BC=np.zeros((R,R,3),'f');yeni=ort*(np.where(det<1,det**.55,det**.7))[:,None]*np.clip(rk/np.median(rk,0),.5,1.8)**.8;ks_=(~((sat>.17)|(eg<75)|(eg>172)));taban=eski*(ort/np.median(eski[ks_],0));dt=kumas(X*1.4+D*.6,Y*1.4);yeni=yeni*(1-yy[:,None])+taban*(dt**.6)[:,None]*yy[:,None]
-kor=(kahve|fan)|((Y>600)&(Y<631)&~kolm);yeni[kor]=eski[kor]
+BC=np.zeros((R,R,3),'f');yeni=ort*(np.where(det<1,det**.55,det**.7))[:,None]*np.clip(rk/np.median(rk,0),.5,1.8)**.8;ks_=(~((sat>.17)|(eg<75)|(eg>172)));
+# yaka: ayrı parça olarak bulunur; gölgesi ve dikişi yeni yerinden hesaplanır (eski boyadaki gölge, dar yakanın dışında çizgi bırakıyordu)
+import scipy.sparse as sp,scipy.sparse.csgraph as cg
+from scipy.spatial import cKDTree
+R0=z['P0']*100;_,ku=np.unique(np.round(R0*50).astype(int),axis=0,return_inverse=True);ku=ku.ravel();Tt=ku[T[mi==6]];NN=ku.max()+1;_,lb=cg.connected_components(sp.coo_matrix((np.ones(len(Tt)*2),(np.r_[Tt[:,0],Tt[:,1]],np.r_[Tt[:,1],Tt[:,2]])),shape=(NN,NN)),directed=False);say=np.bincount(lb[np.unique(Tt)]);cid=np.argsort(-say)[1]
+yt=Tt[lb[Tt[:,0]]==cid];rep=np.zeros((NN,3));rep[ku]=R0;YKA=lb[ku[t[:,0]]]==cid;kn=np.sort(np.concatenate([yt[:,[0,1]],yt[:,[1,2]],yt[:,[2,0]]]),1);kn,sy=np.unique(kn,axis=0,return_counts=True);w=np.linspace(0,1,9)[:,None,None];sik=lambda e:(rep[e[:,0]]*(1-w)+rep[e[:,1]]*w).reshape(-1,3)
+p0=np.einsum('nk,nkc->nc',b,R0[t]);yk_=np.zeros(len(p),bool);yk_[:]=(Y<345)&~kolm;uz=np.full(len(p),9.);uz[yk_]=cKDTree(sik(kn)).query(p0[yk_])[0];ke=np.full(len(p),9.);q9=yk_&YKA;ke[q9]=cKDTree(sik(kn[sy==1])).query(p0[q9])[0]
+taban=ort*np.where(YKA,1.05*(1-.30*np.exp(-((ke-.55)/.07)**2)*(np.sin(p0[:,0]*14+p0[:,2]*14)>-.4))*(1-.25*np.exp(-(ke/.10)**2)),1-.50*np.exp(-(np.maximum(uz-.15,0)/.75)))[:,None];dt=kumas(X*1.4+D*.6,Y*1.4);yeni=yeni*(1-yy[:,None])+taban*(dt**.6)[:,None]*yy[:,None]
+vf=(~YKA)&(~kolm)&(p0[:,1]<0)&(Y<347);va=vf&(np.abs(X-310)<(346-Y)*.60+1);fr=np.median(eski[fan&(Y<330)],0)*1.08 if (fan&(Y<330)).any() else np.array([196,205,208.]);kv=np.clip(((346-Y)*.60+1-np.abs(X-310))/2.2,0,1)[va];golg=1-.42*np.exp(-np.maximum(uz[va]-.1,0)/.9)-.25*np.exp(-((346-Y[va])*.60+1-np.abs(X[va]-310))/5.)
+yeni[va]=yeni[va]*(1-kv[:,None])*1+(fr*golg[:,None]*(1+.05*np.sin((Y[va]-262)*.9)*(Y[va]<275))[:,None]*(dt[va]**.25)[:,None])*kv[:,None]
+kor=(kahve|(fan&~va))&~YKA|((Y>600)&(Y<631)&~kolm);yeni[kor]=eski[kor]
 # kemer: resimdeki koyu deri, tokası ve delikleriyle; yanda ve arkada temiz bölümü yinelenir
 s=(Y>597)&(Y<634)&~kolm&(kahve|((Y>601)&(Y<630)));A=satirlar(VK<.5,585,645);th=aci(s,A);a=np.abs(th);ug=275+np.sign(th)*np.where(a<34,np.sin(np.radians(a))*128,0);ha=((a-34)*1.9)%92;ug=np.where(a<34,ug,205+np.minimum(ha,92-ha)*.95);vg=np.interp(Y[s],[602,630],[605,641]);yeni[s]=al(ug,vg,K)*1.05;kor=kor|s
 # botlar: önden ve yandan görünüş, bakış açısına göre karışır
