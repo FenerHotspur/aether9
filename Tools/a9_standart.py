@@ -53,4 +53,9 @@ Y8=j8.load(open('Kaynak_Varliklar/Florida/yol_bos.json',encoding='utf-8'))
 for b8 in Y8['cisim']: K.append('YOL BOS DEGIL: %s'%b8)
 for f8,z8 in Y8['ozet'].items():
     if not o8.path.exists('Kaynak_Varliklar/Florida/'+f8) or h8.sha256(open('Kaynak_Varliklar/Florida/'+f8,'rb').read()).hexdigest()[:16]!=z8: K.append('YOL BOS: %s degisti, python3 Tools/a9_yol_bos.py yeniden kosulmali'%f8)
+# 9 PAKETE GİRER (29 Aralık 2026): kodun adıyla yüklediği Florida klasörü pişirme listesinde olmalı; v46'da bisiklet, gazete, dondurma, posta ve radyo listede değildi, editörde görünmeyen eksik
+import subprocess as s9
+for y9 in s9.run([sys.executable,'Tools/a9_pisirme_denet.py'],capture_output=True,text=True).stdout.split('\n'):
+    z9=y9.split(' ')
+    if y9.startswith('EKSIK /Game/Florida/') and z9[1]!='/Game/Florida/' and '/L_A9_' not in z9[1]: K.append('PAKETE GIRMEZ: %s, Config/DefaultGame.ini listesine eklenmeli'%y9[6:])
 print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)

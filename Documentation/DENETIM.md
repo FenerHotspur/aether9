@@ -54,3 +54,4 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **İki sabit posta direği 8 tonluk çekiciyi durduruyordu** (Earl'ün yol ağzı: 12 dakika takıldı; Walt'ın önü: 1,5 dakika). Belirti "şoför takıldı" idi, sebep kırılmaz direk. Düzeltme: posta kutuları kendi direğiyle devrilir, sahibi ertesi gün doğrultur. Oyunda kutu devrildi GÖRÜLDÜ (pkd); direğin de devrilmesi iş 138'de.
 - **Eddie yol kenarında belirirken 0,7 sn donma.** Modeli önceden yüklenmiyordu. Düzeltildi, ölçülecek.
 - **Kumda ayak izi, gece ağaç rengi: kapandı** (iz3).
+- **29.12 14:22 Sekiz Florida klasörü pakete girmiyordu** (Bisiklet, Defter, Gazete, Insan, Ismaend, Izler, Posta, RadyoAlici): kod bunları adıyla yükler, editörde bulunur, pakette bulunmaz. v46'da dondurma, gazete, posta kutusu ve radyo modelleri eksik kalmış olmalı. Düzeltme: `Config/DefaultGame.ini`; kapı: `Tools/a9_standart.py` kural 9 artık paketi durdurur. v47'de sınanacak.
