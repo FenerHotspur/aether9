@@ -61,7 +61,7 @@ for sg in(-1,1):
 # --- eskiden kalanlar: kemer, bot, fanila; yaka yalnız kumaş dokusu alır
 eg=eski.mean(1);sat=(eski.max(1)-eski.min(1))/np.maximum(eski.max(1),1);kahve=(sat>.17)|(eg<75);fan=(eg>172);yaka=(~kolm)&(Y<332)&(np.abs(X-310)<118)&(np.abs(X-310)>-1)
 yy=np.clip((334-Y)/16,0,1)*np.clip((124-np.abs(X-310))/14,0,1)*(~kolm)*1.
-BC=np.zeros((R,R,3),'f');yeni=ort*det[:,None]*np.clip(rk/np.median(rk,0),.5,1.8)**.8;ks_=(~((sat>.17)|(eg<75)|(eg>172)));taban=eski*(ort/np.median(eski[ks_],0));dt=kumas(X*1.4+D*.6,Y*1.4);yeni=yeni*(1-yy[:,None])+taban*(dt**.6)[:,None]*yy[:,None]
+BC=np.zeros((R,R,3),'f');yeni=ort*(np.where(det<1,det**.55,det**.7))[:,None]*np.clip(rk/np.median(rk,0),.5,1.8)**.8;ks_=(~((sat>.17)|(eg<75)|(eg>172)));taban=eski*(ort/np.median(eski[ks_],0));dt=kumas(X*1.4+D*.6,Y*1.4);yeni=yeni*(1-yy[:,None])+taban*(dt**.6)[:,None]*yy[:,None]
 kor=(kahve|fan)|((Y>600)&(Y<631)&~kolm);yeni[kor]=eski[kor]
 # kemer: resimdeki koyu deri, tokası ve delikleriyle; yanda ve arkada temiz bölümü yinelenir
 s=(Y>597)&(Y<634)&~kolm&(kahve|((Y>601)&(Y<630)));A=satirlar(VK<.5,585,645);th=aci(s,A);a=np.abs(th);ug=275+np.sign(th)*np.where(a<34,np.sin(np.radians(a))*128,0);ha=((a-34)*1.9)%92;ug=np.where(a<34,ug,205+np.minimum(ha,92-ha)*.95);vg=np.interp(Y[s],[602,630],[605,641]);yeni[s]=al(ug,vg,K)*1.05;kor=kor|s
@@ -78,5 +78,5 @@ def dol(a,n=10):
         w=cv2.blur(d.astype('f'),(3,3));c=cv2.blur(o*(d[...,None] if o.ndim==3 else d),(3,3))/np.maximum(w[...,None] if o.ndim==3 else w,1e-6);y=~d&(w>0);o[y]=c[y];d|=y
     return o
 BC=dol(BC);H=dol(H);cv2.imwrite('/tmp/ek2/BC.png',np.clip(BC,0,255).astype('uint8'))
-N=cv2.imread('/tmp/ek2/eski_N.png').astype('f')/127.5-1;hh=cv2.GaussianBlur(H,(0,0),.8)*.55+cv2.GaussianBlur(H,(0,0),3)*1.6;gx=cv2.Sobel(hh,cv2.CV_32F,1,0)*1.25;gy=cv2.Sobel(hh,cv2.CV_32F,0,1)*1.25      # B: z, G: y, R: x
+N=cv2.imread('/tmp/ek2/eski_N.png').astype('f')/127.5-1;hh=cv2.GaussianBlur(H,(0,0),.8)*.55+cv2.GaussianBlur(H,(0,0),3)*1.0;gx=cv2.Sobel(hh,cv2.CV_32F,1,0)*1.25;gy=cv2.Sobel(hh,cv2.CV_32F,0,1)*1.25      # B: z, G: y, R: x
 kk=np.zeros((R,R),'f');kk[m]=(kor*1.);kk=dol(kk);n=np.dstack([np.ones_like(gx),gy,-gx]);n=n*(1-kk[...,None])+N*kk[...,None];n/=np.linalg.norm(n,axis=2,keepdims=True);cv2.imwrite('/tmp/ek2/N.png',((n*.5+.5)*255+.5).astype('uint8'))
