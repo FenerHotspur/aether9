@@ -167,7 +167,9 @@ static FAutoConsoleCommandWithWorldAndArgs GA9Ice(TEXT("a9.Ismaend"), TEXT("Dond
 	if (A.Num() > 1 && A[0] == TEXT("getir")) { const FVector T = I->Test(FCString::Atoi(*A[1])); UE_LOG(LogA9Ice, Display, TEXT("[A9] ISMAEND durak %.1f %.1f yon %.0f"), T.X, T.Y, T.Z); }
 	if (A.Num() > 1 && A[0] == TEXT("yanina"))      // sınama: levhanın önüne geçip k. satıra bakar
 	{
-		for (TActorIterator<AA9Passer> It(W); It; ++It) { if (!It->Done()) { continue; } TArray<AActor*> C; It->GetAttachedActors(C); const int32 k = FCString::Atoi(*A[1]); if (!C.IsValidIndex(k)) { continue; } APawn* P = UGameplayStatics::GetPlayerPawn(W, 0); APlayerController* PC = W->GetFirstPlayerController(); if (!P || !PC) { return; } const FVector R = It->GetActorRightVector(); FVector To = C[k]->GetActorLocation() + R * 95.0; To.Z = It->GetActorLocation().Z + 100.0; P->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics); PC->SetControlRotation((C[k]->GetActorLocation() - (To + FVector(0, 0, 76.0))).Rotation()); break; }
+		AA9Passer* Close = nullptr; const APawn* Me = UGameplayStatics::GetPlayerPawn(W, 0);      // duran ve en yakın araba
+		for (TActorIterator<AA9Passer> It(W); It; ++It) { TArray<AActor*> C; It->GetAttachedActors(C); if (It->Done() && Me && C.IsValidIndex(FCString::Atoi(*A[1])) && (!Close || It->GetDistanceTo(Me) < Close->GetDistanceTo(Me))) { Close = *It; } }
+		for (TActorIterator<AA9Passer> It(W); It; ++It) { if (*It != Close) { continue; } TArray<AActor*> C; It->GetAttachedActors(C); const int32 k = FCString::Atoi(*A[1]); if (!C.IsValidIndex(k)) { continue; } APawn* P = UGameplayStatics::GetPlayerPawn(W, 0); APlayerController* PC = W->GetFirstPlayerController(); if (!P || !PC) { return; } const FVector R = It->GetActorRightVector(); FVector To = C[k]->GetActorLocation() + R * 95.0; To.Z = It->GetActorLocation().Z + 100.0; P->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics); PC->SetControlRotation((C[k]->GetActorLocation() - (To + FVector(0, 0, 76.0))).Rotation()); break; }
 	}
 	UE_LOG(LogA9Ice, Display, TEXT("[A9] %s"), *I->Report());
 }));
