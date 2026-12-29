@@ -91,8 +91,12 @@ void AA9Farmhouse::BeginPlay()
 		{
 			if (Bucket < 1 || (Rows & (1 << r))) { Hear(TEXT("Kapak"), A->GetActorLocation(), 0.35f, 0.7f); return; }
 			--Bucket; Rows |= 1 << r; Hear(TEXT("CvFiskir"), A->GetActorLocation(), 0.7f, 0.85f); Mark(Watered, TEXT("bostan sulandi"));
-			for (int32 k = 0; k < 12; ++k) { const FVector L(-1000.0 - 80.0 * k, 1610.0 - 170.0 * r, -36.0);      // yaprakların altından: yukarıdan inen ışın domates yaprağına çarpıyordu, toprak kuru kalıyordu (cva, 29 Aralık). Sırtın çarpışması yoktur, ışın arazide durur; sırt araziden 17 cm yüksektir
-				 const FVector W = GetActorTransform().TransformPosition(L); FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(A); if (GetWorld()->LineTraceSingleByChannel(Hit, W, W - FVector(0, 0, 120), ECC_Visibility, Q)) { Soak.Add(FTransform(FQuat::FindBetweenNormals(FVector::UpVector, Hit.ImpactNormal) * FQuat(FVector::UpVector, k * 1.3), Hit.ImpactPoint + FVector(0, 0, Hit.GetActor() == this ? 1.2 : 23.0), FVector(1.15, 0.62, 1.0))); } }
+			for (int32 k = 0; k < 12; ++k)      // ıslak yerler sırtın üstüne: yapraklar atlanır, arazi aranır; sırt araziden 17 cm yüksektir
+			{
+				const FVector W = GetActorTransform().TransformPosition(FVector(-985.0 - 80.0 * k, 1610.0 - 170.0 * r, 0.0)); FCollisionQueryParams Q; Q.AddIgnoredActor(A); FHitResult Hit; bool bSoil = false;
+				for (int32 n = 0; n < 8 && !bSoil && GetWorld()->LineTraceSingleByChannel(Hit, W + FVector(0, 0, 220), W - FVector(0, 0, 300), ECC_Visibility, Q); ++n) { bSoil = Hit.GetComponent() && Hit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape")); if (!bSoil) { Q.AddIgnoredComponent(Hit.GetComponent()); } }
+				if (bSoil) { Soak.Add(FTransform(FQuat(FVector::UpVector, 0.12 * ((k * 5) % 3 - 1)), Hit.ImpactPoint + FVector(0, 0, 20.5), FVector(1.15, 0.62, 1.0))); }
+			}
 			UE_LOG(LogA9Farm, Display, TEXT("[A9] CIFTLIK bostan sirasi %d: %d islak yer"), r, Soak.Num());
 		});
 	}
