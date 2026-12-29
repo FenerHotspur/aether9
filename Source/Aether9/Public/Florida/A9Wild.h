@@ -21,6 +21,8 @@ public:
 	FString State() const;
 	/** Sınama: o hayvanı hemen öttürür. */
 	bool Call(const FString& Who);
+	/** Görülen şimşeğin sesi: uzaklığıyla kısılır ve kalınlaşır. */
+	void Clap(double Metres);
 
 private:
 	struct FFrog { FVector At = FVector::ZeroVector; float In = 0.f, Beat = 2.6f, Pitch = 1.f; int32 Kind = 0; };

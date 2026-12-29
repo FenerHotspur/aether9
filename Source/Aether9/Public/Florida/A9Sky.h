@@ -55,6 +55,8 @@ private:
 	/** Yağmur: çizgisi, sesi, ıslaklığı, uzaktan gök gürültüsü. Çatının altına düşmez. */
 	void Weather(float Dt);
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Shower; UPROPERTY() TObjectPtr<class UAudioComponent> Patter;
+	/** Şimşek: bulut bir an içinden aydınlanır, gök gürültüsü ses hızıyla (343 m/s) sonra gelir. En çok iki parlama: göze zarar vermez. Yakına düşmez (2,5-9 km), çünkü eldeki kayıtlar uzak göktür. */
+	void Bolt(double Metres); float BoltIn = 9.f, BoltT = 9.f, BoltK = 0.f, ClapIn = -1.f; double BoltFar = 0.0;
 	float Rain = 0.f, Soak = 0.f, Gather = 0.f, Dry = 0.f, MapGather = -1.f; bool bAskedRain = false;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Air_;

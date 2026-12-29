@@ -106,6 +106,13 @@ bool UA9Wild::Call(const FString& Who)
 	UE_LOG(LogA9Wild, Display, TEXT("[A9] YABAN %s: %.0f m uzakta"), *Who, FVector::Dist(P, Ear) * 0.01); return true;
 }
 
+void UA9Wild::Clap(double Metres)
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!PC || !PC->PlayerCameraManager || !Vast) { return; } const UA9Ears* Ears = UA9Ears::Get(this); const float Open = Ears ? FMath::Lerp(0.25f, 1.f, FMath::SmoothStep(0.05f, 0.6f, Ears->Open())) : 1.f;
+	const double A = FMath::FRandRange(0.0, 2.0 * UE_DOUBLE_PI); const FVector P = PC->PlayerCameraManager->GetCameraLocation() + FVector(FMath::Cos(A), FMath::Sin(A), 0.35) * FMath::Min(Metres * 100.0 * 0.4, 300000.0); const float Near = static_cast<float>(FMath::Clamp((9000.0 - Metres) / 6500.0, 0.0, 1.0));
+	ThunderIn = FMath::FRandRange(110.f, 260.f); Say(FString::Printf(TEXT("Gok_%d"), FMath::RandRange(1, 2)), P, FMath::Lerp(0.55f, 1.3f, Near) * Open, FMath::Lerp(0.88f, 1.05f, Near), Vast);
+}
+
 FString UA9Wild::State() const { return FString::Printf(TEXT("YABAN kurbaga %d, oten agac %d domuz %d, timsah %d, kartal %d, sakin %.2f"), Frog.Num(), Told[0], Told[1], Told[2], Told[3], Shy); }
 
 static FAutoConsoleCommandWithWorldAndArgs GWild(TEXT("a9.Yaban"), TEXT("Yaban sesi: a9.Yaban durum | timsah | kartal | gok"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)

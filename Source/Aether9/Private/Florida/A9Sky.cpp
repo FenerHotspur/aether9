@@ -3,6 +3,7 @@
 #include "Florida/A9Sky.h"
 #include "Florida/A9SkyState.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Wild.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -106,12 +107,20 @@ void AA9Sky::Weather(float Dt)
 			W->bLooping = true; Patter = NewObject<UAudioComponent>(this); Patter->bAutoDestroy = false; Patter->bAllowSpatialization = false; Patter->SetSound(W); Patter->SetVolumeMultiplier(0.001f); Patter->RegisterComponent(); Patter->Play();
 		}
 	}
+	BoltT += Dt; if (ClapIn > 0.f && (ClapIn -= Dt) <= 0.f) { ClapIn = -1.f; if (UA9Wild* W = GetWorld()->GetSubsystem<UA9Wild>()) { W->Clap(BoltFar); } }
+	if (Gather > 0.55f && Rain > 0.05f && ClapIn < 0.f && (BoltIn -= Dt) <= 0.f) { BoltIn = FMath::FRandRange(16.f, 48.f); Bolt(FMath::FRandRange(2500.0, 9000.0)); }
 	const bool bSeen = Rain > 0.01f; if (Shower && Shower->IsVisible() != bSeen) { Shower->SetVisibility(bSeen); }
 	if (Patter)      // çatının altında boğuk ve uzak, açıkta yakın ve tiz
 	{
 		Patter->SetVolumeMultiplier(FMath::Max(Rain * FMath::Lerp(0.16f, 0.42f, Open), 0.001f)); Patter->SetLowPassFilterEnabled(Open < 0.95f); Patter->SetLowPassFilterFrequency(FMath::Lerp(900.f, 16000.f, Open));
 		if (Rain <= 0.f && Soak <= 0.f && Patter->IsPlaying()) { Patter->Stop(); } else if (Rain > 0.01f && !Patter->IsPlaying()) { Patter->Play(); }
 	}
+}
+
+void AA9Sky::Bolt(double Metres)
+{
+	BoltFar = Metres; BoltT = 0.f; BoltK = static_cast<float>(FMath::Clamp(0.95 * FMath::Square(2500.0 / Metres), 0.10, 0.95)); ClapIn = static_cast<float>(Metres / 343.0);
+	UE_LOG(LogA9Hava, Display, TEXT("[A9] SIMSEK %.1f km, ses %.1f sn sonra"), Metres * 0.001, ClapIn);
 }
 
 /** Göz karanlığa yavaş (saniyeler), aydınlığa çabuk alışır. Pozlama gün ışığına kilitliydi: gece sokak lambalar arasında kapkaraydı (28 Aralık, mp4). Işığı yanan odada göz açılmaz. */
@@ -135,6 +144,10 @@ void AA9Sky::Apply(bool bAll)
 		const double Now = S.Fill[1] + S.LightRgb[1] * FMath::Max(S.Light[2], 0.0);      // yatay beyaz yüzeyin parlaklığı
 		if (WasUp > -900.0) { StepUp = FMath::Max(StepUp, FMath::Abs(SunUp - WasUp)); StepLevel = FMath::Max(StepLevel, FMath::Abs(Now - WasLevel)); }
 		WasUp = SunUp; WasLevel = Now;
+	}
+	if (BoltT < 0.6f)      // iki darbe: ilki güçlü, ikincisi 0,16 sn sonra ve yarısı
+	{
+		const double F = BoltK * (FMath::Exp(-BoltT * 14.0) + (BoltT > 0.16f ? 0.55 * FMath::Exp(-(BoltT - 0.16) * 9.0) : 0.0)); S.Fill[0] += 0.86 * F; S.Fill[1] += 0.93 * F; S.Fill[2] += 1.10 * F;
 	}
 	const double To = FMath::DegreesToRadians(S.WindFrom + 180.0);
 	Air = FVector2D(FMath::Sin(To), -FMath::Cos(To)) * S.Wind;      // x doğu, y güney
@@ -190,12 +203,13 @@ namespace
 			if (A[0] == TEXT("saat")) { S->Hour = FMath::Fmod(FCString::Atod(*A[1]), 24.0); }
 			else if (A[0] == TEXT("hiz")) { S->Rate = FCString::Atod(*A[1]); }
 			else if (A[0] == TEXT("yagmur")) { S->Pour = FCString::Atod(*A[1]); }
+			else if (A[0] == TEXT("simsek")) { S->Bolt(FMath::Max(FCString::Atod(*A[1]), 1000.0)); }
 			else if (A[0] == TEXT("bulut")) { S->Cover = FCString::Atod(*A[1]); }
 			else if (A[0] == TEXT("gun") && A.Num() > 3) { S->Year = FCString::Atoi(*A[1]); S->Month = FMath::Clamp(FCString::Atoi(*A[2]), 1, 12); S->Day = FMath::Clamp(FCString::Atoi(*A[3]), 1, 31); }
 		}
 		UE_LOG(LogA9Hava, Display, TEXT("[A9] %s"), *S->Report());
 		if (A.Num() > 1 || (A.Num() == 1 && A[0] == TEXT("olc"))) { S->ForgetSteps(); }
 	}
-	FAutoConsoleCommandWithWorldAndArgs GHava(TEXT("a9.Hava"), TEXT("Florida'nın göğü: saat 6.5 | hiz 24 | bulut 0.4 (-1: günün kendisi) | yagmur 1 (-1: takvim) | gun 1969 7 16"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Hava));
+	FAutoConsoleCommandWithWorldAndArgs GHava(TEXT("a9.Hava"), TEXT("Florida'nın göğü: saat 6.5 | hiz 24 | bulut 0.4 (-1: günün kendisi) | yagmur 1 (-1: takvim) | simsek 3000 | gun 1969 7 16"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Hava));
 }
 #endif
