@@ -9,10 +9,12 @@ def kes(a, x0, y0, x1, y1, w, h): return cv2.resize(a[y0:y1, x0:x1], (w, h), int
 def pay(a, w):      # sayfayı gerçek oranına getirir: iki kenar ve orta aynen kalır, yalnız boş yer sıkışır
     h, W = a.shape[:2]; k = W/2; hd = w/2; u = np.arange(w)-hd+.5; s = np.sign(u); t = np.abs(u); ic, dis = .16*k, .30*k; orta = hd-ic-dis; X = np.where(t < ic, t, np.where(t > hd-dis, k-(hd-t), ic+(t-ic)/orta*(k-ic-dis))); X = k+s*X-.5; return cv2.remap(a, np.tile(X.astype('f'), (h, 1)), np.tile(np.arange(h, dtype='f')[:, None], (1, w)), cv2.INTER_CUBIC)
 def ort(a, b, m, y=14): m = cv2.GaussianBlur(m.astype('f'), (0, 0), y/3)[..., None]; return (a*(1-m)+b*m).astype('uint8')
+def dik(a, b, m):      # Poisson: yama, çevresinin tonuna uyar; kapağın kenarına değen yama için resim yansıtılarak büyütülür
+    ke = np.zeros(m.shape, bool); ke[:, :44] = ke[:, -44:] = True; ke[:44] = ke[-44:] = True; ms = m & ke; g = lambda v: cv2.GaussianBlur(v.astype('f'), (0, 0), 3); a = np.where(ms[..., None], b, a).astype('uint8') if ms.any() else a; p = 40; A, B_ = [cv2.copyMakeBorder(v, p, p, p, p, cv2.BORDER_REFLECT_101) for v in (a, b)]; Mk = cv2.copyMakeBorder(m.astype('uint8')*255, p, p, p, p, cv2.BORDER_REPLICATE); Mk[:4] = Mk[-4:] = 0; Mk[:, :4] = Mk[:, -4:] = 0; y, x = np.nonzero(Mk); c = ((int(x.min())+int(x.max())+1)//2, (int(y.min())+int(y.max())+1)//2); return cv2.seamlessClone(B_, A, Mk, c, cv2.NORMAL_CLONE)[p:-p, p:-p]
 def temiz(ad, kap):      # resimde kapağın üstünde duran lastik, bağ ve kalem: ayrı parçadır, kapağa basılı kalmaz. Altı, aynı kapağın temiz yerinden doldurulur
     on, ar = kap[:1536, :1024].copy(), kap[:1536, 1024:].copy(); y, x = np.mgrid[0:1536, 0:1024]
     if ad == 'Earl':
-        ar = ort(ar, np.roll(ar, -215, 0), (y > 676) & (y < 872)); ay = ar[:, ::-1]; kx = 838-(y-215)*.182; on = ort(on, ay, ((x-kx > -112) & (x-kx < 178) & (y > 190) & (y < 1420)) | ((y > 676) & (y < 872)))
+        ar = dik(ar, np.roll(ar, -215, 0), (y > 676) & (y < 872)); ay = ar[:, ::-1]; kx = 838-(y-215)*.182; on = dik(on, ay, ((x-kx > -34) & (x-kx < 190) & (y > 190) & (y < 1420)) | ((y > 676) & (y < 872)))      # parmak izleri kalemin solunda bütün kalır
     if ad == 'Oyuncu':
         ar = ort(ar, np.roll(ar, -330, 0), (y > 590+38*np.sin(x*.011)) & (y < 930+30*np.sin(x*.017+1.)), 60); on = ar[:, ::-1].copy()
     if ad == 'Walt':
@@ -23,7 +25,9 @@ def yap(ad):
     q = KISI[ad]; a = cv2.imread(S+q['resim']); P = cv2.imread(S+q['sayfa']); H = P.shape[0]; en, boy, kal = q['olcu']
     x0, y0, x1, y1 = q['on']; kap = np.zeros((N, N, 3), 'uint8'); kap[:1536, :1024] = kes(a, x0, y0, x1, y1, 1024, 1536); x0, y0, x1, y1 = q['arka']; kap[:1536, 1024:] = kes(a, x0, y0, x1, y1, 1024, 1536)
     temiz(ad, kap); x0, y0, x1, y1 = q['sirt']; s = a[y0:y1, x0:x1]; s = s if q.get('sirtdik') else cv2.rotate(s, cv2.ROTATE_90_CLOCKWISE); kap[1536:1792] = cv2.resize(cv2.rotate(s, cv2.ROTATE_90_COUNTERCLOCKWISE), (N, 256), interpolation=cv2.INTER_CUBIC)
-    r = np.random.default_rng(7); x0, y0, x1, y1 = q['kenar']; e = np.ones((256, N, 3), 'f')*np.median(a[y0:y1, x0:x1].reshape(-1, 3), 0).astype('f')*(1+.05*cv2.resize(r.normal(0, 1, (3, 14)).astype('f'), (N, 256), interpolation=cv2.INTER_CUBIC))[..., None]; L = np.cumsum(r.normal(0, 1, 256)); lif = (r.normal(0, 1, (256, 1))*np.ones((1, N))+cv2.resize(r.normal(0, 1, (256, 40)).astype('f'), (N, 256))*.6); e = cv2.GaussianBlur(e, (0, 0), 9)*(1+.075*lif[..., None]); kap[1792:] = np.clip(e, 0, 255)
+    if ad == 'Earl':      # lastik sırtta da ayrı parçadır
+        z = kap[1536:1792].copy(); u = np.mgrid[0:256, 0:N][1]; kap[1536:1792] = dik(z, np.roll(z, 330, 1), (u > 905) & (u < 1090))
+    r = np.random.default_rng(7); x0, y0, x1, y1 = q['kenar']; e = np.ones((256, N, 3), 'f')*(np.median(a[y0:y1, x0:x1].reshape(-1, 3), 0).astype('f') if x1 else np.median(P.reshape(-1, 3), 0).astype('f')*.90)*(1+.05*cv2.resize(r.normal(0, 1, (3, 14)).astype('f'), (N, 256), interpolation=cv2.INTER_CUBIC))[..., None]; L = np.cumsum(r.normal(0, 1, 256)); lif = (r.normal(0, 1, (256, 1))*np.ones((1, N))+cv2.resize(r.normal(0, 1, (256, 40)).astype('f'), (N, 256))*.6); e = cv2.GaussianBlur(e, (0, 0), 9)*(1+.075*lif[..., None]); kap[1792:] = np.clip(e, 0, 255)
     g = cv2.cvtColor(kap, 6).astype('f'); hf = g-cv2.GaussianBlur(g, (0, 0), 6); pr = np.clip(q['puruz']+hf*.006, .25, .97); pr[1792:] = .9; cv2.imwrite(C_+'T_DF_%s_Kap.png' % ad, np.dstack([kap, (pr*255).astype('uint8')]))
     sayfa_yap(ad, q)
 def sayfa_yap(ad, q):
@@ -37,10 +41,11 @@ def sayfa_yap(ad, q):
     gr = cv2.cvtColor(p.astype('uint8'), 6).astype('f'); d = gr-cv2.GaussianBlur(gr, (0, 0), 3); d /= d.std()+1e-3; rg = np.random.default_rng(2); t = cv2.GaussianBlur(rg.normal(0, 1, (N, N)).astype('f'), (0, 0), .9); t /= t.std(); b = cv2.GaussianBlur(rg.normal(0, 1, (N, N)).astype('f'), (0, 0), 30); b /= b.std()
     for di, D in enumerate(('EN', 'DA', 'TR')):
         # yazı gerçek oranda çizilir, sonra kare dokuya basılır
-        W2 = 2600; H2 = int(W2*boy/(2*en)); px = q['px']; L = YAZI[ad]; ara = q['ara']; ust = q['ust']
+        W2 = 2600; H2 = int(W2*boy/(2*en)); L = YAZI[ad]; ara = q['ara']; ust = q['ust']; yer = W2*(.5-q['sol']-.022); en1 = max(satir(l[di], q['font'], 100, 1)[0].shape[1] for l in L if l[di])-100; px = int(min(q['px'], 100*(yer-20)/en1))
         O = sayfa(W2, H2, [(int(W2*(.5+q['sol'])), int(H2*(ust+ara*i)), l[di], q['font'], px) for i, l in enumerate(L)], 11+di)
         en_ = max(satir(l[di], q['font'], px, 1)[0].shape[1] for l in L if l[di]); 
         if en_ > W2*(.5-q['sol']-.03)+px: print('TAŞIYOR', ad, D, en_, W2*(.5-q['sol']-.03))
+        print(ad, D, 'punto', px)
         O = cv2.resize(O, (N, N), interpolation=cv2.INTER_AREA); o = []
         for c in (0, 1): m = O[..., c]; o.append(np.clip((m*1.08*(1+.08*b)-np.clip(.20*(.6*t-.5*d)+.02, 0, .5)-np.clip(.16*t-.11, 0, .35))*(m > .02), 0, 1))
         cv2.imwrite(C_+'T_DF_%s_Yazi_%s.png' % (ad, D), (np.dstack([np.zeros((N, N), 'f'), o[1], o[0]])*255).astype('uint8'))
