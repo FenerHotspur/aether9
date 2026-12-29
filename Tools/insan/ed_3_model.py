@@ -109,13 +109,13 @@ d("astar() if tam else", """def devrik():
         on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); uc_ = max(0., 1-(min(th, 2*np.pi-th)-np.radians(9))/.85); yan = np.sign(np.sin(th))*on_*.62; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30-.40*(1-on_)); boy_ = 1.55-1.25*on_
         tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.5+2.9*uc_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
-        m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
+        m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.36; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
         for k in range(1, NB):
             f_ = (k-1)/(NB-2); p_ = dis_*(1-f_)+son_*f_+(d_*.16+np.array([0, 0, .10]))*np.sin(np.pi*f_)*(1-.6*f_); c2, m2 = otur(p_); m2 = m2 if m2@d_ > -.2 else -m2; u_ = (p_-c2)@m2
-            sat.append(p_ if u_ > .22 or f_ < .15 else p_+m2*(.22-u_))
+            sat.append(p_ if u_ > .33 or f_ < .15 else p_+m2*(.33-u_))
         sat.append(son_-m_*.20); S_.append(sat)
     S_ = np.array(S_)
-    for _ in range(1): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
+    for _ in range(2): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
     uc = [S_[0].copy(), S_[-1].copy()]
     for e_, kk in ((0, 0), (1, -1)):
         for k in range(2, S_.shape[1]): c_, m_ = otur(S_[kk][k]); uc[e_][k] = c_+(S_[kk][k]-c_)*.1
@@ -128,7 +128,7 @@ def astar(): _a(); devrik()
 astar() if tam else""")
 d("uzat(E_, lambda q: ic_(q, .1 if mr is None else .75)-no*(5. if mr is None else 2.6))", "uzat(E_, lambda q: ic_(q, .1 if mr is None else (.75 if no[2] > .5 else .95))-no*(5. if mr is None else 2.6 if no[2] > .5 else 1.7))")      # kol ağzının iç yüzü kısa ve içeride: uzunu kumaşı deliyor, gölgede kaldığı için koyu yırtık gibi görünüyordu (ed7)
 # yakanın kendisi biraz açık, kenarı dikişli; altındaki kumaşa gölgesi düşer
-d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = _m & (_g > .22); _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
+d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = _m & (_g > .27); _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
 h[YK_] = 0; boya(YK_*.35, (.30, .308, .304)); boya(cz(_k-1.0, .5)*YK_*.30, (.13, .135, .132)); _vz = p[:, 2]-(YAKA-13.2); FN_ = np.clip((np.clip(_vz, 0, 99)*.80+.9-np.abs(p[:, 0]-BM[0]))*2.5, 0, 1)*(_vz > 0)*(p[:, 1] < J['neck_01'][1]-1)*(~YK_)*(p[:, 2] < YAKA+3); h[:] = h*(1-FN_)+FN_*.05*np.sin(p[:, 0]*9); boya(FN_, (.52, .51, .47)); boya(FN_*np.clip(1-_vz*.10, 0, .5), (.20, .19, .17))
 boya(np.clip(1.25-_u/1.9, 0, 1)*(_m & ~YK_)*.62, (.075, .078, .078))
 for s_ in 'lr':      # koltuk altının dibi loştur
