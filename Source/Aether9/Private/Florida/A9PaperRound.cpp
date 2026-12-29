@@ -72,7 +72,7 @@ void AA9NewsRoll::Tick(float Dt)
 	if (GetWorld()->LineTraceSingleByChannel(H, P + FVector(0, 0, 8.0), P - FVector(0, 0, 60.0), ECC_Visibility, Q) && H.ImpactNormal.Z > 0.95)
 	{
 		double Low = H.ImpactPoint.Z; for (int32 k = 0; k < 8; ++k) { const FVector S = P + FRotator(0.0, 45.0 * k, 0.0).Vector() * 330.0; FHitResult G; if (GetWorld()->LineTraceSingleByChannel(G, S + FVector(0, 0, 40.0), S - FVector(0, 0, 260.0), ECC_Visibility, Q)) { Low = FMath::Min(Low, G.ImpactPoint.Z); } }
-		bPorch = H.ImpactPoint.Z - Low > 22.0;
+		bPorch = H.ImpactPoint.Z - Low > 22.0; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM rulo durdu: altindaki yer %.0f cm, cevrenin en alcagi %.0f cm, %s"), H.ImpactPoint.Z, Low, H.GetComponent() ? *H.GetComponent()->GetName() : TEXT("-"));
 	}
 	Roll->SetSimulatePhysics(false); SetActorTickEnabled(false);
 }
@@ -122,6 +122,7 @@ bool UA9PaperRound::Throw()
 		if (!GetWorld()->LineTraceSingleByChannel(Deck, FVector(To, From.Z + 60.0), FVector(To, From.Z - 400.0), ECC_Visibility, Q)) { continue; }
 		const double Up = Deck.ImpactPoint.Z + 12.0 - From.Z, A = FMath::DegreesToRadians(33.0), Drop = D * FMath::Tan(A) - Up; if (Drop < 20.0) { continue; }
 		const double Fast = FMath::Sqrt(980.0 * D * D / (2.0 * FMath::Square(FMath::Cos(A)) * Drop)) * 1.03; if (Fast > 1500.0) { continue; }
+		UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM hedef %s: %.1f m, doseme %.0f cm (%s)"), A9Round::Homes[k].Who, D * 0.01, Deck.ImpactPoint.Z, Deck.GetComponent() ? *Deck.GetComponent()->GetName() : TEXT("-"));
 		Best = Off; V = FVector(In2 * FMath::Cos(A), FMath::Sin(A)) * Fast;      // bisikletin hızı kolun içinde: çocuk onu da hesaba katar
 	}
 	FActorSpawnParameters P; P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; AA9NewsRoll* R = GetWorld()->SpawnActor<AA9NewsRoll>(From, FRotator(0.0, View.Yaw + 90.0, 0.0), P); if (!R) { return false; }
@@ -178,7 +179,7 @@ void UA9PaperRound::Help()
 	const int32 k = Next(); if (Stage != 2 || k < 0 || !Bike) { return; } const A9Round::FHome& H = A9Round::Homes[k];
 	// Evin yoluna, 9 m ötesine konur ve eve bakar; atış oyuncununkidir.
 	const FVector2D Out[] = { { 9.0, 0.0 }, { -9.0, 0.0 }, { 0.0, -9.0 }, { 0.0, -8.0 } }; const FVector2D P = H.Aim + Out[k]; const double Z = Floor(P.X, P.Y), Yaw = FMath::RadiansToDegrees(FMath::Atan2(-Out[k].Y, -Out[k].X));
-	Bike->Put(FTransform(FRotator(0.0, Yaw, 0.0), FVector(P.X * 100.0, P.Y * 100.0, Z + 4.0))); Wait = 0.f; GetWorld()->GetTimerManager().SetTimerForNextTick([this]() { Throw(); });
+	Bike->Put(FTransform(FRotator(0.0, Yaw, 0.0), FVector(P.X * 100.0, P.Y * 100.0, Z + 4.0))); Wait = 0.f; FTimerHandle Later; GetWorld()->GetTimerManager().SetTimer(Later, [this]() { Throw(); }, 0.7f, false);      // göz yeni yöne dönmeden atılan ilk gazete yardımsız gidiyordu (gz3)
 }
 
 FString UA9PaperRound::State() const { return FString::Printf(TEXT("DAGITIM asama %d, kalan %d, dagitilan %d, sundurmada %d, siradaki %d, %.0f sn"), Stage, Left, FMath::CountBits(Got), FMath::CountBits(Good), Next(), Rode); }
