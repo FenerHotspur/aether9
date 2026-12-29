@@ -20,7 +20,7 @@
 | # | Eksik | Kanıt | Durum |
 |---|---|---|---|
 | H1 | **34,2 km yolun 31,0 km'sinde 120 m içinde hiçbir bina ya da iş yok.** Güney mahallesinin bütün sokakları evsiz | a9_bosluk.py | kusur değil: sahip boşluğu seviyor (29 Aralık 00:28); yalnız gerekli binalar gelir |
-| H2 | İlk görevin yolunda (A1A kuzey) 910 m'lik boşluk | a9_bosluk.py | açık |
+| H2 | İlk görevin yolunda (A1A kuzey) 910 m'lik boşluk | a9_bosluk.py | KAPALI: sahip 29 Aralık 00:28, boş yol kusur değildir |
 | H3 | BAY 3: düz ve fazla parlak ışık, boş duvar; ibreli ölçü aletinin yüzü görünmüyor | ba1 (28 Aralık 23:32) | ölçü aleti: yüzü ters pişmişti, bakış noktaları düzeltildi, yeniden pişiyor. Işığa karşıtlık verildi, sınanacak. İlk teşhis (zemin lekeleri ve duvar çizimleri ters) yanlıştı: ters görünenler ince parçaların altıydı |
 | H4 | Yol çizgisi yer yer siliniyor, desen yürüdükçe kayıyordu | cz1 | düzeltildi, v45'te |
 | H5 | Benzinci, tamirhane, motel, çarşı taslak | iş 20 | açık |
@@ -100,15 +100,15 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 |---|---|---|---|
 | 1 | Oyunun açılışı: gazeteci çocuk | çıplak kol, sundurmaya düşen gazete, Earl'ün o sesle uyanması, şafak ışıkları | YAPILIYOR (iş 131) |
 | 2 | Eddie | yaka, yürüyüş paketi, konuşan yüz, göz | YAPILIYOR (iş 131) |
-| 3 | BAY 3 | motor ve ışık düzeldi (ba3, 05:56). Kalan: arka duvardaki iki mavi çizimin çizgileri görünmüyor (ince boruyla çizilmiş, resim olacak) | YAPILIYOR (iş 131) |
+| 3 | BAY 3 | motor, ışık ve düz duvar oyunda görüldü (ba3, 05:56). İki mavi çizim resim olarak yeniden yapıldı; ışığı pişiyor | YAPILIYOR (pişirme sırada) |
 | 4 | Earl'ün evi ve çiftliği | yem kovası, posta kutusu, tulumba, bostan bir bir denenecek | YAPILIYOR (iş 131) |
-| 5 | İsmænd | dondurma satın alma ve yeme oyunda görülmedi | YAPILIYOR (iş 131) |
+| 5 | İsmænd | satın alma ve yeme oyunda GÖRÜLDÜ (is4, 05:31). Kalan: tutan el, daha yüksek duruş (iş 134) | YAPILIYOR (iş 134) |
 | 6 | Garaj, siren odası, işçi kulübesi | telsizler, düz ışık, kutu eşyalar | YAPILIYOR (iş 131) |
-| 7 | Oyuncunun evi | yeniden pişiyor; radyo, eşyalar | YAPILIYOR (pişirme) |
-| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | varsayılan değer ve hız kararı, gerçek kumda deneme | SIRADA |
-| 9 | İlk görev baştan sona, tek koşu, sonra paketli | O1 | SIRADA |
+| 7 | Oyuncunun evi | yeniden pişiyor (banyodaki yeşil lekeler); tezgâhtaki gri kutu açılan bir ekmek kutusu oldu | YAPILIYOR (pişirme) |
+| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | temas gölgesi 0,03 olarak açık, maliyeti 0,16 ms (iz1); iz gerçek kumda deneniyor (iz2) | YAPILIYOR (iş 134) |
+| 9 | İlk görev baştan sona, tek koşu, sonra paketli | tam1 (05:59): gazeteci bölümü ve Earl'ün uyanışı geçti; motosiklet bahçede çimde takıldı, koşu yarım kaldı. Engelin adını yazan ve kendini kurtaran kod iş 134'te | KALDI, düzeltiliyor |
 | 10 | Teslimden sonra: uyanış, telefon, montaj salonu | O4 | SIRADA |
-| 11 | Araç farları, stop, sinyal; park eden arabalar | O10 | SIRADA |
-| 12 | Yağmur, ıslak yol, gece kasabası | H7 | SIRADA |
+| 11 | Araç farları, stop, sinyal; park eden arabalar | far camı, stop, sinyal ve sapan araç yazıldı (ge2); park eden arabalar iyi bir sedan modeli bekliyor | YAPILIYOR (iş 134) |
+| 12 | Yağmur, ıslak yol, gece kasabası | su birikintisi çok, halkalar büyüktü (yg1); düzeltildi, şimşek ve gecikmeli gök gürültüsü eklendi | YAPILIYOR (iş 134) |
 | 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
 | 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
