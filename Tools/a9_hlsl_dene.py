@@ -21,11 +21,11 @@ class MatF:
     def cik(s,*a): pass
     def bit(s): pass
 b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
-exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
+exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h((YUZEY%(yan,carp)")].rsplit('\ndef isikla',1)[0],b) if 'TABAN=' in gok else None
 sys.path.insert(0,'Tools');import a9_fl_gokhlsl as GH
-def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):      # malzemenin eklediği satırlar ortak ışığın içinde derlenir; gök dokusu ve hava sayıları taklittir
-    if not yan and not carp: return
-    k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
+def isikla(m,c,wp,cam,nw,yan="",carp="",gol="1.",**ek):      # malzemenin eklediği satırlar ortak ışığın içinde derlenir; gök dokusu ve hava sayıları taklittir
+    if not yan and not carp and gol=="1.": return
+    k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ.replace("GOLP",gol)+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
 b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:

@@ -59,8 +59,8 @@ float g=saturate(w.w+w.y*.60+w.z*.30+w.x*.35)*(1.-smoothstep(2200.,2900.,uz));re
         tg=iceri(KF+'Bahce/T_FL_EvGolge.png','Textures','T_FL_EvGolge')
         for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_GRAYSCALE,never_stream=True,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): tg.set_editor_property(k,v)
         eal.save_loaded_asset(tg,False);import json as j_;EV_=j_.load(open(KF+'ev_yer.json'));go=m.n('TextureSample',texture=tg,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE);u=m.h('return saturate((wp.xy*.01-float2(%.3f,%.3f))/44.);'%(EV_['x']-22.,EV_['y']-22.),unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',go,'UVs')
-        isikla(m,c,wp,cam,nw,yan='am*=go.x*go.x;',go=(go,'RGB'))      # evin, çalının ve ağacın dibi: gökten gelen ışığın pişmiş payı
-    else: isikla(m,c,wp,cam,nw)
+        isikla(m,c,wp,cam,nw,yan='am*=ao_.x*ao_.x;',gol='saturate(w.w*1.1+w.y*.25)',w=w,ao_=(go,'RGB'))      # evin, çalının ve ağacın dibi: gökten gelen ışığın pişmiş payı
+    else: isikla(m,c,wp,cam,nw,gol='saturate(w.w*1.1+w.y*.25)',w=w)
     m.bit();MZ=m.m
     m=MatF('M_FL_Su','Materials',two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.12),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.35),'MP_SPECULAR')
@@ -68,7 +68,7 @@ float g=saturate(w.w+w.y*.60+w.z*.30+w.x*.35)*(1.-smoothstep(2200.,2900.,uz));re
     m.cik(m.h(dal+'return n;',wp=wp,cam=cam,t=tm),'MP_NORMAL') if False else None
     m.cik(m.h('return float3(.020,.060,.068)*exp(-length(wp-cam)/bl2.z);',wp=wp,cam=cam),'MP_BASE_COLOR')
     # su: gövdesinin rengi gelen ışığa bağlı, yüzü göğün haritasını yansıtır, güneşin ve Ay'ın yolu parlar
-    m.cik(m.h(GH.YUZ.replace('nw.z','1.')+dal+'''float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);r.z=abs(r.z)+.01;r=normalize(r);float3 gk=lt.SampleLevel(sm,H.uv(r),0.);float3 gun=ir.xyz*max(iy.z,0.);
+    m.cik(m.h(GH.YUZ.replace('nw.z','1.').replace('GOLP','0.')+dal+'''float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);r.z=abs(r.z)+.01;r=normalize(r);float3 gk=lt.SampleLevel(sm,H.uv(r),0.);float3 gun=ir.xyz*max(iy.z,0.);
 float3 su=lerp(float3(.075,.215,.215),float3(.040,.125,.165),smoothstep(0.,40000.,wp.x-100000.))*(am+gun*.55);float rl=saturate(dot(r,normalize(iy.xyz)));float pa=pow(rl,420.)*9.+pow(rl,46.)*.16;return ((su*(1.-fr)+gk*fr+pa*ir.xyz*.75)*T+pus*(1.-T))*17000.;''',wp=wp,cam=cam,t=tm),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
 def cizgi_kal(m,wp,cam,t1):
     # Boya çizgisi 10 cm'dir; 60 m'de bir pikselden ince kalır, asfaltın 6 mm üstünde durduğu için uzakta kaybolup yaklaşınca belirir. İki çare, ikisi de köşe noktasında: en az 1,3 piksel genişlik; ve göze doğru, bakış çizgisi üstünde küçük bir öne alma (ekrandaki yeri değişmez).
@@ -118,13 +118,13 @@ def _():
     yk='float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);'
     m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.72),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR');m.cik(m.h('return s.a*1.25;',F1,s=(s,'RGBA')),'MP_OPACITY_MASK')
     m.cik(m.h('float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*float3(1.0,1.05,.42)*.75*ye*exp(-length(wp-cam)/bl2.z);',c=c,s=(s,'RGBA'),wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
-    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.75);'),yan=yk+'am*=lerp(.46,1.,yk);',uv=u1)
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.75);'),gol='0.',yan=yk+'am*=lerp(.46,1.,yk);',uv=u1)
     m.cik(m.h('if(uv.x<-.5){float w=-uv.x-1.;float f=uv.y*6.28;float ac=sin(t*(19.+6.*uv.y)+f*9.)*saturate(.55+.9*sin(t*1.7+f));return float3(sin(t*.8+f)*90.+sin(t*2.1+f*3.)*26.,cos(t*.63+f*2.)*70.,sin(t*1.3+f*4.)*34.)+float3(0.,0.,ac*w*4.6);}float h=max(uv.x,0.);float e=(.35+.45*sin(t*.23+p.x*.0004+p.y*.0003)+.30)*gr.w*1.5;float a=sin(t*.9+uv.y*6.28+p.x*.002)*.6+sin(t*2.3+uv.y*17.+p.y*.004)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.10;return float3(a+ti,a*.6-ti,-abs(a)*.08)*min(h*h*9.,h*16.)*e;',t=tm,p=wp,uv=u1),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MBI=m.m
     # çim: her yaprak gerçek geometri; dibi koyu, ucu açık, biçilmiş uçta kuru iz
     m=MatF('M_FL_CimYap','Bitki',**LIF);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     c=m.h(GUR+'float v=1.-uv.y;float g=q.b(float3(wp.xy*.0042,3.));float3 a=lerp(float3(.050,.105,.022),float3(.125,.215,.050),uv.x);a=lerp(a,float3(.30,.27,.11),smoothstep(.60,.85,g*.7+uv.x*.35)*.55);a=lerp(a,float3(.33,.29,.15),smoothstep(.90,1.,v)*step(.45,uv.x)*.5);return a*lerp(.42,1.12,v);',uv=uv,wp=wp)
     m.cik(m.h('return normalize(float3(0.,0.,1.));'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.55),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.20),'MP_SPECULAR');m.cik(m.h('return c*float3(1.05,1.05,.35)*.8;',c=c),'MP_SUBSURFACE_COLOR')
-    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.97);'),yan='am*=lerp(.35,1.,1.-uv.y);',uv=uv)
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.97);'),gol='0.',yan='am*=lerp(.35,1.,1.-uv.y);',uv=uv)
     m.cik(m.h('float v=1.-uv.y;float g=sin(t*1.3+p.x*.011+p.y*.007)*.6+sin(t*3.1+p.x*.031)*.3;return float3(g,g*.5,0.)*v*v*1.6*gr.w;',t=tm,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MCI=m.m
     if not EVLI: return
     for ad in('SM_FL_Cim0','SM_FL_Cim1'):

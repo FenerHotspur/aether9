@@ -51,5 +51,6 @@ m=MatF('M_FL_Yagis','Hava',blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=
 # yüzeylerin ortak ışığı. renk: malzemenin rengi (c); ek: kendi ışığı (yan). Doğrudan güneş aynı pusla kısılır: taban rengi T ile çarpılır
 YUZEY=GH.YUZ+'float3 yan_=float3(0.,0.,0.);%sreturn (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'
 TABAN='float uz_=length(wp-cam);return c*lerp(1.,.55,bl2.w*(ga.w>1.?smoothstep(ga.w*.7,ga.w,uz_):1.))*exp(-uz_/bl2.z);'
-def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):
-    m.cik(m.h(TABAN,c=c,wp=wp,cam=cam),'MP_BASE_COLOR');m.cik(m.h(YUZEY%(yan,carp),c=c,wp=wp,cam=cam,nw=nw,**ek),'MP_EMISSIVE_COLOR')
+# gol: su birikebilen yüzey payı (GOLP). Otta ve yaprakta su sızar, göllenmez; yolda ve kumda yer yer (yg1, 05:53: çayır göle dönmüştü)
+def isikla(m,c,wp,cam,nw,yan='',carp='',gol='1.',**ek):
+    m.cik(m.h(TABAN,c=c,wp=wp,cam=cam),'MP_BASE_COLOR');m.cik(m.h((YUZEY%(yan,carp)).replace('GOLP',gol),c=c,wp=wp,cam=cam,nw=nw,**ek),'MP_EMISSIVE_COLOR')
