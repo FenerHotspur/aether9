@@ -32,7 +32,7 @@ d("YM = [yama(GX, GZ+7.8, 4.5, 1.12, 6/512, 2/256, 506/512, 126/256, 9, 3), yama
 # paça botun üstüne düşer: ağzı bileğin altındadır (ed4: bilekte büzülüp şalvar gibi duruyordu)
 d("AY = J['foot_l'][2]+3.5", "AY = J['foot_l'][2]-1.6"); d("[0, taban+4, J['foot_l'][2]+5, J['foot_l'][2]+9,", "[0, J['foot_l'][2]-3.2, J['foot_l'][2]-1.0, J['foot_l'][2]+6,")
 # ---- iş pantolonu bol iner; cepler kalçada; dokuma deseni renge değil kabartmaya
-d("[.9, .8, .7, 1.3, 1.7, 1.5, 1.4, 1.0, 1.1, 1.8, 1.1, .45]", "[.9, .8, 3.7, 4.0, 4.0, 4.1, 3.3, 2.3, 1.8, 1.7, .95, .45]")
+d("[.9, .8, .7, 1.3, 1.7, 1.5, 1.4, 1.0, 1.1, 1.8, 1.1, .45]", "[.9, .8, 4.3, 4.5, 3.0, 2.5, 2.1, 1.9, 1.8, 1.7, .95, .45]")
 d("kutu(s*(J['thigh_l'][0]+2.2), (J['thigh_l'][2]+J['calf_l'][2])/2+2, 5.0, 7.5, on*1.)", "kutu(s*(J['thigh_l'][0]+3.4), J['thigh_l'][2]-3, 4.6, 6.6, on*1., False)")
 d("kutu(-J['calf_l'][0]*1.02, (J['calf_l'][2]+J['foot_l'][2])/2+4, 3.6, 5.5, on*1.)", "[kutu(s_*8.2, J['pelvis'][2]-6, 5.4, 6.2, arka*1., False) for s_ in (1, -1)]")
 d("renk *= (1+.07*doku+.10*gurultu(p, .5, 8)+.10*kv)", "renk *= (1+.05*gurultu(p, 3.1, 9)+.10*gurultu(p, .5, 8)+.16*kv)")
@@ -71,7 +71,7 @@ d("P += n*(KS*kivrim(P)*(.95 if tam", """def kat(P, ince=1.):      # kumaşın g
             hat([s_*3.0, on_*8, Z('pelvis')-13], [J['calf_'+ka][0]*1.25, on_*8, Z('calf_'+ka)+13], 5., 3.6, .45, .6)
         bz = P[:, 2]; bc = (np.sign(P[:, 0]) == s_); q = P-J['calf_'+ka]; ac = np.arctan2(q[:, 0], -q[:, 1])
         y += bc*.34*np.exp(-((q[:, 2]+3)/7.)**2)*sirt((q[:, 2]+2.2*np.cos(ac)*np.sign(q[:, 1]))/3.7*ince+g1*1.2+g2*.3)*(np.abs(bz-Z('calf_'+ka)) < 22)      # diz: arkada toplanır
-        f = P-J['foot_'+ka]; y += bc*.62*np.clip((f[:, 2]+1.5)/3., 0, 1)*np.clip((15-f[:, 2])/9., 0, 1)*sirt((f[:, 2]+1.6*np.sin(np.arctan2(f[:, 0], -f[:, 1])+g1*2))/4.1*ince+g1*1.3)      # paça botun üstünde yığılır
+        f = P-J['foot_'+ka]; y += bc*.40*np.clip((f[:, 2]+1.5)/3., 0, 1)*np.clip((15-f[:, 2])/9., 0, 1)*sirt((f[:, 2]+1.6*np.sin(np.arctan2(f[:, 0], -f[:, 1])+g1*2))/4.1*ince+g1*1.3)      # paça botun üstünde yığılır
     a_ = np.arctan2(P[:, 0], -P[:, 1]); gv = np.abs(P[:, 0]) < 24; dz = P[:, 2]-BL-3.2
     y += gv*(.42*np.exp(-((dz-3.2)/4.2)**2)+.34*np.exp(-((dz+7)/3.6)**2))*sirt(a_*2.35*ince+g1*.7+g2*.35)*(np.linalg.norm(P-J['hand_l'], axis=1) > 14)*(np.linalg.norm(P-J['hand_r'], axis=1) > 14)      # kemerin üstünde ve altında büzgü
     return y
@@ -94,8 +94,8 @@ d("astar() if tam else", """def devrik():
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30); boy_ = 1.55-1.25*on_
-        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.35+2.7*on_
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); uc_ = max(0., 1-(min(th, 2*np.pi-th)-np.radians(9))/.85); yan = np.sign(np.sin(th))*on_*.62; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30); boy_ = 1.55-1.25*on_
+        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.5+2.9*uc_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
         m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
         for k in range(1, NB):
@@ -103,7 +103,7 @@ d("astar() if tam else", """def devrik():
             sat.append(p_ if u_ > .22 or f_ < .15 else p_+m2*(.22-u_))
         sat.append(son_-m_*.20); S_.append(sat)
     S_ = np.array(S_)
-    for _ in range(3): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
+    for _ in range(1): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
     uc = [S_[0].copy(), S_[-1].copy()]
     for e_, kk in ((0, 0), (1, -1)):
         for k in range(2, S_.shape[1]): c_, m_ = otur(S_[kk][k]); uc[e_][k] = c_+(S_[kk][k]-c_)*.1
