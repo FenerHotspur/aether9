@@ -167,7 +167,7 @@ void UA9PaperRound::Help()
 	Bike->Put(FTransform(FRotator(0.0, Yaw, 0.0), FVector(P.X * 100.0, P.Y * 100.0, Z + 4.0))); Wait = 0.f; GetWorld()->GetTimerManager().SetTimerForNextTick([this]() { Throw(); });
 }
 
-FString UA9PaperRound::State() const { return FString::Printf(TEXT("DAGITIM asama %d, kalan %d, dagitilan %u, sundurmada %u, siradaki %d, %.0f sn"), Stage, Left, FMath::CountBits(Got), FMath::CountBits(Good), Next(), Rode); }
+FString UA9PaperRound::State() const { return FString::Printf(TEXT("DAGITIM asama %d, kalan %d, dagitilan %d, sundurmada %d, siradaki %d, %.0f sn"), Stage, Left, FMath::CountBits(Got), FMath::CountBits(Good), Next(), Rode); }
 
 static FAutoConsoleCommandWithWorldAndArgs GA9Round(TEXT("a9.Dagitim"), TEXT("Gazeteci cocuk: a9.Dagitim basla | at | yap | durum | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
