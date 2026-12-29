@@ -122,13 +122,13 @@ d("astar() if tam else", """def devrik():
     G_ = np.concatenate([uc[0][None], S_, uc[1][None]]); V_ = [[b.verts.new(Vector(q)) for q in r_] for r_ in G_]
     for i in range(len(V_)-1):
         for k in range(len(V_[0])-1): b.faces.new((V_[i][k], V_[i+1][k], V_[i+1][k+1], V_[i][k+1]))
-    bmesh.update_edit_mesh(o.data); sik = lambda A, ax, m: np.concatenate([np.take(A, range(A.shape[ax]-1), ax)*(1-w)+np.take(A, range(1, A.shape[ax]), ax)*w for w in np.arange(m)/m]+[np.take(A, [A.shape[ax]-1], ax)], ax); globals()['DEVRIK'] = sik(sik(S_[:, 2:-1], 0, 8), 1, 4).reshape(-1, 3); globals()['DUCU'] = np.concatenate([sik(S_[:, -2], 0, 10), sik(S_[0, 2:-1], 0, 8), sik(S_[-1, 2:-1], 0, 8)]); globals()['GOVSC'] = sc_
+    bmesh.update_edit_mesh(o.data); sik = lambda A, ax, m: np.concatenate([np.take(A, range(A.shape[ax]-1), ax)*(1-w)+np.take(A, range(1, A.shape[ax]), ax)*w for w in np.arange(m)/m]+[np.take(A, [A.shape[ax]-1], ax)], ax); globals()['YUZEY9'] = sik(sik(S_, 0, 10), 1, 5).reshape(-1, 3); globals()['DEVRIK'] = sik(sik(S_[:, 2:-1], 0, 8), 1, 4).reshape(-1, 3); globals()['DUCU'] = np.concatenate([sik(S_[:, -2], 0, 10), sik(S_[0, 2:-1], 0, 8), sik(S_[-1, 2:-1], 0, 8)]); globals()['GOVSC'] = sc_
 _a = astar
 def astar(): _a(); devrik()
 astar() if tam else""")
 d("uzat(E_, lambda q: ic_(q, .1 if mr is None else .75)-no*(5. if mr is None else 2.6))", "uzat(E_, lambda q: ic_(q, .1 if mr is None else (.75 if no[2] > .5 else .95))-no*(5. if mr is None else 2.6 if no[2] > .5 else 1.7))")      # kol ağzının iç yüzü kısa ve içeride: uzunu kumaşı deliyor, gölgede kaldığı için koyu yırtık gibi görünüyordu (ed7)
 # yakanın kendisi biraz açık, kenarı dikişli; altındaki kumaşa gölgesi düşer
-d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = _m & (_g > .27); _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
+d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = cKDTree(YUZEY9).query(p, distance_upper_bound=.5)[0] < .17; _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
 h[YK_] = 0; boya(YK_*.35, (.30, .308, .304)); boya(cz(_k-1.0, .5)*YK_*.30, (.13, .135, .132)); _vz = p[:, 2]-(YAKA-13.2); FN_ = np.clip((np.clip(_vz, 0, 99)*.80+.9-np.abs(p[:, 0]-BM[0]))*2.5, 0, 1)*(_vz > 0)*(p[:, 1] < J['neck_01'][1]-1)*(~YK_)*(p[:, 2] < YAKA+3); h[:] = h*(1-FN_)+FN_*.05*np.sin(p[:, 0]*9); boya(FN_, (.52, .51, .47)); boya(FN_*np.clip(1-_vz*.10, 0, .5), (.20, .19, .17))
 boya(np.clip(1.25-_u/1.9, 0, 1)*(_m & ~YK_)*.62, (.075, .078, .078))
 for s_ in 'lr':      # koltuk altının dibi loştur

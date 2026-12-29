@@ -128,7 +128,7 @@ def PANO_SEKIL():
     z=KY9[0];yf=-.56/2+.004;KX=lambda px:(px-576)*KYS;KZ=lambda py:z+(805-py)*KYS
     H9=356*KYS+.010;p=Q(KX(576),yf-.0035,KZ(470)+0.);par('KyKagit','Kayit',p,n9,0,lambda:yer(lambda:res('ky_kag',(0,0,0),(1,0,0),(0,0,1),480*KYS,H9),*p,math.pi/2))      # 1 cm fazla: oyun kâğıdı 1 cm kaydırıp başa alır, fazlası iki çubuğun ardında kalır
     yer(lambda:[ku((KX(576),yf-.0065,KZ(y)),(500*KYS,.004,.0115),'celik',pah=.001,olc=.5) for y in(281,659)],-11.30,RKY[1],0.,math.pi/2)
-    for k,c in enumerate(('iz_kir','iz_mav')): p9=Q(KX(576),yf-.0042,KZ(440));par('KyIz%d'%k,'Rakam',p9,n9,0,lambda p9=p9,c=c:yer(lambda:res(c,(0,0,0),(1,0,0),(0,0,1),.01,.01),*p9,math.pi/2))
+    for k,c in enumerate(('iz_kir','iz_mav')): p9=Q(KX(576),yf-.0042-.0012*k,KZ(440));par('KyIz%d'%k,'Rakam',p9,n9,0,lambda p9=p9,c=c:yer(lambda:res(c,(0,0,0),(1,0,0),(0,0,1),.01,.01),*p9,math.pi/2))
     rn=np.random.RandomState(4)
     for k,yy in enumerate((RKY[0],RKY[2])):      # osiloskobun çizgisi: basınç algılayıcısının gürültüsü; oyun yüksekliğini akışa göre değiştirir
         zz=[z for z in ZS9][k];p9=np.array((-11.30,yy,0.))+P9R@np.array((0,yf-.0075,zz));X9=np.linspace(-.058,.058,59);Z9=.012*rn.normal(0,1,59)*(1-(X9/.062)**2);par('RkIz%d'%k,'Kayit',p9,n9,0,lambda p9=p9,Z9=Z9:yer(lambda:[q([(X9[i],0,Z9[i]-.0007),(X9[i+1],0,Z9[i+1]-.0007),(X9[i+1],0,Z9[i+1]+.0007),(X9[i],0,Z9[i]+.0007)],[bol('iz_yes',*t) for t in T4]) for i in range(58)],*p9,math.pi/2))
