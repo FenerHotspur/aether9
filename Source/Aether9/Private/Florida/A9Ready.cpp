@@ -61,7 +61,7 @@ int32 UA9Ready::State(int32 Row) const
 {
 	if (Row < 0 || Row >= Rows) { return Closed; } const TCHAR* Id = A9ReadyRows::Rows[Row].Id; if (!*Id) { return Closed; } const int32* V = Fact.Find(Id); return V ? *V : Waiting;
 }
-int32 UA9Ready::Percent() const { int32 N = 0; for (int32 i = 0; i < Rows; ++i) { N += State(i) == Done ? 1 : 0; } return FMath::RoundToInt(100.f * N / Rows); }
+int32 UA9Ready::Percent() const { int32 N = 0; for (int32 i = 0; i < Rows; ++i) { N += State(i) == Done ? 1 : 0; } return FMath::RoundToInt(100.f * N / static_cast<int32>(Rows)); }
 bool UA9Ready::Go() const { for (int32 i = 0; i < Rows; ++i) { if (State(i) != Done) { return false; } } return true; }
 
 FText UA9Ready::Words(int32 Row, int32 St)
