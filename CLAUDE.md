@@ -229,3 +229,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## The old town is the testing ground (owner, 2026-12-29 04:26)
 "Kabartmalı yüzey (POM) teste gerek yok eski şehir bizim test alanımız olsun herşeyi test et orada. Ve uygula geliştir. Orada radikal herşeyi yapabilirsin." New techniques are tried in the old town (with SILO-4) first, boldly and without asking; what works is developed and carried to the new map. Relief surfaces (`a9.Kabarti`) are simply on. A backup is made before every large experiment; the old town is not deleted. Moon and Mars protection, purchases and downloads are not lifted by this. His worry from 04:16 stays a rule: relief must never disturb the baked light (it moves only colour and bump, never the light map). iPhone face capture (Live Link Face) is cancelled (04:06).
+
+## Finish the new town (owner, 2026-12-29 04:45)
+"Yeni şehri mükemmel hale getir, yarım kalan işlerin hepsini tespit et ve bitir. Half-life Alyx AAA ışık, mekanikler, gameplay istiyorum senden. Full otonom yetki sende." No new building before the started ones are finished. Order and state: last table of `Documentation/EKSIKLER.md`; a row closes only with a frame from the game. Moon/Mars protection, purchases, menus, MAY and force-push rules are not lifted by this.

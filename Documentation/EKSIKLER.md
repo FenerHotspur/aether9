@@ -89,3 +89,23 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | UE5 Master Knowledge Database okundu (sahip, 29 Aralık 04:40) | `HIZ_KITABI.md` son bölüm | SIRADA: beş maddelik ölçüm listesi | uzaklık alanı, doku havuzu, PSO, AgX, videodan hareket |
 | SILO-4 su birikintisinin kenarında parlak beyaz çizgi; varil, dolap ve ilk yardım aletleri fazla karanlık; derz içinde kumlanma | sl6 kareleri, 29 Aralık 04:40 | SIRADA: eski şehir test alanı | kabartma ışığa dokunmadı (50,97 / 50,79) |
 | Sıradan videodan beden hareketi (sahip, 29 Aralık 04:42): Epic işaretsiz yakalama eklentisi | izin verildi | SIRADA: indir, RX 560X üstünde dene | kaynak: hakkı serbest 1960lar filmleri (tek tek kontrol) ve sahibin kendi çekimi; başkalarının YouTube videoları kullanılmaz |
+
+## YENİ ŞEHRİ BİTİR (sahip, 29 Aralık 2026 04:45: "Yeni şehri mükemmel hale getir, yarım kalan işlerin hepsini tespit et ve bitir. Half-life Alyx AAA ışık, mekanikler, gameplay istiyorum senden. Full otonom yetki sende.")
+Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alınan kareyle kapanır.
+
+| Sıra | Yarım iş | Eksiği | Durum |
+|---|---|---|---|
+| 1 | Oyunun açılışı: gazeteci çocuk | çıplak kol, sundurmaya düşen gazete, Earl'ün o sesle uyanması, şafak ışıkları | YAPILIYOR (iş 131) |
+| 2 | Eddie | yaka, yürüyüş paketi, konuşan yüz, göz | YAPILIYOR (iş 131) |
+| 3 | BAY 3 | koyu oyuklu duvar, motor, araba, boş duvarlar | YAPILIYOR (iş 131) |
+| 4 | Earl'ün evi ve çiftliği | yem kovası, posta kutusu, tulumba, bostan bir bir denenecek | YAPILIYOR (iş 131) |
+| 5 | İsmænd | dondurma satın alma ve yeme oyunda görülmedi | YAPILIYOR (iş 131) |
+| 6 | Garaj, siren odası, işçi kulübesi | telsizler, düz ışık, kutu eşyalar | YAPILIYOR (iş 131) |
+| 7 | Oyuncunun evi | yeniden pişiyor; radyo, eşyalar | YAPILIYOR (pişirme) |
+| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | varsayılan değer ve hız kararı, gerçek kumda deneme | SIRADA |
+| 9 | İlk görev baştan sona, tek koşu, sonra paketli | O1 | SIRADA |
+| 10 | Teslimden sonra: uyanış, telefon, montaj salonu | O4 | SIRADA |
+| 11 | Araç farları, stop, sinyal; park eden arabalar | O10 | SIRADA |
+| 12 | Yağmur, ıslak yol, gece kasabası | H7 | SIRADA |
+| 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
+| 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
