@@ -27,7 +27,7 @@ def isikla(m,c,wp,cam,nw,yan="",carp="",gol="1.",**ek):      # malzemenin ekledi
     if not yan and not carp and gol=="1.": return
     k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ.replace("GOLP",gol)+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
-b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
+b['isikla']=isikla;b.update(ZEMIN=dict.fromkeys(('Yaprak','KuruOt','Cim','Kum')),EVLI=False,YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
     if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=','KB_=','TEN=','YAN=')): exec(t,b);b['MA']=b['MA'] or __import__('collections').defaultdict(Bos)
