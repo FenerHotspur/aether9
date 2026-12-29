@@ -7,7 +7,7 @@ exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_ED_Kur'))
 import json,os
 KB=P+'Kaynak_Varliklar/Ekip/Beden/';FI='Insan';S=unreal.MaterialSamplerType;SM=unreal.MaterialShadingModel
 KISI=('A9_64',)
-SAC={'A9_64':(.052,.030,.017)}
+SAC={'A9_64':(.098,.056,.031)}      # sahibin resmi: orta kahve
 TC=unreal.TextureCompressionSettings
 @adim('Dokular')
 def _():
@@ -46,10 +46,10 @@ def _():
     m,wp,cam,cv=ortak('M_ED_Dis');bc=tex(m,'BC',ad,'Dis_BC',S.SAMPLERTYPE_COLOR);nw=m.n('VertexNormalWS');c=m.h('return T0.rgb*.42;',T0=(bc,'RGB'));m.cik(m.n('Constant',r=.3),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_METALLIC');isikla(m,c,wp,cam,nw);MA['Dis']=son(m)
     # SAÇ: gerçek saç ışığı (iki parıltı); yön, kartın boyudur. Küçük dokuda tel incelir: doluluk dokunun küçülmesine göre tamamlanır (ed5, 05:49: oyunda alnı açık görünüyordu; ed6, 06:41: yakında tel yerine boyalı parça gibiydi, yakında geçiş yumuşadı)
     m,wp,cam,cv=ortak('M_ED_Sac',two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.36);ms=tex(m,'Maske',ad,'Hair',S.SAMPLERTYPE_LINEAR_COLOR);rk=m.n('VectorParameter',parameter_name='Renk',default_value=unreal.LinearColor(.05,.03,.017,1));nw=m.n('VertexNormalWS')
-    m.cik(m.h('float2 p=Parameters.SvPosition.xy+float(View.StateFrameIndexMod8)*float2(32.665,11.815);float n=frac(52.9829189*frac(dot(p,float2(.06711056,.00583715))));float2 q=uv*2048.;float mp=max(0.,.5*log2(max(dot(ddx(q),ddx(q)),dot(ddy(q),ddy(q)))));return saturate((a*(1.+.45*max(0.,mp-1.))-.09)/.56)-n+.36;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,a=(ms,'A'),uv=m.n('TextureCoordinate')),'MP_OPACITY_MASK');m.cik(m.h('return normalize(float3((M0.b-.5)*1.5,0.,1.));',M0=(ms,'RGB')),'MP_NORMAL');      # saç ışığı modeli kenarı yumuşatılmamış basıyordu (ed8, 14:44): olağan ışık + kendi parıltısı
-    c=m.h('return R0.rgb*(.30+1.35*M0.b);',R0=rk,M0=(ms,'RGB'))
+    m.cik(m.h('float2 p=Parameters.SvPosition.xy+float(View.StateFrameIndexMod8)*float2(32.665,11.815);float n=frac(52.9829189*frac(dot(p,float2(.06711056,.00583715))));float2 q=uv*2048.;float mp=max(0.,.5*log2(max(dot(ddx(q),ddx(q)),dot(ddy(q),ddy(q)))));return saturate((a*(1.+.26*max(0.,mp-1.))-.10)/.62)-n+.36;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,a=(ms,'A'),uv=m.n('TextureCoordinate')),'MP_OPACITY_MASK');m.cik(m.h('return normalize(float3((M0.b-.5)*1.5,0.,1.));',M0=(ms,'RGB')),'MP_NORMAL');      # saç ışığı modeli kenarı yumuşatılmamış basıyordu (ed8, 14:44): olağan ışık + kendi parıltısı
+    c=m.h('float t=M0.b;float2 q=uv*float2(420.,2.5);float n=frac(sin(dot(floor(q),float2(12.99,78.23)))*43758.5);return R0.rgb*(.16+1.55*t*t+.45*t)*(.72+.56*n)*lerp(float3(1,1,1),float3(1.18,1.02,.86),smoothstep(.55,.95,t));',R0=rk,M0=(ms,'RGB'),uv=m.n('TextureCoordinate'))      # kök ve alt tel koyu, üstteki tel açık ve sıcak
     m.cik(m.n('Constant',r=.52),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
-    isikla(m,c,wp,cam,nw,yan='yan_=am*c*.25;');MA['Sac']=son(m)
+    isikla(m,c,wp,cam,nw,yan='yan_=am*c*.18;');MA['Sac']=son(m)
 def ornek(ad,y,ana):
     n='MI_ED_%s_%s'%(ad,y);yol=G+FI+'/'+n;mi=eal.load_asset(yol) if eal.does_asset_exist(yol) else at.create_asset(n,G+FI,unreal.MaterialInstanceConstant,unreal.MaterialInstanceConstantFactoryNew());mel.set_material_instance_parent(mi,MA[ana])
     d={'Deri':dict(BC='Yuz_BC',N='Yuz_N',SR='Yuz_SRMF'),'El':dict(BC='El_BC',N='El_N',SR='El_SRMF'),'Tulum':dict(BC='Tulum_BC',N='Tulum_N'),'Yama':dict(BC='Yama'),'GozL':dict(BC='GozL'),'GozR':dict(BC='GozR'),'Dis':dict(BC='Dis_BC')}.get(y)

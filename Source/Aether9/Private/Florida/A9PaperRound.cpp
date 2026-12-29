@@ -207,6 +207,9 @@ void UA9PaperRound::Ride(float Dt)
 		if (Pause > 1.2f && FMath::Abs(Off) < 6.0) { UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus: %s onunde, %.1f m, bakis farki %.1f"), A9Round::Homes[House].Who, FVector2D::Distance(Spot, A9Round::Homes[House].Aim), Off); Press(true); bPressed = true; Pause = -4.5f; }
 		return;
 	}
+	// Takılan binici, gerçek oyuncu gibi, frene basıp iki adım geri gelir ve yeniden dener.
+	static float Held = 0.f; Held = Held < 0.f ? Held + Dt : V < 0.25 ? Held + Dt : 0.f; if (Held > 4.f) { Held = -2.2f; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus: takildi, geri geliyor, %.1f %.1f"), Spot.X, Spot.Y); }
+	if (Held < 0.f) { Send(EKeys::Gamepad_LeftX, 0.5 + Tremble); Send(EKeys::Gamepad_RightTriggerAxis, 0.0); Send(EKeys::Gamepad_LeftTriggerAxis, 0.8); return; }
 	double Ahead = 1.8 + 0.8 * V; int32 k9 = Leg; FVector2D To = On; while (Ahead > 0.0) { const double Gap = FVector2D::Distance(To, P2(k9)); if (Gap >= Ahead) { To += (P2(k9) - To).GetSafeNormal() * Ahead; break; } Ahead -= Gap; To = P2(k9); if (k9 == N - 1 || Way[k9].House >= 0) { break; } ++k9; }
 	const FVector2D T = (To - Spot).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); double Want = FMath::Abs(Turn) > 0.35 ? FMath::Min(Way[Leg].Fast, 2.0) : Way[Leg].Fast; if (Leg < N - 1 && Left_ < 12.0) { Want = FMath::Min(Want, FMath::Max(Way[Leg + 1].Fast, 1.8)); } if (House >= 0) { Want = FMath::Min(Want, 0.7 + 0.5 * Left_); }
 	const double Stick = FMath::Clamp(Turn * 1.0, -0.9, 0.9); Send(EKeys::Gamepad_LeftX, FMath::Abs(Stick) > 0.01 ? Stick + Tremble : 0.0); Send(EKeys::Gamepad_RightTriggerAxis, FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0)); Send(EKeys::Gamepad_LeftTriggerAxis, V > Want + 0.8 ? 0.35 : 0.0);

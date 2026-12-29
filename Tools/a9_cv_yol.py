@@ -24,7 +24,7 @@ for A9,B9 in zip(UC,UC[1:]):
     for a,b in zip(A9,B9): boru([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t-.95*4*t*(1-t)) for t in np.linspace(0,1,11)],.007,'koyu',4)
 # posta kutuları: yolun kenarında, komşuların ağzında
 def pk(X,Y_,a): x,y=L(X,Y_);z=direk9(x,y,1.02);ku((x,y,z+1.03),(.16,.50,.05),'eski',don(a),olc=1.);yer(posta,x,y,z+1.055,a)
-pk(-478.,-923.4,0.);pk(-346.9,-1052.,math.pi/2);pk(-358.0,-1168.,-math.pi/2)
+pk(-473.2,-923.4,0.);pk(-346.9,-1047.2,math.pi/2);pk(-358.0,-1163.2,-math.pi/2)      # bahçe ağzının kenarı, çit direğinin yanı (gz6, 29 Aralık 14:55: ortadaydılar, gazeteci çocuk çarpıyordu)
 def cit9(P):      # dikenli tel çit, köşeden köşeye
     for (Xa,Ya),(Xb,Yb) in zip(P,P[1:]):
         n=max(1,round(math.hypot(Xb-Xa,Yb-Ya)/3.4));Q=[L(Xa+(Xb-Xa)*k/n,Ya+(Yb-Ya)*k/n) for k in range(n+1)];Z=[direk9(*p) for p in Q]
@@ -35,11 +35,11 @@ yaz('CvDirek')
 # ---- üç komşu: A iki odalı ahşap ev ve mısır tarlası, B narenciye bahçesi ve römork, C balıkçı: tersine çevrilmiş sandal, ağ askısı
 def pen9(x0,z0,w9,h9,y,s,isikli=False):
     ku((x0,y+s*.02,z0),(w9+.16,.03,h9+.16),'dograma',olc=1.);ku((x0,y+s*.032,z0),(w9,.012,h9),'koyu',pah=0.);[ku((x0+t*w9*.24,y+s*.040,z0+.0),(w9*.40,.006,h9*.96),'aski',pah=0.) for t in(-1,1)];ku((x0,y+s*.046,z0),(w9,.02,.035),'dograma',olc=1.);ku((x0,y+s*.046,z0),(.03,.02,h9),'dograma',olc=1.)
-def ev9(ad,wx,wy,renk):      # kendi ekseninde: ön -y
+def ev9(ad,wx,wy,renk,kapi='eski'):      # kendi ekseninde: ön -y
     n=len(V);z0=.0;x0,x1,y0,y1=kutev(0,0,wx,wy,2.75,4.15,renk,1.6 if renk!='boz' else 2.9,1.6 if renk!='boz' else 2.54,.55)
     for x in np.linspace(x0+.2,x1-.2,4):
         for y in(y0+.2,0,y1-.2): ku((x,y,.22),(.34,.34,.66),'tugla' if ad!='C' else 'beton',olc=.8)
-    ku((0,0,.50),(wx,wy,.12),'eski',olc=1.4);ku((-.6,y0-.02,.55+1.02),(1.0,.05,2.12),'dograma',olc=1.);ku((-.6,y0-.045,.55+1.0),(.84,.03,2.0),'eski',olc=1.4);pen9(1.15,.55+1.45,.8,1.1,y0,-1);pen9(-1.9 if wx>5.6 else 2.1,.55+1.45,.7,1.1,y0,-1) if wx>5.6 else None
+    ku((0,0,.50),(wx,wy,.12),'eski',olc=1.4);ku((-.6,y0-.02,.55+1.02),(1.0,.05,2.12),'dograma',olc=1.);ku((-.6,y0-.045,.55+1.0),(.84,.03,2.0),kapi,olc=1.4);[ku((-.6+s*.19,y0-.064,.55+z9),(.27,.012,h9),kapi,olc=1.) for s in(-1,1) for z9,h9 in((.42,.56),(1.02,.40),(1.62,.50))];tor((-.27,y0-.06,1.53),(0,-1,0),[(0,.012),(.03,.012),(.032,.028),(.055,.026),(.066,0)],'celik',10);pen9(1.15,.55+1.45,.8,1.1,y0,-1);pen9(-1.9 if wx>5.6 else 2.1,.55+1.45,.7,1.1,y0,-1) if wx>5.6 else None
     for s,x in((1,x1),(-1,x0)): ku((x+s*.02,-.4,.55+1.45),(.03,.96,1.26),'dograma',olc=1.);ku((x+s*.034,-.4,.55+1.45),(.012,.8,1.1),'koyu',pah=0.);ku((x+s*.044,-.4,.55+1.45),(.02,.8,.035),'dograma',olc=1.)
     # sundurma
     ku((0,y0-.85,.46),(wx*.8,1.7,.08),'eski',olc=1.4);[ku((s*wx*.37,y0-1.6,.55+1.0),(.10,.10,2.2),'eski',olc=1.4) for s in(-1,1)];cati9(-wx*.43,wx*.43,y0-1.95,2.62,y0,3.12,'oluk');[ku((-.6,y0-1.85-.28*k,.34-.17*k),(1.1,.28,.05),'eski',olc=1.4) for k in range(2)]
@@ -47,10 +47,10 @@ def ev9(ad,wx,wy,renk):      # kendi ekseninde: ön -y
 def koyev(ad,X,Y_,yon,fn):      # yon: ön yüzün baktığı dünya yönü (derece, 0 doğu, 90 güney)
     x,y=L(X,Y_);z=min(kot(x+a,y+b) for a in(-3,3) for b in(-3,3));a=math.radians(yon);dx,dy=-math.cos(a),math.sin(a);yer(fn,x,y,z,math.atan2(dy,dx)+math.pi/2)
 def koltuk(): ku((0,0,.42),(.55,.52,.05),'eski',olc=1.4);[boru([(a*.25,b*.24,0),(a*.25,b*.24,.42 if b<0 else 1.0)],.018,'eski',6) for a in(-1,1) for b in(-1,1)];[ku((0,.24,.60+.14*k),(.5,.02,.08),'eski',olc=1.) for k in range(3)]
-koyev('A',-478.,-898.,270.,lambda:(ev9('A',6.2,5.0,TH if 0 else 'boz'),yer(koltuk,1.6,-3.4,.50,.2)));x,y=L(-489.,-896.);tor((x,y,kot(x,y)),(0,0,1),[(0,1.0),(.02,1.02),(1.7,1.02),(2.0,.9),(2.35,.1),(2.36,0)],'oluk',24)      # yağmur suyu sarnıcı
+koyev('A',-478.,-898.,270.,lambda:(ev9('A',6.2,5.0,'boyaA','kirmizi'),yer(koltuk,1.6,-3.4,.50,.2)));x,y=L(-489.,-896.);tor((x,y,kot(x,y)),(0,0,1),[(0,1.0),(.02,1.02),(1.7,1.02),(2.0,.9),(2.35,.1),(2.36,0)],'oluk',24)      # yağmur suyu sarnıcı
 yaz('CvKomsuA')
 def romork(): ku((0,0,.78),(1.7,3.4,.08),'eski',olc=1.4);[ku((s*.85,0,1.02),(.04,3.4,.40),'eski',olc=1.4) for s in(-1,1)];ku((0,1.7,1.02),(1.7,.04,.40),'eski',olc=1.4);[tor((s*.98,.4,.38),(s,0,0),[(-.08,.0),(-.08,.36),(.08,.36),(.081,.18),(.05,0)],'koyu',20) for s in(-1,1)];boru([(0,-1.7,.70),(0,-3.1,.42)],.04,'pas',8);[tor((rg.uniform(-.7,.7),rg.uniform(-1.5,1.5),.80),(0,0,1),[(0,0),(.001,.18),(.26,.22),(.27,.20),(.18,.19),(.1801,0,'kum')],'eski',12) for _ in range(6)]
-koyev('B',-318.,-1052.,180.,lambda:ev9('B',5.4,4.6,'boz'));yer(romork,*L(-326.,-1039.),kot(*L(-326.,-1039.)),.4);yaz('CvKomsuB')
+koyev('B',-318.,-1052.,180.,lambda:ev9('B',5.4,4.6,'boyaB','yaprak'));yer(romork,*L(-326.,-1039.),kot(*L(-326.,-1039.)),.4);yaz('CvKomsuB')
 def sandal():      # ters çevrilmiş sandal, iki sehpa üstünde: tekne kesitleri
     Q=[]
     for t in np.linspace(-1,1,13): w9=.68*(1-abs(t)**2.6)+.02;h9=.52*(1-.35*abs(t)**3);Q.append([(w9*math.cos(a)*(1 if 1 else 0),t*2.2,.62+h9*math.sin(a)**.8) for a in np.linspace(0,math.pi,11)])
@@ -63,7 +63,7 @@ def ag():      # ağ askısı: iki direk, bir sırık, sarkan ağ
     for k in range(34): x=-1.9+3.8*k/33;boru([(x,.03*math.sin(k),2.06),(x+.10*math.sin(k*1.7),.10*math.sin(k*.9),1.2),(x+.16*math.sin(k*2.3),.16*math.sin(k*.6),.45+.15*math.sin(k*.8))],.0035,'koyu',3)
     for j in range(9): boru([(-1.9+3.8*t,.08*math.sin(9*t+j),2.0-.17*j-.10*math.sin(5*t+j)) for t in np.linspace(0,1,14)],.003,'koyu',3)
     [tor((-1.7+.55*k,.1,.42),(1,0,0),[(0,0),(.01,.05),(.09,.05),(.10,0)],'kum',8) for k in range(7)]
-koyev('C',-391.,-1170.,0.,lambda:ev9('C',5.2,4.6,'boz'));yer(sandal,*L(-380.,-1182.),kot(*L(-380.,-1182.)),.7);yer(ag,*L(-378.,-1157.),kot(*L(-378.,-1157.)),1.2);yaz('CvKomsuC')
+koyev('C',-391.,-1170.,0.,lambda:ev9('C',5.2,4.6,'boyaC','mavibez'));yer(sandal,*L(-380.,-1182.),kot(*L(-380.,-1182.)),.7);yer(ag,*L(-378.,-1157.),kot(*L(-378.,-1157.)),1.2);yaz('CvKomsuC')
 # ---- verandanın sineklik teli: çerçevelerin arası; ince tel, uzaktan yalnız bir gölgedir
 T1=[(0,1),(1,1),(1,0),(0,0)]
 for a,b in zip(DX,DX[1:]):

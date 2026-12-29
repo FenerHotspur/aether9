@@ -27,6 +27,12 @@ c,hh=tugla();koy('tugla',2,1026,c,220,hh,.8)
 L9=[isiksiz(kes('05_tulumba_aletler',*c9,508,127),50) for c9 in((982,556,1258,588),(982,610,1258,642),(982,662,1258,694))];L9=[t9*(118/t9.mean()) for t9 in L9];t=np.vstack([L9[0],L9[1][:,::-1],L9[2],L9[0][::-1,::-1]])[:508];koy('eski',514,1026,t*(1+.05*gr(508,508,1.4))[...,None],215,ayr(t,1.,6)*10.,.9)
 koy('toprak',1026,1026,duz((92,70,50),508,508)*(1+.12*gr(508,508,3)+.10*gr(508,508,12)+.06*gr(508,508,1))[...,None],235,gr(508,508,3)*5,1.6)
 for i9,(ad,c,p) in enumerate((('dograma',(224,221,210),150),('beton',(160,156,146),220),('celik',(150,154,156),110),('pas',(112,70,50),190),('koyu',(34,34,35),170),('ampul',(255,232,180),12),('kirmizi',(176,40,34),120),('yaprak',(86,122,60),200),('kum',(176,160,126),230),('aski',(226,226,222),215),('mavibez',(92,120,150),225),('bezk',(170,80,66),225))): w_=252;koy(ad,1538+256*(i9%2) if i9<4 else 2050+256*((i9-4)%4),1026+256*(i9//2) if i9<4 else 900+256*((i9-4)//4),duz(c,w_,w_)*(1+.05*gr(w_,w_,30)+.025*gr(w_,w_,1.4))[...,None],p)
+# komşuların boyası: her evin kendi solmuş rengi; boyası kalkan yerde altından sahibin resmindeki boz tahta (04) görünür. Rastgele sayı sırası korunur ki öteki yüzeyler değişmesin.
+rg_=rg;rg=np.random.default_rng(77);bz_=cv2.resize(A[2:894,2050:3070,:3].astype('f'),(1020,1020))
+for k9,(ad,c9_,es) in enumerate((('boyaA',(170,184,158),1.35),('boyaB',(214,196,146),1.6),('boyaC',(150,172,180),1.15))):
+    c,hh,dk=bind(1020,1020,c9_);n9=cv2.GaussianBlur(rg.normal(0,1,(1020,1020)).astype('f'),(0,0),sigmaX=46,sigmaY=5);n9/=n9.std();n8=cv2.GaussianBlur(rg.normal(0,1,(1020,1020)).astype('f'),(0,0),sigmaX=12,sigmaY=1.4);n8/=n8.std();kal=np.clip((n9+.7*n8-es)/.18,0,1);sol=1+.05*n9.clip(-2,2)-.05*np.clip(cv2.GaussianBlur(kal,(0,0),9),0,1)
+    c=c*sol[...,None]*(1-kal[...,None])+bz_*1.25*kal[...,None];koy(ad,2+1024*k9,1600,c,190+30*kal,hh-1.0*kal,1.6)
+rg=rg_
 cv2.imwrite(K+'T_FL_Cv.png',A[:2048] if 0 else A,[cv2.IMWRITE_PNG_COMPRESSION,4]);j=s_.index('# ================ biçimler');k=s_.index('# ---- kabuk');exec(s_[j:k]);exec(d_[d_.index('def yaz(ad)'):d_.index('X0,X1,Y0,Y1,H=')])
 def yuz9(P,ad,bw,bh,o,u,v,kr=None):      # düz çokgen: doku metreyle döşenir (köşeler dışarıdan saat yönünün tersine)
     o,u,v=map(lambda z:np.array(z,float),(o,u,v));UV=[(float((np.array(p)-o)@u)/bw,float((np.array(p)-o)@v)/bh) for p in P];a=math.floor(min(x for x,_ in UV)+1e-6);b=math.floor(min(y for _,y in UV)+1e-6);q(P,[bol(ad if isinstance(ad,str) else ad[int(a)%2],x-a,1-(y-b)) for x,y in UV])

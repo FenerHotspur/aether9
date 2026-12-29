@@ -55,3 +55,6 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **Eddie yol kenarında belirirken 0,7 sn donma.** Modeli önceden yüklenmiyordu. Düzeltildi, ölçülecek.
 - **Kumda ayak izi, gece ağaç rengi: kapandı** (iz3).
 - **29.12 14:22 Sekiz Florida klasörü pakete girmiyordu** (Bisiklet, Defter, Gazete, Insan, Ismaend, Izler, Posta, RadyoAlici): kod bunları adıyla yükler, editörde bulunur, pakette bulunmaz. v46'da dondurma, gazete, posta kutusu ve radyo modelleri eksik kalmış olmalı. Düzeltme: `Config/DefaultGame.ini`; kapı: `Tools/a9_standart.py` kural 9 artık paketi durdurur. v47'de sınanacak.
+- **29.12 14:46 Çubuğun ilk %43'ü ölüydü** (yeni harita, yürüyüş, araba, bisiklet, motosiklet): ölü bölge hem kumanda kodunda hem haritanın kendi tuşlarında kesiliyordu. Ölçüm: bakış 0,43 değerinde donuyordu (gz6). Düzeltildi: ikinci kesinti kalktı. Sonuç: gazeteci ilk gazeteyi gerçek çubukla sundurmaya attı. Ay'ın kodu değişmedi.
+- **29.12 14:55 Üç komşunun posta kutusu bahçe yolunun ortasındaydı**; kapı direğinin yanına alındı.
+- **29.12 14:50 Üç komşu ev kümesin tahtasıyla kaplıydı** ve yanmış görünüyordu: her birine kendi solmuş boyası, panelli kapı ve tokmak verildi. Oyunda görülecek (km1).
