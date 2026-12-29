@@ -24,7 +24,7 @@
 #include "Materials/MaterialParameterCollectionInstance.h"
 #include "Sound/SoundWave.h"
 
-static TAutoConsoleVariable<float> GContact(TEXT("a9.TemasGolge"), 0.f, TEXT("Yeni haritada gunesin ince temas golgesi, ekran boyunun payi: 0 kapali, 0.03 olagan. Laptopta olculene kadar kapali"));
+static TAutoConsoleVariable<float> GContact(TEXT("a9.TemasGolge"), 0.03f, TEXT("Yeni haritada gunesin ince temas golgesi, ekran boyunun payi: 0 kapali, 0.03 olagan. Laptopta olculene kadar kapali"));
 DEFINE_LOG_CATEGORY_STATIC(LogA9Hava, Log, All);
 
 AA9Sky::AA9Sky()
