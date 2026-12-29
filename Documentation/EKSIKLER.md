@@ -127,3 +127,4 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | Z8 | Bant sürücü, delikli kart okuyucu, operatör sandalyesi (CTRL 058-060) | sahip 11:12 | BEKLİYOR: DANUBE bilgisayar odası; kart destesi okuyucuya konur, bant döner, makine Mavi Tuna'yı çalar |
 | Z9 | Çizim masası, pafta dolabı, pafta tüpleri (ENG 061-063) | sahip 11:16 | BEKLİYOR: 007 laboratuvarın çizim odası; masa çarkla eğilir, cetvel telde kayar, çekmeceden çıkan pafta masaya serilip okunur |
 | Z10 | Eddie arızalı kamyondan inip damına sıçrıyor, sürekli inip biniyor | sahip 11:16 | DÜZELTİLDİ, iş 142'de sınanıyor: araç zemin sayılmaz, kamyon 4 saniye durmadan inmez |
+| Z11 | Osiloskop arabası, güç kaynağı ve ölçü aleti, havya takımı (LAB 064-066) | sahip 11:24 | BEKLİYOR: 007 laboratuvarın elektronik ayar tezgâhı; güç düğmesi gerçek gerilimi verir, ölçü aletinin ibresi ve osiloskopun çizgisi ona göre oynar, havya ısınınca kopuk tel lehimlenir |

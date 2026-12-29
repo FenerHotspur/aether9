@@ -31,5 +31,13 @@
   "SM_A9_SPACE_089_Halka": 6956.617,
   "SM_A9_SPACE_089_Kapak1": 0.317,
   "SM_A9_SPACE_089_Kapak2": 0.317
- }
+ },
+ "agirlik_kg": 60.0,
+ "agirlik_kaynak": "tahmin",
+ "teknik": "Sekiz bölmeli kauçuklu bez boru, iki doldurma supabı, bir tahliye, sekiz alt kolon, çevrede can halatı",
+ "olcu_kaynak": "iç çap kapsülün 3,91 m çapına göre (Smithsonian); boru kalınlığı tahmin",
+ "paket": "Havası boşaltılmış, katlanmış, bez torbada; helikopterden atılır",
+ "roket": "Roketle gitmez: kurtarma gemisinin ve helikopterin malzemesidir",
+ "ay": "Ay yüzeyinde kullanılmaz: dönen kapsülü suda yüzdürür",
+ "hareket": "Supap kapakları çevrilir; şişme ve boşalma oyun kodunda"
 }
