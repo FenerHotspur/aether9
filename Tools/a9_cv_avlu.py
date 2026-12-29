@@ -84,9 +84,8 @@ for r in range(6):      # toprak sırtlar: 1,7 m arayla
 PMX,PMY=5.2,7.4;zp=kot(PMX,PMY);ku((PMX,PMY,zp+.05),(.75,.75,.24),'beton',olc=1.)
 def tulumba():      # dökme demir el tulumbası (05); kolu ayrı parça, oyunda çalışır
     tor((0,0,.17),(0,0,1),[(0,.0),(.001,.15),(.022,.15),(.030,.08),(.05,.075),(.09,.085),(.12,.055),(.16,.055),(.18,.075),(.20,.075),(.22,.055),(.56,.055),(.58,.078),(.78,.082),(.80,.11),(.825,.11),(.826,.02),(.90,.018)],'koyu',22);[boru([(.12*math.cos(a),.12*math.sin(a),.18),(.055*math.cos(a),.055*math.sin(a),.29)],.014,'koyu',6) for a in np.arange(4)*1.57+.4];boru([(0,-.06,.83),(0,-.16,.86),(0,-.23,.84),(0,-.26,.74)],.036,'koyu',12);boru([(0,.07,.96),(0,.13,1.05),(0,.12,1.14)],.020,'koyu',8)
-yer(tulumba,PMX,PMY,zp,0.)
+# tulumba ve kova artık ayrı, yakından yapılmış modeller (Tools/a9_cv_alet.py, 29 Aralık): A9Farmhouse yerine koyar
 def kova(): tor((0,0,0),(0,0,1),[(0,0),(.001,.105),(.27,.15),(.28,.158),(.281,.146),(.02,.10),(.0201,0)],'celik',24)
-yer(kova,PMX,PMY-.27,zp+.17)
 for x,y in((8.6,9.),(8.6,15.)): z=kot(x,y);boru([(x,y,z-.4),(x,y,z+2.05)],.05,'eski',8);ku((x,y,z+1.95),(1.1,.07,.07),'eski',olc=1.)
 for dx in(-.45,0.,.45): boru([(8.6+dx,9.+t*6.,kot(8.6,9.+t*6)*1.+1.98-.28*math.sin(t*math.pi)) for t in np.linspace(0,1,9)],.003,'celik',4)
 for k9,(t0,w9,h9,ad) in enumerate(((.14,1.5,1.15,'aski'),(.46,.55,.62,'mavibez'),(.60,.55,.62,'bezk'),(.74,.9,.5,'aski'))):      # çamaşır: sahibinin iki gömleği ve bir çarşaf

@@ -31,6 +31,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Farm, Log, All);
 
 namespace A9Farm
 {
+	constexpr double RodUp = -6.9;      // cm: kolun ucu kalkınca ön ucu, onunla mil iner
 	const FVector Pump(520.0, -740.0, -62.0), Feed(-1240.0, 30.0, -60.0), Bed(-1450.0, 1175.0, -55.0), Paper(560.0, 12520.0, 60.0);      // tulumba, kümesin kapısı, bostanın ucu, posta kutusu
 	constexpr float Boils = 24.f;      // orta alevde bir demlik suyun kaynaması gerçekte dakikalar sürer; burada 24 sn: oyunun saati 12 kat hızlıdır (KABUL)
 	USoundWave* Wave(const FString& Name)
@@ -75,7 +76,7 @@ void AA9Farmhouse::BeginPlay()
 	Super::BeginPlay();
 	PHammer = Find(TEXT("Tokmak")); PPot = Find(TEXT("Demlik")); PCup = Find(TEXT("Kupa")); PSpout = Find(TEXT("SuTulumba"));
 	const TCHAR* const H[4] = { TEXT("CalarSaat"), TEXT("CalarDakika"), TEXT("SaatAkrep"), TEXT("SaatYelkovan") }; for (int32 k = 0; k < 4; ++k) { Hand[k] = Find(H[k]); Knob[k] = Find(*FString::Printf(TEXT("Gaz%d"), k)); if (Comps.IsValidIndex(Hand[k])) { Comps[Hand[k]]->SetCollisionEnabled(ECollisionEnabled::NoCollision); } }
-	Lever = Thing(TEXT("SM_FL_CvTulumbaKol"), A9Farm::Pump + FVector(0.0, -12.0, 114.0)); Thing(TEXT("SM_FL_CvYemKova"), A9Farm::Feed + FVector(28.0, 10.0, 0.0));
+	if (UStaticMeshComponent* P = Thing(TEXT("SM_CV_TulGovde"), A9Farm::Pump)) { P->SetCollisionProfileName(TEXT("BlockAll")); } Lever = Thing(TEXT("SM_CV_TulKol"), A9Farm::Pump + FVector(0.0, -12.0, 114.0)); Rod = Thing(TEXT("SM_CV_TulMil"), A9Farm::Pump + FVector(0.0, 0.0, 114.4)); Thing(TEXT("SM_CV_Kova"), A9Farm::Pump + FVector(0.0, 27.3, 17.0)); Thing(TEXT("SM_CV_KovaYem"), A9Farm::Feed + FVector(28.0, 10.0, 0.0));
 	Wet = NewObject<UInstancedStaticMeshComponent>(this); Wet->SetupAttachment(Body); Wet->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/AgirKurtarma/SM_AK_Damla.SM_AK_Damla"))); Wet->SetCollisionEnabled(ECollisionEnabled::NoCollision); Wet->SetCastShadow(false); Wet->SetMobility(EComponentMobility::Movable);
 	Wet->RegisterComponent();
 
@@ -199,8 +200,9 @@ void AA9Farmhouse::Tick(float Dt)
 	if (StrokeT >= 0.f)
 	{
 		StrokeT += Dt; const double A = StrokeT < 0.55f ? FMath::SmoothStep(0.f, 0.55f, StrokeT) : 1.0 - FMath::SmoothStep(0.55f, 1.0f, StrokeT); if (Lever) { Lever->SetRelativeRotation(FRotator(0.0, 0.0, 34.0 * A)); }
+		if (Rod) { Rod->SetRelativeLocation(A9Farm::Pump + FVector(0.0, 0.0, 114.4 + A9Farm::RodUp * A)); }      // mil kolun ucuyla kalkar, dik kalır
 		const bool bWater = Strokes > 2 && StrokeT > 0.20f && StrokeT < 0.95f; if (Comps.IsValidIndex(PSpout) && Comps[PSpout]->IsVisible() != bWater) { Comps[PSpout]->SetVisibility(bWater); if (bWater) { Hear(TEXT("CvFiskir"), Comps[PSpout]->Bounds.Origin, 0.8f); Bucket = FMath::Min(Bucket + 1, 6); } }
-		if (StrokeT >= 1.05f) { StrokeT = -1.f; if (Lever) { Lever->SetRelativeRotation(FRotator::ZeroRotator); } }
+		if (StrokeT >= 1.05f) { StrokeT = -1.f; if (Lever) { Lever->SetRelativeRotation(FRotator::ZeroRotator); } if (Rod) { Rod->SetRelativeLocation(A9Farm::Pump + FVector(0.0, 0.0, 114.4)); } }
 	}
 }
 

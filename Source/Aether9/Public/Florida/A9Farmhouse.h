@@ -60,7 +60,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<AA9Handy>> Spots;
 	UPROPERTY(Transient) TObjectPtr<class AA9Flock> Flock;
 	UPROPERTY(Transient) TObjectPtr<class AA9Paper> News;
-	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lever;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lever; UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rod;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Gas;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Pot;
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> Wet;
