@@ -338,14 +338,16 @@ void AA9Walker::Tick(float Dt)
 	{ double Best = 0.90; for (const FHitResult& H : Hits) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const double Near = FVector::DotProduct((G->GetActorLocation() - A).GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; } }
 	// Fizik sorgusu bu kutuları kaçırıyor (dondurma levhası, posta kutusu, yemlik: 29 Aralık, is4: 95 cm önde, bakışın tam üstünde, yine de boş). Hesap kendi geometrimizle: bakış çizgisi kutudan geçiyor mu, geçmiyorsa ne kadar yakın. Önündeki duvarın arkası alınmaz.
 	{
-		const FVector Ray = (B - A).GetSafeNormal(); double Best = 1.0e9; const double Wall = Hits.Num() && Hits.Last().bBlockingHit ? Hits.Last().Distance + 40.0 : 240.0;
+		const FVector Ray = (B - A).GetSafeNormal(); double Best = 1.0e9;
 		for (TActorIterator<AA9Handy> It(GetWorld()); It; ++It)
 		{
 			if (!It->Box || It->Box->GetCollisionEnabled() == ECollisionEnabled::NoCollision) { continue; }
 			const FVector To = It->GetActorLocation() - A; const double Along = FVector::DotProduct(To, Ray); if (Along < 8.0 || To.SizeSquared() > 90000.0) { continue; }
 			const FTransform X = It->Box->GetComponentTransform(); const FVector E = It->Box->GetUnscaledBoxExtent(), L = X.InverseTransformPosition(A + Ray * Along);      // bakışın kutuya en yakın noktası, kutunun ekseninde
 			const FVector Out(FMath::Max(FMath::Abs(L.X) - E.X, 0.0), FMath::Max(FMath::Abs(L.Y) - E.Y, 0.0), FMath::Max(FMath::Abs(L.Z) - E.Z, 0.0)); const double Miss = Out.Size(), Near = FMath::Max(Along - E.GetMax(), 0.0);
-			if (Miss > 4.0 + 0.06 * Along || Near > FMath::Min(Wall, 230.0)) { continue; }
+			if (Miss > 4.0 + 0.06 * Along || Near > 230.0) { continue; }
+			// Arada gerçek bir duvar var mı: ince çizgi, modelin kendi üçgenleriyle. Kümesin çiti kutu olarak çarpıyordu, arasından uzanılamıyordu (cv7, 05:48).
+			{ FHitResult Mid; FCollisionQueryParams Qm(SCENE_QUERY_STAT(A9Uzan), true, this); if (GetWorld()->LineTraceSingleByChannel(Mid, A, It->GetActorLocation(), ECC_Visibility, Qm) && Mid.GetActor() != *It && Mid.Distance < To.Size() - E.GetMax() - 40.0) { continue; } }
 			const double Rank = Miss * 4.0 + FVector::Dist(To, Ray * Along) + Along * 0.05; if (Rank < Best) { Best = Rank; Look = *It; }
 		}
 		if (Look.IsValid()) { return; }

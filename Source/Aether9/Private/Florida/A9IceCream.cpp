@@ -79,7 +79,7 @@ void AA9Treat::Tick(float Dt)
 		if (Mouth >= 0.62f) { Mouth = -1.f; }
 	}
 	// Sağ elde, göğüs hizasında; ısırırken ağza gelir. Yürürken gövdeyle hafif oynar.
-	const double Speed = FMath::Min(W->GetVelocity().Size2D() / 300.0, 1.0), K = FMath::SmoothStep(0.0, 1.0, static_cast<double>(Up)); const FVector Rest(38.0, 15.0 + 0.5 * FMath::Sin(Sway * 4.4) * Speed, -31.0 + 0.7 * FMath::Abs(FMath::Sin(Sway * 4.4)) * Speed), Lips(17.0, 0.5, -23.0); const FVector L = FMath::Lerp(Rest, Lips, Near) + FVector(-6.0, 4.0, -26.0) * (1.0 - K);
+	const double Speed = FMath::Min(W->GetVelocity().Size2D() / 300.0, 1.0), K = FMath::SmoothStep(0.0, 1.0, static_cast<double>(Up)); const FVector Rest(40.0, 13.5 + 0.5 * FMath::Sin(Sway * 4.4) * Speed, -21.5 + 0.7 * FMath::Abs(FMath::Sin(Sway * 4.4)) * Speed), Lips(18.0, 0.5, -15.0); const FVector L = FMath::Lerp(Rest, Lips, Near) + FVector(-6.0, 4.0, -26.0) * (1.0 - K);
 	const FQuat Q = Eye->GetComponentQuat(); SetActorLocationAndRotation(Eye->GetComponentLocation() + Q.RotateVector(L), Q * FRotator(-14.0 - 26.0 * Near, -90.0, 6.0).Quaternion());
 }
 
