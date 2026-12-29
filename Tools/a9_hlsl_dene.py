@@ -27,10 +27,10 @@ def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):      # malzemenin eklediği satı
     if not yan and not carp: return
     k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+yan_*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
-b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',MA={});import ast
+b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
-    if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=')): exec(t,b)
+    if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=','KB_=','TEN=','YAN=')): exec(t,b);b['MA']=b['MA'] or __import__('collections').defaultdict(Bos)
     if isinstance(d,ast.FunctionDef) and d.name in('es_doku','cizgi_kal','tex','dk','ortak','son'): exec(t,b)
     if isinstance(d,ast.FunctionDef) and any(ad in (ast.get_source_segment(kay,q) or '') for q in d.decorator_list): exec(t+'\n_()',b)
 for k_,(kod_,_,g_) in enumerate(KOD):
