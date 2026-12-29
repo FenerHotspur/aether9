@@ -123,3 +123,4 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | Z4 | Kurtarma seti 088-090: bağımsız, 4K haritalı üç nesne | sahip 10:38 | YAPILIYOR: `Tools/uretim/a9_ur_08x.py` |
 | Z5 | Apollo dönemi uzay kompleksi: bağımsız binalar ve ekipman, kimlik kartlı; Dünya'da üret, test et, paketle, yükle (Ay'a dokunmadan) | sahip 10:37, 10:39 | YAPILIYOR: dokuz binanın resmi geldi (10:49, 10:52), üç büyük makinenin resmi geldi (10:56), lojistik L01-L05 geldi (11:07); 17 resmin hepsi tamam (`FLORIDA_KOMPLEKS_PROMPTLARI.txt`) |
 | Z6 | İkinci çekici, birinci kamyonun arkasında yolun kenarındaki elektrik direğine çarpıp kalıyor | sahip 11:01 | DÜZELTİLDİ, oyunda sınanıyor: hat ve dikenli tel yoldan çekildi; kapıya YOL BOŞ kuralı eklendi |
+| Z7 | Kontrol merkezi konsolu, kulaklık ve anahtar kutusu, telemetri bağlantı panosu (CTRL 055-057) | sahip 11:08 | BEKLİYOR: 002 fırlatma kontrol binasının ilk odası; kablo doğru yuvaya takılınca telsiz hattı açılır |
