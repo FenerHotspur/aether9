@@ -23,8 +23,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Notebook, Log, All);
 namespace A9Notebook
 {
 	/** Ölçüler Tools/defter/kisiler.py ile aynıdır (cm): sayfa eni, boyu, defterin kalınlığı. Satır sayısı yazılabilecek en çok satır. */
-	struct FBook { const TCHAR* Name; double Wide, Tall, Thick; int32 Lines; const TCHAR* Stuff; };      // Stuff: kapağın malzemesi, sesi ondan seçilir
-	const FBook Books[] = { { TEXT("Gazeteci"), 9.0, 14.0, 1.1, 3, TEXT("Karton") }, { TEXT("Earl"), 9.0, 15.0, 2.0, 4, TEXT("Bez") }, { TEXT("Eddie"), 10.0, 15.5, 1.8, 6, TEXT("Bez") }, { TEXT("Walt"), 13.0, 20.0, 2.6, 5, TEXT("Bez") }, { TEXT("Kanca"), 11.0, 18.0, 2.4, 3, TEXT("Bez") }, { TEXT("Evi"), 19.0, 24.0, 2.6, 3, TEXT("Bez") }, { TEXT("Oyuncu"), 9.6, 15.6, 2.4, 5, TEXT("Deri") } };
+	struct FBook { const TCHAR* Name; double Wide, Tall, Thick; int32 Lines; const TCHAR* Stuff; double Board; };      // Stuff: kapağın malzemesi, sesi ondan seçilir
+	const FBook Books[] = { { TEXT("Gazeteci"), 9.0, 14.0, 1.1, 3, TEXT("Karton"), 0.06 }, { TEXT("Earl"), 9.0, 15.0, 2.0, 4, TEXT("Bez"), 0.22 }, { TEXT("Eddie"), 10.0, 15.5, 1.8, 6, TEXT("Bez"), 0.22 }, { TEXT("Walt"), 13.0, 20.0, 2.6, 5, TEXT("Bez"), 0.28 }, { TEXT("Kanca"), 11.0, 18.0, 2.4, 3, TEXT("Bez"), 0.26 }, { TEXT("Evi"), 19.0, 24.0, 2.6, 3, TEXT("Bez"), 0.28 }, { TEXT("Oyuncu"), 9.6, 15.6, 2.4, 5, TEXT("Deri"), 0.30 } };
 	const FBook* Find(const FString& Who) { for (const FBook& B : Books) { if (Who == B.Name) { return &B; } } return nullptr; }
 	const TCHAR* Home = TEXT("/Game/Florida/Defter/");
 }
@@ -34,7 +34,7 @@ AA9Notebook::AA9Notebook()
 	PrimaryActorTick.bCanEverTick = true; PrimaryActorTick.TickGroup = TG_PostUpdateWork;      // kamera bu karedeki yerini almış olur: defter gözün arkasından titremez
 	Base = CreateDefaultSubobject<USceneComponent>(TEXT("Base")); RootComponent = Base;
 	auto Make = [this](const TCHAR* Name) { UStaticMeshComponent* C = CreateDefaultSubobject<UStaticMeshComponent>(Name); C->SetupAttachment(Base); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetGenerateOverlapEvents(false); C->SetCanEverAffectNavigation(false); C->bCastInsetShadow = true; C->bReceivesDecals = false; C->SetVisibility(false); return C; };
-	Right = Make(TEXT("Right")); Left = Make(TEXT("Left")); Spine = Make(TEXT("Spine")); for (int32 i = 0; i < 4; ++i) { Leaf.Add(Make(*FString::Printf(TEXT("Leaf%d"), i))); }
+	Right = Make(TEXT("Right")); Left = Make(TEXT("Left")); Spine = Make(TEXT("Spine")); Wrap = Make(TEXT("Wrap")); Cord = Make(TEXT("Cord")); Lead = Make(TEXT("Lead")); for (int32 i = 0; i < 4; ++i) { Leaf.Add(Make(*FString::Printf(TEXT("Leaf%d"), i))); }
 }
 
 AA9Notebook* AA9Notebook::Get(UWorld* World, bool bMake)
@@ -88,7 +88,9 @@ bool AA9Notebook::Wear(const FString& Who)
 	}
 	Thin.Reset();
 	if (UStaticMesh* Sheet = Mesh(TEXT("Yaprak"))) { for (UStaticMeshComponent* K : Leaf) { K->SetStaticMesh(Sheet); K->EmptyOverrideMaterials(); K->bForceMipStreaming = true; if (UMaterialInstanceDynamic* D = K->CreateDynamicMaterialInstance(0)) { Thin.Add(D); } } }
-	Stuff = B->Stuff; Worn = Who; Tongue = Now; Wide = B->Wide; Tall = B->Tall; Thick = B->Thick;
+	Bits.Reset(); const TCHAR* const Extra[3] = { TEXT("Ek"), TEXT("Ip"), TEXT("Kalem") }; UStaticMeshComponent* const Slot[3] = { Wrap, Cord, Lead };
+	for (int32 i = 0; i < 3; ++i) { Slot[i]->SetStaticMesh(Mesh(Extra[i])); Slot[i]->EmptyOverrideMaterials(); if (Slot[i]->GetStaticMesh()) { if (UMaterialInstanceDynamic* D = Slot[i]->CreateDynamicMaterialInstance(0)) { Bits.Add(D); } } }
+	Board = B->Board; Stuff = B->Stuff; Worn = Who; Tongue = Now; Wide = B->Wide; Tall = B->Tall; Thick = B->Thick;
 	UE_LOG(LogA9Notebook, Display, TEXT("[A9] DEFTER %s, dil %s, yazi %s, malzeme %d"), *Who, Code[Now], Text ? TEXT("var") : TEXT("YOK"), Skins.Num());
 	return true;
 }
@@ -113,7 +115,7 @@ void AA9Notebook::Open()
 	if (bUp || !Ready()) { return; }
 	FString Who; int32 L = 0, S = 0; Ask(Who, L, S); const FIntPoint Was = Seen.FindRef(Who);
 	bUp = true; Pen = -1.05f; Line = static_cast<float>(FMath::Min(Was.X, L)); Marks = Was.Y & S; Striking = -1; Strike = 1.f; bPen = false; Lag = FQuat::Identity; EyeWas = FVector::ZeroVector; RoofIn = 0.f;
-	Turned = 0.f; Settle = 9.f; Heard = 0; Pen = -2.0f; Foley(TEXT("Cep"), 0.45f);
+	Turned = Free = 0.f; Sway = SwayV = FVector2D::ZeroVector; HungAt = FVector::ZeroVector; Settle = 9.f; Heard = 0; Pen = -2.0f; Foley(TEXT("Cep"), 0.45f);
 	UE_LOG(LogA9Notebook, Display, TEXT("[A9] DEFTER acildi: %s"), *Report());
 }
 
@@ -127,12 +129,13 @@ void AA9Notebook::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	// Sıra: kapalı defter gelir, kapağı görünür, sonra kapak döner. Kapanırken önce kapak kapanır, defter sonra iner.
-	const float D = FMath::Min(Dt, 0.05f); if (bUp) { Lift = FMath::Min(Lift + D * 2.0f, 1.f); if (Lift > 0.86f) { Turned = FMath::Min(Turned + D * 0.92f, 1.f); } } else { Turned = FMath::Max(Turned - D * 1.75f, 0.f); if (Turned <= 0.02f) { Lift = FMath::Max(Lift - D * 2.6f, 0.f); } }
+	const float D = FMath::Min(Dt, 0.05f); if (bUp) { Lift = FMath::Min(Lift + D * 2.0f, 1.f); if (Lift > 0.86f) { Free = FMath::Min(Free + D * (Wrap->GetStaticMesh() ? 1.9f : 100.f), 1.f); } if (Free >= 0.92f) { Turned = FMath::Min(Turned + D * 0.92f, 1.f); } } else { Turned = FMath::Max(Turned - D * 1.75f, 0.f); if (Turned <= 0.02f) { Free = FMath::Max(Free - D * (Wrap->GetStaticMesh() ? 3.2f : 100.f), 0.f); } if (Turned <= 0.02f && Free <= 0.05f) { Lift = FMath::Max(Lift - D * 2.6f, 0.f); } }
 	auto Once = [this](int32 Bit, bool bNow) { if (!bNow || (Heard & Bit)) { return false; } Heard |= Bit; return true; };
+	if (Wrap->GetStaticMesh() && Once(64, bUp ? Free > 0.02f : Free < 0.98f && Turned <= 0.02f)) { Foley(Stuff == TEXT("Deri") ? TEXT("Bag") : TEXT("Lastik"), 0.5f, bUp ? 1.f : 0.94f); }
 	if (bUp) { if (Once(1, Turned > 0.03f)) { Foley(TEXT("Ac_") + Stuff, 0.62f); } if (Once(2, Turned > 0.36f)) { Foley(TEXT("Yaprak"), 0.42f); } if (Once(4, Turned >= 0.93f)) { Foley(TEXT("Otur"), 0.34f); Settle = 0.f; } }
 	else if (Lift > 0.f) { if (Once(8, Turned < 0.80f && Turned > 0.05f)) { Foley(TEXT("Yaprak"), 0.36f, 1.12f); } if (Once(16, Turned <= 0.03f)) { Foley(TEXT("Kapa_") + Stuff, 0.60f); Settle = 0.f; } if (Once(32, Lift < 0.62f)) { Foley(TEXT("Cep"), 0.36f, 0.92f); } }
 	Settle += D; const bool bSee = Lift > 0.f; for (UStaticMeshComponent* C : { Right.Get(), Left.Get(), Spine.Get() }) { if (C->GetVisibleFlag() != bSee) { C->SetVisibility(bSee); } }
-	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!bSee || !PC || !PC->PlayerCameraManager) { for (UStaticMeshComponent* C : Leaf) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } return; }
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!bSee || !PC || !PC->PlayerCameraManager) { for (UStaticMeshComponent* C : Leaf) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } for (UStaticMeshComponent* C : { Wrap.Get(), Cord.Get(), Lead.Get() }) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } return; }
 	FString Who; int32 L = 0, S = 0; Ask(Who, L, S); if (bUp && Who != Worn) { Close(); }      // el değişti: herkes kendi defterini kendi açar
 
 	// Yazı: yeni satır soldan sağa yazılır, biten işin üstü çizilir; önce çizer, sonra yazar.
@@ -169,10 +172,33 @@ void AA9Notebook::Tick(float Dt)
 	const FQuat Turn = FMatrix(R, -PageUp, Out, FVector::ZeroVector).ToQuat() * FQuat(FVector::UnitZ(), FMath::DegreesToRadians(-2.2 + FMath::Sin(T * 0.9) * 0.25 + Drift.Y * 1.1));
 	SetActorLocationAndRotation(At, Turn, false, nullptr, ETeleportType::TeleportPhysics); SetActorScale3D(FVector(Shrink));
 
-	// Kapak: sırt yarı açı, sol yarı tam açı döner (Tools/defter/model.py, katla).
-	Fold = static_cast<float>(FMath::DegreesToRadians(FMath::Lerp(180.0, 9.0 + Breath * 4.0, Swing) + (Turned > 0.5f ? Bump * 7.0 : FMath::Min(0.0, -FMath::Abs(Bump) * 5.0)))); const double H = Thick * 0.5, C2 = FMath::Cos(Fold * 0.5), S2 = FMath::Sin(Fold * 0.5);
+	// Kapak: sol yarı dikişin çevresinde döner, sırt iki kapağın arasında gerilir (Tools/defter/model.py, katla).
+	Fold = static_cast<float>(FMath::DegreesToRadians(FMath::Lerp(180.0, 9.0 + Breath * 4.0, Swing) + (Turned > 0.5f ? Bump * 7.0 : FMath::Min(0.0, -FMath::Abs(Bump) * 5.0)))); const double LX = -0.35 * Thick * FMath::Sin(Fold), LZ = Thick * (1.0 - FMath::Cos(Fold)) * 0.5, Gap = FMath::Sqrt(LX * LX + LZ * LZ);
 	auto Bend = [](double A) { return FMatrix(FVector(FMath::Cos(A), 0.0, -FMath::Sin(A)), FVector(0.0, 1.0, 0.0), FVector(FMath::Sin(A), 0.0, FMath::Cos(A)), FVector::ZeroVector).ToQuat(); };      // +x aşağı, -x yukarı
-	Right->SetRelativeLocation(FVector::ZeroVector); Spine->SetRelativeLocationAndRotation(FVector(H, 0.0, 0.0), Bend(Fold * 0.5)); Left->SetRelativeLocationAndRotation(FVector(H - Thick * C2, 0.0, Thick * S2), Bend(Fold));
+	Right->SetRelativeLocation(FVector::ZeroVector); Left->SetRelativeLocationAndRotation(FVector(LX, 0.0, LZ), Bend(Fold)); Spine->SetRelativeLocationAndRotation(FVector(LX * 0.5, 0.0, LZ * 0.5), Bend(FMath::Atan2(LZ, -LX))); Spine->SetRelativeScale3D(FVector(FMath::Max(Gap / Thick, 0.02), 1.0, 1.0));
+
+	// Lastik aşağı sıyrılır ve düşer; deri bağ ucundan dibine doğru çözülür; ip, elin hareketinden sallanır.
+	{
+		auto Show = [](UStaticMeshComponent* C, bool b) { b = b && C->GetStaticMesh(); if (C->GetVisibleFlag() != b) { C->SetVisibility(b); } return b; };
+		const bool bStrap = Stuff == TEXT("Deri");
+		if (Show(Wrap, Free < 0.99f))
+		{
+			const double Slip = bStrap ? 0.0 : Free * Free, Fall = bStrap ? 0.0 : FMath::Max(0.0, Free - 0.62) / 0.38;
+			Wrap->SetRelativeLocationAndRotation(FVector(0.0, Slip * (Tall * 0.62 + 4.0) + Fall * Fall * 9.0, -Fall * Fall * 3.0), FRotator(Fall * 26.0, Fall * -14.0, 0.0));
+		}
+		Show(Lead, true);
+		if (Show(Cord, true))
+		{
+			const FTransform L = Left->GetRelativeTransform(); const FVector Hole = L.TransformPosition(FVector(-0.85, -(Tall * 0.5 - 1.05), -Board)); const FVector HoleW = GetActorTransform().TransformPosition(Hole);      // delik ön kapağın sırt köşesindedir
+			if (HungAt.IsZero()) { HungAt = HoleW; HungV = FVector::ZeroVector; } const FVector V = (HoleW - HungAt) / FMath::Max(D, 0.004f), Acc = ((V - HungV) / FMath::Max(D, 0.004f)).GetClampedToMaxSize(2600.0); HungAt = HoleW; HungV = V;
+			const FVector Down = (FVector(0.0, 0.0, -980.0) - Acc).GetSafeNormal(); const FVector N = GetActorTransform().InverseTransformVectorNoScale(Down);
+			// sarkaç: ipin boyu 9 cm, denge yönü o anki yerçekimi ve ivme
+			const FVector2D Want(FMath::Atan2(-N.X, FMath::Max(N.Y, 0.15)), FMath::Clamp(FMath::Atan2(-N.Z, FMath::Max(N.Y, 0.15)), -0.55, 0.55)); const double W2 = 980.0 / 9.0; const int32 Steps = 3; const double H9 = D / Steps;
+			for (int32 k = 0; k < Steps; ++k) { SwayV += (W2 * (Want - Sway) - 3.2 * SwayV) * H9; Sway += SwayV * H9; } Sway.X = FMath::Clamp(Sway.X, -1.3, 1.3); Sway.Y = FMath::Clamp(Sway.Y, -0.7, 0.7);
+			Cord->SetRelativeLocationAndRotation(Hole, FRotator(0.0, FMath::RadiansToDegrees(Sway.X), FMath::RadiansToDegrees(Sway.Y)));
+		}
+		for (UMaterialInstanceDynamic* M : Bits) { M->SetScalarParameterValue(TEXT("Acik"), bStrap ? 1.02f - 1.04f * FMath::Min(Free / 0.95f, 1.f) : 2.f); M->SetScalarParameterValue(TEXT("Kapali"), Roof); }
+	}
 
 	// Yapraklar: kapağın ardından sırayla kalkar, ucu geriden gelir, öbür yana yatar.
 	const FVector AX = GetActorForwardVector(), AZ = GetActorUpVector();

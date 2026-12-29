@@ -1,4 +1,4 @@
-"""Açık defter modeli, cm. Orta dikiş x=0, sayfanın üstü +y, okuyana bakan yüz +z. Üç parça: Sag (duran), Sirt (menteşesi x=+s), Sol (menteşesi x=-s, kapanınca katlanır).
+"""Açık defter modeli, cm. Orta dikiş x=0, sayfanın üstü +y, okuyana bakan yüz +z. Üç parça: Sag (duran), Sol (dikişte menteşeli, kapanınca katlanır), Sirt (iki kapağın arasında gerilir; açıkken arkada kaybolur).
 python3 Tools/defter/model.py yap        python3 Tools/defter/model.py bak <ad> <çıktı.jpg> [dil] [katlanma derecesi]
 Köşe rengi R: değme gölgesi (dikişe inen sayfa, kapağın sayfa altında kalan yeri)."""
 import sys, math, numpy as np, bpy
@@ -39,10 +39,10 @@ def yarim(q, yon, rng):      # yon +1 sağ, -1 sol
     # kapak: sayfadan taşar, kenarı yuvarlaktır
     pay = .30 if d > .1 else .03; Wk, Hk, rk = W+pay, H+2*pay, r+.8*pay; yk = satirlar(Hk, rk, 22); tk = np.concatenate([np.linspace(0, .9, 8), np.linspace(.9, 1, 9)[1:]]); b = min(d*.45, .09)
     def yuz(z, ic):
-        X = s+np.outer(ucx(yk, Wk, Hk, rk)-s-ic, tk); Y = np.tile((yk*(1-2*ic/Hk))[:, None], (1, len(tk))); return X, Y, np.full_like(X, z)
+        X = np.outer(ucx(yk, Wk, Hk, rk)-ic, tk); Y = np.tile((yk*(1-2*ic/Hk))[:, None], (1, len(tk))); return X, Y, np.full_like(X, z)
     def uvk(X, Y, ic_):
-        f = np.clip((X-s)/(Wk-s), 0, 1)*.965+.012; v = np.clip(.5-Y/Hk, 0, 1)
-        if ic_: v = .05+.26*np.abs(((v*3.1) % 2)-1)
+        f = np.clip(X/Wk, 0, 1)*.965+.012; v = np.clip(.5-Y/Hk, 0, 1)
+        if ic_: v = .20+.20*np.abs(((v*3.1) % 2)-1)
         else: v = v*.965+.0175
         return np.stack([f*.5 if yon < 0 else 1-f*.5, 1-v*.75], -1)
     X, Y, Z = yuz(0, b); uz = np.maximum(np.maximum(X-W, np.abs(Y)-H/2), 0); A.izgara(np.stack([yon*X, Y, Z], -1), uvk(X, Y, True), .40+.60*np.clip(uz/.24, 0, 1), 0, ters)
@@ -53,18 +53,18 @@ def yarim(q, yon, rng):      # yon +1 sağ, -1 sol
     P = np.stack(hal); U = uvk(P[..., 0]*.985, P[..., 1]*.985, True); P[..., 0] *= yon; A.izgara(P, U, np.full(P.shape[:2], .9), 0, not ters)
     return A
 def sirt(q):
-    W, H, T = q['olcu']; s = T/2; d = q['tahta']; Hk = H+(.6 if d > .1 else .06); A = M(); x = np.linspace(-s-.05, s+.05, 14); y = np.linspace(-Hk/2, Hk/2, 24); X, Y = np.meshgrid(x, y); f = (X/(s+.05)); U = np.stack([(.5+Y/Hk)*.98+.01, .25-(.5+f*.5)*.12-.0025], -1)
+    W, H, T = q['olcu']; s = T/2; d = q['tahta']; Hk = H+(.6 if d > .1 else .06); A = M(); x = np.linspace(-s-d, s+d, 14); y = np.linspace(-Hk/2, Hk/2, 24); X, Y = np.meshgrid(x, y); f = (X/(s+d)); U = np.stack([(.5+Y/Hk)*.98+.01, .25-(.5+f*.5)*.12-.0025], -1)
     A.izgara(np.stack([X, Y, -d-.10*(1-f**2)], -1), U, np.ones_like(X), 0, True); A.izgara(np.stack([X, Y, -d*.4-.10*(1-f**2)], -1), U, np.full_like(X, .35), 0, False); return A
 def yaprak(q):      # çevrilen tek yaprak: dikişten (x=0) dışarı düz durur, oyunda malzeme büker
     W, H, T = q['olcu']; r = q['kose']; W -= .06; ys = satirlar(H, r, 6); t = np.linspace(0, 1, 26); A = M(); X = np.outer(ucx(ys, W, H, r), t); Y = np.tile(ys[:, None], (1, 26)); A.izgara(np.stack([X, Y, np.zeros_like(X)], -1), np.stack([X/W, .5+Y/H], -1), np.ones_like(X), 0, False); return A
 def kur(ad):
     q = dict(KISI[ad], kurdele_ad=ad); rg = np.random.default_rng(3); s = q['olcu'][2]/2; R = {}
-    for p, a, piv in (('Sag', yarim(q, 1, rg), 0.), ('Sol', yarim(q, -1, rg), -s), ('Sirt', sirt(q), s)):
+    for p, a, piv in (('Sag', yarim(q, 1, rg), 0.), ('Sol', yarim(q, -1, rg), 0.), ('Sirt', sirt(q), 0.)):
         for v in a.v: v[0] -= piv
         o = a.yap('SM_DF_%s_%s' % (ad, p)); o.location.x = piv; R[p] = o
     return R, s
 def katla(R, s, fi):      # oyundaki hesabın aynısı (UA9Notebook)
-    a = math.radians(fi); R['Sirt'].location = (s, 0, 0); R['Sirt'].rotation_euler = (0, a/2, 0); R['Sol'].location = (s-2*s*math.cos(a/2), 0, 2*s*math.sin(a/2)); R['Sol'].rotation_euler = (0, a, 0)
+    f = math.radians(fi); T = 2*s; x, z = -.35*T*math.sin(f), T*(1-math.cos(f))/2; c = math.hypot(x, z); R['Sol'].location = (x, 0, z); R['Sol'].rotation_euler = (0, f, 0); R['Sirt'].location = (x/2, 0, z/2); R['Sirt'].rotation_euler = (0, math.atan2(z, -x), 0); R['Sirt'].scale = (max(c/T, .02), 1, 1)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if sys.argv[1] == 'yap':
     for ad in KISI:

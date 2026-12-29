@@ -37,6 +37,12 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Left;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Spine;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Leaf;      // kapak dönerken ardından çevrilen yapraklar
+	/** Takılı parçalar: Wrap kapalıyı saran (lastik, bağ), Cord ipte sallanan, Lead yanda duran kalem. */
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Wrap;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Cord;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Lead;
+	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Bits;
+	float Free = 0.f; FVector2D Sway = FVector2D::ZeroVector, SwayV = FVector2D::ZeroVector; FVector HungAt = FVector::ZeroVector, HungV = FVector::ZeroVector; double Board = 0.22;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Skins;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Thin;
 	/** Bir olayın sesi: üç çekimden biri, defterin yerinden. */

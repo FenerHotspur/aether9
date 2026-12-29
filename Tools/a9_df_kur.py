@@ -4,6 +4,7 @@ import unreal,traceback
 _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
 exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_DF_Kur'))
 import sys,os
+_b=open(_q+'Tools/a9_fl_bina.py',encoding='utf-8').read();exec(_b[_b.index('def model('):_b.index('def dis_mal(')])      # model(): FBX'i alır, Nanite kapalı
 sys.path.insert(0,P+'Tools/defter');from kisiler import KISI
 KD=KF+'Defter/cikti/';FD='Defter';S=unreal.MaterialSamplerType;TC=unreal.TextureCompressionSettings;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4;MD={}
 def dk(n): return unreal.load_asset(G+FD+'/'+n)
@@ -43,6 +44,16 @@ def _():      # yaprak dikişten başlayıp sabit eğrilikle bükülür: Aci dip
     m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.28),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
     # ince kâğıt: arkasından gelen ışık biraz geçer
     isikla(m,c,wp,cam,n,yan='yan_=-c*am*.55*ko+c*c*float3(ga.x,ga.y,ga.z)*.16*(1.-ko);',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False);MD['Yaprak']=m.m
+@adim('Takılı parçalar')
+def _():      # lastik, bağ, kalem, ip (Tools/defter/ek.py). G: bağın boyu, Acik'tan ötesi çözülmüştür
+    n='T_DF_Ek';t=iceri(KD+n+'.png',FD,n)
+    for k,v in dict(srgb=True,compression_settings=TC.TC_BC7,max_texture_size=2048).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t,False)
+    m=MatF('M_DF_Ek',FD,two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.5);wp,cam=m.n('WorldPosition'),m.n('CameraPositionWS');uv=m.n('TextureCoordinate');vc=m.n('VertexColor');nw=m.n('PixelNormalWS');ko,ac=[m.n('ScalarParameter',parameter_name=a,default_value=v) for a,v in(('Kapali',0.),('Acik',1.1))]
+    tx=m.n('TextureObject',texture=t,sampler_type=S.SAMPLERTYPE_COLOR);x=m.h('return t.Sample(tSampler,uv);',F4,t=tx,uv=uv);c=m.h('return x.rgb*lerp(.4,1.,v);',x=x,v=(vc,'R'));m.cik(m.h('return x.a;',F1,x=x),'MP_ROUGHNESS');m.cik(m.h('return g<=a?1.:0.;',F1,g=(vc,'G'),a=ac),'MP_OPACITY_MASK')
+    m.cik(m.h('float2 e=float2(1./2048.,0.),f=float2(0.,1./1024.);float3 L=float3(.3,.59,.11);float a=dot(t.Sample(tSampler,uv).rgb,L),b=dot(t.Sample(tSampler,uv+e).rgb,L),d=dot(t.Sample(tSampler,uv+f).rgb,L);return normalize(float3((a-b)*2.4,(a-d)*2.4,1.));',t=tx,uv=uv),'MP_NORMAL')
+    m.cik(m.n('Constant',r=.3),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');isikla(m,c,wp,cam,nw,yan='yan_=-c*am*.55*ko;',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False)
+    for f in('Earl_Ek','Oyuncu_Ek','Oyuncu_Kalem','Walt_Ip','Kanca_Ip','Gazeteci_Ip'): model(KD+'SM_DF_%s.fbx'%f,'SM_DF_'+f,FD,m.m,False);R.setdefault('ek',[]).append(f)
 @adim('Defter sesleri')
 def _():
     for f in sorted(os.listdir(KF+'Defter/ses')):
