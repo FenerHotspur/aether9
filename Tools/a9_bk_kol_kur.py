@@ -1,6 +1,6 @@
 # Gazeteci çocuğun çıplak elleri ve kolları: /Game/Florida/Bisiklet (sahip, 29 Aralık 2026 03:32: "Bisiklette eller yamuk duruyor").  py Tools/a9_kos.py a9_bk_kol_kur.py   Rapor: Saved/A9_BK_Kol.json
 # Kaynak: Tools/insan/cocuk_el.py (el), Tools/blender/a9_cocuk_kol.py (kol, tişört)
-import unreal
+import unreal,os
 _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
 exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_BK_Kol'))
 exec(compile(open(P+'Tools/a9_arac_malzeme.py',encoding='utf-8').read(),'a9_arac_malzeme','exec'),globals())
@@ -38,9 +38,13 @@ def _():
         sm_.remove_collisions(o);eal.save_loaded_asset(o,False);b=o.get_bounding_box();R['kutu'][ad]=[round(v,1) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]
     unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Import.FBX 0')
     for ad in('SK_BK_El_Sag','SK_BK_El_Sol'):
+        if eal.does_asset_exist(G+KB_+'/'+ad): eal.delete_asset(G+KB_+'/'+ad)      # üstüne aktarma eski (diske hiç yazılmamış) iskeleti geri getiriyordu: gz3, 05:45
         o=unreal.FbxImportUI();o.import_mesh=True;o.import_as_skeletal=True;o.mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH;o.import_materials=False;o.import_textures=False;o.import_animations=False;o.create_physics_asset=False;o.skeletal_mesh_import_data.normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS
         ES=eal.load_asset('/Game/Aether9/Hands/Meshes/'+ad.replace('SK_BK_El','SK_HD_Ic'));o.skeleton=ES.get_editor_property('skeleton')      # aynı kemikler: eldivenli elin iskeleti (kendi iskeleti kaydedilmemişti, gz3 çöktü)
         t=unreal.AssetImportTask();t.filename=KF+'Bisiklet/%s.fbx'%ad;t.destination_path=G+KB_;t.destination_name=ad;t.automated=True;t.replace_existing=True;t.save=True;t.options=o;at.import_asset_tasks([t]);x=eal.load_asset(G+KB_+'/'+ad);L=[]
         for s in x.get_editor_property('materials'): s.set_editor_property('material_interface',MA['El']);L.append(s)
-        x.set_editor_property('materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('iskelet',{})[ad]=str(x.get_editor_property('skeleton'));R['kutu'][ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+        x.set_editor_property('materials',L);eal.save_loaded_asset(x,False);sk_=x.get_editor_property('skeleton');yo_=sk_.get_path_name().split('.')[0];R.setdefault('iskelet_diskte',{})[ad]=[yo_,bool(eal.save_loaded_asset(sk_,False)) if '/Florida/' in yo_ else 'ortak'];b=x.get_bounds();R.setdefault('iskelet',{})[ad]=str(x.get_editor_property('skeleton'));R['kutu'][ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+for a_ in('SK_BK_El_Sag','SK_BK_El_Sol'):
+    y_=R.get('iskelet_diskte',{}).get(a_,['?'])[0]
+    if '/Florida/' in y_ and not os.path.exists(P+'Content/'+y_[len('/Game/'):]+'.uasset'): R['hata'].append('iskelet diskte yok '+y_)
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
