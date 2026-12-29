@@ -115,7 +115,7 @@ def _():
     global MBI,MCI;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;LIF=dict(two_sided=True,shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE,used_with_instanced_static_meshes=True,tangent_space_normal=False)
     # ağaç, çalı, eğrelti (kendi modellerimiz, sahibin resminden): güneşi gerçek ışıktan alır, yaprak ışığı geçirir; taçın içi gökten az ışık görür (UV1)
     m=MatF('M_FL_Bitki','Bitki',blend_mode=unreal.BlendMode.BLEND_MASKED,**LIF);s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_Bitki'));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);tm=m.n('Time')
-    c=m.h('float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.12),0.);float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*lerp(float3(1.05,1.05,1.03),float3(1.02,1.24,.80),ye)*.92;',s=(s,'RGBA'))
+    c=m.h('float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.12),0.);float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*lerp(float3(1.05,1.05,1.03),float3(1.17,1.20,.74),ye)*.92;',s=(s,'RGBA'))
     yk='float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);'
     m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.72),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR');m.cik(m.h('return s.a*1.25;',F1,s=(s,'RGBA')),'MP_OPACITY_MASK')
     m.cik(m.h('float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*float3(1.0,1.05,.42)*.75*ye*exp(-length(wp-cam)/bl2.z);',c=c,s=(s,'RGBA'),wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
