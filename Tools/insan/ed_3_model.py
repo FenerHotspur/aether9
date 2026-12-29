@@ -91,7 +91,7 @@ _bl = J['spine_01'][2]+1; _gv = (np.abs(P[:, 0]) < 24)*(np.linalg.norm(P-J['hand
 P += 0*n*(_gv*(1.0*np.exp(-((_dz-7.5)/4.0)**2)-.55*np.exp(-((_dz-1.6)/2.2)**2)+.35*np.exp(-((_dz+5)/3.5)**2)))[:, None]      # kemer beli sıkar, tulum üstünden taşar
 P += 0*n*(np.clip(.25+KS, 0, 1)*kat(P)*(P[:, 2] > J['foot_l'][2]-1.4))[:, None]
 P += 0*n*(KS*kivrim(P)*(.55 if tam""")
-d("h += np.where(corap, 0, kv*.42);", "h += np.where(corap, 0, kv*.12+kat(p, 1.9)*.07+kat(p+[.7, .3, .5], 3.1)*.04);")
+d("h += np.where(corap, 0, kv*.42);", "h += np.where(corap, 0, kv*.13+kat(p, 1.9)*.10+kat(p+[.7, .3, .5], 3.1)*.06);")
 # yaka: gömlek yakası gibi devrik iki kanat, önde açık; tulumun yüzeyinde yürünerek kurulur, boyu ve ucu ölçülüdür
 d("astar() if tam else", """def devrik():
     import bmesh
@@ -106,7 +106,7 @@ d("astar() if tam else", """def devrik():
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); uc_ = max(0., 1-(min(th, 2*np.pi-th)-np.radians(9))/.85); yan = np.sign(np.sin(th))*on_*.62; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30); boy_ = 1.55-1.25*on_
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.40)**2); uc_ = max(0., 1-(min(th, 2*np.pi-th)-np.radians(9))/.85); yan = np.sign(np.sin(th))*on_*.62; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .15*rc_+.85*(BR+.30-.40*(1-on_)); boy_ = 1.55-1.25*on_
         tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.5+2.9*uc_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
         m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
@@ -122,14 +122,17 @@ d("astar() if tam else", """def devrik():
     G_ = np.concatenate([uc[0][None], S_, uc[1][None]]); V_ = [[b.verts.new(Vector(q)) for q in r_] for r_ in G_]
     for i in range(len(V_)-1):
         for k in range(len(V_[0])-1): b.faces.new((V_[i][k], V_[i+1][k], V_[i+1][k+1], V_[i][k+1]))
-    bmesh.update_edit_mesh(o.data); globals()['DEVRIK'] = S_[:, 2:-1].reshape(-1, 3); globals()['DUCU'] = np.concatenate([S_[:, -2], S_[0, 2:-1], S_[-1, 2:-1]]); globals()['GOVSC'] = sc_
+    bmesh.update_edit_mesh(o.data); sik = lambda A, ax, m: np.concatenate([np.take(A, range(A.shape[ax]-1), ax)*(1-w)+np.take(A, range(1, A.shape[ax]), ax)*w for w in np.arange(m)/m]+[np.take(A, [A.shape[ax]-1], ax)], ax); globals()['DEVRIK'] = sik(sik(S_[:, 2:-1], 0, 8), 1, 4).reshape(-1, 3); globals()['DUCU'] = np.concatenate([sik(S_[:, -2], 0, 10), sik(S_[0, 2:-1], 0, 8), sik(S_[-1, 2:-1], 0, 8)])      # örnek seyrekken yakanın gölgesi diş diş çıkıyordu (ed7); globals()['GOVSC'] = sc_
 _a = astar
 def astar(): _a(); devrik()
 astar() if tam else""")
+d("uzat(E_, lambda q: ic_(q, .1 if mr is None else .75)-no*(5. if mr is None else 2.6))", "uzat(E_, lambda q: ic_(q, .1 if mr is None else (.75 if no[2] > .5 else .95))-no*(5. if mr is None else 2.6 if no[2] > .5 else 1.7))")      # kol ağzının iç yüzü kısa ve içeride: uzunu kumaşı deliyor, gölgede kaldığı için koyu yırtık gibi görünüyordu (ed7)
 # yakanın kendisi biraz açık, kenarı dikişli; altındaki kumaşa gölgesi düşer
 d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = _m & (_g > .22); _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
 h[YK_] = 0; boya(YK_*.35, (.30, .308, .304)); boya(cz(_k-1.0, .5)*YK_*.30, (.13, .135, .132)); _vz = p[:, 2]-(YAKA-13.2); FN_ = np.clip((np.clip(_vz, 0, 99)*.80+.9-np.abs(p[:, 0]-BM[0]))*2.5, 0, 1)*(_vz > 0)*(p[:, 1] < J['neck_01'][1]-1)*(~YK_)*(p[:, 2] < YAKA+3); h[:] = h*(1-FN_)+FN_*.05*np.sin(p[:, 0]*9); boya(FN_, (.52, .51, .47)); boya(FN_*np.clip(1-_vz*.10, 0, .5), (.20, .19, .17))
 boya(np.clip(1.25-_u/1.9, 0, 1)*(_m & ~YK_)*.62, (.075, .078, .078))
+for s_ in 'lr':      # koltuk altının dibi loştur
+    _a = J['upperarm_'+s_]; _q = p-(_a+np.array([-np.sign(_a[0])*1.5, 0, -9.])); boya(.42*np.exp(-(np.linalg.norm(_q*[1., .55, .8], axis=1)/4.2)**2), (.075, .078, .080))
 sakla = lambda A: A.reshape(R, R, -1)""")
 # ---- saç: kartların gerçek tel deseni CardsAtlas'ın ilk kanalıdır (tel kapsaması); RootUVSeedCoverage uzaktaki kabuk modelinindir. Eski mürettebatın saçı bu yüzden takke gibiydi
 d("HED = 22000 if k.startswith('Hair') else 6000", "HED = 34000 if k.startswith('Hair') else 6000")
