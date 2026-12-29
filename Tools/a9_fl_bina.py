@@ -31,7 +31,7 @@ for ad,B in BY_.items():
         if B.get('yansi'):      # ikinci sürüm iç: kabartı ve odanın yansıması
             E9['Kabart']=doku(KB_+'T_%s_Kabart.png'%k,'T_%s_Kabart'%k,KL_,4096,False,TC.TC_BC7)
             for y9 in('Gun','Lamba'): t9=doku(KB_+'T_%s_Yansi%s.png'%(k,y9),'T_%s_Yansi%s'%(k,y9),KL_,512,False,TC.TC_VECTOR_DISPLACEMENTMAP);t9.set_editor_property('address_x',TA.TA_WRAP);t9.set_editor_property('never_stream',True);t9.set_editor_property('mip_gen_settings',unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE);eal.save_loaded_asset(t9,False);E9['Yansi'+y9]=t9
-            E9['Derin']=B['yansi'].get('derin',False);mi_=ic_mal2('M_%s_Esya'%k,KL_,E9,B['yansi'].get('la','l0'),'float bz=0.;float fr=0.;'+B['yansi'].get('ek',''),B['yansi']['kutu'],B['yansi']['yer'],B['yansi'].get('asin',''),B['yansi'].get('kabart',1.),B['yansi'].get('mat',0.))
+            mi_=ic_mal2('M_%s_Esya'%k,KL_,E9,B['yansi'].get('la','l0'),'float bz=0.;float fr=0.;'+B['yansi'].get('ek',''),B['yansi']['kutu'],B['yansi']['yer'],B['yansi'].get('asin',''),B['yansi'].get('kabart',1.),B['yansi'].get('mat',0.))
             if os.path.exists(KB_+'SM_%s_Cam.fbx'%k):      # içerideki cam: odayı yansıtır, dik bakınca saydam
                 m=MatF('M_%s_Cam'%k,KL_,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS');yg,yl=[m.n('TextureObject',texture=E9['Yansi'+y9],sampler_type=LIN) for y9 in('Gun','Lamba')]
                 _K='float3 v=normalize(wp-cam);float3 N=normalize(vn);N*=dot(v,N)>0.?-1.:1.;float nv=saturate(-dot(v,N));float F=.05+.95*pow(1.-nv,4.);'

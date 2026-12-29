@@ -7,7 +7,7 @@ z1=z_[:i].replace("'Florida/Benzinci/').replace(","'Florida/Bay3/').replace(",1)
 z1=z1.replace("'STAND CLEAR OF LIFT'","'LOOK UP BEFORE YOU LIFT'").replace("'CASH IS BEST. GOATS CONSIDERED'","'CAPACITY 15 TONS. NOT 16.'").replace("'REST ROOM. ASK FOR KEY'","'RECEIVING INSPECTION'").replace("'Where is it, Ray?'","'It was here Tuesday'").replace("(11,8,'YOU ARE HERE')","(745,-845,'YOU ARE HERE')").replace("'CREDIT'","'RECEIVED'")
 z1=z1.replace("""(('J. Reed, 10 gal.','3.39'),('Pad crew bus','on the Pad'),('Lady with goat','goat paid'),('Preacher, tires','has faith'),('Ray (me)','no'))""","""(('Pump, 1','dent. ours'),('Pump, 1 again','no dent'),('Crate, empty','why'),('Engine, 1',''),('Cone, 1',''))""")
 exec(h_[h_.index('z1=z1.replace("cv2.imwrite(K+'):h_.index('exec(z1)\n')].replace('T_HG_','T_BA_'))
-z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'").replace("cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]","cv2.imwrite(K+'T_BA_Kabart.png',np.dstack([KB[:,:,::-1],np.clip(KH*255,0,255).astype('uint8')])")
+z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'").replace("cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]","cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]")
 MS_='/home/claude/aether9/Kaynak_Varliklar/Florida/AgirKurtarma/montaj_sahip/'
 exec(open('/home/claude/aether9/Tools/a9_ba_evi.py',encoding='utf-8').read())
 def dokuma(k,w,h,n=9,al=1.):      # küçük örnekten dikişsiz, tekrarı seçilmeyen yüzey: rastgele yamalar yumuşak kenarla, halka üstünde

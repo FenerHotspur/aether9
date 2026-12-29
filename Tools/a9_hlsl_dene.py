@@ -17,7 +17,7 @@ KOD=[]
 class MatF:
     def __init__(s,*a,**k): s.m=Bos()
     def n(s,t,**k): return Dug({'WorldPosition':3,'CameraPositionWS':3,'PixelNormalWS':3,'LocalPosition':3,'Time':1,'Constant':1,'PerInstanceRandom':1,'ScalarParameter':1,'TextureCoordinate':2,'TextureSample':3,'VertexColor':3}.get(t,3))
-    def h(self_,kod,tur=3,**g): KOD.append((kod,tur if isinstance(tur,int) else 3,{k:(4 if v[1]=='RGBA' else 3 if v[1]=='RGB' else 1 if v[1] else v[0].b) if isinstance(v,tuple) else v.b for k,v in g.items()}));return Dug(tur if isinstance(tur,int) else 3)
+    def h(self_,kod,tur=3,**g): KOD.append((kod,tur if isinstance(tur,int) else 3,{**{q_:1 for q_ in g.pop('mp',())},**{k:(4 if v[1]=='RGBA' else 3 if v[1]=='RGB' else 1 if v[1] else v[0].b) if isinstance(v,tuple) else v.b for k,v in g.items()}}));return Dug(tur if isinstance(tur,int) else 3)
     def cik(s,*a): pass
     def bit(s): pass
 b=dict(KRM='',RM={},unreal=U(),MatF=MatF,mel=Bos(),eal=Bos(),iceri=lambda *a:Bos(),R=dict(hata=[]),KE='',KF='',G='',P='',math=math,adim=lambda a:(lambda f:f),zemin_dokusu=lambda *a:Bos(),print=print);exec([l for l in mars.split('\n') if l.startswith('GUR=')][0],b)
@@ -27,7 +27,7 @@ def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):      # malzemenin eklediği satı
     if not yan and not carp: return
     k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
-b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
+b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,M1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:
     t=ast.get_source_segment(kay,d) or ''
     if isinstance(d,ast.Assign) and t.startswith(('ES=','RENK=','DURUS=','KISI=','KB_=','TEN=','YAN=')): exec(t,b);b['MA']=b['MA'] or __import__('collections').defaultdict(Bos)

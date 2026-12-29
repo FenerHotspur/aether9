@@ -38,4 +38,13 @@ for r in S6:
 AR6={'SM_DV_Ismaend':'İsmænd','SM_DV_Otobus':'Otobüs','SM_DV_Traktor':'Traktör','SM_DV_Tanker':'tanker','SM_DV_May':'MAY','SM_TN_Van':'inibüs'};W6=open('Source/Aether9/Private/Expedition/A9ExpeditionWalk.cpp',encoding='utf-8').read()
 for m in sorted(set(re.findall(r'\{ TEXT\("(SM_(?:DV|TN)_\w+)"\), TEXT\("Kabin',W6))):
     if m not in ('SM_DV_Kamyonet',) and (m not in AR6 or AR6[m] not in B6): K.append('EKSIKLER: %s eski dünyada sürülüyor, listede yok'%m)
+# 7 KATI KURAL (sahip, 29 Aralık 2026 05:16): kabartmalı yüzey (POM) yeni şehre GİREMEZ; eski şehirde de yalnız SILO-4'te denenir. İstisnası yoktur, ISTISNA tablosu bu kurala bakmaz
+POM=re.compile(r'KABARTI|KABSL|Kabarti|[Pp]arallaxOcclusion|POM_|yan_?yuruyus|du\*z')
+IZIN={'Tools/a9_tn_kur.py','Tools/a9_sl_derin_kur.py','Tools/a9_sl_derinlik.py','Tools/a9_sl_yuzey.py','Tools/a9_standart.py','Tools/a9_hlsl_dene.py','Source/Aether9/Private/Expedition/A9ExpeditionSilo.cpp'}
+for f in sorted(glob.glob('Tools/*.py')+glob.glob('Source/**/*.cpp',recursive=True)+glob.glob('Source/**/*.h',recursive=True)):
+    if f not in IZIN and POM.search(open(f,encoding='utf-8',errors='ignore').read()): K.append('POM YASAK: %s (yalnız eski üssün SILO-4 dosyalarında olabilir)'%f)
+T7=open('Tools/a9_tn_kur.py',encoding='utf-8').read()
+if T7.count('KABSL')!=2 or "('SL_Beton_S',None)):" not in T7: K.append('POM YASAK: a9_tn_kur.py içinde SILO-4 dışına çıkmış olabilir')
+for f in glob.glob('Kaynak_Varliklar/Florida/**/yer.json',recursive=True):
+    if '"derin"' in open(f,encoding='utf-8').read(): K.append('POM YASAK: '+f)
 print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)

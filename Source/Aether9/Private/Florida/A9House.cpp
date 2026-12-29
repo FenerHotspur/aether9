@@ -23,7 +23,6 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9House, Log, All);
 
-static TAutoConsoleVariable<float> GRelief(TEXT("a9.Kabarti"), 1.f, TEXT("Duvar derzlerinin gercek derinligi (BAY 3 ve SILO-4): 0 duz, 1 olagan"));
 
 namespace
 {
@@ -462,8 +461,6 @@ void AA9House::Dress(UStaticMeshComponent* C, bool bOwn)
 /** Odaların lambaları ve dolapların içi: tek malzeme okur. */
 void AA9House::Lamps(float Dt)
 {
-	const float Rel = GRelief.GetValueOnGameThread();
-	if (Skin && Rel != ReliefNow) { ReliefNow = Rel; Skin->SetScalarParameterValue(TEXT("Kabarti"), Rel); }
 	if (!bLampDirty || !Skin) { return; }
 	bool bMoving = false;
 	for (int32 k = 0; k < 5; ++k)

@@ -91,6 +91,7 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Sıradan videodan beden hareketi (sahip, 29 Aralık 04:42): Epic işaretsiz yakalama eklentisi | izin verildi | SIRADA: indir, RX 560X üstünde dene | kaynak: hakkı serbest 1960lar filmleri (tek tek kontrol) ve sahibin kendi çekimi; başkalarının YouTube videoları kullanılmaz |
 | Ay güç ve haberleşme takımı 066-068 (sahip, 29 Aralık 05:06) | resimler `Uzay/Ay_Aletleri_sahip` içinde | SIRADA: 063-065 ile aynı kum sahası, tek zincir halinde çalışır | Ay haritası ayrıca izin ister |
 | Komuta modülü içi 082-084 (sahip, 29 Aralık 05:10): koltuk, sekstant, su tabancası ve yemek torbası | resimler `Uzay/Komuta_Modulu_sahip` içinde | SIRADA: Dünya eğitim kabini | onaylı kokpitlere dokunulmaz; koltuğun yatış açısı kaynaktan |
+| Kabartmalı yüzey (POM) yeni şehre giremez, eski şehirde yalnız SILO-4 (sahip, 29 Aralık 05:16: "katı kural koy") | SILO-4: deney sürüyor | BAY 3 kodundan ve dokusundan söküldü | KURAL: `a9_standart.py` 7. madde; laptopta 133. işle kalkar |
 
 ## YENİ ŞEHRİ BİTİR (sahip, 29 Aralık 2026 04:45: "Yeni şehri mükemmel hale getir, yarım kalan işlerin hepsini tespit et ve bitir. Half-life Alyx AAA ışık, mekanikler, gameplay istiyorum senden. Full otonom yetki sende.")
 Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alınan kareyle kapanır.
@@ -99,7 +100,7 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 |---|---|---|---|
 | 1 | Oyunun açılışı: gazeteci çocuk | çıplak kol, sundurmaya düşen gazete, Earl'ün o sesle uyanması, şafak ışıkları | YAPILIYOR (iş 131) |
 | 2 | Eddie | yaka, yürüyüş paketi, konuşan yüz, göz | YAPILIYOR (iş 131) |
-| 3 | BAY 3 | koyu oyuklu duvar, motor, araba, boş duvarlar | YAPILIYOR (iş 131) |
+| 3 | BAY 3 | motor, araba, boş duvarlar, düz ışık (kabartmalı duvar söküldü: sahip 05:16) | YAPILIYOR (iş 131) |
 | 4 | Earl'ün evi ve çiftliği | yem kovası, posta kutusu, tulumba, bostan bir bir denenecek | YAPILIYOR (iş 131) |
 | 5 | İsmænd | dondurma satın alma ve yeme oyunda görülmedi | YAPILIYOR (iş 131) |
 | 6 | Garaj, siren odası, işçi kulübesi | telsizler, düz ışık, kutu eşyalar | YAPILIYOR (iş 131) |

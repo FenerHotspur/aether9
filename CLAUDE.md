@@ -232,3 +232,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## Finish the new town (owner, 2026-12-29 04:45)
 "Yeni şehri mükemmel hale getir, yarım kalan işlerin hepsini tespit et ve bitir. Half-life Alyx AAA ışık, mekanikler, gameplay istiyorum senden. Full otonom yetki sende." No new building before the started ones are finished. Order and state: last table of `Documentation/EKSIKLER.md`; a row closes only with a frame from the game. Moon/Mars protection, purchases, menus, MAY and force-push rules are not lifted by this.
+
+## HARD RULE: no relief mapping (POM) in the new town (owner, 2026-12-29 05:16)
+"Yeni şehre girmesin bu features, katı kural koy yeni şehre giremez bu özellik ... eski şehirde de sadece silo 4 de deneylere devam et." Parallax occlusion mapping (`a9.Kabarti`) is forbidden everywhere in the new map, SILO-4's future copy there included. In the old town it is tried only in SILO-4. This replaces "what works is carried to the new map" for this technique. `Tools/a9_standart.py` (rule 7) refuses every package that breaks it; there is no exception table for it.
