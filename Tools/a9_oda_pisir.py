@@ -97,7 +97,7 @@ if YN:      # her saatin ışığı: R göğün payı (açık ufukta 1), G ve B 
                 for b in np.arange(min(V_)-pay,max(V_)+pay,adm):
                     k=u*(a+rg9.uniform(0,adm))+v*(b+rg9.uniform(0,adm))+d*o0;hit,loc,nor,ix,o9,_=sc.ray_cast(dg,k,d)
                     if not hit: continue
-                    ds='dis' in o9
+                    ds='dis' in o9 or 'UV0' not in getattr(o9.data,'uv_layers',{})
                     if ds!=(ad9=='dis'): continue
                     if nor.dot(d)>0: nor=-nor
                     if not ds and not sc.ray_cast(dg,loc+nor*.06,Vector((0,0,1)))[0]: continue      # üstünde tavan yoksa ışın odaya girmemiştir: duvarın dış yüzüne konan ışık içeride leke yapıyordu (Earl'ün banyosu, 28 Aralık)
