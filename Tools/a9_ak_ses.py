@@ -123,7 +123,16 @@ S=dict(EarlSaat=('Earl','d',"I was up. ... I was only letting you finish."),
  Yol4=('Ruth','r',"All the way down this road, Walt. The gate is open. The coffee is almost still warm."),
  # ertesi sabah, kendi evinin telefonu
  SabahRuth=('Ruth','t',"Good morning. Ruth, from the gate. ... While you were asleep, six people moved a rocket engine. Everybody signed for it. ... Now it is yours."),
- SabahPano=('Ruth','t',"There is a board on the wall in Bay Three, with your name on top. Most of the lamps are dark. Come and look, when you have had your coffee. ... It is not going anywhere without you."))
+ SabahPano=('Ruth','t',"There is a board on the wall in Bay Three, with your name on top. Most of the lamps are dark. Come and look, when you have had your coffee. ... It is not going anywhere without you."),
+ # Eddie garajda, yüz yüze (29 Aralık 05:35): yanına gidilince ya da E ile. Ağzı bu sesten oynar (a9_agiz.py). Söz saate, havaya ve görevde olana göre seçilir (A9People.cpp).
+ EdSabah=('Eddie','d',"Morning. ... I would shake your hand, but you look like you like your shirt."),
+ EdYine=('Eddie','d',"You again. Good. ... I was about to start talking to the carburetor."),
+ EdYagmur=('Eddie','d',"Hear that? ... That is the only wash this truck ever gets."),
+ EdGece=('Eddie','d',"Walt says go home. ... Home does not have a radio this good."),
+ EdSicak=('Eddie','d',"Ninety in the shade. ... And the shade is under a truck."),
+ EdKurtuldu=('Eddie','d',"She stopped in time, you know. Tractor Four. ... One new hose, and she forgives everybody."),
+ EdYandi=('Eddie','d',"Boiled dry. ... I told her I was sorry. She does not need sorry. She needs an engine."),
+ EdBakma=('Eddie','d',"Something on my face? ... Besides the usual."))
 import sys;YENI=[a for a in S if 'hepsi' in sys.argv or not os.path.exists(K0+'SW_AK_Soz_%s.wav'%a)]
 def soyle(kim,m):
     st,h=KIM[kim];o=[]

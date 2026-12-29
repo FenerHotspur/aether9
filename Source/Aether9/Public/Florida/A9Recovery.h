@@ -82,6 +82,12 @@ public:
 	/** Oyuncu Walt iken Eddie'nin yeri: bozulan kamyonun ön sol tekerinin yanı; kamyon çekilirken kendi direksiyonu. */
 	bool EddieAt(FVector& At, double& Yaw, bool& bSit) const;
 	bool Running() const { return Step != EA9Haul::Off && Step != EA9Haul::Done; }
+	/** İş bitti mi, dört numara zamanında durdu mu: Eddie bunu sonra anlatır (A9People). */
+	bool Over() const { return Step == EA9Haul::Done; }
+	bool Saved() const { return bSaved; }
+	/** Görevin sözlerinden birinin sesi ve üç dilde yazısı; başka sistemler de aynı defterden konuşur. */
+	static class USoundBase* Clip(const FString& Id);
+	static void Caption(const UObject* Context, const FString& Id, float Long);
 	FString State() const;
 	/** Sınama: o adımda oyuncunun yapacağı işi, oyuncunun kullandığı aynı işlevlerle yapar. */
 	void Help();

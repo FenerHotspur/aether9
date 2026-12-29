@@ -27,6 +27,8 @@ public:
 	void Hurry() { StayIn = 0.f; }
 	FVector Where() const { return Feet; }
 	double Facing() const { return Yaw; }
+	/** Eddie konuşur: söz saate, havaya ve görevde olana göre seçilir; ağzı o sözün kendi sesinden oynar (Tools/a9_agiz.py). */
+	void Talk(const FString& Id = FString());
 
 private:
 	/** At: asıl yeri. Path: oradan ikinci yerine giden noktalar (boşsa yerinden ayrılmaz), Face2: orada baktığı yön. */
@@ -38,5 +40,7 @@ private:
 	double Yaw = 0.0, PinYaw = 0.0;
 	float TryIn = 2.f, Clock = 0.f, Notice = 0.f, Seen = 0.f, JumpIn = 0.f;
 	FVector Jitter = FVector::ZeroVector, Home = FVector::ZeroVector; FA9Stepper Steps; int32 PathAt = 0; bool bAway = false; float StayIn = 14.f, HoldUp = 1.f;
+	FString Pick() const; void Read(); TMap<FString, TArray<uint8>> Mouths; TArray<FString> Told; FString Now; float NowT = 0.f, NowLong = 0.f, QuietIn = 0.f; bool bRead = false;
+	UPROPERTY(Transient) TObjectPtr<class AA9Handy> Ask; UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Voice;
 	bool bPinned = false, bThere = false, bSat = false, bNone = false;
 };

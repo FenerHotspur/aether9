@@ -191,6 +191,8 @@ FVector UA9Recovery::Point(double Want, double* Yaw) const
 }
 
 bool UA9Recovery::Talking() const { return Voice && Voice->IsPlaying(); }
+USoundBase* UA9Recovery::Clip(const FString& Id) { return A9Haul::Sound(TEXT("Soz_") + Id); }
+void UA9Recovery::Caption(const UObject* Context, const FString& Id, float Long) { A9Haul::Read(Context, Id, Long); }
 void UA9Recovery::Say(const TCHAR* Id, const FVector* From)
 {
 	Line.Add(Id); if (Line.Num() > 5) { Line.RemoveAt(0); }
