@@ -104,4 +104,56 @@ for sy in(1,-1): ku((.030,sy*.095,.004),(.010,.012,.018),'ceviz',don(sy*.0),pah=
 ku((-D/2-.0006,0,.078),(.003,W-.03,H-.03),'siyah',pah=.001);[ku((-D/2-.0024,0,.045+.011*k),(.0012,W-.09,.004),'fis',pah=0.) for k in range(7)];boru([(-D/2-.002,.09,.030),(-D/2-.012,.09,.024),(-D/2-.030,.10,.004),(-D/2-.05,.12,.0035)],.0028,'siyah',8)
 OB['krem']=yaz_('SM_FR_Krem');kadkare((X0+2,Y0+2,X1-2,Y1-2),(1020,490),300,94,624+252);kad('SM_FR_KremIsik',W,.013,H,(1020,490),(X0+2,Y0+2,X1-2,Y1-2),D/2-.0001);bitir('Krem')
 for ad,a,b,z,kn in(('Krem',yk(AMx(540),118),yk(AMx(1600),118),yk(735,110)[1],yk(872,356)),): print(ad,'ibre y0 %.2f y1 %.2f z %.2f  dugme y %.2f z %.2f  on x %.2f'%(a[0]*100,b[0]*100,z*100,kn[0]*100,kn[1]*100,D/2*100))
+# =============================== MASA TELSİZİ ve MİKROFONU (Karakol/sahip/02_on_masa_telsiz): 42 x 17 x 27 cm; resmin yerleri ölçü, yazısı okunur biçimde yeniden. Garaj, siren odası, liman kulübesi, karakol
+sayfa();MAL='M_FR_Telsiz';w,h=1020,408;P_=lambda x,y:((x-195)*1.2,(y-545)*1.2)      # resim büyütmesindeki yerden sayfaya
+kr=np.float32((168,186,190));r=np.ones((h,w,3),'f')*kr*(1+.018*gr(h,w,60)+.012*gr(h,w,1.1)-.05*np.clip(gr(h,w,26)-1.3,0,1))[...,None];al=np.full((h,w),118.,'f')+8*gr(h,w,30);hh=.014*gr(h,w,1.2)
+cz_=Image.fromarray(np.clip(r[:,:,::-1],0,255).astype('uint8'));d=ImageDraw.Draw(cz_);X0,Y0=P_(365,572);X1,Y1=P_(870,727);d.rounded_rectangle([X0,Y0,X1,Y1],9,fill=(24,27,30),outline=(8,9,10),width=3)
+OL=[]
+for k,(xa,xb,ad,bi) in enumerate(((388,538,'S','SIGNAL'),(708,855,'W','OUTPUT'))):
+    (a0,b0),(a1,b1)=P_(xa,588),P_(xb,668);d.rectangle([a0,b0,a1,b1],fill=(236,218,172),outline=(12,12,12),width=3);cx,cy,R_=(a0+a1)/2,b1+34,96;OL.append((a0,b0,a1,b1,cx,cy))
+    d.arc([cx-R_,cy-R_,cx+R_,cy+R_],228,312,fill=(40,34,28),width=3);d.arc([cx-R_,cy-R_,cx+R_,cy+R_],290,312,fill=(176,40,26),width=5)
+    for i in range(11): t=math.radians(-42+8.4*i);l_=12 if i%5==0 else 7;d.line([cx+R_*math.sin(t),cy-R_*math.cos(t),cx+(R_+l_)*math.sin(t),cy-(R_+l_)*math.cos(t)],fill=(176,40,26) if i>7 else (40,34,28),width=2)
+    for i,t_ in enumerate(('0','5','10') if k else ('1','5','9')): t=math.radians(-42+42*i);d.text((cx+(R_+20)*math.sin(t),cy-(R_+20)*math.cos(t)),t_,font=fo(17),fill=(40,34,28),anchor='mm')
+    d.text((cx,b1-12),bi,font=fo(15),fill=(60,50,40),anchor='mm')
+(a0,b0),(a1,b1)=P_(556,592),P_(690,708)
+for i,t_ in enumerate(('BASE','TOWER','HARBOR','RANGE','WEATHER')): y=b0+14+i*24;d.ellipse([a0+8,y-5,a0+18,y+5],fill=(236,150,40) if i==0 else (70,60,48));d.text((a0+28,y),t_,font=fo(18),fill=(206,204,190),anchor='lm');d.text((a1-6,y),str(i+1),font=fo(18),fill=(206,204,190),anchor='rm')
+DG=[(395,805,.0165,'siyah','AF GAIN'),(503,805,.0165,'siyah','RF GAIN'),(738,805,.0165,'siyah','SQUELCH'),(852,805,.0165,'siyah','TUNE'),(620,805,.0120,'krom','CHANNEL'),(286,634,.0130,'krom','POWER'),(955,634,.0130,'krom','LIGHT'),(286,724,.0085,'krom','PILOT'),(950,727,.0085,'krom','KEY'),(280,816,.0080,'krom','MIC'),(950,813,.0085,'krom','PHONES')]
+for x,y,r0,_a,t_ in DG:
+    X,Y_=P_(x,y);d.text((X,Y_-(r0/.42*1020)-19),t_,font=fo(17),fill=(52,54,54),anchor='mm')
+    if r0>.011:
+        for i in range(11): t=math.radians(-135+27*i);q0=r0/.42*1020+6;d.line([X+q0*math.sin(t),Y_-q0*math.cos(t),X+(q0+6)*math.sin(t),Y_-(q0+6)*math.cos(t)],fill=(52,54,54),width=2)
+d.text(P_(905,868),'PORT HALCYON MOTOR POOL',font=fo(15),fill=(96,98,96),anchor='mm');[d.ellipse([x-6,y-6,x+6,y+6],fill=(120,122,120),outline=(60,60,60)) for x,y in((14,14),(1006,14),(14,394),(1006,394))]
+r=np.asarray(cz_)[:,:,::-1].astype('f');al[int(Y0):int(Y1),int(X0):int(X1)]=96
+for a0,b0,a1,b1,_x,_y in OL: al[int(b0):int(b1),int(a0):int(a1)]=88
+koy('on',2,2,r,al,hh,.42);kk=np.float32((64,72,74));t=np.ones((390,510,3),'f')*kk[::-1]*(1+.02*gr(390,510,50)+.03*gr(390,510,1.3))[...,None];cizik=np.clip(gr(390,510,9)-2.1,0,1)[...,None];t=t*(1-cizik)+np.float32((130,132,130))*cizik;koy('ceviz',2,624,t,128,.16*gr(390,510,1.4),.42);ufak(624)
+m_=np.ones((60,150,3),'f')*np.float32((150,154,152))*(1+.03*gr(60,150,1.))[...,None];koy('gri',524,890,m_,100);el=np.full((60,60,3),34.,'f');el[(np.arange(60)%6<2)[:,None]|(np.arange(60)%6<2)[None]]=150;koy('izg',690,890,el,62)
+W,H,D=.420,.168,.270;ze=.016
+halka([(D/2+.001,W/2-.0005,ze+.0005,ze+H-.0005,.004),(D/2+.006,W/2+.0015,ze-.0015,ze+H+.0015,.005),(D/2+.006,W/2+.0050,ze-.005,ze+H+.005,.007),(D/2+.003,W/2+.0065,ze-.0065,ze+H+.0065,.008),(-D/2,W/2+.0065,ze-.0065,ze+H+.0065,.008)],'ceviz',uz=1.4);halka([(D/2+.001,W/2-.0005,ze+.0005,ze+H-.0005,.004),(D/2-.004,W/2,ze,ze+H,.004)],'ceviz',kap=(False,False));onyuz('on',D/2-.0005,W,ze,H)
+yt=lambda x,y:((P_(x,y)[0]/1020-.5)*W,ze+(408-P_(x,y)[1])/408*H)
+for x,y,r0,ad,t_ in DG:
+    y_,z=yt(x,y)
+    if ad=='siyah': tor((D/2-.001,y_,z),(1,0,0),[(0,r0*1.12),(.0022,r0*1.10),(.0024,r0*.86),(.006,r0*.80)],'siyah',28);tirtik((D/2+.005,y_,z),r0*.78,.014,'siyah',n=24)
+    elif t_ in('PHONES','MIC'): tor((D/2-.001,y_,z),(1,0,0),[(0,r0),(.0025,r0),(.0035,r0*.8),(.0036,r0*.45),(-.004,r0*.42),(-.0041,0,'siyah')],'krom',22)
+    elif t_=='PILOT': tor((D/2-.001,y_,z),(1,0,0),[(0,r0),(.003,r0),(.0031,r0*.75)],'krom',22);PL=(y_,z)
+    elif t_=='KEY': tor((D/2-.001,y_,z),(1,0,0),[(0,r0),(.003,r0),(.0031,.004),(.007,.0036),(.0071,0)],'krom',18);boru([(D/2+.004,y_,z),(D/2+.015,y_,z+.006)],.0021,'krom',10)
+    else: tor((D/2-.001,y_,z),(1,0,0),[(0,r0*1.1),(.002,r0*1.05),(.0021,r0*.8)],'siyah',26);tirtik((D/2+.001,y_,z),r0*.78,.014,n=26)
+for a0,b0,a1,b1,cx,cy in OL:      # göstergelerin camlı çerçevesi ve duran ibresi
+    f=lambda X,Y_:((X/1020-.5)*W,ze+(408-Y_)/408*H);(p0,z1),(p1,z0)=f(a0,b0),f(a1,b1)
+    for A_,B_ in(((p0,z0),(p1,z0)),((p1,z0),(p1,z1)),((p1,z1),(p0,z1)),((p0,z1),(p0,z0))): boru([(D/2+.0006,*A_),(D/2+.0006,*B_)],.0013,'siyah',6)
+for sy in(1,-1):
+    [boru([(D/2+.004,sy*(W/2+.0005),ze+.030),(D/2+.026,sy*(W/2+.0005),ze+.034),(D/2+.026,sy*(W/2+.0005),ze+H-.034),(D/2+.004,sy*(W/2+.0005),ze+H-.030)],.0042,'krom',10)]
+    [tor((sx*.105,sy*.180,ze-.006),(0,0,-1),[(0,.012),(.008,.011),(.0085,0)],'siyah',16) for sx in(1,-1)]
+    [ku((-.02+.013*k,sy*(W/2+.0068),ze+.10),(.005,.0008,.070),'fis',pah=0.) for k in range(-5,6)]
+for k in range(9):
+    for j in(-1,1): ku((-.075+.016*k,j*.085,ze+H+.0068),(.006,.110,.0008),'fis',pah=0.)
+OB['telsiz']=yaz_('SM_FR_Telsiz')
+def lamba_(): tor((0,0,0),(1,0,0),[(0,.0064),(.002,.0060),(.0052,.0036),(.0062,0)],'kirm',18)
+lamba_();yaz_('SM_FR_TelsizLamba');A[624:680,832:888,:3]=(40,150,246)
+def mik():      # masa mikrofonu: ağır döküm taban, kare ayak, eğik kapsül, basılan çubuk
+    ku((0,0,.011),(.150,.105,.022),'gri',pah=.006);ku((.050,0,.024),(.040,.070,.007),'krom',pah=.002);tor((-.012,0,.022),(0,0,1),[(0,.036),(.004,.034),(.012,.020),(.016,.0165)],'gri',30)
+    L=[(.034,.0150),(.10,.0122),(.176,.0095)];[ [q([(-.012+a*r0,b*r0,z0),(-.012+a2*r0,b2*r0,z0),(-.012+a2*r1,b2*r1,z1),(-.012+a*r1,b*r1,z1)],[bol('gri',.2,.9),bol('gri',.3,.9),bol('gri',.3,.1),bol('gri',.2,.1)]) for (a,b),(a2,b2) in zip(((-1,-1),(1,-1),(1,1),(-1,1)),((1,-1),(1,1),(-1,1),(-1,-1)))] for (z0,r0),(z1,r1) in zip(L[:-1],L[1:])]
+    tor((-.012,0,.174),(0,0,1),[(0,.0098),(.004,.0098),(.005,.0062),(.022,.0062),(.023,.0078),(.028,.0078),(.029,0)],'krom',20)
+    n=np.array((.90,0,.44));n/=np.linalg.norm(n);o=np.array((-.012,0,.219));tor(o-n*.034,n,[(0,0),(.001,.014),(.007,.0215),(.016,.0238),(.052,.0238),(.053,.0252),(.059,.0252),(.060,.0232)],'gri',34);tor(o+n*.026,n,[(0,.0232,'izg'),(.0045,.019,'izg'),(.007,.010,'izg'),(.0078,0,'izg')],'izg',26)
+    boru([(-.070,.02,.006),(-.090,.03,.004),(-.12,.06,.004),(-.15,.05,.004),(-.18,.00,.004)],.0028,'siyah',8)
+mik();yaz_('SM_FR_Mikrofon');bitir('Telsiz');print('Telsiz lamba y %.2f z %.2f x %.2f'%(PL[0]*100,PL[1]*100,D/2*100+.2),'ibre',[(round(((o[4])/1020-.5)*W*100,2),round((ze+(408-o[5])/408*H)*100,2)) for o in OL])
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/t/fr.blend');print('bitti')
