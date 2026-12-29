@@ -228,7 +228,7 @@ void AA9TwoWheel::Enter(AA9Walker* Who)
 	}
 	Driver = Who;
 	Who->SetActorHiddenInGame(true); Who->SetActorEnableCollision(false);
-	{ const double X = M.X, Y = M.Y, Yaw = M.Yaw; M = A9Moto::FState(); M.X = X; M.Y = Y; M.Yaw = Yaw; M.Lean = 0.12; }
+	{ const A9Moto::FState Old = M; M = A9Moto::FState(); M.X = Old.X; M.Y = Old.Y; M.Yaw = Old.Yaw; M.Heave = Old.Heave; M.Pitch = Old.Pitch; M.F.Z = M.F.Ground = Old.F.Z; M.B.Z = M.B.Ground = Old.B.Z; M.Lean = 0.12; LastRoad = Old.F.Z; }      // yükseklik kalır: sıfırlanınca araç 1,94 m'lik zeminin altına düşüyor, takılıyor ve kendini itiyordu (mt3, 29 Aralık 07:10)
 	B.V = 0.0; B.bReady = false; B.LeanRate = B.SteerRate = 0.0;
 	Since = 0.f; Wrist = Gas = Squeeze = Jolt = Head = 0.f; LookYaw = 0.f; LookPitch = bMotor ? -15.f : -13.f; Fov = 88.f; Steps = 0; bRun = false;
 	PC->Possess(this);
