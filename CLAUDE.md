@@ -226,3 +226,6 @@ Owner's PDFs: `Documentation/El_Kitaplari` (his laptop and Ada's workspace, neve
 
 ## Eddie keeps getting better (owner, 2026-12-29 02:57)
 "Eddie'yi fırsat buldukça geliştir. Daha çok yolu var onun." Standing work in spare moments, like the favourite vehicles: face, hair, hands, clothes, walk, breath, looks, speech. One thing at a time, seen in the game, compared with his picture (`Kaynak_Varliklar/Florida/Insanlar/sahip/11_tamirci_eddie.jpg`). What Eddie learns is given to Connie, Evi and Calvin. State: `Documentation/INSAN_KITABI.md`. He is finished only when the owner says so.
+
+## The old town is the testing ground (owner, 2026-12-29 04:26)
+"Kabartmalı yüzey (POM) teste gerek yok eski şehir bizim test alanımız olsun herşeyi test et orada. Ve uygula geliştir. Orada radikal herşeyi yapabilirsin." New techniques are tried in the old town (with SILO-4) first, boldly and without asking; what works is developed and carried to the new map. Relief surfaces (`a9.Kabarti`) are simply on. A backup is made before every large experiment; the old town is not deleted. Moon and Mars protection, purchases and downloads are not lifted by this. His worry from 04:16 stays a rule: relief must never disturb the baked light (it moves only colour and bump, never the light map). iPhone face capture (Live Link Face) is cancelled (04:06).
