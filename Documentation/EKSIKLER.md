@@ -13,8 +13,8 @@
 | O6 | Motosikletin sürülebildiği oyunda kanıtlanmadı | mt1 (29 Aralık 00:24) | sürüldü, frenledi, indi: geçti |
 | O7 | Frenler (ısınma, gecikme) ve vincin titreşimi oyunda ölçülmedi | fr1 koşmadı; tc1'de kumanda takılı sayılmadı | sıradaki iş |
 | O8 | Görevin ortasında bırakıp gitme (açık dünya kuralı) sınanmadı | ad1 (29 Aralık 00:29) | geçti: oyuncu 850 m uzağa gitti, iş olduğu yerde bekledi. Kusur: el freni çekilmemiş çekici 100 saniyede 1,6 m kaydı |
-| O9 | Kolay düzeyde vincin salınımına yardım yok | OYUN_KITABI | açık |
-| O10 | Öteki araçların farı, stopu, sinyali yok | iş 22 | açık |
+| O9 | Kolay düzeyde vincin salınımına yardım | OYUN_KITABI | yazılmış (`A9Crane.cpp` Tick, bomun ucu yükü izler); etkisi oyunda ayrıca ölçülecek |
+| O10 | Öteki araçların farı, stopu, sinyali | iş 22 | geçen araçlara far ve stop yazıldı (29 Aralık 04:52), ge1 ile denenecek; sinyal ve park eden arabalar açık |
 
 ## Harita
 | # | Eksik | Kanıt | Durum |
