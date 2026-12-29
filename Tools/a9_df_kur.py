@@ -26,7 +26,7 @@ def _():
             ya=m.n('TextureObjectParameter',parameter_name='Yazi',texture=dk('T_DF_Eddie_Yazi_EN'),sampler_type=S.SAMPLERTYPE_LINEAR_COLOR);q=[m.n('ScalarParameter',parameter_name=a,default_value=v) for a,v in(('Ust',.115),('Ara',.074),('Sol',.535),('Yazilan',6.),('Cizilen',0.),('CizYeni',-1.),('CizPay',1.))];kl=m.n('VectorParameter',parameter_name='Kalem',default_value=unreal.LinearColor(.036,.034,.038,1.))
             x=m.h('''float4 a=t.Sample(tSampler,uv);float2 e=float2(1./2048.,0.);float3 w=y.Sample(ySampler,uv).rgb;float i=floor((uv.y-ust+ara*.72)/ara);
 float s=uv.x<.5?0.:(i<floor(yazilan)?1.:(i==floor(yazilan)?1.-smoothstep(-.012,.012,uv.x-lerp(sol,.99,frac(yazilan))):0.));float c=i<0.||i>15.||uv.x<.5?0.:fmod(floor(cizilen/exp2(i)),2.);if(i==cyeni)c*=1.-smoothstep(-.012,.012,uv.x-lerp(sol,.99,cpay));
-float k=saturate(max(w.r*s,w.g*c)*1.35);return float4(lerp(a.rgb,kl.rgb,saturate(k)),k);''',F4,t=tx,y=ya,uv=uv,ust=q[0],ara=q[1],sol=q[2],yazilan=q[3],cizilen=q[4],cyeni=q[5],cpay=q[6],kl=kl)
+float k=saturate(max(max(w.r*s,w.g*c),uv.x<.5?w.b:0.)*1.35);return float4(lerp(a.rgb,kl.rgb,saturate(k)),k);''',F4,t=tx,y=ya,uv=uv,ust=q[0],ara=q[1],sol=q[2],yazilan=q[3],cizilen=q[4],cyeni=q[5],cpay=q[6],kl=kl)
             c=m.h('return x.rgb*lerp(.42,1.,v);',x=x,v=(vc,'R'));m.cik(m.h('return .90-.34*saturate(x.a);',F1,x=x),'MP_ROUGHNESS')
             nm=m.h('float2 e=float2(1.2/2048.,0.);float3 L=float3(.3,.59,.11);float a=dot(t.Sample(tSampler,uv).rgb,L),b=dot(t.Sample(tSampler,uv+e.xy).rgb,L),d=dot(t.Sample(tSampler,uv+e.yx).rgb,L);return normalize(float3((a-b)*1.7,(a-d)*1.7,1.));',t=tx,uv=uv)
         else:

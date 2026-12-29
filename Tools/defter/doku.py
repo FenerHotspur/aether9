@@ -4,6 +4,7 @@ Yazi_<dil>: R yazı, G üstünü çizme; kurşun kalemin kâğıda tutunması bu
 import sys, os; sys.path.insert(0, '/home/claude/aether9/Tools/defter')
 from yazi import *
 from kisiler import KISI, YAZI
+from kroki import kroki
 S = K+'sahip/'; C_ = K+'cikti/'; os.makedirs(C_, exist_ok=True); N = 2048
 def kes(a, x0, y0, x1, y1, w, h): return cv2.resize(a[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_CUBIC if w > x1-x0 else cv2.INTER_AREA)
 def pay(a, w):      # sayfayı gerçek oranına getirir: iki kenar ve orta aynen kalır, yalnız boş yer sıkışır
@@ -48,7 +49,9 @@ def sayfa_yap(ad, q):
         print(ad, D, 'punto', px)
         O = cv2.resize(O, (N, N), interpolation=cv2.INTER_AREA); o = []
         for c in (0, 1): m = O[..., c]; o.append(np.clip((m*1.08*(1+.08*b)-np.clip(.20*(.6*t-.5*d)+.02, 0, .5)-np.clip(.16*t-.11, 0, .35))*(m > .02), 0, 1))
-        cv2.imwrite(C_+'T_DF_%s_Yazi_%s.png' % (ad, D), (np.dstack([np.zeros((N, N), 'f'), o[1], o[0]])*255).astype('uint8'))
+        kr_ = np.zeros((N, N), 'f'); ks = kroki(ad, di, W2, H2, q)      # B: sol sayfadaki yol krokisi
+        if ks is not None: m = np.zeros((H2, W2), 'f'); m[:, :W2//2] = ks; m = cv2.resize(m, (N, N), interpolation=cv2.INTER_AREA); kr_ = np.clip((m*1.0*(1+.08*b)-np.clip(.24*(.6*t-.5*d)+.02, 0, .5)-np.clip(.18*t-.11, 0, .35))*(m > .02), 0, 1)
+        cv2.imwrite(C_+'T_DF_%s_Yazi_%s.png' % (ad, D), (np.dstack([kr_, o[1], o[0]])*255).astype('uint8'))
     print(ad, 'tamam', w, H)
 if __name__ == '__main__':
     for ad in (sys.argv[1:] or KISI): yap(ad)
