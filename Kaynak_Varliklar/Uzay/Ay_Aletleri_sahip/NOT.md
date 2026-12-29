@@ -13,3 +13,8 @@ Mekanik: 063 kabarcık ortalanır, kanatlar açılır, şerit kablo takılır; y
 ## Batch 55, sahip 29 Aralık 2026 05:06
 066 güç üreteci (SNAP-27 tipi), 067 merkez istasyon, 068 halter biçimli taşıma direği. Yapay zekâ çizim sayfalarıdır, belge değildir; ölçü NASA kaynaklarından ayrıca okunur. Yer: Dünya'daki kum sahası. Ay haritasına ancak sahibin açık "tamam"ıyla.
 Mekanik: 068'in iki ucuna paketler pimle takılır, halter gibi taşınır; ağırlık dengesizse direk yatar. 067 düz konur, anten Dünya'ya çevrilir, kablolar takılır. 066 kabloyla 067'ye bağlanır; güç gelince sismometrenin (063) ibresi yazmaya başlar. Dünya'daki eğitim maketi yakıtsızdır, elektriği başka kaynaktan alır.
+
+## Batch 55, sahip 29 Aralık 2026 05:06
+066 radyoizotop güç kaynağı (SNAP-27 benzeri), 067 merkez istasyon, 068 taşıma direği. Yapay zekâ ile üretilmiş çizim sayfalarıdır, belge değildir; ölçü NASA kaynaklarından ayrıca okunur.
+Mekanik: 068 iki paketi tek elde taşır, pimler halkadan çekilince ayrılır. 066 kabloyla 067'ye bağlanır. 067'nin anteni iki eksende Dünya'ya çevrilir; güç ve anten doğruysa istasyon konuşur. 063 sismometre de buna takılır: beş soket, beş alet.
+Yer: Dünya'daki eğitim sahası; orada güç kaynağı YAKITSIZ eğitim modelidir. Ay haritasına ancak sahibin açık "tamam"ıyla.
