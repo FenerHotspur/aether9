@@ -71,6 +71,23 @@ def YER_():
         d.rectangle([0,0,499,499],fill=(236,230,208));d.arc([40,90,460,510],200,340,fill=(40,40,44),width=5)
         for R,t in((0,'0'),(2,'2'),(5,'5'),(10,'10'),(20,'20'),(50,'50'),(200,'200'),(1e9,'OPEN')): f=1-R/(R+10.);a=math.radians(-60+120*f);d.line([250+210*math.sin(a),300-210*math.cos(a),250+180*math.sin(a),300-180*math.cos(a)],fill=(40,40,44),width=5);d.text((250+150*math.sin(a),300-150*math.cos(a)),t,font=fo(26),fill=(150,42,34) if R>1e6 else (40,40,44),anchor='mm')
         d.text((250,400),'OHMS',font=fo(48),fill=(40,40,44),anchor='mm');d.text((250,450),'ZERO IT FIRST',font=fo(24),fill=(150,42,34),anchor='mm')
+    # duvardaki iki teknik çizim (mavi kopya): çizgi 3 mm'lik boruydu, oyunda boş mavi levha gibi duruyordu (ba3, 29 Aralık). Karede 90 derece yatık durur
+    def mavi9(k9):
+        S9=4;im=Image.new('RGB',(262*S9,520*S9),(34,66,116));d=ImageDraw.Draw(im);B=(222,232,240);I=(150,176,206);L=lambda P,w=5,c=B:d.line([(x*S9,y*S9) for x,y in P],fill=c,width=w,joint='curve');Y9=lambda x,y,t,n,c=B,an='mm':d.text((x*S9,y*S9),t,font=fo(int(n*S9)),fill=c,anchor=an)
+        [L([(x,8),(x,512)],1,(52,86,138)) for x in range(8,262,16)];[L([(8,y),(254,y)],1,(52,86,138)) for y in range(8,520,16)];L([(8,8),(254,8),(254,512),(8,512),(8,8)],8)
+        def ok9(x,y0,y1,t): L([(x,y0),(x,y1)],3,I);[L([(x-4,y),(x+4,y)],3,I) for y in(y0,y1)];d.rectangle([(x-14)*S9,((y0+y1)/2-7)*S9,(x+14)*S9,((y0+y1)/2+7)*S9],fill=(34,66,116));Y9(x,(y0+y1)/2,t,10,I)
+        if k9==0:      # motor, askı kirişinde: yandan görünüş
+            P=[(0,96),(24,96),(24,120),(15,128),(15,150),(30,172),(44,212),(55,262),(62,318)];[L([(118+s*x,y) for x,y in P],7) for s in(-1,1)];L([(56,318),(180,318)],7);[L([(118-w9,y),(118+w9,y)],3,I) for w9,y in((30,172),(44,212),(55,262),(15,140))]
+            L([(118,40),(118,350)],2,I);L([(60,62),(176,62),(176,74),(60,74),(60,62)],6);[L([(118+s*50,74),(118+s*22,98)],5) for s in(-1,1)];d.ellipse([(118-9)*S9,44*S9,(118+9)*S9,62*S9],outline=B,width=6)
+            [L([(118+s*15,136),(118+s*36,146),(118+s*36,196)],4) for s in(-1,1)];ok9(218,96,318,'9 FT');L([(56,336),(180,336)],3,I);Y9(118,345,'5 FT',10,I);t9=('ENGINE, SLUNG','LIFT AT THE BEAM ONLY','NEVER BY THE BELL')
+        else:      # yük beşiği ve dört zincir: üstten ve yandan
+            L([(40,60),(200,60),(200,170),(40,170),(40,60)],7);[L([(x,60),(x,170)],3,I) for x in(80,120,160)];d.ellipse([78*S9,73*S9,162*S9,157*S9],outline=B,width=7)
+            for x,y,x1,y1 in((40,60,91,85),(200,60,149,85),(40,170,91,145),(200,170,149,145)): L([(x,y),(x1,y1)],5);d.ellipse([(x-5)*S9,(y-5)*S9,(x+5)*S9,(y+5)*S9],outline=B,width=5)
+            L([(40,300),(200,300),(200,314),(40,314),(40,300)],7);[L([(118+s*40,300),(118+s*34,214),(118,206)],7) for s in(-1,1)];[L([(118+s*82,300),(118+s*36,240)],5) for s in(-1,1)];d.arc([(118-92)*S9,(300-26)*S9,(118-44)*S9,(300+26)*S9],270,318,fill=I,width=3);Y9(58,284,'45',9,I);ok9(222,206,300,'6 FT')
+            t9=('CRADLE, FOUR CHAINS','CHECK AFTER THE FIRST MILE','AND AFTER EVERY HARD STOP')
+        L([(8,400),(254,400)],5);L([(8,436),(254,436)],3);L([(150,436),(150,512)],3);Y9(131,418,t9[0],19);Y9(16,450,t9[1],9.5,I,'lm');Y9(16,466,t9[2],9.5,I,'lm');Y9(16,494,'SCALE 1:20',9,I,'lm');Y9(158,450,'BAY 3',15,B,'lm');Y9(158,472,'SHEET %d OF 2'%(k9+1),10,I,'lm');Y9(158,494,'DRAWN  E. A.',10,I,'lm')
+        g=np.asarray(im.resize((262,520),Image.LANCZOS)).astype('f')[:,:,::-1];g=np.clip(g*(1+.05*gr(520,262,24))[...,None],0,255);return np.rot90(g).copy()
+    koy('mavi_a',1765,2885,mavi9(0),190);koy('mavi_b',2300,2885,mavi9(1),190)
     koy('dkay',3074,606,ciz(500,500,(150,150,146),kay)*(1+.02*gr(500,500,30))[...,None],170);koy('dolc',3584,606,ciz(500,500,(236,230,208),olc_)*(1+.02*gr(500,500,30))[...,None],120)
     def fis_(b,r,z9): return lambda d:(d.rectangle([10,10,330,470],outline=r,width=5),d.text((170,60),b,font=fo(50),fill=r,anchor='mm'),[d.line([34,130+44*k,306,130+44*k],fill=(120,120,124),width=2) for k in range(6)],d.text((170,400),z9,font=fo(26),fill=(50,50,54),anchor='mm'),d.text((170,438),'SIGN HERE',font=fo(24),fill=(50,50,54),anchor='mm'))
     koy('fbeyaz',3074,1120,ciz(340,480,(240,238,228),fis_('ACCEPTED',(38,92,92),'IT CAN GO UP')),210);koy('fpembe',3424,1120,ciz(340,480,(232,172,168),fis_('HOLD',(150,42,34),'LOOK AGAIN')),210)
@@ -300,7 +317,7 @@ for x in(-6.4,6.6 if 0 else -2.6): tor((x,BY1-.04,8.9),(0,-1,0),[(0,.86),(.16,.8
 ku((-2.2,BY1-.16,4.46),(18.6,.26,.05),'galvaniz',olc=1.);[ku((-2.2,BY1-.16+s9*.13,4.50),(18.6,.012,.10),'galvaniz',olc=1.) for s9 in(-1,1)];[boru([(-11.4,BY1-.16+.05*k9,4.52+.02*k9),(7.,BY1-.16+.05*k9,4.52+.02*k9)],.018,('siyah','kursun','kirmizi','siyah')[k9+1],6) for k9 in(-1,0,1,2)];[boru([(x,BY1-.05,4.44),(x,BY1-.05,2.9 if x>0 else 2.85)],.020,'galvaniz',7) for x in(-3.6,-2.2,1.9,4.4)];boru([(11.5,BY1-.12,11.8),(11.5,BY1-.12,.10)],.06,'zeytin',10)
 # duvar saati (arka duvar), çerçeveli çizim, yangın dolabı
 tor((-.0,BY1-.03,6.6),(0,-1,0),[(0,.62),(.10,.62),(.12,.56)],'siyah',40);disk((0,BY1-.1535,6.6),(0,-1,0),.56,'saat9',40)
-for x in(-3.6,-2.2): ku((x,BY1-.035,2.05),(1.02,.03,1.42),'mese',olc=1.);ku((x,BY1-.053,2.05),(.94,.006,1.34),'mavi',pah=0.,olc=1.);[boru([(x+a0,BY1-.057,2.05+b0),(x+a1,BY1-.057,2.05+b1)],.0030,'beyaz',3) for a0,b0,a1,b1 in((-.10,-.50,-.10,.20),(.10,-.50,.10,.20),(-.10,.20,0,.52),(.10,.20,0,.52),(-.10,-.50,-.24,-.60),(.10,-.50,.24,-.60),(-.24,-.60,.24,-.60),(-.10,-.10,.10,-.10),(-.40,-.62,-.40,.60),(-.44,.52,-.36,.52),(-.44,-.60,-.36,-.60),(.28,-.62,.44,-.62),(.28,-.55,.44,-.55),(.28,-.48,.44,-.48),(-.10,.20,.10,.20))]
+for x,ad9 in((-3.35,'mavi_a'),(-2.40,'mavi_b')): ku((x,BY1-.035,1.85),(.75,.03,1.42),'mese',olc=1.);res(ad9,(x,BY1-.0515,1.85),(0,0,-1),(1,0,0),1.34,.67)
 # yerde: ızgara kapağı, kablo köprüsü, hurda bezi kutusu; masanın altında sandıklar
 ku((3.9,-6.2,.006),(.72,.72,.012),'galvaniz',olc=.5);tor((-10.9,-4.0,0),(0,0,1),[(0,0),(.001,.22),(.62,.24),(.64,.26),(.70,.22),(.74,.05),(.76,.05),(.761,0)],'kirmizi',22)
 # ---- muayene arabası: motorun yanında, teknisyen +x tarafında durur ve motora bakar. Kaydedici, ibreli alet, kablo ucu kutusu
