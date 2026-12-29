@@ -196,13 +196,13 @@ void UA9PaperRound::Ride(float Dt)
 	auto Along = [&](int32 k, double& U) { const FVector2D A = P2(k - 1), S = P2(k) - A; U = FVector2D::DotProduct(Spot - A, S) / FMath::Max(S.SizeSquared(), 0.01); return A + S * FMath::Clamp(U, 0.0, 1.0); };
 	double U = 0.0; FVector2D On = Along(Leg, U); while (Leg < N - 1 && U >= 1.0 && Way[Leg].House < 0) { ++Leg; On = Along(Leg, U); }
 	const int32 House = Way[Leg].House; const double Left_ = FVector2D::Distance(Spot, P2(Leg)); const bool bHere = House >= 0 && (Left_ < 1.4 || U >= 0.97); static float Tremble = 0.006f; Tremble = -Tremble;
-	if ((Note -= Dt) < 0.f) { Note = 6.f; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus yeri %.1f %.1f, parca %d, sapma %.2f m, hiz %.1f, vurus %d"), Spot.X, Spot.Y, Leg, FVector2D::Distance(Spot, On), V, Bike->Knocks); }
+	if ((Note -= Dt) < 0.f) { Note = 6.f; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus yeri %.1f %.1f, parca %d, sapma %.2f m, hiz %.1f, derz %d, bakis %.0f"), Spot.X, Spot.Y, Leg, FVector2D::Distance(Spot, On), V, Bike->Knocks, GetWorld()->GetFirstPlayerController() && GetWorld()->GetFirstPlayerController()->PlayerCameraManager ? GetWorld()->GetFirstPlayerController()->PlayerCameraManager->GetCameraRotation().Yaw : 0.0); }
 	if (bHere)
 	{
 		// Durur, sundurmaya bakar, atar; gazete durana kadar bekler.
 		const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const FVector2D To = (A9Round::Homes[House].Aim - Spot).GetSafeNormal(); const double Off = PC && PC->PlayerCameraManager ? FMath::FindDeltaAngleDegrees(PC->PlayerCameraManager->GetCameraRotation().Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X))) : 0.0;
 		Send(EKeys::Gamepad_LeftX, 0.0); Send(EKeys::Gamepad_RightTriggerAxis, 0.0); Send(EKeys::Gamepad_LeftTriggerAxis, V > 0.35 ? 0.7 : 0.0); if (V > 0.5) { return; }
-		Pause += Dt; Send(EKeys::Gamepad_RightX, FMath::Abs(Off) > 2.5 ? FMath::Clamp(Off * 0.03, -0.9, 0.9) + FMath::Sign(Off) * 0.18 : 0.0);
+		Pause += Dt; Send(EKeys::Gamepad_RightX, FMath::Abs(Off) > 2.5 ? FMath::Clamp(Off * 0.03, -0.75, 0.75) + FMath::Sign(Off) * 0.18 + Tremble : 0.0);      // el titrer: kıpırdamayan çubuğu oyun aşınmış sayıp ortalar
 		if (bPressed) { Press(false); bPressed = false; } if (Got & (1u << House)) { Send(EKeys::Gamepad_RightX, 0.0); Pause = 0.f; ++Leg; return; }
 		if (Pause > 1.2f && FMath::Abs(Off) < 6.0) { UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus: %s onunde, %.1f m, bakis farki %.1f"), A9Round::Homes[House].Who, FVector2D::Distance(Spot, A9Round::Homes[House].Aim), Off); Press(true); bPressed = true; Pause = -4.5f; }
 		return;
