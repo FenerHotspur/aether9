@@ -26,4 +26,15 @@ for f in glob.glob(K+'P*/**/*.h',recursive=True):      # başlığın içinde, y
     s=re.sub(r'//.*','',open(f,encoding='utf-8',errors='ignore').read());var=ic(f)
     for c,m in re.findall(r'(?:TWeakObjectPtr|TObjectPtr)<(\w+)>\s+(\w+)',s):
         if c in D and os.path.normpath(D[c]) not in var and (re.search(r'\{[^{}\n]*\b%s\s*(?:=[^=]|->|\.Get\(\)->)'%m,s) or re.search(r'%s\.IsValid\(\)[^;\n]*\{'%m,s)): print('BASLIK',f[len(K):],c,m);n+=1
+# motor sınıfı başka sınıfın üyesi olarak ileri bildirilmiş, burada üstünden -> ile işlev çağrılıyor (29 Aralık 04:49: UBoxComponent, 6 dakikalık derleme boşa gitti)
+UYE={}
+for f in glob.glob(K+'P*/**/*.h',recursive=True):
+    t=re.sub(r'//.*','',open(f,encoding='utf-8',errors='ignore').read())
+    for c,m in re.findall(r'TObjectPtr<(?:class\s+)?(U\w+Component)>\s+(\w+)\s*[;=]',t):
+        if re.search(r'class\s+%s\s*;'%c,t) or 'class '+c in t: UYE.setdefault((c,m),f)
+for f in sorted(glob.glob(K+'Private/**/*.cpp',recursive=True)):
+    s=re.sub(r'//.*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"','',open(f,encoding='utf-8',errors='ignore').read());var=ic(f);inc=set()
+    for g in var: inc|=set(re.findall(r'^\s*#include "([^"]+)"',open(g,encoding='utf-8',errors='ignore').read(),re.M))
+    for (c,m),h in UYE.items():
+        if h in var and re.search(r'It->%s\s*->|\w+->%s->'%(m,m),s) and not any(i.endswith('/'+c[1:]+'.h') for i in inc) and os.path.normpath(h)!=os.path.normpath(f.replace('Private','Public')[:-3]+'h'): print('MOTOR',f[len(K):],c,m);n+=1
 print('eksik',n);sys.exit(n>0)
