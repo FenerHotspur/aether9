@@ -48,3 +48,9 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **Garaj gözündeki eşyalar kutu gibiydi** (od1). Dolap, tezgâh, mengene, V8, variller, kompresör, raf resimlerinden yeniden yapıldı. Yalnız önizlemede görüldü; ışığı pişecek, oyunda bakılacak (hg2).
 - **07:57 Denetimsiz itme (benim hatam).** Özel dosya denetimi hata verdi, aynı satırdaki `git push` yine de çalıştı. Giden 37 dosyaya sonradan bakıldı: özel ya da gizli bir şey yoktu. Düzeltme: `Tools/a9_it.sh`, denetim çalışamazsa itmez.
 **Geçen (oyundan kare var):** görevin sonu, vinç helikopterinden kayıt defterine (sn1); yeni tulumba, kova ve posta kutusu (cva); dondurma (is6); yağmur ve deniz (yg3, dz1).
+
+## 29 Aralık 2026, 08:00-09:10 (iş 137)
+- **İlk görev baştan sona tek koşuda bitti** (tam2): gazeteci, Earl, motosiklet, vinç, yol, arıza, Walt, teslim, vinç helikopteri, atölye, ertesi sabah. Otomatik oyuncuyla, editör yapısında. Paketlenmiş oyunda henüz denenmedi.
+- **İki sabit posta direği 8 tonluk çekiciyi durduruyordu** (Earl'ün yol ağzı: 12 dakika takıldı; Walt'ın önü: 1,5 dakika). Belirti "şoför takıldı" idi, sebep kırılmaz direk. Düzeltme: posta kutuları kendi direğiyle devrilir, sahibi ertesi gün doğrultur. Oyunda kutu devrildi GÖRÜLDÜ (pkd); direğin de devrilmesi iş 138'de.
+- **Eddie yol kenarında belirirken 0,7 sn donma.** Modeli önceden yüklenmiyordu. Düzeltildi, ölçülecek.
+- **Kumda ayak izi, gece ağaç rengi: kapandı** (iz3).

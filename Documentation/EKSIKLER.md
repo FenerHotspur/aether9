@@ -100,15 +100,15 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 |---|---|---|---|
 | 1 | Oyunun açılışı: gazeteci çocuk | eller doğal, 3 sundurma da vuruldu, Earl kapıya vuran gazeteyle uyanıyor: hepsi oyunda GÖRÜLDÜ (gz5). Oda gün doğumunda fazla pembeydi, azaltıldı | GEÇTİ (pembelik iş 136'da bakılacak) |
 | 2 | Eddie | konuşma, ağız (ed6), saç telleri ve kirpik (ed7) GÖRÜLDÜ. Yaka altı kenarı tırtıklı | YAPILIYOR, bitti sözü sahibinin |
-| 3 | BAY 3 | motor, ışık ve düz duvar oyunda görüldü (ba3, 05:56). İki mavi çizim resim olarak yeniden yapıldı; ışığı pişiyor | YAPILIYOR (pişirme sırada) |
-| 4 | Earl'ün evi ve çiftliği | tulumbadan su akıyor, kol oynuyor, kova doluyor (cv9); yem kovası, tavuklar, posta kutusu (cv8) GÖRÜLDÜ. Yeni tulumba modeli ve bostan sulama bekliyor | YAPILIYOR (iş 136) |
+| 3 | BAY 3 | motor, ışık, düz duvar (ba3) GÖRÜLDÜ. İki mavi çizim ve yeni ışık pişti | YAPILIYOR (iş 138) |
+| 4 | Earl'ün evi ve çiftliği | yeni tulumba, kova, posta kutusu, su GÖRÜLDÜ (cva). Bostanda ıslak toprak sırtın içinde kalıyordu, düzeltildi | YAPILIYOR (iş 138) |
 | 5 | İsmænd | satın alma, yeme, ısırık, tutan el ve bardak GÖRÜLDÜ (is6) | GEÇTİ |
 | 6 | Garaj, siren odası, işçi kulübesi | Walt'ın ofisi ve siren odası iyi (od1). Garaj gözündeki eşyalar düz kutuydu: dolap, tezgâh, mengene, V8, variller, kompresör resimlerinden yeniden yapılıyor. İşçi kulübesinin içi çekilmedi | YAPILIYOR |
-| 7 | Oyuncunun evi | yeniden pişiyor (banyodaki yeşil lekeler); tezgâhtaki gri kutu açılan bir ekmek kutusu oldu | YAPILIYOR (pişirme) |
-| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | ayak izi kumda GÖRÜLDÜ, soluktu (iz2), iki katına çıktı; temas gölgesi 0,16 ms | YAPILIYOR (iş 135) |
-| 9 | İlk görev baştan sona, tek koşu, sonra paketli | motosikletin takılma sebebi bulundu (binince yükseklik sıfırlanıyordu), masada bütün yol 152 saniyede geçti; oyunda denenecek | KALDI (mt3), düzeltme iş 136'da |
+| 7 | Oyuncunun evi | yeni ışık pişti (160 örnek, yeşil leke yok), açılan ekmek kutusu | YAPILIYOR (iş 138) |
+| 8 | Bütün dünya: ince temas gölgesi, kumda ve toprakta iz | kumda ayak izi artık açıkça GÖRÜLDÜ (iz3); temas gölgesi 0,16 ms | GEÇTİ |
+| 9 | İlk görev baştan sona, tek koşu, sonra paketli | gazeteciden ertesi sabaha TEK KOŞUDA sonuna kadar gitti (tam2, 08:34-09:00, 26 dakika, otomatik oyuncu). İki posta direği çekicileri oyalıyordu: artık devriliyorlar. Kalan: paketlenmiş oyunda aynı koşu | EDİTÖR YAPISINDA GEÇTİ, paket sırada |
 | 10 | Teslimden sonra: uyanış, telefon, montaj salonu | vinç helikopteri, koni halkaya, atölye, kayıt defteri: adım adım sona kadar oyunda GÖRÜLDÜ (sn1, otomatik el). Montaj salonu yeni binadır, bekler | GEÇTİ, salon bekler |
 | 11 | Araç farları, stop, sinyal; park eden arabalar | far, stop, sinyal gece GÖRÜLDÜ (ge2). Park eden arabalar iyi bir sedan modeli bekliyor | GEÇTİ, park edenler açık |
-| 12 | Yağmur, ıslak yol, gece kasabası | yağmur, birikinti ve deniz GÖRÜLDÜ (yg3, dz1; deniz siyahtı, düzeldi). Gece ağaçları hâlâ zümrüt yeşili | YAPILIYOR (iş 136) |
+| 12 | Yağmur, ıslak yol, gece kasabası | yağmur, birikinti, deniz (yg3, dz1) ve gece ağaçları (iz3) GÖRÜLDÜ | GEÇTİ |
 | 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
 | 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
