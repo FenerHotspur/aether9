@@ -28,3 +28,9 @@ PDF: `El_Kitaplari/Aether9_Rendering_Technology_Report_TR.pdf`. Konusu: Crimson 
 - **Kullanılmayacak:** SSDM (kaynağı doğrulanmamış; ekran kenarında ve harekette bozulur), her yüzeye ağır POM, serbest derinlik yazımı (PDO erken elemeyi kapatır; gerekirse yalnız küçük yüzeyde), VHM, mesh shader.
 - **Onay bekleyen:** Ay ve Mars için önerdikleri (LOLA/HiRISE arazisi, Ay tozunda iz).
 
+
+## UE5 Master Knowledge Database (sahip, 29 Aralık 2026 04:40, 48 sayfa, tamamı okundu)
+Kitabın büyük bölümü video listesidir; videolar izlenmedi, bağlantılar denenmedi. Kazanç yüzdeleri kaynağın tahminidir, bizim ölçümümüz değildir.
+- **Zaten bizde:** Lumen, Nanite ve VSM kapalı, CSM 3 kademe, pişmiş ışık, Custom Primitive Data, kabartma (POM), gerçek iz dokusu, kuaterniyon uçuş, C++ alt sistemler, StateTree yerine kendi kural tabanlı yaşam düzenimiz.
+- **Denenecek, tek tek ve ölçerek:** (1) `r.GenerateMeshDistanceFields=True` duruyor ama uzaklık alanı gölgesi ve AO kapalı: bellek boşa gidiyor olabilir, kapatıp ölç. (2) Doku havuzu 1800 MB; kitap 1000-1200 öneriyor, 1200 ile bulanıklık ve bellek ölç. (3) PSO ön hazırlığı ile ilk karşılaşma takılması, iki geçişli takılma testiyle birlikte. (4) AgX renk eğrisi, eski şehirde önce/sonra. (5) Sıradan videodan beden hareketi (UE 5.8 işaretsiz yakalama): iPhone uygulaması gerekmez; eklenti indirmesi sahibin iznini ister, RX 560X'te çalışıp çalışmadığı bilinmiyor.
+- **Bizde kullanılmaz:** GPU Lightmass donanım ışın izleme ister, RX 560X'te yok; onun işini kendi pişiricimiz (`a9_oda_pisir.py`) görür. CommonUI/MVVM menüye dokunur (yasak). Ağ, Iris, Mass, Perforce: tek kişilik oyunda gereksiz. GAS: çalışan sistemlerin yerine konmaz. Chaos Vehicles: kendi araç fiziğimiz ölçülmüş durumda. Ay maddeleri (DEM, 1/6 g, gezgin araç) sahibin açık onayını bekler.

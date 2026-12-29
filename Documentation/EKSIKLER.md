@@ -86,3 +86,5 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Eski şehir deney alanı (sahip, 29 Aralık 04:26: "Orada radikal herşeyi yapabilirsin") | kural yazıldı | SÜRÜYOR: ilk deneme SILO-4'te derin beton (iş 130), sonra ıslak zeminde ayak izi ve toprakta lastik izi | yedek alınır; Ay ve Mars'a dokunulmaz |
 | Kabartma ışığı bozmasın (sahip, 29 Aralık 04:16) | ışık haritası ayrı kattan (UV1) okunur | kodda doğrulandı, oyunda bakılacak | yalnız renk ve pürüz kayar |
 | Ay deneyleri 063-065 (sahip, 29 Aralık 04:35): sismometre, lazer aynası, güneş rüzgârı folyosu | resimler `Uzay/Ay_Aletleri_sahip` içinde | SIRADA: Dünya eğitim odası ve kum sahası, her biri çalışır | Ay haritası ayrıca izin ister |
+| UE5 Master Knowledge Database okundu (sahip, 29 Aralık 04:40) | `HIZ_KITABI.md` son bölüm | SIRADA: beş maddelik ölçüm listesi | uzaklık alanı, doku havuzu, PSO, AgX, videodan hareket |
+| SILO-4 su birikintisinin kenarında parlak beyaz çizgi; varil, dolap ve ilk yardım aletleri fazla karanlık; derz içinde kumlanma | sl6 kareleri, 29 Aralık 04:40 | SIRADA: eski şehir test alanı | kabartma ışığa dokunmadı (50,97 / 50,79) |
