@@ -21,6 +21,7 @@
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
 
+static TAutoConsoleVariable<float> GContact(TEXT("a9.TemasGolge"), 0.f, TEXT("Yeni haritada gunesin ince temas golgesi, ekran boyunun payi: 0 kapali, 0.03 olagan. Laptopta olculene kadar kapali"));
 DEFINE_LOG_CATEGORY_STATIC(LogA9Hava, Log, All);
 
 AA9Sky::AA9Sky()
@@ -127,6 +128,7 @@ void AA9Sky::Apply(bool bAll)
 		const double Top = FMath::Max3(S.LightRgb[0], S.LightRgb[1], S.LightRgb[2]);
 		UDirectionalLightComponent* L = Cast<UDirectionalLightComponent>(Lamp->GetLightComponent());
 		L->SetIntensity(static_cast<float>(Top * 17000.0 * UE_PI));
+		if (const float Near = FMath::Clamp(GContact.GetValueOnGameThread(), 0.f, 0.2f); FMath::Abs(L->ContactShadowLength - Near) > 1.e-4f) { L->ContactShadowLength = Near; L->ContactShadowLengthInWS = false; L->MarkRenderStateDirty(); }      // taşın, tekerin, ayağın dibi: güneşin ince temas gölgesi
 		if (Top > 1.0e-6) { L->SetLightColor(FLinearColor(static_cast<float>(S.LightRgb[0] / Top), static_cast<float>(S.LightRgb[1] / Top), static_cast<float>(S.LightRgb[2] / Top)), false); }
 		const bool bOn = Top > 5.0e-4; if (L->IsVisible() != bOn) { L->SetVisibility(bOn); }
 	}

@@ -82,3 +82,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Görüntü teknolojisi raporu (sahip, 29 Aralık 03:41: "ilginç bir şey buldum, okusana") | yoktu | okundu, `HIZ_KITABI.md` son bölüm | denenecek: kabartmalı yüzey, temas gölgesi, kumda iz; laptopta ölçülmeden oyuna girmez |
 | Kabartmalı yüzey, ince temas gölgesi, kumda gerçek iz (sahip, 29 Aralık 03:49: "bunu yap, görmek isterim, BAY 3 ve SILO 4'de") | yok | yapılıyor | önce BAY 3, sonra eski üsteki SILO-4 (yedekli, ayarla kapanır); önce/sonra aynı kameradan, hız laptopta ölçülür |
 | MetaHuman ve hareket araştırması (sahip, 29 Aralık 03:52: "bunu da oku") | yoktu | okundu, `INSAN_KITABI.md` son bölüm | sıradaki insan işi: Eddie'nin sesten konuşan yüzü, canlı göz |
+| Epic'in 500 hareketlik yürüyüş paketi (sahip, 29 Aralık 03:56: "indir") | indirilmedi | izin verildi, indiriliyor | Game Animation Sample; C diskine konmaz, ayrı proje olarak durur, oyuna yalnız seçilen hareketler girer |

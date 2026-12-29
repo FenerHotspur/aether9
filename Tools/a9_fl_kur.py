@@ -49,6 +49,11 @@ float cim=saturate(smoothstep(.42,.66,g1+n*.4)*.85+isl);float4 w=float4(of,(1.-o
 a=lerp(L(a).xxx,a,.28)*float3(.80,.76,.66);b=lerp(L(b).xxx,b,.55)*float3(1.02,1.02,.80);c=lerp(L(c).xxx,c,.55)*float3(.98,1.0,.72);d=lerp(L(d).xxx*1.06,d,.45)*float3(1.05,1.,.90);d*=lerp(1.,.60,smoothstep(-.55,-1.05,z));
 float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,cam=cam,w=w,a1=A['Yaprak'],a2=B['Yaprak'],b1=A['KuruOt'],b2=B['KuruOt'],c1=A['Cim'],c2=B['Cim'],d1=A['Kum'],d2=B['Kum'])
     no=m.h("""float uz=saturate(1.-length(wp-cam)/6000.);float2 n=a.xy*w.x+b.xy*w.y+c.xy*w.z+d.xy*w.w*.8;return normalize(float3(n*uz*.9,1.));""",wp=wp,cam=cam,w=w,**{h_:(m.h('return %s;'%('k.xyz*2.-1.' if T_[k][1].get_editor_property('compression_settings')!=unreal.TextureCompressionSettings.TC_NORMALMAP else 'k.xyz'),k=NO[k])) for h_,k in zip('abcd',SR)})
+    if eal.does_asset_exist(G+'Izler/RT_FL_Iz'):      # ayak ve lastik izi (A9Tracks.cpp): kum çok, ot az tutar; 29 m'de söner. r: yükseklik, ga'ya dokunmaz
+        izt=m.n('TextureObject',texture=eal.load_asset(G+'Izler/RT_FL_Iz'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        izv=m.h("""float uz=length(wp-cam);if(uz>2900.)return float3(0.,0.,0.);float2 u=wp.xy/6144.;float e=1.5/6144.;float h=t.SampleLevel(tSampler,u,0.).r,hx=t.SampleLevel(tSampler,u+float2(e,0.),0.).r-t.SampleLevel(tSampler,u-float2(e,0.),0.).r,hy=t.SampleLevel(tSampler,u+float2(0.,e),0.).r-t.SampleLevel(tSampler,u-float2(0.,e),0.).r;
+float g=saturate(w.w+w.y*.60+w.z*.30+w.x*.35)*(1.-smoothstep(2200.,2900.,uz));return float3(clamp(-float2(hx,hy)*1.5,-1.1,1.1)*g,(.5-h)*2.*g);""",wp=wp,cam=cam,t=izt,w=w)
+        no=m.h('return normalize(float3(a.xy+z.xy,a.z));',a=no,z=izv);c=m.h('return c*(1.-.40*saturate(z.z)+.14*saturate(-z.z));',c=c,z=izv)
     m.cik(no,'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.93,.42,w.w*smoothstep(-.70,-1.10,wp.z*.01));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,w=w),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.10),'MP_SPECULAR')
     if EVLI:
         tg=iceri(KF+'Bahce/T_FL_EvGolge.png','Textures','T_FL_EvGolge')

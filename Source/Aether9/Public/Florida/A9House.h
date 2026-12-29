@@ -111,6 +111,7 @@ protected:
 	float Inner[3] = { -1.f, -1.f, -1.f };
 	int32 Lit = -1, Heard = -2;
 	bool bLampDirty = true, bQuiet = false;
+	float ReliefNow = -1.f;
 	/** Veranda lambası: "ışığı açık bırak". Açık başlar; gündüz güneşin yanında sönük kalır. */
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Porch;
 	bool bPorch = true;

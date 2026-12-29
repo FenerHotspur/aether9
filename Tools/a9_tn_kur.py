@@ -239,7 +239,7 @@ def _():
     # SILO-4 (Tools/a9_sl_silo.py, a9_sl_pisir.py): önceden hesaplanmış ışık x doku; ıslak zeminde lambaların yansıması. Kapı ağzı (_G) gün ışığındadır.
     D={};KS=P+'Kaynak_Varliklar/Paket/Silo/'
     par=lambda m,ad,i,d=1.:m.n('ScalarParameter',parameter_name=ad,default_value=d,use_custom_primitive_data=True,primitive_data_index=i)
-    for ad,b,sr,al in(('Beton',2048,True,False),('Zemin',2048,True,False),('Esya',2048,True,False),('Alet',1024,True,False),('Uyan',2048,True,False),('Beton_N',1024,False,True),('Zemin_N',1024,False,True),('Kabuk_Isik',2048,False,True),('Kabuk_Gun',2048,False,True),('Tunel_Isik',1024,False,True)):
+    for ad,b,sr,al in(('Beton',2048,True,False),('Zemin',2048,True,False),('Esya',2048,True,False),('Alet',1024,True,False),('Uyan',2048,True,False),('Beton_N',1024,False,True),('Zemin_N',1024,False,True),('Beton_D',1024,False,True),('Zemin_D',1024,False,True),('Kabuk_Isik',2048,False,True),('Kabuk_Gun',2048,False,True),('Tunel_Isik',1024,False,True)):
         t=iceri(KS+'T_SL_%s.png'%ad,'Textures','T_SL_'+ad);kn=unreal.TextureAddress.TA_CLAMP if 'Isik' in ad or 'Gun' in ad or ad=='Esya' else unreal.TextureAddress.TA_WRAP
         for k,v in dict(srgb=sr,compression_settings=unreal.TextureCompressionSettings.TC_BC7 if not sr or 'Esya' in ad else unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=al,max_texture_size=b,address_x=kn,address_y=kn).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D[ad]=t
@@ -252,8 +252,15 @@ def _():
     GUN='float gx=gn.x*gn.x*16.,gy=gn.y*gn.y*4.;float wy=Ac*5.2;float ser=smoothstep(wy+.12,wy-.12,abs(p.y))*step(.004,Ac);float gd=smoothstep(.55,1.6,gx);float gs=Gs*lerp(gx*Ac,gx*ser,gd);float3 gl=float3(1.,.86,.66)*gs*.62+float3(.50,.72,1.)*gy*Gk*1.10;gl=gl/(1.+.10*dot(gl,.33));'
     LS='L_(-6.5,-7.2,11.2,.40,7.)L_(-6.5,7.2,11.2,.40,7.)L_(5.4,-5.6,12.,.40,7.)L_(5.4,5.6,12.,.40,7.)L_(-14.5,0.,12.4,.40,7.)L_(-18.8,-10.8,11.5,.5,3.)L_(-18.8,10.8,11.5,.5,3.)L_(-10.2,-19.1,3.5,.5,3.)L_(-10.2,19.1,3.5,.5,3.)L_(.75,-21.6,11.5,.5,3.)L_(.75,21.6,11.5,.5,3.)'
     LT='float q0=round(p.x/7.);[unroll]for(int i=-2;i<=2;i++){float kx=q0+i;float yn=(((int)abs(kx))%2==0)?-2.8:2.8;L_(kx*7.,yn,3.55,.12,9.)}'
+    # gerçek derinlik (sahip, 29 Aralık 03:49): bakış ışını T_SL_*_D içinde yürür; delik 25 mm, derz 22 mm. 7: a9.Kabarti (0 kapalı). 9 m'den ötede düz.
+    KABSL="""float uz=length(wp-cam);if(uz>900.||guc<.01)return uv;if(t.SampleLevel(tSampler,uv,5.).r>.998)return uv;
+float2 u1_=ddx(uv),u2_=ddy(uv);float3 d1=ddx(wp),d2=ddy(wp),N=normalize(vn);float3 c2=cross(d2,N),c1_=cross(N,d1);float dt=dot(d1,c2);if(abs(dt)<1e-9)return uv;float3 gU=(c2*u1_.x+c1_*u2_.x)/dt,gV=(c2*u1_.y+c1_*u2_.y)/dt;
+float3 V=normalize(wp-cam);float nv=max(-dot(V,N),.24);float3 tn=(V-N*dot(V,N))/nv;float D=4.*guc*(1.-smoothstep(500.,900.,uz));float2 du=float2(dot(tn,gU),dot(tn,gV))*D;float L=length(du);if(L>.018)du*=.018/L;
+float mp=max(0.,log2(max(length(u1_),length(u2_))*1024.)-.5);int n=(int)lerp(22.,8.,nv);float z=0.,st=1./n,o0=0.,h0=0.;[loop]for(int i=0;i<n;i++){float h=1.-t.SampleLevel(tSampler,uv+du*z,mp).r;if(z>=h){float a1=z-h,b1=h0-o0;z=lerp(z,o0,a1/max(a1+b1,1e-4));break;}o0=z;h0=h;z+=st;}return uv+du*saturate(z);"""
     for ad,isk in(('SL_Beton','Kabuk_Isik'),('SL_Zemin','Kabuk_Isik'),('SL_Beton_T','Tunel_Isik'),('SL_Zemin_T','Tunel_Isik'),('SL_Beton_S',None)):
         kt=ad[3:8];m=Mat('M_'+ad,'Materials',tangent_space_normal=True);s=m.n('TextureSample',texture=D[kt]);nt=m.n('TextureSample',texture=D[kt+'_N'],sampler_type=LIN);g=m.n('PixelNormalWS');vg=m.n('VertexNormalWS');lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+        uvp=m.h(KABSL,unreal.CustomMaterialOutputType.CMOT_FLOAT2,t=m.n('TextureObject',texture=D[kt+'_D'],sampler_type=LIN),uv=m.n('TextureCoordinate'),wp=wp,cam=cam,vn=vg,guc=par(m,'Kabarti',7,0.))
+        for x_ in(s,nt): mel.connect_material_expressions(uvp,'',x_,'UVs')
         m.cik(m.h('return s.rgb;',s=s),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.35),'MP_SPECULAR');m.cik(m.h('return clamp(s.a,.16,1.);',M1,s=(s,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_AMBIENT_OCCLUSION')
         m.cik(m.h('float2 a=n.rg*2.-1.;return normalize(float3(a.x,a.y,sqrt(saturate(1.-dot(a,a)))));',n=nt),'MP_NORMAL')
         if isk: u1=m.n('TextureCoordinate',coordinate_index=1);L=m.n('TextureSample',texture=D[isk],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs');lk=dict(l0=L)

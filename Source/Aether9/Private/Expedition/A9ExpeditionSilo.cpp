@@ -301,6 +301,9 @@ void AA9ExpeditionController::TickSiloHatch(float Dt)
 	for (int32 i = 0; i < 2 && i < SiloLit.Num(); ++i) { if (SiloLit[i]) { SiloLit[i]->SetCustomPrimitiveDataFloat(4, Slide); SiloLit[i]->SetCustomPrimitiveDataFloat(5, Sun); SiloLit[i]->SetCustomPrimitiveDataFloat(6, Sky); } }
 	if (SiloSky) { SiloSky->SetVisibility(Slide > 0.f); SiloSky->SetCustomPrimitiveDataFloat(4, 0.45f + 0.55f * Sun); SiloSky->SetCustomPrimitiveDataFloat(5, Sun); }
 	if (SiloRay) { SiloRay->SetVisibility(Slide > 0.02f && Sun > 0.05f); SiloRay->SetCustomPrimitiveDataFloat(4, Slide); SiloRay->SetCustomPrimitiveDataFloat(5, Sun); }
+	// Kalıp deliklerinin ve derzlerin derinliği (7): a9.Kabarti, BAY 3 ile aynı ayar
+	static const IConsoleVariable* Relief = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kabarti"));
+	for (UStaticMeshComponent* C : Silo) { if (C) { C->SetCustomPrimitiveDataFloat(7, Relief ? Relief->GetFloat() : 0.f); } }
 	if (SiloDay) { SiloDay->SetIntensity(90000.f * Sky); }
 	for (UPointLightComponent* L : SiloBounce) { if (L) { L->SetIntensity(85000.f * (0.02f + SiloAll) + 70000.f * Sky); } }
 	if (SiloLever) { SiloLever->SetRelativeRotation(FRotator(0.0, -(HatchArmA - 90.0), 0.0).Quaternion() * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-24.0 - 128.0 * (SiloTurn > 0 || (SiloTurn == 0 && SiloOpen > 0.5f) ? 1.0 : 0.0)))); }
