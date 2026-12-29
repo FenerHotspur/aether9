@@ -14,7 +14,7 @@ bool FA9Stepper::Go(float Dt, const AA9CrewBody& Body, const FVector& To, double
 	const FVector Fwd = FRotator(0.0, Yaw, 0.0).Vector(), Right(-Fwd.Y, Fwd.X, 0.0), Vel = Dir * Speed; P += Dir * FMath::Min(Speed * Dt, Left);
 	const double Ground = Floor(FVector(P.X, P.Y, Up)); Up = bFirst ? Ground : FMath::FInterpTo(Up, Ground, static_cast<double>(Dt), 9.0);
 
-	const FA9Gait& G9 = AA9CrewBody::Gait(); const double LegK = Body.LegCm() / FMath::Max(40.f, G9.Leg), Usual = G9.Ok() ? G9.Stride * 0.826 : 85.0, Big = FMath::Clamp(FMath::Sqrt(FMath::Max(Speed, 1.0) / Usual), 0.50, 1.32);
+	const FA9Gait& G9 = Body.MyGait(); const double LegK = Body.LegCm() / FMath::Max(40.f, G9.Leg), Usual = G9.Ok() ? G9.Stride * 0.826 : 85.0, Big = FMath::Clamp(FMath::Sqrt(FMath::Max(Speed, 1.0) / Usual), 0.50, 1.32);
 	const bool bGait = G9.Ok() && !bThere && !bSide && Speed > (Gait > 0.5 ? 28.0 : 36.0); Gait = bFirst ? (bGait ? 1.0 : 0.0) : FMath::FInterpConstantTo(Gait, bGait ? 1.0 : 0.0, static_cast<double>(Dt), 3.6);
 	const FVector Base(P.X, P.Y, 0.0); auto Ideal = [&](int32 s) { return Base + Right * (s ? 9.5 : -9.5); };
 	if (bFirst) { for (int32 s = 0; s < 2; ++s) { Plant[s] = Foot[s] = From[s] = Lock[s] = Ideal(s); Step[s] = 1.f; bLock[s] = false; } }

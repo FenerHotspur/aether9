@@ -92,7 +92,7 @@ d("astar() if tam else", """def devrik():
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .35*rc_+.65*(BR+.35); boy_ = 1.55-.35*on_
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .35*rc_+.65*(BR+.35); boy_ = 1.55-1.25*on_
         tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.9+2.5*on_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
         m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]

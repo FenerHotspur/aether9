@@ -102,6 +102,8 @@ protected:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Dial;
 	int32 DialOf = -1; bool bDialPlain = false; double DialWas = -1.0; float DialGlow = 0.f;
 	bool Radio(int32 i);
+	/** Telsiz kutusu: kendi modeli, masa mikrofonu ve hazır lambası; eski kutu yalnız dokunulan yer olarak kalır. */
+	void Wireless(int32 i);
 	void RadioTick(float Dt);
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Skin;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;

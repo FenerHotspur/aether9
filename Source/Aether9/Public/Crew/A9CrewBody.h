@@ -72,6 +72,8 @@ public:
 	double LegCm() const;
 	double FootCm() const;
 	static const FA9Gait& Gait();
+	/** Bu kişinin kendi yürüyüşü. */
+	const FA9Gait& MyGait() const;
 
 private:
 	struct FNode { int32 Parent = -1; FVector Joint = FVector::ZeroVector; FTransform Ref; };

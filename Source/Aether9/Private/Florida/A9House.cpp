@@ -111,6 +111,7 @@ void AA9House::BeginPlay()
 		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Mine);      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
 		for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, bOurs ? 0.f : 1.f); }
 		if (!Parts[i].Mesh) { ++Missing; }
+		if (Parts[i].Kind == TEXT("Telsiz")) { Wireless(i); }
 		if (Parts[i].Kind == TEXT("TV") || Parts[i].Kind == TEXT("Radyo"))
 		{
 			// Alıcı ve yayınlar eski üssün kendi sistemidir (UA9MediaSet); burada yalnız yeri ve ekran ölçüsü verilir.
@@ -314,6 +315,23 @@ bool AA9House::Radio(int32 i)
 		Dial.Add(C);
 	}
 	DialOf = i; DialWas = -1.0; return true;
+}
+
+void AA9House::Wireless(int32 i)
+{
+	const UMaterialInterface* Own = Body->GetMaterial(0) ? Body->GetMaterial(0)->GetBaseMaterial() : nullptr; FString Code = Own ? Own->GetName() : FString(); if (!Code.Split(TEXT("_Esya"), &Code, nullptr) || !Parts[i].Mesh) { return; }
+	const FString N = Code + TEXT("_FrTelsiz"); UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Florida/RadyoAlici/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!Mat) { return; }
+	const FBox B = Parts[i].Mesh->GetBoundingBox(); FVector F = Parts[i].Axis.GetSafeNormal2D(); if (F.IsNearlyZero()) { F = FVector(-0.989, 0.149, 0.0); }      // siren odası: masa doğu duvarında, yüzü oturana (Tools/a9_so_oda.py)
+	const FTransform Seat(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), 0.0), Parts[i].At + FVector(B.GetCenter().X, B.GetCenter().Y, B.Min.Z + 0.1));
+	auto Put = [&](const TCHAR* Name, const FTransform& T, UMaterialInterface* M, USceneComponent* On)
+	{
+		const FString P = FString::Printf(TEXT("/Game/Florida/RadyoAlici/%s.%s"), Name, Name); UStaticMesh* S = LoadObject<UStaticMesh>(nullptr, *P, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!S) { UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK MODEL: %s"), Name); return static_cast<UStaticMeshComponent*>(nullptr); }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(S); C->SetupAttachment(On); C->SetRelativeTransform(T); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(4500.f); C->RegisterComponent(); if (M) { C->SetMaterial(0, M); Dress(C, true); } return C;
+	};
+	UStaticMeshComponent* Set = Put(TEXT("SM_FR_Telsiz"), Seat, Mat, Body); if (!Set) { return; }
+	Put(TEXT("SM_FR_Mikrofon"), FTransform(FRotator(0.0, -14.0, 0.0), FVector(21.0, -30.0, 0.0)), Mat, Set);      // mikrofon öne ve yana: konuşan elini uzatır
+	if (UStaticMeshComponent* L = Put(TEXT("SM_FR_TelsizLamba"), FTransform(FVector(13.7, 16.5, 9.56)), nullptr, Set)) { L->SetCustomPrimitiveDataFloat(1, 0.7f); }
+	if (Comps.IsValidIndex(i) && Comps[i]) { Comps[i]->SetVisibility(false); }
 }
 
 /** İbre kadranda istasyonun yerinde durur, düğme onunla döner, lamba yavaşça ısınır ve söner. */

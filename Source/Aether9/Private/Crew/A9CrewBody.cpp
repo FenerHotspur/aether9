@@ -37,10 +37,10 @@ namespace
 		TArray<FTake> All;
 		int32 Walk = -1;      // tür 4: tek yürüyüş turu
 		FA9Gait Gait;
-		FTakes()
+		explicit FTakes(const TCHAR* File)
 		{
 			TArray<uint8> Raw;
-			if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / TEXT("Data/A9_Hareket.bin")), FILEREAD_Silent) || Raw.Num() < 12 || FMemory::Memcmp(Raw.GetData(), "A9HR", 4) != 0) { UE_LOG(LogA9Body, Warning, TEXT("[A9] İnsan hareketi dosyası yok; bedenler hesapla durur")); return; }
+			if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / File), FILEREAD_Silent) || Raw.Num() < 12 || FMemory::Memcmp(Raw.GetData(), "A9HR", 4) != 0) { UE_LOG(LogA9Body, Warning, TEXT("[A9] İnsan hareketi dosyası yok; bedenler hesapla durur")); return; }
 			int64 At = 4;
 			auto Get = [&](void* To, int64 N) { if (At + N > Raw.Num()) { return false; } FMemory::Memcpy(To, Raw.GetData() + At, N); At += N; return true; };
 			uint32 NB = 0, NT = 0;
@@ -80,7 +80,9 @@ namespace
 			return FQuat(FQuat4f::Slerp(K.Q[I * Bones.Num() + B], K.Q[(I + 1) * Bones.Num() + B], static_cast<float>(F - I)));
 		}
 	};
-	const FTakes& Takes() { static const FTakes T; return T; }
+	const FTakes& Takes() { static const FTakes T(TEXT("Data/A9_Hareket.bin")); return T; }
+	/** Florida'nın insanları (Eddie ve ondan türeyenler, 60 ve üstü) sahibin yürüyüş paketinden gelen kayıtlarla hareket eder; dosya yoksa ortak kayıtlarla. Ay üssünün kadrosu hep ortak kayıtlardadır. */
+	const FTakes& Takes(int32 Who) { if (Who < 60) { return Takes(); } static const FTakes T(TEXT("Data/A9_Hareket_FL.bin")); return T.All.Num() ? T : Takes(); }
 	double Wave(double T, double Phase) { return FMath::Sin(T + Phase) * 0.6 + FMath::Sin(T * 0.43 + Phase * 2.1) * 0.4; }
 }
 
@@ -107,6 +109,7 @@ FA9Gait::FAt FA9Gait::Sample(double Phase) const
 }
 
 const FA9Gait& AA9CrewBody::Gait() { return Takes().Gait; }
+const FA9Gait& AA9CrewBody::MyGait() const { return Takes(Person).Gait; }
 
 double AA9CrewBody::LegCm() const
 {
@@ -158,7 +161,7 @@ bool AA9CrewBody::Init(int32 InPerson)
 /** Kayıttaki kişi T duruşunda, bizimki A duruşunda durur. Fit, her kemiği kendi duruşundan kaydın duruşuna taşır: yön ve eklem ekseni birlikte. */
 void AA9CrewBody::FitTake()
 {
-	const FTakes& K = Takes();
+	const FTakes& K = Takes(Person);
 	TakeBone.Init(-1, Nodes.Num());
 	Fit.Init(FQuat::Identity, Nodes.Num());
 	if (K.All.Num() == 0) { return; }
@@ -209,7 +212,7 @@ void AA9CrewBody::FitTake()
 /** Kayıt seçimi: ayakta bekleme, oturma ya da konuşma. Bir kayıt bitince ya da durum değişince ötekine yumuşak geçilir. */
 void AA9CrewBody::TickTake(float Dt, bool bTalking)
 {
-	const FTakes& K = Takes();
+	const FTakes& K = Takes(Person);
 	if (K.All.Num() == 0) { return; }
 	const float Sw = Now.Gait > 0.3f ? 0.f : FMath::Max(FMath::Abs(Now.Swing[0]), FMath::Abs(Now.Swing[1]));
 	Walking = FMath::FInterpTo(Walking, Sw > 0.05f ? 1.f : 0.f, Dt, Sw > 0.05f ? 5.f : 2.2f);
@@ -235,7 +238,7 @@ void AA9CrewBody::TickTake(float Dt, bool bTalking)
 bool AA9CrewBody::TakeAt(int32 I, FQuat& Out) const
 {
 	if (Take < 0 || !TakeBone.IsValidIndex(I) || TakeBone[I] < 0) { return false; }
-	const FTakes& K = Takes();
+	const FTakes& K = Takes(Person);
 	FQuat Q = K.At(Take, TakeBone[I], TakeT);
 	if (TakeMix < 1.f && OldTake >= 0) { Q = FQuat::Slerp(K.At(OldTake, TakeBone[I], OldT), Q, FMath::SmoothStep(0.f, 1.f, TakeMix)); }
 	if (Now.Gait > 0.001f && K.Walk >= 0) { Q = FQuat::Slerp(Q, K.At(K.Walk, TakeBone[I], Now.Phase * (K.All[K.Walk].Frames - 1) / 30.0), Now.Gait); }

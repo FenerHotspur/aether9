@@ -209,6 +209,11 @@ void AA9Walker::Settle()
 void AA9Walker::Use()
 {
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] KULLAN: oturus %d, ev parcasi %d, bakilan %s"), Seat, Home.IsValid() ? HomePart : -1, Look.IsValid() ? *Look->GetName() : TEXT("-"));
+	if (!Look.IsValid() && !Home.IsValid() && Seat == 0)      // eli boşa giden deneme: çevrede tutulacak ne vardı
+	{
+		const FVector A = Eye->GetComponentLocation(), D = GetControlRotation().Vector();
+		for (TActorIterator<AA9Handy> It(GetWorld()); It; ++It) { const FVector To = It->GetActorLocation() - A; if (To.Size() < 500.0) { UE_LOG(LogA9Florida, Display, TEXT("[A9] KULLAN yakinda: %s %.0f cm, %.2f, carpisma %d"), *It->GetName(), To.Size(), FVector::DotProduct(To.GetSafeNormal(), D), It->Box ? static_cast<int32>(It->Box->GetCollisionEnabled()) : -1); } }
+	}
 	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
 	else if (AA9Loose* L = Cast<AA9Loose>(Look.Get())) { if (!InHand.IsValid()) { InHand = L; Press = -1.f; L->Grab(Eye->GetComponentLocation(), GetControlRotation()); } }
@@ -330,6 +335,11 @@ void AA9Walker::Tick(float Dt)
 	}
 	// Elle tutulan yer (zincir, takoz, kelepçe) aracın üstündedir: araçtan önce sorulur, bakışa en yakın olan alınır.
 	{ double Best = 0.90; for (const FHitResult& H : Hits) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const double Near = FVector::DotProduct((G->GetActorLocation() - A).GetSafeNormal(), (B - A).GetSafeNormal()); if (Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; } }
+	// Süpürme yeri kaçırırsa (dondurma levhası, posta kutusu, yemlik: 29 Aralık denemeleri) uzanılan yerde bir daha aranır; önündeki duvarın arkası alınmaz.
+	{
+		double Best = 0.94; const double Reach = Hits.Num() && Hits.Last().bBlockingHit ? Hits.Last().Distance + 40.0 : 240.0; TArray<FOverlapResult> O; GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldDynamic), FCollisionShape::MakeSphere(130.f), Q);
+		for (const FOverlapResult& H : O) { if (AA9Handy* G = Cast<AA9Handy>(H.GetActor())) { const FVector To = G->GetActorLocation() - A; const double Near = FVector::DotProduct(To.GetSafeNormal(), (B - A).GetSafeNormal()); if (To.Size() < Reach && Near > Best) { Best = Near; Look = G; } } } if (Look.IsValid()) { return; }
+	}
 	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>() || H.GetActor()->IsA<AA9TwoWheel>())) { Look = H.GetActor(); break; } }
 	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (H.GetActor() && (H.GetActor()->IsA<AA9Paper>() || H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9TwoWheel>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } } } }
 }
