@@ -328,7 +328,7 @@ void AA9TwoWheel::SetupPlayerInputComponent(UInputComponent* Input)
 		{ UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.02f; Keys->MapKey(T, EKeys::Gamepad_LeftX).Modifiers.Add(Z); }
 		UInputAction* H = Make(TEXT("ArkaFren"), EInputActionValueType::Boolean); Keys->MapKey(H, EKeys::SpaceBar); Keys->MapKey(H, EKeys::Gamepad_FaceButton_Right);
 		UInputAction* L = Make(TEXT("Bak"), EInputActionValueType::Axis2D); if (!FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { Keys->MapKey(L, EKeys::Mouse2D); }
-		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
+		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.02f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }      // ölü bölge kumanda kodunda zaten kesilir; ikinci kez kesilince çubuğun ilk yüzde 43ü ölüydü (gz6, 29 Aralık 14:46)
 		UInputAction* Out = Make(TEXT("In"), EInputActionValueType::Boolean); Keys->MapKey(Out, EKeys::E); Keys->MapKey(Out, EKeys::Gamepad_FaceButton_Left);
 		UInputAction* Fast = Make(TEXT("Hizlan"), EInputActionValueType::Boolean); Keys->MapKey(Fast, EKeys::LeftShift); Keys->MapKey(Fast, EKeys::Gamepad_LeftThumbstick);
 		UInputAction* Bell = Make(TEXT("Zil"), EInputActionValueType::Boolean); Keys->MapKey(Bell, EKeys::H); Keys->MapKey(Bell, EKeys::Gamepad_FaceButton_Top);

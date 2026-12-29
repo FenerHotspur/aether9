@@ -114,9 +114,9 @@ void AA9Walker::SetupPlayerInputComponent(UInputComponent* Input)
 		};
 		Axis(EKeys::W, true, false); Axis(EKeys::Up, true, false); Axis(EKeys::S, true, true); Axis(EKeys::Down, true, true);
 		Axis(EKeys::D, false, false); Axis(EKeys::Right, false, false); Axis(EKeys::A, false, true); Axis(EKeys::Left, false, true);
-		for (const FKey& K : { EKeys::Gamepad_Left2D }) { UInputModifierDeadZone* D = NewObject<UInputModifierDeadZone>(this); D->LowerThreshold = 0.16f; Keys->MapKey(Move, K).Modifiers.Add(D); }
+		for (const FKey& K : { EKeys::Gamepad_Left2D }) { UInputModifierDeadZone* D = NewObject<UInputModifierDeadZone>(this); D->LowerThreshold = 0.02f; Keys->MapKey(Move, K).Modifiers.Add(D); }
 		UInputAction* Mouse = Make(TEXT("Fare"), true); if (!FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { Keys->MapKey(Mouse, EKeys::Mouse2D); }
-		UInputAction* St = Make(TEXT("Cubuk"), true); { UInputModifierDeadZone* D = NewObject<UInputModifierDeadZone>(this); D->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(D); }
+		UInputAction* St = Make(TEXT("Cubuk"), true); { UInputModifierDeadZone* D = NewObject<UInputModifierDeadZone>(this); D->LowerThreshold = 0.02f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(D); }
 		UInputAction* Jump_ = Make(TEXT("Zipla"), false); Keys->MapKey(Jump_, EKeys::SpaceBar); Keys->MapKey(Jump_, EKeys::Gamepad_FaceButton_Bottom);
 		UInputAction* Run_ = Make(TEXT("Kos"), false); Keys->MapKey(Run_, EKeys::LeftShift);
 		UInputAction* RunT = Make(TEXT("KosDegis"), false); Keys->MapKey(RunT, EKeys::Gamepad_LeftThumbstick);

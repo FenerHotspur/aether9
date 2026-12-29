@@ -283,7 +283,7 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 		{ UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.02f; Keys->MapKey(T, EKeys::Gamepad_LeftX).Modifiers.Add(Z); }
 		UInputAction* H = Make(TEXT("ElFreni"), EInputActionValueType::Boolean); Keys->MapKey(H, EKeys::SpaceBar); Keys->MapKey(H, EKeys::Gamepad_FaceButton_Right);
 		UInputAction* L = Make(TEXT("Bak"), EInputActionValueType::Axis2D); if (!FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { Keys->MapKey(L, EKeys::Mouse2D); }
-		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
+		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.02f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
 		UInputAction* Out = Make(TEXT("In"), EInputActionValueType::Boolean); Keys->MapKey(Out, EKeys::E); Keys->MapKey(Out, EKeys::Gamepad_FaceButton_Left);
 		UInputAction* Horn = Make(TEXT("Korna"), EInputActionValueType::Boolean); Keys->MapKey(Horn, EKeys::H); Keys->MapKey(Horn, EKeys::Gamepad_LeftThumbstick);
 		UInputAction* Up = Make(TEXT("VitesArtir"), EInputActionValueType::Boolean); Keys->MapKey(Up, EKeys::R); Keys->MapKey(Up, EKeys::Gamepad_RightShoulder);
