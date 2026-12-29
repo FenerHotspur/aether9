@@ -11,7 +11,7 @@ namespace A9Sun
 		double Sun[4], Moon[4];                     // yön; w: güneşin yüksekliği (derece), Ay'ın aydınlık payı
 		double Light[4], LightRgb[4];               // o an gölge düşüren ışık (güneş ya da Ay): yön; renk: tam karşısındaki beyaz yüzeyin parlaklığı
 		double Disc[4], Fill[4], Ground[4];         // güneş diskinin rengi; gökten dolgu; yerden yansıyan
-		double Sky[4], Cloud[4], Cloud2[4], Star[4];// gök haritasının çarpanları; bulut (örtü, kayma, kayma, boy); (tül, gölge, görüş cm, ıslak); (yıldız saati, görünme, Ay diski, -)
+		double Sky[4], Cloud[4], Cloud2[4], Star[4];// gök haritasının çarpanları; bulut (örtü, kayma, kayma, boy); (tül, gölge, görüş cm, ıslak); (yıldız saati, görünme, Ay diski, yağış)
 		double Morning, Evening;                    // evlerin pişmiş ışığında doğudan ve batıdan gelen payların ağırlığı
 		double Eye, Night, Level;                   // gözün çarpanı; gece 0-1; öğleye göre doğal ışık
 		double Celsius, Wind, WindFrom;             // °C; m/s; nereden (derece, kuzeyden doğuya)
@@ -20,6 +20,15 @@ namespace A9Sun
 
 	/** Yazın olağan günü: sabah açık, öğleyin kabaran kümeler, ikindide karanın üstünde yığılan bulut, akşam dağılır. */
 	inline double SummerCover(double Hour) { return 0.18 + 0.16 * Smooth(9.5, 13.5, Hour) + 0.14 * Smooth(14.0, 16.5, Hour) - 0.32 * Smooth(18.0, 21.5, Hour); }
+
+	/** Yaz sağanağı: Florida'nın kıyısında temmuzda yaklaşık iki günde bir, ikindide deniz esintisinin kaldırdığı bulut yağar ve yarım saatte diner. 0-1.
+	    Hangi gün: takvimden (çift günler; 16 Temmuz açık). Gelişi gibi saati de günden güne kayar. Sayılar: olağan yaz düzeni; o günlerin ölçülmüş kaydı DEĞİLDİR (Documentation/GUNES_VE_GOK.md). */
+	inline double StormAt(int M, int D, double Hour, double& Gather)
+	{
+		Gather = 0.0; if (M < 6 || M > 9 || D % 2 != 0 || (M == 7 && D == 16)) { return 0.0; }
+		const double From = 15.1 + 0.35 * (D * 7 % 5), To = From + 0.55 + 0.1 * (D * 3 % 4);
+		Gather = Smooth(From - 0.9, From, Hour) * (1.0 - Smooth(To, To + 1.1, Hour)); return Smooth(From, From + 0.12, Hour) * (1.0 - Smooth(To - 0.18, To, Hour));
+	}
 
 	/** Yerel saat (0-24). Cover < 0: günün kendi bulutu. Drift: rüzgârın bulutu sürüklediği yol, m. */
 	inline FState Look(int Y, int M, int D, double Hour, double Cover = -1.0, double DriftX = 0.0, double DriftY = 0.0)

@@ -47,8 +47,9 @@ m=MatF('M_FL_GokHarita','Hava',**UL);m.cik(m.h(GH.LUT,uv=m.n('TextureCoordinate'
 m=MatF('M_FL_Gok','Hava',two_sided=True,**UL);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm_=m.n('Time')
 m.cik(m.h(GH.KUBBE.replace('fr*.618034','float(View.StateFrameIndexMod8)*.618034'),wp=wp,cam=cam,px=m.n('PixelPosition') if hasattr(unreal,'MaterialExpressionPixelPosition') else m.h('return Parameters.SvPosition.xy;',unreal.CustomMaterialOutputType.CMOT_FLOAT2),tm=tm_,nit=m.n('Constant',r=17000.)),'MP_EMISSIVE_COLOR');m.bit()
 m=MatF('M_FL_BulutGolge','Hava',material_domain=unreal.MaterialDomain.MD_LIGHT_FUNCTION);m.cik(m.h(GH.GOLGE,F1_ if 'F1_' in globals() else unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=m.n('WorldPosition')),'MP_EMISSIVE_COLOR');m.bit()
+m=MatF('M_FL_Yagis','Hava',blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True,disable_depth_test=True,**UL);m.cik(m.h(GH.YAGMUR,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Dz=m.n('SceneDepth')),'MP_EMISSIVE_COLOR');m.bit()
 # yüzeylerin ortak ışığı. renk: malzemenin rengi (c); ek: kendi ışığı (yan). Doğrudan güneş aynı pusla kısılır: taban rengi T ile çarpılır
-YUZEY=GH.YUZ+'float3 yan_=float3(0.,0.,0.);%sreturn (c*am*T%s+yan_*T+pus*(1.-T))*17000.;'
-TABAN='return c*exp(-length(wp-cam)/bl2.z);'
+YUZEY=GH.YUZ+'float3 yan_=float3(0.,0.,0.);%sreturn (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'
+TABAN='float uz_=length(wp-cam);return c*lerp(1.,.55,bl2.w*(ga.w>1.?smoothstep(ga.w*.7,ga.w,uz_):1.))*exp(-uz_/bl2.z);'
 def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):
     m.cik(m.h(TABAN,c=c,wp=wp,cam=cam),'MP_BASE_COLOR');m.cik(m.h(YUZEY%(yan,carp),c=c,wp=wp,cam=cam,nw=nw,**ek),'MP_EMISSIVE_COLOR')

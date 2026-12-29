@@ -5,6 +5,7 @@
 #include "Florida/A9Ears.h"
 
 #include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
@@ -20,6 +21,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
+#include "Sound/SoundWave.h"
 
 static TAutoConsoleVariable<float> GContact(TEXT("a9.TemasGolge"), 0.f, TEXT("Yeni haritada gunesin ince temas golgesi, ekran boyunun payi: 0 kapali, 0.03 olagan. Laptopta olculene kadar kapali"));
 DEFINE_LOG_CATEGORY_STATIC(LogA9Hava, Log, All);
@@ -77,9 +79,39 @@ void AA9Sky::Tick(float Dt)
 	Hour += FMath::Min(Dt, 0.25f) * Rate / 3600.0;
 	Turn();
 	Drift += Air * FMath::Min(Dt, 0.25f) * 3.0;      // bulut gerçek rüzgârın üç katıyla sürüklenir: saat on iki kat hızlıdır, göz dörtte birini görür
+	Weather(FMath::Min(Dt, 0.25f));
 	Apply(false);
 	if (const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0)) { Dome->SetWorldLocation(C->GetCameraLocation()); }
 	Eye(Dt);
+}
+
+void AA9Sky::Weather(float Dt)
+{
+	double G = 0.0; double R = A9Sun::StormAt(Month, Day, Hour, G); if (Pour >= 0.0) { R = Pour; G = FMath::Max(G, FMath::Min(Pour * 2.0, 1.0)); }
+	Rain = FMath::FInterpConstantTo(Rain, static_cast<float>(R), Dt, 0.12f); Gather = FMath::FInterpConstantTo(Gather, static_cast<float>(G), Dt, 0.06f);
+	Soak = Rain > 0.03f ? FMath::Min(Soak + Dt * Rain / 25.f, 1.f) : FMath::Max(Soak - Dt * static_cast<float>(Rate) / 3600.f * (NightNow > 0.5f ? 0.5f : 1.7f), 0.f);      // güneşte yaklaşık 35 dakikada kurur
+	const UA9Ears* Ears = UA9Ears::Get(this); const float Open = Ears ? FMath::SmoothStep(0.10f, 0.45f, Ears->Sky01()) : 1.f;
+	Dry = FMath::FInterpTo(Dry, Open > 0.55f ? 0.f : 420.f, Dt, 5.f); if (Dry < 1.f) { Dry = 0.f; }      // çatının altında oyuncunun çevresi kurudur
+	if (Rain > 0.004f && !bAskedRain)
+	{
+		bAskedRain = true;
+		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Hava/M_FL_Yagis.M_FL_Yagis"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			Shower = NewObject<UStaticMeshComponent>(this); Shower->SetMobility(EComponentMobility::Movable); Shower->SetupAttachment(RootComponent); Shower->SetUsingAbsoluteScale(true); Shower->SetWorldScale3D(FVector(1.2));
+			Shower->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"))); Shower->SetMaterial(0, M); Shower->SetCollisionEnabled(ECollisionEnabled::NoCollision); Shower->SetCastShadow(false); Shower->SetTranslucentSortPriority(20); Shower->RegisterComponent();
+		}
+		else { UE_LOG(LogA9Hava, Error, TEXT("[A9] EKSIK: M_FL_Yagis")); }
+		if (USoundWave* W = LoadObject<USoundWave>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yagmur.SW_EX_Yagmur"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			W->bLooping = true; Patter = NewObject<UAudioComponent>(this); Patter->bAutoDestroy = false; Patter->bAllowSpatialization = false; Patter->SetSound(W); Patter->SetVolumeMultiplier(0.001f); Patter->RegisterComponent(); Patter->Play();
+		}
+	}
+	const bool bSeen = Rain > 0.01f; if (Shower && Shower->IsVisible() != bSeen) { Shower->SetVisibility(bSeen); }
+	if (Patter)      // çatının altında boğuk ve uzak, açıkta yakın ve tiz
+	{
+		Patter->SetVolumeMultiplier(FMath::Max(Rain * FMath::Lerp(0.16f, 0.42f, Open), 0.001f)); Patter->SetLowPassFilterEnabled(Open < 0.95f); Patter->SetLowPassFilterFrequency(FMath::Lerp(900.f, 16000.f, Open));
+		if (Rain <= 0.f && Soak <= 0.f && Patter->IsPlaying()) { Patter->Stop(); } else if (Rain > 0.01f && !Patter->IsPlaying()) { Patter->Play(); }
+	}
 }
 
 /** Göz karanlığa yavaş (saniyeler), aydınlığa çabuk alışır. Pozlama gün ışığına kilitliydi: gece sokak lambalar arasında kapkaraydı (28 Aralık, mp4). Işığı yanan odada göz açılmaz. */
@@ -94,7 +126,10 @@ void AA9Sky::Eye(float Dt)
 
 void AA9Sky::Apply(bool bAll)
 {
-	const A9Sun::FState S = A9Sun::Look(Year, Month, Day, Hour, Cover, -Drift.X, -Drift.Y);
+	const double Lid = Cover >= 0.0 ? Cover : A9Sun::SummerCover(Hour);
+	A9Sun::FState S = A9Sun::Look(Year, Month, Day, Hour, FMath::Lerp(Lid, FMath::Max(Lid, 0.97), static_cast<double>(Gather)), -Drift.X, -Drift.Y);
+	S.Cloud2[3] = Soak; S.Star[3] = Rain; S.Fill[3] = Dry; S.Cloud2[2] *= 1.0 - 0.62 * Rain;      // yağmurda görüş kısalır
+	for (int32 i = 0; i < 3; ++i) { S.LightRgb[i] *= 1.0 - 0.93 * Gather; S.Fill[i] *= 1.0 - 0.34 * Gather; S.Ground[i] *= 1.0 - 0.55 * Gather; S.Disc[i] *= 1.0 - 0.97 * Gather; }      // sağanak bulutunun altında yerdeki ışık açık günün onda biridir
 	NightNow = static_cast<float>(S.Night); SunUp = S.Sun[3]; Heat = static_cast<float>(S.Celsius); Blow = static_cast<float>(S.Wind);
 	{
 		const double Now = S.Fill[1] + S.LightRgb[1] * FMath::Max(S.Light[2], 0.0);      // yatay beyaz yüzeyin parlaklığı
@@ -132,16 +167,16 @@ void AA9Sky::Apply(bool bAll)
 		if (Top > 1.0e-6) { L->SetLightColor(FLinearColor(static_cast<float>(S.LightRgb[0] / Top), static_cast<float>(S.LightRgb[1] / Top), static_cast<float>(S.LightRgb[2] / Top)), false); }
 		const bool bOn = Top > 5.0e-4; if (L->IsVisible() != bOn) { L->SetVisibility(bOn); }
 	}
-	if (Map && MapMat && (bAll || FMath::Abs(Hour - MapHour) > 0.004 || FMath::Abs(S.Cloud[0] - MapCover) > 0.01))
+	if (Map && MapMat && (bAll || FMath::Abs(Hour - MapHour) > 0.004 || FMath::Abs(S.Cloud[0] - MapCover) > 0.01 || FMath::Abs(Gather - MapGather) > 0.01f))
 	{
-		MapHour = Hour; MapCover = S.Cloud[0];
+		MapHour = Hour; MapCover = S.Cloud[0]; MapGather = Gather;
 		UKismetRenderingLibrary::DrawMaterialToRenderTarget(this, Map, MapMat);
 	}
 }
 
 FString AA9Sky::Report() const
 {
-	return FString::Printf(TEXT("HAVA %04d-%02d-%02d saat %02d:%02d gunes %.1f gece %.2f sicaklik %.1f ruzgar %.1f (%.1f %.1f) | en buyuk adim %.3f derece, isik %.4f"), Year, Month, Day, FMath::FloorToInt32(Hour), FMath::FloorToInt32(FMath::Frac(Hour) * 60.0), SunUp, NightNow, Heat, Blow, Air.X, Air.Y, StepUp, StepLevel);
+	return FString::Printf(TEXT("HAVA %04d-%02d-%02d saat %02d:%02d gunes %.1f gece %.2f yagmur %.2f islak %.2f sicaklik %.1f ruzgar %.1f (%.1f %.1f) | en buyuk adim %.3f derece, isik %.4f"), Year, Month, Day, FMath::FloorToInt32(Hour), FMath::FloorToInt32(FMath::Frac(Hour) * 60.0), SunUp, NightNow, Rain, Soak, Heat, Blow, Air.X, Air.Y, StepUp, StepLevel);
 }
 
 #if !UE_BUILD_SHIPPING
@@ -154,12 +189,13 @@ namespace
 		{
 			if (A[0] == TEXT("saat")) { S->Hour = FMath::Fmod(FCString::Atod(*A[1]), 24.0); }
 			else if (A[0] == TEXT("hiz")) { S->Rate = FCString::Atod(*A[1]); }
+			else if (A[0] == TEXT("yagmur")) { S->Pour = FCString::Atod(*A[1]); }
 			else if (A[0] == TEXT("bulut")) { S->Cover = FCString::Atod(*A[1]); }
 			else if (A[0] == TEXT("gun") && A.Num() > 3) { S->Year = FCString::Atoi(*A[1]); S->Month = FMath::Clamp(FCString::Atoi(*A[2]), 1, 12); S->Day = FMath::Clamp(FCString::Atoi(*A[3]), 1, 31); }
 		}
 		UE_LOG(LogA9Hava, Display, TEXT("[A9] %s"), *S->Report());
 		if (A.Num() > 1 || (A.Num() == 1 && A[0] == TEXT("olc"))) { S->ForgetSteps(); }
 	}
-	FAutoConsoleCommandWithWorldAndArgs GHava(TEXT("a9.Hava"), TEXT("Florida'nın göğü: saat 6.5 | hiz 24 | bulut 0.4 (-1: günün kendisi) | gun 1969 7 16"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Hava));
+	FAutoConsoleCommandWithWorldAndArgs GHava(TEXT("a9.Hava"), TEXT("Florida'nın göğü: saat 6.5 | hiz 24 | bulut 0.4 (-1: günün kendisi) | yagmur 1 (-1: takvim) | gun 1969 7 16"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Hava));
 }
 #endif

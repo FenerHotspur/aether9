@@ -129,7 +129,7 @@ void UA9IceCream::Sell(int32 Kind, const FVector& At)
 void UA9IceCream::Tick(float Dt)
 {
 	Super::Tick(Dt); if (!bLoaded) { if (GetWorld()->GetTimeSeconds() > 6.f) { Load(); } return; }
-	const AA9Sky* S = AA9Sky::Get(GetWorld()); const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!S || !P) { return; } const bool bRain = S->Cover > 0.85;      // Florida haritasında yağmur yok; bulut kapalıysa satış da yok
+	const AA9Sky* S = AA9Sky::Get(GetWorld()); const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); if (!S || !P) { return; } const bool bRain = S->Cover > 0.85 || S->Raining() > 0.05f;      // Florida haritasında yağmur yok; bulut kapalıysa satış da yok
 	for (FA9IceVan& V : Van)
 	{
 		const bool bWork = S->Hour >= V.From && S->Hour < V.To && !bRain;

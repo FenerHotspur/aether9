@@ -38,6 +38,11 @@ public:
 	/** Rüzgârın gittiği yön, dünya ekseninde, uzunluğu m/s. */
 	FVector2D WindTo() const { return Air; }
 	double SunHeight() const { return SunUp; }
+	/** Yağış ve yerin ıslaklığı, 0-1. Yağmur dinince toprak yarım saatte kurur (oyun saati). */
+	float Raining() const { return Rain; }
+	float Soaked() const { return Soak; }
+	/** Sınama: 0-1, eksi: takvimin kendi sağanağı. */
+	double Pour = -1.0;
 	FString Report() const;
 	/** Uyku: göz kapalıyken geçen saat. Başka hiçbir yer çağırmaz. */
 	void Pass(double Hours) { Hour += Hours; Turn(); ForgetSteps(); }
@@ -47,6 +52,10 @@ private:
 	void Turn();
 	void Eye(float Dt);
 	float Wide = 0.f;
+	/** Yağmur: çizgisi, sesi, ıslaklığı, uzaktan gök gürültüsü. Çatının altına düşmez. */
+	void Weather(float Dt);
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Shower; UPROPERTY() TObjectPtr<class UAudioComponent> Patter;
+	float Rain = 0.f, Soak = 0.f, Gather = 0.f, Dry = 0.f, MapGather = -1.f; bool bAskedRain = false;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Air_;
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> Old;

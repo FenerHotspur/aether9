@@ -25,7 +25,7 @@ exec(gok[gok.index('TABAN='):gok.index("m.cik(m.h(YUZEY%(yan,carp)")].rsplit('\n
 sys.path.insert(0,'Tools');import a9_fl_gokhlsl as GH
 def isikla(m,c,wp,cam,nw,yan='',carp='',**ek):      # malzemenin eklediği satırlar ortak ışığın içinde derlenir; gök dokusu ve hava sayıları taklittir
     if not yan and not carp: return
-    k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+yan_*T+pus*(1.-T))*17000.;'%carp
+    k='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI)+GH.YUZ+'float3 yan_=float3(0.,0.,0.);'+yan+'return (c*am*T%s+(yan_+ys_)*T+pus*(1.-T))*17000.;'%carp
     KOD.append((k,3,dict(c=3,wp=3,cam=3,nw=3,**{q:v.b for q,v in ek.items()})))
 b['isikla']=isikla;b.update(YOLLU=True,KG='',JG={'_':{'mal':[]}},SR_=(-606.,-1306.),ST_=(745.,-806.),KU='',GM={},AF1=1,S=Bos(),SM=Bos(),FI='',INCE_=Bos(),ALIN=Bos(),F1=1,Mat=MatF,MA=__import__('collections').defaultdict(Bos));import ast
 for d in ast.parse(kay).body:
@@ -41,6 +41,7 @@ for k_,(kod_,_,g_) in enumerate(KOD):
 import slangpy as sp
 f=lambda n:'float' if n==1 else 'float%d'%n;D=sp.Device(type=sp.DeviceType.cpu) if hasattr(sp.DeviceType,'cpu') else sp.Device();kot=0
 for k,(kod,tur,g) in enumerate(KOD):
+    kod=kod.replace('View.GameTime','.7')
     if 'MaterialCollection' in kod or 'View.' in kod or 'Parameters' in kod: print(k,'motor işlevi var, atlandı');continue
     s='SamplerState S0;struct W_{SamplerState MaterialTextureBilinearWrapedSampler;};cbuffer c_{float4 ga_,ir_,ev_;}\n%s fn(%s){%s}\n[shader("compute")][numthreads(1,1,1)]void main(uint3 i:SV_DispatchThreadID,uniform RWStructuredBuffer<float> o){o[0]=dot(float4(fn(%s)%s),1.);}'%(f(tur),','.join('%s %s'%(f(v),a) for a,v in g.items()),kod+'\n',','.join('%s(i.x)'%f(v) for v in g.values()),{1:',0,0,0',2:',0,0',3:',0',4:''}[tur])
     try: D.load_module_from_source('m%d'%k,s);print(k,'derlendi',f(tur),len(kod))
