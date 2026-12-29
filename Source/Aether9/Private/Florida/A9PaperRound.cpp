@@ -25,12 +25,12 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Round, Log, All);
 
 namespace A9Round
 {
-	/** Evler (m): kutunun içine düşen gazete o evindir. Komşular Kaynak_Varliklar/Florida/Ciftlik/yer.json binalarıdır; kutular a9_cv_kur.py'nin bitki temizlediği yerlerle aynıdır. Aim: evin yola bakan yüzünün ortası. */
+	/** Evler (m): kutunun içine düşen gazete o evindir. Komşular Kaynak_Varliklar/Florida/Ciftlik/yer.json binalarıdır; kutular a9_cv_kur.py'nin bitki temizlediği yerlerle aynıdır. Aim: sundurma döşemesinin önü, a9_cv_yol.py'nin koyev ölçülerinden (önceki noktalar evden 15 m uzakta, çimdeydi: gz4, 29 Aralık). */
 	struct FHome { const TCHAR* Who; FVector2D Lo, Hi, Aim; };
 	const FHome Homes[] = {
-		{ TEXT("KomsuC"), { -399.0, -1192.0 }, { -357.5, -1151.0 }, { -372.0, -1171.0 } },
-		{ TEXT("KomsuB"), { -347.0, -1063.0 }, { -309.0, -1032.0 }, { -335.0, -1047.0 } },
-		{ TEXT("KomsuA"), { -496.0, -924.0 }, { -466.0, -892.0 }, { -480.0, -915.0 } },
+		{ TEXT("KomsuC"), { -399.0, -1192.0 }, { -357.5, -1151.0 }, { -387.4, -1170.0 } },
+		{ TEXT("KomsuB"), { -347.0, -1063.0 }, { -309.0, -1032.0 }, { -321.6, -1052.0 } },
+		{ TEXT("KomsuA"), { -496.0, -924.0 }, { -466.0, -892.0 }, { -478.0, -901.8 } },
 		{ TEXT("Earl"), { -582.0, -821.0 }, { -536.0, -782.0 }, { -560.0, -805.0 } } };
 	constexpr int32 Earl = 3, Bag = 9;      // üç yedek: ıskalayan yeniden atar
 	const FVector Begin(-350.4, -1262.0, 0.0);      // sahil yolundan kuzeye dönmüş, sağ şerit
