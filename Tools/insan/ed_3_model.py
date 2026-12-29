@@ -11,7 +11,7 @@ d("KESIM = [(J['hand_'+k_]-", """def yak(p, mr, yr):
     for a, b in zip(K_[:-1], K_[1:]): v = b-a; t = np.clip(((p-a)@v)/(v@v), 0, 1); e = np.minimum(e, np.linalg.norm(p-(a+t[:, None]*v), axis=1))
     r = e < yr; return bool(r[0]) if len(r) == 1 else r
 KOL = {k_: (J['upperarm_'+k_]+(J['lowerarm_'+k_]-J['upperarm_'+k_])*.74, (J['lowerarm_'+k_]-J['upperarm_'+k_])/np.linalg.norm(J['lowerarm_'+k_]-J['upperarm_'+k_])) for k_ in 'lr'}
-KESIM = [(KOL[k_][0], KOL[k_][1], k_, 15.) for k_ in 'lr']+[(np.array([0, J['neck_01'][1], YAKA]), np.array([0, -.22, 1])/np.hypot(1, .22), None, 0)]
+KESIM = [(KOL[k_][0], KOL[k_][1], k_, 15.) for k_ in 'lr']+[(np.array([0, J['neck_01'][1], YAKA]), np.array([0, -.62, 1])/np.hypot(1, .62), None, 0)]
 _eski = [(J['hand_'+k_]-""")
 d("(np.linalg.norm(np.array(f.calc_center_median())-mr) < yr)", "yak(np.array(f.calc_center_median()), mr, yr)")
 d("np.linalg.norm(np.array(f.calc_center_median())-mr) < yr", "yak(np.array(f.calc_center_median()), mr, yr)")
@@ -54,7 +54,19 @@ yuz['P'] = kulak(yuz['P'])''')
 # ---- ikinci tur (29 Aralık 03:00, oyundaki ilk kareden sonra): "pijama gibi düz"
 d("R = 1024\n", "R = 2048\n"); d("olcek = np.clip(gaussian_filter(olcek, 2), .05, .6)", "olcek = np.clip(gaussian_filter(olcek, 3), .03, .6)")
 d("boya(mans*.45, (.215, .220, .217)); ", ""); d("h += mans*.12*np.sin(bl*7)", "h += mans*.16"); d("boya(yk*.45, (.215, .220, .217)); h += yk*.10*np.sin(z*7)", "pass")
-d("g.simplify_quadric_decimation(9800 if tam else 7600)", "g.simplify_quadric_decimation(19000 if tam else 7600)")
+# ---- GERÇEK KUMAŞ (sahip, 29 Aralık 10:17: "omuzları ve tulum ne kadar şekilsiz"). Kalıp bol kesilir, kollar aşağıdayken bedenin üstüne düşürülür (kumas.py), sonra duruş pozuna geri alınır.
+# Eskisi bedenin şişirilmiş haliydi: 3,6 cm'lik kapama boyunla omuzun arasını ve koltuk altını dolduruyordu, omuz bu yüzden düşük ve yuvarlaktı.
+d("ust = kapali(np.maximum(f, zc-2-ZZ), 3.6)", "ust = kapali(np.maximum(f, zc-2-ZZ), 1.3)"); d("F_ = gaussian_filter(F_, 1.5)", "F_ = gaussian_filter(F_, 1.1)")
+d("[.9, .8, 4.3, 4.5, 3.0, 2.5, 2.1, 1.9, 1.8, 1.7, .95, .45]", "[.9, .8, 4.3, 4.6, 3.6, 3.2, 2.9, 2.6, 2.6, 3.0, 1.5, .8]")
+d("P = P if tam else P+n*", """def esit(g, boy=1.45):      # eşit gözlü ağ: kumaş her yerde aynı incelikte kırışır
+    m = bpy.data.meshes.new('e'); m.from_pydata(np.asarray(g.vertices).tolist(), [], np.asarray(g.triangles).tolist()); o = bpy.data.objects.new('e', m); bpy.context.scene.collection.objects.link(o); q = o.modifiers.new('r', 'REMESH'); q.mode = 'VOXEL'; q.voxel_size = boy; e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); e.calc_loop_triangles(); V = np.array([v.co[:] for v in e.vertices]); F_ = np.array([t.vertices[:] for t in e.loop_triangles]); bpy.data.objects.remove(o); r = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(V), o3d.utility.Vector3iVector(F_)); return r.filter_smooth_taubin(6)
+P = P if tam else P+n*""")
+d("g = g.simplify_quadric_decimation(9800 if tam else 7600); g.compute_vertex_normals()", "g = esit(g); g.compute_vertex_normals()")
+d("P, T, n = np.asarray(g.vertices), np.asarray(g.triangles), np.asarray(g.vertex_normals)", """import importlib.util as _iu; _s = _iu.spec_from_file_location('kumas', '/home/claude/aether9/Tools/insan/kumas.py'); KM_ = _iu.module_from_spec(_s); _s.loader.exec_module(KM_)
+P, T = np.asarray(g.vertices), np.asarray(g.triangles); _Q, P, _G, _E, KAGIR = KM_.dus(P, T, tara(P), (tam['P'], tam['T'], tam['W']), J, {b: (KEM[b][0], KEM[b][1]) for b in KEM if b in ANA}, J['spine_01'][2]+1, 110); KYER = P.copy(); g = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(P), o3d.utility.Vector3iVector(T)); g.compute_vertex_normals(); n = np.asarray(g.vertex_normals)
+def kumas_agir(X):      # ağırlık kumaşın kendi ağırlığıdır: geri alma ile oyundaki eğilme aynı sayılarla yapılır
+    d_, i_ = cKDTree(KYER).query(X, k=3); w_ = 1/(d_+.02)**2; M_ = (KAGIR[1][i_]*w_[..., None]).sum(1)/w_.sum(1)[:, None]; return [{KAGIR[0][k]: float(v) for k, v in enumerate(m) if v > .004} for m in M_]""")
+d("TW = tara(TP);", "TW = kumas_agir(TP);"); d("for _ in range(6): Q_ = np.zeros_like(W_)", "for _ in range(0): Q_ = np.zeros_like(W_)")
 d("P += n*(KS*kivrim(P)*(.95 if tam", """def kat(P, ince=1.):      # kumaşın gerildiği çizgiler: kat, iki dikişin arasında, gerilmenin yönünde uzanır
     y = np.zeros(len(P)); g1 = gurultu(P, .16, 31); g2 = gurultu(P, .42, 32); sirt = lambda f: (.5+.5*np.cos(f*6.2832))**1.7-.36
     def hat(a, b, gen, adim, guc, tur):
@@ -76,10 +88,10 @@ d("P += n*(KS*kivrim(P)*(.95 if tam", """def kat(P, ince=1.):      # kumaşın g
     y += gv*(.42*np.exp(-((dz-3.2)/4.2)**2)+.34*np.exp(-((dz+7)/3.6)**2))*sirt(a_*2.35*ince+g1*.7+g2*.35)*(np.linalg.norm(P-J['hand_l'], axis=1) > 14)*(np.linalg.norm(P-J['hand_r'], axis=1) > 14)      # kemerin üstünde ve altında büzgü
     return y
 _bl = J['spine_01'][2]+1; _gv = (np.abs(P[:, 0]) < 24)*(np.linalg.norm(P-J['hand_l'], axis=1) > 14)*(np.linalg.norm(P-J['hand_r'], axis=1) > 14); _dz = P[:, 2]-_bl
-P += n*(_gv*(1.0*np.exp(-((_dz-7.5)/4.0)**2)-.55*np.exp(-((_dz-1.6)/2.2)**2)+.35*np.exp(-((_dz+5)/3.5)**2)))[:, None]      # kemer beli sıkar, tulum üstünden taşar
-P += n*(np.clip(.25+KS, 0, 1)*kat(P)*(P[:, 2] > J['foot_l'][2]-1.4))[:, None]
-P += n*(KS*kivrim(P)*(.55 if tam""")
-d("h += np.where(corap, 0, kv*.42);", "h += np.where(corap, 0, kv*.30+kat(p, 1.9)*.34+kat(p+[.7, .3, .5], 3.1)*.10);")
+P += 0*n*(_gv*(1.0*np.exp(-((_dz-7.5)/4.0)**2)-.55*np.exp(-((_dz-1.6)/2.2)**2)+.35*np.exp(-((_dz+5)/3.5)**2)))[:, None]      # kemer beli sıkar, tulum üstünden taşar
+P += 0*n*(np.clip(.25+KS, 0, 1)*kat(P)*(P[:, 2] > J['foot_l'][2]-1.4))[:, None]
+P += 0*n*(KS*kivrim(P)*(.55 if tam""")
+d("h += np.where(corap, 0, kv*.42);", "h += np.where(corap, 0, kv*.12+kat(p, 1.9)*.07+kat(p+[.7, .3, .5], 3.1)*.04);")
 # yaka: gömlek yakası gibi devrik iki kanat, önde açık; tulumun yüzeyinde yürünerek kurulur, boyu ve ucu ölçülüdür
 d("astar() if tam else", """def devrik():
     import bmesh
@@ -90,7 +102,7 @@ d("astar() if tam else", """def devrik():
     for i in range(NA):
         th = np.radians(9+342*i/(NA-1)); d_ = np.array([np.sin(th), -np.cos(th), 0.]); r_ = BR+.2
         for _ in range(40):      # yaka ağzının yarıçapı kesik çizgiden bulunur
-            q = np.array([BM[0]+d_[0]*r_, BM[1]+d_[1]*r_, 0.]); q[2] = YAKA+.22*(q[1]-ny_)-.5; c_, _n = otur(q)
+            q = np.array([BM[0]+d_[0]*r_, BM[1]+d_[1]*r_, 0.]); q[2] = YAKA+.62*(q[1]-ny_)-.5; c_, _n = otur(q)
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
