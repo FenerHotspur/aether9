@@ -118,7 +118,7 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | No | İstek | Kaynak | Durum |
 |---|---|---|---|
 | Z1 | Eddie'nin omuzları ve tulumu şekilsiz | sahip 10:17 | YAPILIYOR: kumaş bedenin üstüne gerçek kumaş gibi düşürülüyor |
-| Z2 | BAY 3'ün ölçüm dolapları ve basınç panosu yalnız dekor: vana ibreyi kaldırmalı, kalem çizmeli; iki kahverengi kutu belirsiz | sahip 10:21 | SINANIYOR: iş 146'da oyunda görüldü, vana 1. hattı 398 psi'ye kaldırdı; yedi küçük saat ve bir pano kara pişmişti (yüz yönü), ışık yeniden pişiyor |
+| Z2 | BAY 3'ün ölçüm dolapları ve basınç panosu yalnız dekor: vana ibreyi kaldırmalı, kalem çizmeli; iki kahverengi kutu belirsiz | sahip 10:21 | OYUNDA GÖRÜLDÜ (iş 149, ba6, 14:30): on küçük saatin onu aydınlık, vana 1. hattı kaldırır, kalem çizer, kara pano düzeldi; paket turu kaldı |
 | Z3 | Kenetlenme sondası, hunisi, tünel kilit halkası (085-087) | sahip 10:31 | BEKLİYOR: Dünya'daki eğitim odası; sonda huniye girer, üç tırnak yakalar, piston çeker, on iki mandal kapanır |
 | Z4 | Kurtarma seti 088-090: bağımsız, 4K haritalı üç nesne | sahip 10:38 | YAPILIYOR: `Tools/uretim/a9_ur_08x.py` |
 | Z5 | Apollo dönemi uzay kompleksi: bağımsız binalar ve ekipman, kimlik kartlı; Dünya'da üret, test et, paketle, yükle (Ay'a dokunmadan) | sahip 10:37, 10:39 | YAPILIYOR: dokuz binanın resmi geldi (10:49, 10:52), üç büyük makinenin resmi geldi (10:56), lojistik L01-L05 geldi (11:07); 17 resmin hepsi tamam (`FLORIDA_KOMPLEKS_PROMPTLARI.txt`) |

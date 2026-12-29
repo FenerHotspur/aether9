@@ -12,6 +12,7 @@ def doku():
     for i, (ad, f, p0, p1, w) in enumerate(SERIT):
         im = cv2.imread(S+f); p0, p1 = np.float32(p0), np.float32(p1); d = (p1-p0)/np.linalg.norm(p1-p0); n = np.float32([-d[1], d[0]])*w/2; M = cv2.getPerspectiveTransform(np.float32([p0-n, p1-n, p1+n, p0+n]), np.float32([[0, 0], [2048, 0], [2048, 128], [0, 128]])); O[i*128:i*128+128, :, :3] = cv2.warpPerspective(im, M, (2048, 128), flags=cv2.INTER_CUBIC); O[i*128:i*128+128, :, 3] = int(255*{'lastik': .62, 'earlkalem': .55, 'bag': .85, 'oyuncukalem': .45, 'waltkalem': .5, 'eddiekalem': .5, 'klips': .38, 'evikalem': .42, 'evitel': .32}.get(ad, .92))
     j = SIRA['eddiekalem']*128; s = O[j:j+128, :, :3]; k0, k1, k2 = 700, 1480, 1040; tm = s[:, k1:1700].copy(); y = np.concatenate([tm, tm[:, ::-1]], 1); s[:, k0:k1] = np.tile(y, (1, 3, 1))[:, :k1-k0]      # klipsin kalemi örttüğü yer: ağacın açık bölümüyle doldurulur
+    j = SIRA['klips']*128; O[j:j+128, :, :3] = np.clip(O[j:j+128, :, :3].astype('f')*.62, 0, 255).astype('uint8')      # paslı çelik güneşte beyaz görünüyordu (df4)
     cv2.imwrite(CI+'T_DF_Ek.png', O); cv2.imwrite('/tmp/yazi/ek.jpg', cv2.resize(O[..., :3], (1200, 1200)))
 if ARG[1] == 'doku': doku(); sys.exit()
 src = open('/home/claude/aether9/Tools/defter/model.py').read(); exec(src[:src.index("bpy.ops.wm.read_factory_settings")])
