@@ -29,14 +29,20 @@ double UA9People::Floor(const FVector& P) const
 	return GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, P.Z + 90.0), FVector(P.X, P.Y, P.Z - 400.0), ECC_WorldStatic, Q) ? H.ImpactPoint.Z : -1.0e6;
 }
 
-bool UA9People::Wanted(FVector& At, double& Face, bool& bSit) const
+bool UA9People::Wanted(FVector& At, double& Face, bool& bSit, TArray<FVector, TInlineAllocator<4>>& Path, double& Face2) const
 {
-	bSit = false;
+	bSit = false; Face2 = 0.0;
 	if (bPinned) { At = Pinned; Face = PinYaw; return true; }
-	if (const UA9Recovery* Job = UA9Recovery::Get(GetWorld()); Job && Job->Running()) { return Job->EddieAt(At, Face, bSit); }
+	if (const UA9Recovery* Job = UA9Recovery::Get(GetWorld()); Job && Job->Running())
+	{
+		if (!Job->EddieAt(At, Face, bSit)) { return false; }
+		// Beklerken kamyonunun burnuna yürür, ızgaraya bakar, geri gelir. Yol kaputun dışından dolanır.
+		if (!bSit) { const FTransform T(FRotator(0.0, Face - 28.0, 0.0), At); Path = { T.TransformPosition(FVector(150.0, 5.0, 0.0)), T.TransformPosition(FVector(135.0, 195.0, 0.0)) }; Face2 = Face - 28.0 + 180.0; }
+		return true;
+	}
 	if (const AA9Garage* Bay = AA9Garage::Get(GetWorld()))      // kendi gözünün önünde, kapıya dönük
 	{
-		const FTransform T = Bay->TruckAt(); At = T.TransformPosition(FVector(330.0, 95.0, 20.0)); Face = T.Rotator().Yaw + 12.0; return true;
+		const FTransform T = Bay->TruckAt(); At = T.TransformPosition(FVector(330.0, 95.0, 20.0)); Face = T.Rotator().Yaw + 12.0; Path = { T.TransformPosition(FVector(600.0, 40.0, 20.0)) }; Face2 = T.Rotator().Yaw - 24.0; return true;      // ikinci yeri: önlüğün ucu, yola bakar
 	}
 	return false;
 }
@@ -45,8 +51,8 @@ void UA9People::Tick(float Dt)
 {
 	Super::Tick(Dt); if (bNone) { return; }
 	const APlayerController* Pc = UGameplayStatics::GetPlayerController(GetWorld(), 0); if (!Pc || !Pc->PlayerCameraManager) { return; }
-	const FVector Cam = Pc->PlayerCameraManager->GetCameraLocation(); FVector At; double Face = 0.0; bool bSit = false;
-	const bool bWant = Wanted(At, Face, bSit); const double Far = bWant ? FVector::Dist(Cam, At) * 0.01 : 1.0e6;
+	const FVector Cam = Pc->PlayerCameraManager->GetCameraLocation(); FVector At; double Face = 0.0, Face2 = 0.0; bool bSit = false; TArray<FVector, TInlineAllocator<4>> Path;
+	const bool bWant = Wanted(At, Face, bSit, Path, Face2); const double Far = bWant ? FVector::Dist(Cam, At) * 0.01 : 1.0e6;
 	if (!bWant || Far > 170.0) { if (Eddie && bThere) { Eddie->SetActorHiddenInGame(true); if (Rag) { Rag->SetHiddenInGame(true); } bThere = false; } return; }
 	if (!Eddie)
 	{
@@ -61,22 +67,34 @@ void UA9People::Tick(float Dt)
 		}
 		UE_LOG(LogA9People, Display, TEXT("[A9] INSAN Eddie geldi, yer %s"), *At.ToCompactString());
 	}
-	if (!bThere || bSat != bSit || FVector::Dist2D(At, Feet) > 60.0)      // görülmezken yer değiştirir; görülürken yürüme gelene kadar yerinde kalır
+	// Yeri çok değiştiyse (başka sahne) görülmezken geçer; yoksa yürür.
+	if (!bThere || bSat != bSit || bPinned || FVector::Dist2D(At, Home) > 60.0)
 	{
-		if (bThere && !bPinned && !bSit && !bSat && Far < 60.0) { At = Feet; Face = Yaw; }
-		else
+		const bool bShown = bThere && Far < 60.0 && !bPinned && !bSit && !bSat;
+		if (!bShown || FVector::Dist2D(At, Home) > 60.0)
 		{
 			const double Z = bSit ? At.Z : Floor(At); if (Z < -9.0e5) { return; }
-			Feet = FVector(At.X, At.Y, Z); Yaw = Face; bSat = bSit; bThere = true; Eddie->SetActorHiddenInGame(false); if (Rag) { Rag->SetHiddenInGame(bSit); }
+			if (!bThere || bSat != bSit || FVector::Dist2D(At, Feet) > (bShown ? 1500.0 : 60.0) || (bPinned && FVector::Dist2D(At, Home) > 1.0)) { Feet = FVector(At.X, At.Y, Z); Yaw = Face; Steps.Set(Feet, Yaw); PathAt = 0; bAway = false; }
+			Home = At; bSat = bSit; bThere = true; Eddie->SetActorHiddenInGame(false); if (Rag) { Rag->SetHiddenInGame(bSit); }
 		}
 	}
-	else if (bSit) { Feet = At; Yaw = Face; }
+	if (bSit) { Feet = At; Yaw = Face; Home = At; }
 	Clock += Dt;
 	const FRotator R(0.0, Yaw, 0.0); const FVector Fwd = R.Vector(), Right = FRotationMatrix(R).GetUnitAxis(EAxis::Y);
 	// Biri yaklaşınca bakar; bakış açısı yanlarda kalırsa işine döner.
 	const FVector To = Cam - (Feet + FVector(0, 0, 165.0)); const bool bNear = To.Size() < 520.0 && FVector::DotProduct(To.GetSafeNormal2D(), Fwd) > -0.15;
 	Notice = FMath::FInterpTo(Notice, bNear ? 1.f : 0.f, Dt, bNear ? 3.2f : 0.9f); Seen = bNear ? Seen + Dt : 0.f;
-	FA9BodyAct Act; Act.Still = 1.f; FVector Hips = Feet + FVector(0, 0, Eddie->HipUp());
+	FA9BodyAct Act; Act.Still = 1.f; FVector Hips = Feet + FVector(0, 0, Eddie->HipUp()); bool bHere = true;
+	if (!bSit)
+	{
+		// İki yeri vardır; 18-34 saniyede bir ötekine yürür. Biri yanındayken gitmez.
+		const int32 N = Path.Num(); PathAt = FMath::Clamp(PathAt, 0, N); const FVector Goal = PathAt == 0 ? At : Path[PathAt - 1]; const bool bEnd = PathAt == (bAway ? N : 0);
+		const double Turn = bEnd ? (bAway ? Face2 : Face) : FMath::RadiansToDegrees(FMath::Atan2(Goal.Y - Steps.P.Y, Goal.X - Steps.P.X));
+		const bool bDone = Steps.Go(FMath::Min(Dt, 0.05f), *Eddie, Goal, Turn, bNear && Seen > 0.4f && !Steps.Moving() ? 0.0 : 98.0, [this](const FVector& X) { const double Z = Floor(X); return Z < -9.0e5 ? X.Z : Z; }, Act, Hips);
+		Feet = FVector(Steps.P.X, Steps.P.Y, Steps.Up); Yaw = Steps.Yaw; bHere = bEnd && bDone;
+		if (!bEnd && FVector::Dist2D(Steps.P, Goal) < (Steps.Moving() ? 26.0 : 4.0)) { PathAt += bAway ? 1 : -1; }
+		if (bHere) { if ((StayIn -= Dt) < 0.f && !bNear && N > 0) { bAway = !bAway; StayIn = FMath::FRandRange(18.f, 34.f); PathAt = FMath::Clamp(PathAt + (bAway ? 1 : -1), 0, N); } }
+	}
 	// Göz bir noktada donmaz: 0,3-1,2 sn'de bir derecenin üçte biri kadar sıçrar (INSAN_KITABI.md).
 	JumpIn -= Dt; if (JumpIn <= 0.f) { JumpIn = FMath::FRandRange(0.3f, 1.2f); Jitter = FMath::VRand() * 0.006 * To.Size(); }
 	const FVector Work = Feet + Fwd * 62.0 + FVector(0, 0, 104.0) + Right * (6.0 * FMath::Sin(Clock * 0.35f));
@@ -89,18 +107,17 @@ void UA9People::Tick(float Dt)
 	{
 		// Ağırlık bir ayaktan ötekine geçer; ayaklar yerinde kalır.
 		const double Lean = 1.7 * FMath::Sin(Clock * 0.21f) + 0.6 * FMath::Sin(Clock * 0.53f + 1.f);
-		Hips += Right * Lean + FVector(0, 0, -1.6 - 0.25 * FMath::Abs(Lean)); Act.Stand = 1.f;
-		Act.Foot[0] = Feet - Right * 11.5 + Fwd * 4.0; Act.Foot[1] = Feet + Right * 11.5 - Fwd * 3.0;
+		const double Rest = Steps.Moving() ? 0.0 : 1.0; Hips += (Right * Lean + FVector(0, 0, -0.25 * FMath::Abs(Lean))) * Rest;
 		// Bez sol avuçta durur, sağ el üstünde döner; bakarken yavaşlar, iki saniye sonra durur.
 		const double Busy = 1.0 - 0.92 * FMath::Clamp((Seen - 0.8f) / 1.6f, 0.f, 1.f), W = Clock * 4.6;
 		const FVector Mid = Hips + Fwd * 27.0 + FVector(0, 0, 15.0);
-		Act.Use[0] = Act.Use[1] = 1.f; Act.Curl[0] = 0.55f; Act.Curl[1] = 0.62f; Act.Bend = 3.f * (1.f - Notice);
+		HoldUp = FMath::FInterpTo(HoldUp, Steps.Moving() ? 0.f : 1.f, Dt, 3.f); Act.Use[0] = Act.Use[1] = HoldUp; Act.Curl[0] = 0.55f; Act.Curl[1] = 0.62f; Act.Bend = 3.f * (1.f - Notice);
 		Act.Hand[0] = Mid - Right * 4.5 + FVector(0, 0, -1.5 + 0.5 * Busy * FMath::Sin(W * 0.5)); Act.Hand[1] = Mid + Right * (4.0 + 2.6 * Busy * FMath::Sin(W)) + FVector(0, 0, 2.6 + 1.3 * Busy * FMath::Cos(W)) + Fwd * (1.5 * Busy * FMath::Cos(W));
 		Act.Smile = 0.35f * FMath::Clamp(Seen - 1.2f, 0.f, 1.f) * Notice; Act.Brow = 0.4f * Notice * FMath::Clamp(2.2f - Seen, 0.f, 1.f);
 	}
 	Eddie->Place(FTransform::Identity, Hips, static_cast<float>(Yaw));
 	Eddie->Step(FMath::Min(Dt, 0.05f), FMath::Lerp(Work, Cam + Jitter, static_cast<double>(FMath::SmoothStep(0.f, 1.f, Notice))), false, FVector2D::ZeroVector, Act);
-	if (Rag && !bSit) { Rag->SetWorldLocationAndRotation(FMath::Lerp(Eddie->Palm(0), Eddie->Palm(1), 0.42), FRotator(12.0, Yaw + 20.0 + 9.0 * FMath::Sin(Clock * 4.6f), 8.0)); }
+	if (Rag && !bSit) { Rag->SetWorldLocationAndRotation(FMath::Lerp(Eddie->Palm(0), Eddie->Palm(1), 0.42 * HoldUp), FRotator(12.0, Yaw + 20.0 + 9.0 * FMath::Sin(Clock * 4.6f), 8.0)); }
 }
 
 FString UA9People::State() const
@@ -113,6 +130,7 @@ static FAutoConsoleCommandWithWorldAndArgs GA9Man(TEXT("a9.Insan"), TEXT("a9.Ins
 	UA9People* S = W ? W->GetSubsystem<UA9People>() : nullptr; if (!S) { UE_LOG(LogA9People, Display, TEXT("[A9] INSAN sistemi bu haritada yok")); return; }
 	if (A.Num() > 4 && A[0] == TEXT("koy")) { S->Pin(FVector(FCString::Atod(*A[1]), FCString::Atod(*A[2]), FCString::Atod(*A[3])) * 100.0, FCString::Atod(*A[4])); }
 	else if (A.Num() && A[0] == TEXT("birak")) { S->Unpin(); }
+	else if (A.Num() && A[0] == TEXT("yuru")) { S->Hurry(); }
 	else if (A.Num() && A[0] == TEXT("yanina"))
 	{
 		// Kamera: yüzünün önünde, göz yüksekliğinde (a9.Goz metre ister).
