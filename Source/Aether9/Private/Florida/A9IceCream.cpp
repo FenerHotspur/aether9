@@ -61,7 +61,7 @@ void AA9Treat::Give(int32 K)
 	const bool bThin = Kind == 3 || Kind == 4; const TCHAR* N = bThin ? TEXT("/Game/Florida/Bisiklet/SM_BK_Tut_Ince.SM_BK_Tut_Ince") : TEXT("/Game/Florida/Bisiklet/SM_BK_Tut_Kalin.SM_BK_Tut_Kalin");
 	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, N, nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9Ice, Error, TEXT("[A9] EKSIK MODEL: %s"), N); return; }
 	if (!Hand) { Hand = NewObject<UStaticMeshComponent>(this); Hand->SetMobility(EComponentMobility::Movable); Hand->SetCollisionEnabled(ECollisionEnabled::NoCollision); Hand->SetCastShadow(false); Hand->SetupAttachment(Shape); Hand->RegisterComponent(); }
-	Hand->SetStaticMesh(M); Hand->SetRelativeLocation(FVector(0.0, 0.0, bThin ? 3.0 : 6.0)); Hand->SetRelativeScale3D(FVector(1.08));
+	Hand->SetStaticMesh(M); Hand->SetRelativeLocation(FVector(0.0, 0.0, bThin ? 3.0 : Kind == 5 ? 0.0 : 6.0)); Hand->SetRelativeScale3D(FVector(1.08));
 }
 void AA9Treat::Bite()
 {
@@ -87,8 +87,8 @@ void AA9Treat::Tick(float Dt)
 		if (Mouth >= 0.62f) { Mouth = -1.f; }
 	}
 	// Sağ elde, göğüs hizasında; ısırırken ağza gelir. Yürürken gövdeyle hafif oynar.
-	const double Speed = FMath::Min(W->GetVelocity().Size2D() / 300.0, 1.0), K = FMath::SmoothStep(0.0, 1.0, static_cast<double>(Up)); const FVector Rest(40.0, 13.5 + 0.5 * FMath::Sin(Sway * 4.4) * Speed, -21.5 + 0.7 * FMath::Abs(FMath::Sin(Sway * 4.4)) * Speed), Lips(18.0, 0.5, -15.0); const FVector L = FMath::Lerp(Rest, Lips, Near) + FVector(-6.0, 4.0, -26.0) * (1.0 - K);
-	const FQuat Q = Eye->GetComponentQuat(); SetActorLocationAndRotation(Eye->GetComponentLocation() + Q.RotateVector(L), Q * FRotator(-14.0 - 26.0 * Near, -90.0, 6.0).Quaternion());
+	const double Speed = FMath::Min(W->GetVelocity().Size2D() / 300.0, 1.0), K = FMath::SmoothStep(0.0, 1.0, static_cast<double>(Up)); const FVector Rest(40.0, 13.5 + 0.5 * FMath::Sin(Sway * 4.4) * Speed, -21.5 + 0.7 * FMath::Abs(FMath::Sin(Sway * 4.4)) * Speed), Lips(27.0, 3.0, -16.5); const FVector L = FMath::Lerp(Rest, Lips, Near) + FVector(-6.0, 4.0, -26.0) * (1.0 - K);
+	const FQuat Q = Eye->GetComponentQuat(); SetActorLocationAndRotation(Eye->GetComponentLocation() + Q.RotateVector(L), Q * FRotator(-14.0 - 12.0 * Near, -90.0, 6.0).Quaternion());
 }
 
 bool UA9IceCream::ShouldCreateSubsystem(UObject* Outer) const
