@@ -112,3 +112,10 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | 12 | Yağmur, ıslak yol, gece kasabası | yağmur, birikinti, deniz (yg3, dz1) ve gece ağaçları (iz3) GÖRÜLDÜ | GEÇTİ |
 | 13 | Yoldaki 910 m boşluk, uzak bina kopyaları, benzinci taslağı | H2, H5, H6 | SIRADA |
 | 14 | Donma ve bellek ölçümü, yeni paket | O2 | SIRADA |
+
+## 29 Aralık 2026 sabahı, sahibin sözleri
+
+| No | İstek | Kaynak | Durum |
+|---|---|---|---|
+| Z1 | Eddie'nin omuzları ve tulumu şekilsiz | sahip 10:17 | YAPILIYOR: kumaş bedenin üstüne gerçek kumaş gibi düşürülüyor |
+| Z2 | BAY 3'ün ölçüm dolapları ve basınç panosu yalnız dekor: vana ibreyi kaldırmalı, kalem çizmeli; iki kahverengi kutu belirsiz | sahip 10:21 | BEKLİYOR: altı resim istendi (EKSIK_RESIMLER_3.txt) |
