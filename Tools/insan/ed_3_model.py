@@ -128,7 +128,8 @@ def astar(): _a(); devrik()
 astar() if tam else""")
 # yakanın kendisi biraz açık, kenarı dikişli; altındaki kumaşa gölgesi düşer
 d("sakla = lambda A: A.reshape(R, R, -1)", """_u, _i = cKDTree(DEVRIK).query(p, distance_upper_bound=4.); _m = _u < 2.6; _g = np.zeros(len(p)); _g[_m] = GOVSC.compute_distance(o3d.core.Tensor(p[_m].astype(np.float32))).numpy(); YK_ = _m & (_g > .22); _k, _ = cKDTree(np.concatenate([DUCU]+[DUCU+(np.roll(DUCU, -1, 0)-DUCU)*w_ for w_ in ()])).query(p, distance_upper_bound=6.); _k = np.minimum(_k, 9)
-h[YK_] = 0; boya(YK_*.35, (.30, .308, .304)); boya(cz(_k-1.0, .5)*YK_*.30, (.13, .135, .132)); boya(np.clip(1.25-_u/1.9, 0, 1)*(_m & ~YK_)*.62, (.075, .078, .078))
+h[YK_] = 0; boya(YK_*.35, (.30, .308, .304)); boya(cz(_k-1.0, .5)*YK_*.30, (.13, .135, .132)); _vz = p[:, 2]-(YAKA-13.2); FN_ = np.clip((np.clip(_vz, 0, 99)*.80+.9-np.abs(p[:, 0]-BM[0]))*2.5, 0, 1)*(_vz > 0)*(p[:, 1] < J['neck_01'][1]-1)*(~YK_)*(p[:, 2] < YAKA+3); h[:] = h*(1-FN_)+FN_*.05*np.sin(p[:, 0]*9); boya(FN_, (.52, .51, .47)); boya(FN_*np.clip(1-_vz*.10, 0, .5), (.20, .19, .17))
+boya(np.clip(1.25-_u/1.9, 0, 1)*(_m & ~YK_)*.62, (.075, .078, .078))
 sakla = lambda A: A.reshape(R, R, -1)""")
 # ---- saç: kartların gerçek tel deseni CardsAtlas'ın ilk kanalıdır (tel kapsaması); RootUVSeedCoverage uzaktaki kabuk modelinindir. Eski mürettebatın saçı bu yüzden takke gibiydi
 d("HED = 22000 if k.startswith('Hair') else 6000", "HED = 34000 if k.startswith('Hair') else 6000")

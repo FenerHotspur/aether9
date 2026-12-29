@@ -346,3 +346,7 @@ Every row marked wrong or decorative is work, not a feature.
 - KABUL: 0,55 m/sn'den sert değişte bir fiş yuvasından çıkar; üç devre 9,4, 10,2 ve 11,1 ohm; kabulde yalnız bu denetimler yapılır. Gerçek kabul işleminin kaynağı henüz bulunmadı; oyunda gerçek işlem diye sunulmaz.
 - Neden, belirti, çözüm: sert indirme, kalkmayan ibre, fişi yerine itme.
 - Durum: kod yazıldı, oyunda denenmedi.
+
+
+### Florida kompleksi: Ay ekipmanının üretildiği yer (kurgu, 2026-12-29)
+Gerçekte Ay modülü New York'ta (Grumman), giysiler Delaware'de (ILC) üretildi; Florida'da birleştirme, test ve yükleme yapıldı. Oyunda üretim de buraya toplanır: kurgudur, öyle etiketlenir. Ağırlığı kaynaktan bilinmeyen her nesnenin kartında 'tahmin' yazar.
