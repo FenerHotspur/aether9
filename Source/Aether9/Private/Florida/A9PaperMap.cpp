@@ -9,6 +9,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Florida/A9Notebook.h"
 #include "Florida/A9Sky.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -105,16 +106,17 @@ void AA9PaperMap::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	const float D = FMath::Min(Dt, 0.05f); const bool bUp = bReady && Table && Table->IsOpen();
-	if (bUp != bWas) { bWas = bUp; Heard = 0; if (bUp) { bFresh = Lift <= 0.f; RoofIn = 0.f; Foley(TEXT("Cep"), 0.45f, 0.92f); } }
-	if (bUp) { Lift = FMath::Min(Lift + D * 2.2f, 1.f); if (Lift > 0.7f) { Spread = FMath::Min(Spread + D * 0.56f, 1.f); } if (Spread > 0.96f) { Pins = FMath::Min(Pins + D * 1.5f, 1.f); } }
-	else if (Lift > 0.f) { Pins = FMath::Max(Pins - D * 5.f, 0.f); if (Pins <= 0.f) { Spread = FMath::Max(Spread - D * 0.95f, 0.f); } if (Spread <= 0.03f) { Lift = FMath::Max(Lift - D * 3.f, 0.f); } }
+	if (bUp != bWas) { bWas = bUp; Heard = 0; if (bUp) { bFresh = Lift <= 0.f; RoofIn = 0.f; } }
+	const AA9Notebook* Book = AA9Notebook::Get(GetWorld(), false); const bool bWait = bUp && Lift <= 0.f && Book && Book->Shown();      // önce defter cebe girer
+	if (bUp && !bWait) { Lift = FMath::Min(Lift + D * 2.2f, 1.f); if (Lift > 0.7f) { Spread = FMath::Min(Spread + D * 0.56f, 1.f); } if (Spread > 0.96f) { Pins = FMath::Min(Pins + D * 1.5f, 1.f); } }
+	else if (!bUp && Lift > 0.f) { Pins = FMath::Max(Pins - D * 5.f, 0.f); if (Pins <= 0.f) { Spread = FMath::Max(Spread - D * 0.95f, 0.f); } if (Spread <= 0.03f) { Lift = FMath::Max(Lift - D * 3.f, 0.f); } }
 	const bool bSee = Lift > 0.f; for (UStaticMeshComponent* C : Panel) { if (C->GetVisibleFlag() != bSee) { C->SetVisibility(bSee); } }
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!bSee || !PC || !PC->PlayerCameraManager) { for (UStaticMeshComponent* C : Needle) { if (C->GetVisibleFlag()) { C->SetVisibility(false); } } if (Pencil->GetVisibleFlag()) { Pencil->SetVisibility(false); } if (Torch->GetVisibleFlag()) { Torch->SetVisibility(false); } Sharp(false); return; }
 
 	// Büyük kâğıt: her kat ayrı duyulur.
 	auto Once = [this](int32 Bit, bool bNow) { if (!bNow || (Heard & Bit)) { return false; } Heard |= Bit; return true; };
-	if (bUp) { if (Once(1, Spread > 0.04f)) { Foley(TEXT("Ac_Karton"), 0.5f, 0.92f); } if (Once(2, Spread > 0.20f)) { Foley(TEXT("Yaprak"), 0.55f, 0.80f); } if (Once(4, Spread > 0.50f)) { Foley(TEXT("Yaprak"), 0.62f, 0.72f); } if (Once(8, Spread > 0.90f)) { Foley(TEXT("Otur"), 0.42f, 0.80f); } }
+	if (bUp) { if (Once(256, Lift > 0.f)) { Foley(TEXT("Cep"), 0.45f, 0.92f); } if (Once(1, Spread > 0.04f)) { Foley(TEXT("Ac_Karton"), 0.5f, 0.92f); } if (Once(2, Spread > 0.20f)) { Foley(TEXT("Yaprak"), 0.55f, 0.80f); } if (Once(4, Spread > 0.50f)) { Foley(TEXT("Yaprak"), 0.62f, 0.72f); } if (Once(8, Spread > 0.90f)) { Foley(TEXT("Otur"), 0.42f, 0.80f); } }
 	else { if (Once(16, Spread < 0.88f)) { Foley(TEXT("Yaprak"), 0.55f, 0.76f); } if (Once(32, Spread < 0.42f)) { Foley(TEXT("Yaprak"), 0.50f, 0.88f); } if (Once(64, Spread < 0.05f)) { Foley(TEXT("Kapa_Karton"), 0.5f, 0.95f); } if (Once(128, Lift < 0.6f)) { Foley(TEXT("Cep"), 0.36f, 0.9f); } }
 	Sharp(bUp && Spread > 0.9f);
 
@@ -135,7 +137,7 @@ void AA9PaperMap::Tick(float Dt)
 	SetActorLocationAndRotation(At, FMatrix(Rt, -PageUp, Out, FVector::ZeroVector).ToQuat() * FQuat(FVector::UnitZ(), FMath::DegreesToRadians(-0.5 + FMath::Sin(Now * 0.9) * 0.10)), false, nullptr, ETeleportType::TeleportPhysics); SetActorScale3D(FVector(Shrink));
 
 	// Katlar: önce dört sütun akordeon gibi açılır (kapak göze bakarken bütün deste döner), sonra alt sıra arkadan aşağı iner.
-	const double Breath = FMath::Sin(Now * 1.1) * 0.15, A = FMath::DegreesToRadians(FMath::Lerp(88.0, 1.6 + Breath, Fold)), B = FMath::DegreesToRadians(FMath::Lerp(179.0, 4.0 + Breath * 2.0, Drop)), Wide = FMath::Max(16.0 * FMath::Cos(A), 0.16);
+	const double Breath = FMath::Sin(Now * 1.1) * 0.15, A = FMath::DegreesToRadians(FMath::Lerp(88.0, 0.25 + (1.35 + Breath) * Drop, Fold)), B = FMath::DegreesToRadians(FMath::Lerp(179.0, 4.0 + Breath * 2.0, Drop)), Wide = FMath::Max(16.0 * FMath::Cos(A), 0.16);
 	const FQuat Pack = A9Paper::AboutY(UE_DOUBLE_HALF_PI * (1.0 - Fold)); const FVector Shift(0.0, 9.0 * (1.0 - Drop), 0.0); FTransform Pose[8];
 	for (int32 i = 0; i < 8; ++i)
 	{
@@ -153,7 +155,7 @@ void AA9PaperMap::Tick(float Dt)
 		In[i] = static_cast<float>(FMath::Clamp((Pins * 1.6 - i * 0.05) / 0.55, 0.0, 1.0)); if (Needle[i]->GetVisibleFlag() != (In[i] > 0.f)) { Needle[i]->SetVisibility(In[i] > 0.f); }
 		Rise[i] = FMath::FInterpTo(Rise[i], bUp && i == Chosen ? 1.f : 0.f, D, 11.f);
 		const FQuat Stand = A9Paper::AboutX(FMath::DegreesToRadians(36.0 + (i * 37 % 7) - 3.0)); const double High = -0.16 + Rise[i] * 0.55 + (1.0 - A9Paper::Smooth(In[i])) * 2.6;
-		Needle[i]->SetRelativeLocationAndRotation(OnPaper(L[i].At) + Stand.RotateVector(FVector(0.0, -High, 0.0)), Stand); Needle[i]->SetRelativeScale3D(FVector(0.86 + 0.12 * Rise[i]));
+		Needle[i]->SetRelativeLocationAndRotation(OnPaper(L[i].At) + Stand.RotateVector(FVector(0.0, -High, 0.0)), Stand); Needle[i]->SetRelativeScale3D(FVector(1.06 + 0.16 * Rise[i]));
 	}
 	FVector2f Tip; const bool bWrite = bUp && Pins >= 1.f && Table->Writing(Tip) && Pencil->GetStaticMesh(); if (Pencil->GetVisibleFlag() != bWrite) { Pencil->SetVisibility(bWrite); }
 	if (bWrite) { const FQuat Hold = FQuat(FVector::UnitZ(), FMath::DegreesToRadians(-38.0)) * A9Paper::AboutX(FMath::DegreesToRadians(-42.0)); const FBoxSphereBounds Bd = Pencil->GetStaticMesh()->GetBounds(); const FVector Point(Bd.Origin.X, Bd.Origin.Y - Bd.BoxExtent.Y, Bd.Origin.Z); Pencil->SetRelativeLocationAndRotation(OnPaper(Tip) + FVector(0.0, 0.0, 0.05) - Hold.RotateVector(Point), Hold); }

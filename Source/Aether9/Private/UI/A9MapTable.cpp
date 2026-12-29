@@ -4,6 +4,7 @@
 
 #include "Engine/Texture2D.h"
 #include "Fonts/FontMeasure.h"
+#include "Fonts/SlateFontInfo.h"
 #include "Framework/Application/SlateApplication.h"
 #include "ImageUtils.h"
 #include "Language/A9Language.h"
@@ -165,8 +166,9 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 			if (Rings.Contains(P.Id)) { TArray<FVector2f> Hoop; for (int32 k = 0; k <= 40; ++k) { const float T = k * UE_TWO_PI / 38.f, Rr = 25.f + 1.6f * FMath::Sin(T * 2.f + X) + 0.05f * k; Hoop.Add(FVector2f(X + Rr * FMath::Cos(T), Y + Rr * 0.94f * FMath::Sin(T))); } Line(3, Hoop, 2.4f, MapInk(0xB0, 0x2A, 0x20, 0.85f * Ease)); }
 			if (bReal) { Disc(3, X, Y, 5.f, FLinearColor(0.f, 0.f, 0.f, 0.10f * Ease)); Disc(3, X, Y, 2.6f, FLinearColor(0.f, 0.f, 0.f, 0.22f * Ease)); } else { Line(3, { FVector2f(X, Y), FVector2f(X + 30.f + 20.f * Up, Y + 15.f + 10.f * Up) }, 3.5f, FLinearColor(0.f, 0.f, 0.f, 0.18f * Ease)); }
 			if (!bReal) { FSlateDrawElement::MakeBox(Out, Layer + (bHere ? 7 : 5), Geo(X - 100.f * Z, Yb - 212.f * Z, 260.f * Z, 220.f * Z), &PinBrush[P.Art], ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Ease)); }
-			if (!bHere) { const FSlateFontInfo F = Typed(15.f); const float Wt = Wide(P.Name[Tongue], F); const float Lx = P.Id == TEXT("bay3") ? X - Wt - 16.f : P.Id == TEXT("ramp") ? X + 16.f : X - Wt * 0.5f, Ly = P.Id == TEXT("bay3") ? Y - 34.f : P.Id == TEXT("ramp") ? Y - 78.f : Y + 9.f;      // yan yana üç iğne: yazılar üst üste binmez
-				Text(P.Name[Tongue], F, Lx, Ly, MapInk(0x2A, 0x27, 0x24, 0.80f * Ease)); }
+			if (!bHere) { FSlateFontInfo F = Typed(bReal ? 20.f : 15.f); if (bReal) { F.OutlineSettings = FFontOutlineSettings(3, MapInk(0xE8, 0xE4, 0xD8, 0.80f * Ease)); }      // yer adının çevresinde kâğıt rengi pay: altındaki çizgiler yazıyı bozmaz
+			  const float Wt = Wide(P.Name[Tongue], F); const float Lx = P.Id == TEXT("bay3") ? X - Wt - 16.f : P.Id == TEXT("ramp") ? X + 16.f : X - Wt * 0.5f, Ly = P.Id == TEXT("bay3") ? Y - 34.f : P.Id == TEXT("ramp") ? Y - 78.f : Y + 9.f;      // yan yana üç iğne: yazılar üst üste binmez
+				Text(P.Name[Tongue], F, Lx, Ly, MapInk(0x1E, 0x1B, 0x18, (bReal ? 0.96f : 0.80f) * Ease)); }
 			continue;
 		}
 		if (P.Id == TEXT("deniz") || P.Id == TEXT("future")) { Disc(3, X, Y, 11.f, MapInk(0x9A, 0x78, 0x32, Ease)); Disc(4, X, Y, 6.5f, MapInk(0x1E, 0x18, 0x10, Ease)); }      // denizde maketin yuvası yok

@@ -3,8 +3,8 @@
 import bmesh,numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-def duzelt(ob,n=48,yaz=True):
-    me=ob.data;bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();T=BVHTree.FromBMesh(bm);r=np.random.default_rng(7);D=r.normal(size=(n,3));D/=np.linalg.norm(D,axis=1)[:,None]
+def duzelt(ob,n=48,yaz=True,sabit=()):      # sabit: (x0,x1,y0,y1,z0,z1) kutuları; içindeki yüzler çizildiği yönde kalır (pirinç çemberin içindeki saat yüzleri dönüp kara pişiyordu, BAY 3, 29 Aralık)
+    me=ob.data;ilk=[(p.center.copy(),p.normal.copy()) for p in me.polygons] if sabit else [];bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();T=BVHTree.FromBMesh(bm);r=np.random.default_rng(7);D=r.normal(size=(n,3));D/=np.linalg.norm(D,axis=1)[:,None]
     gor=set();cev=0;alan=0.;N=[0,0]
     def acik(p,nn,us=False):                                                            # bu yandan 3 cm'den uzakta bir yüzeye çarpan ışınların payı; üstüne konmuş, aynı yana bakan resim ya da kapak da açık sayılır (BAY 3 ölçerinin üstü ters dönmüştü, 28 Aralık)
         k=0
@@ -43,6 +43,10 @@ def duzelt(ob,n=48,yaz=True):
                 fk=lambda us:sum((acik(f.calc_center_median(),f.normal,us)-acik(f.calc_center_median(),-f.normal,us))*f.calc_area() for f in B)<-.12*t      # iki ölçü de ters derse çevrilir: çizildiği yön, şüphede kazanır
                 if fk(False) and fk(True): cev+=len(G);alan+=sum(f.calc_area() for f in G);[f.normal_flip() for f in G]
         if ters: cev+=len(A);alan+=sum(f.calc_area() for f in A);[f.normal_flip() for f in A]
+    if sabit:
+        bm.faces.ensure_lookup_table()
+        for f,(c,nn) in zip(bm.faces,ilk):
+            if any(k[0]<c.x<k[1] and k[2]<c.y<k[3] and k[4]<c.z<k[5] for k in sabit): f.normal_update();(f.normal_flip() if f.normal.dot(nn)<0 else None)
     if yaz and cev: bm.to_mesh(me);me.update()
     bm.free();return dict(kapali=N[0],acik=N[1],cevrilen=cev,alan=round(alan,1))
 def denetle(ob,noktalar,n=4000):

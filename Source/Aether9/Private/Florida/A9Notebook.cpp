@@ -170,7 +170,7 @@ void AA9Notebook::Tick(float Dt)
 		Roof = GetWorld()->LineTraceSingleByChannel(H, Eye, Eye + FVector(0, 0, 2500.0), ECC_Visibility, P) ? 1.f : 0.f;
 		Shrink = GetWorld()->LineTraceSingleByChannel(H, Eye, Eye + View.Vector() * 55.0, ECC_Visibility, P) ? FMath::Clamp(static_cast<float>(H.Distance) / 55.f, 0.45f, 1.f) : 1.f;      // duvar yakınsa göze doğru küçülür: görüntü aynı kalır, defter duvara girmez
 	}
-	const double Far = (Wide * 2.0 + 0.6) * 1.02 + 3.4, Low = Tall * 0.20 + (1.0 - Ease) * 26.0, Swing = FMath::SmoothStep(0.0, 0.86, static_cast<double>(Turned)), Bump = 0.0 + (Settle < 1.5f ? FMath::Exp(-7.0 * Settle) * FMath::Sin(17.0 * Settle) : 0.0), Lean = FMath::DegreesToRadians(24.0 + (1.0 - Ease) * 38.0 - (1.0 - Swing) * 9.0 + Bump * 1.6);
+	const double Far = (Wide * 2.0 + 0.6) * 1.02 + 3.4, Low = Tall * 0.13 + (1.0 - Ease) * 26.0, Swing = FMath::SmoothStep(0.0, 0.86, static_cast<double>(Turned)), Bump = 0.0 + (Settle < 1.5f ? FMath::Exp(-7.0 * Settle) * FMath::Sin(17.0 * Settle) : 0.0), Lean = FMath::DegreesToRadians(24.0 + (1.0 - Ease) * 38.0 - (1.0 - Swing) * 9.0 + Bump * 1.6);
 	const FVector Local(Far, -0.2 - (1.0 - Swing) * Wide * 0.5, -Low - Bump * 0.25);      // kapalıyken defter ortada durur, açılınca dikiş ortaya gelir
 	 const FVector At = Eye + (Lag.RotateVector(Local) + Lag.RotateVector(Drift + FVector(0.0, 0.0, Breath))) * Shrink;
 	const FVector F = Lag.GetForwardVector(), R = Lag.GetRightVector(), U = Lag.GetUpVector(); const FVector PageUp = U * FMath::Cos(Lean) + F * FMath::Sin(Lean), Out = FVector::CrossProduct(R, -PageUp);
