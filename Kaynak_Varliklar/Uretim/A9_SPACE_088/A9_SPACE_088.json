@@ -1,0 +1,43 @@
+{
+ "id": "A9_SPACE_088",
+ "ad": "Paraşüt bağlantı göbeği ve kesiciler",
+ "kaynak_resim": "Kaynak_Varliklar/Uzay/Kurtarma_sahip/088_parasut_baglantisi.jpg",
+ "donem": "1960-1969",
+ "dogrulama": {
+  "ucgen": 23204,
+  "parca": 3,
+  "carpisma": 6,
+  "olcu_m": [
+   0.328,
+   0.052,
+   0.456
+  ],
+  "uv_doluluk": 0.661,
+  "hata": []
+ },
+ "parcalar": [
+  "SM_A9_SPACE_088_Gobek",
+  "SM_A9_SPACE_088_Kilit",
+  "SM_A9_SPACE_088_Kopilya"
+ ],
+ "haritalar": {
+  "BaseColor": "4096x4096",
+  "Normal": "4096x4096",
+  "Roughness": "4096x4096",
+  "Metallic": "4096x4096",
+  "AO": "4096x4096"
+ },
+ "govde_hacmi_l": {
+  "SM_A9_SPACE_088_Gobek": 0.703,
+  "SM_A9_SPACE_088_Kilit": 0.074,
+  "SM_A9_SPACE_088_Kopilya": 0.0
+ },
+ "agirlik_kg": 6.0,
+ "agirlik_kaynak": "tahmin (çelik ve naylon; döküm hacmi üst üste binen parçalar yüzünden kesin değil)",
+ "teknik": "Üç kollu göbek, üç U kilit, iki piroteknik kablo kesici, iki kat dikişli naylon kolon",
+ "olcu_kaynak": "tahmin: kolon 5 cm kabul edildi",
+ "paket": "Köpük yuvalı metal kutu; kesiciler ateşleyicisi sökülmüş, kısa devre kapaklı taşınır",
+ "roket": "Komuta modülünün burun bölmesinde, paraşütlerle birlikte; ayrı kargo değildir",
+ "ay": "Ay yüzeyinde kullanılmaz: dönüşte paraşütleri taşır, suya inince ayrılır",
+ "hareket": "Alt kilidin kopilyası ve pimi çıkar, kolon serbest kalır"
+}

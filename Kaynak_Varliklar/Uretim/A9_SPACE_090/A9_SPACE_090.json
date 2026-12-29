@@ -1,0 +1,45 @@
+{
+ "id": "A9_SPACE_090",
+ "ad": "Kurtarma sepeti",
+ "kaynak_resim": "Kaynak_Varliklar/Uzay/Kurtarma_sahip/090_kurtarma_sepeti.jpg",
+ "donem": "1960-1969",
+ "dogrulama": {
+  "ucgen": 76760,
+  "parca": 4,
+  "carpisma": 10,
+  "olcu_m": [
+   1.232,
+   1.232,
+   1.763
+  ],
+  "uv_doluluk": 0.383,
+  "hata": []
+ },
+ "parcalar": [
+  "SM_A9_SPACE_090_Sepet",
+  "SM_A9_SPACE_090_Kanca",
+  "SM_A9_SPACE_090_Firdondu",
+  "SM_A9_SPACE_090_Mandal"
+ ],
+ "haritalar": {
+  "BaseColor": "4096x4096",
+  "Normal": "4096x4096",
+  "Roughness": "4096x4096",
+  "Metallic": "4096x4096",
+  "AO": "4096x4096"
+ },
+ "govde_hacmi_l": {
+  "SM_A9_SPACE_090_Sepet": 42.624,
+  "SM_A9_SPACE_090_Kanca": 0.375,
+  "SM_A9_SPACE_090_Firdondu": 0.131,
+  "SM_A9_SPACE_090_Mandal": 0.019
+ },
+ "agirlik_kg": 25.0,
+ "agirlik_kaynak": "tahmin (bugün satılan 2-3 kişilik kurtarma ağı 32 lb = 14,5 kg; bu çelik kafesli ve daha ağırdır)",
+ "teknik": "Sekiz dikmeli çelik kafes, düğümlü naylon ağ, dört parça yüzdürme yastığı, delikli taban, dört çelik halat",
+ "olcu_kaynak": "üst çember 1,23 m: benzer ağın 50 inç genişliğinden; tahmin",
+ "paket": "Katlanmaz; helikopterin kabininde zincirle bağlanır",
+ "roket": "Roketle gitmez: kurtarma helikopterinin malzemesidir",
+ "ay": "Ay yüzeyinde kullanılmaz: mürettebatı denizden helikoptere alır",
+ "hareket": "Kanca mandalı açılır, fırdöndü döner"
+}

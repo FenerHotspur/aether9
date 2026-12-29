@@ -1,0 +1,43 @@
+{
+ "id": "A9_SPACE_089",
+ "ad": "Yüzdürme halkası",
+ "kaynak_resim": "Kaynak_Varliklar/Uzay/Kurtarma_sahip/089_yuzdurme_halkasi.jpg",
+ "donem": "1960-1969",
+ "dogrulama": {
+  "ucgen": 47028,
+  "parca": 3,
+  "carpisma": 16,
+  "olcu_m": [
+   5.388,
+   5.388,
+   0.856
+  ],
+  "uv_doluluk": 0.209,
+  "hata": []
+ },
+ "parcalar": [
+  "SM_A9_SPACE_089_Halka",
+  "SM_A9_SPACE_089_Kapak1",
+  "SM_A9_SPACE_089_Kapak2"
+ ],
+ "haritalar": {
+  "BaseColor": "1024x1024",
+  "Normal": "1024x1024",
+  "Roughness": "1024x1024",
+  "Metallic": "1024x1024",
+  "AO": "1024x1024"
+ },
+ "govde_hacmi_l": {
+  "SM_A9_SPACE_089_Halka": 6956.617,
+  "SM_A9_SPACE_089_Kapak1": 0.317,
+  "SM_A9_SPACE_089_Kapak2": 0.317
+ },
+ "agirlik_kg": 60.0,
+ "agirlik_kaynak": "tahmin",
+ "teknik": "Sekiz bölmeli kauçuklu bez boru, iki doldurma supabı, bir tahliye, sekiz alt kolon, çevrede can halatı",
+ "olcu_kaynak": "iç çap kapsülün 3,91 m çapına göre (Smithsonian); boru kalınlığı tahmin",
+ "paket": "Havası boşaltılmış, katlanmış, bez torbada; helikopterden atılır",
+ "roket": "Roketle gitmez: kurtarma gemisinin ve helikopterin malzemesidir",
+ "ay": "Ay yüzeyinde kullanılmaz: dönen kapsülü suda yüzdürür",
+ "hareket": "Supap kapakları çevrilir; şişme ve boşalma oyun kodunda"
+}

@@ -54,5 +54,5 @@ def kur():
         a,b=2*pi*s/16,2*pi*(s+1)/16;cx.append(ucx(ob[0],s,[((RM+A_*C(w)*1.02)*C(t),(RM+A_*C(w)*1.02)*S(t),A_*.93*(1+S(w))) for t in(a,b) for w in np.linspace(0,2*pi,9)[:-1]]))
     return ob,cx,mal
 KART=dict(id='A9_SPACE_089',ad='Yüzdürme halkası',kaynak_resim='Kaynak_Varliklar/Uzay/Kurtarma_sahip/089_yuzdurme_halkasi.jpg',donem='1960-1969')
-GORUS=[(24,24,(0,0,0),4.2,75),(118,26,(1.2,2.0,.62),.42,75)]
+GORUS=[(24,24,(0,0,0),4.2,75),(112,30,(.56,.30,.14),.42,75)]
 if __name__=='__main__': calis('A9_SPACE_089',kur,KOK+'/Kaynak_Varliklar/Uretim/A9_SPACE_089',KART,GORUS,int(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1].isdigit() else 4096)
