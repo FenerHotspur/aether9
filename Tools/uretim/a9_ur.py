@@ -9,7 +9,7 @@ KOK=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')
 def temizle(): bpy.ops.wm.read_factory_settings(use_empty=True)
 class Parca:
     """Yüzleri, malzemesi ve metre UV'si olan tek ağ. yo: bu yüzlerin dokudaki yoğunluğu (küçük pirinç vana büyük balondan sık)."""
-    def __init__(s,ad,orijin=(0,0,0)): s.ad=ad;s.o=V(orijin);s.v=[];s.f=[];s.uv=[];s.m=[];s.y=[];s.ada=[];s.na=0
+    def __init__(s,ad,orijin=(0,0,0)): s.ad=ad;s.o=V(orijin);s.v=[];s.f=[];s.uv=[];s.m=[];s.y=[];s.ada=[];s.na=0;s.sira=.45
     def ekle(s,v,f,uv,m,yo=1.,ada=None):
         b=len(s.v);s.v+=[V(q) for q in v];s.na+=1
         for i,(q,u) in enumerate(zip(f,uv)): s.f.append([b+k for k in q]);s.uv.append(u);s.m.append(m);s.y.append(yo);s.ada.append((s.na,0 if ada is None else ada[i]))
@@ -23,11 +23,11 @@ class Parca:
         v=[];[v.append(P[i]+(A[i]*C(2*pi*k/n)+T[i].cross(A[i])*S(2*pi*k/n)*ez)*R[i]) for i in range(N) for k in range(n)]
         L=[0.]
         for i in range(1,N+1): L.append(L[-1]+(P[i%N]-P[i-1]).length)
-        c=2*pi*max(R);f=[];u=[]
+        c=2*pi*max(R);f=[];u=[];ad=[]
         for i in range(N if kapali else N-1):
             j=(i+1)%N
-            for k in range(n): q=(k+1)%n;f.append((i*n+k,i*n+q,j*n+q,j*n+k));u.append([(L[i],c*k/n),(L[i],c*(k+1)/n),(L[i+1],c*(k+1)/n),(L[i+1],c*k/n)])
-        s.ekle(v,f,u,m,yo)
+            for k in range(n): q=(k+1)%n;f.append((i*n+k,i*n+q,j*n+q,j*n+k));u.append([(L[i],c*k/n),(L[i],c*(k+1)/n),(L[i+1],c*(k+1)/n),(L[i+1],c*k/n)]);ad.append(int(L[i]/s.sira))
+        s.ekle(v,f,u,m,yo,ad)      # uzun boru dokuda parçalara bölünür; metre UV'si kesilmez
         if uc and not kapali:
             for i,t in((0,1),(N-1,0)):
                 if R[i]<1e-5: continue
@@ -76,7 +76,7 @@ class Parca:
         me=bpy.data.meshes.new(s.ad);me.from_pydata([q-s.o for q in s.v],[],s.f);ad=sorted(set(s.m));[me.materials.append(mal[k]) for k in ad]
         M=me.uv_layers.new(name='M');A=me.uv_layers.new(name='Atlas');i=0;mu=[];au=[]
         for f,u,y,a in zip(s.f,s.uv,s.y,s.ada):
-            for q in u: mu+=q;au+=[q[0]*y,q[1]*y]
+            for q in u: mu+=q;au+=[q[0]*y+37.*a[1],q[1]*y]
         M.data.foreach_set('uv',mu);A.data.foreach_set('uv',au);me.polygons.foreach_set('material_index',[ad.index(k) for k in s.m]);me.validate(verbose=False);me.update()
         o=bpy.data.objects.new(s.ad,me);bpy.context.collection.objects.link(o);o.location=s.o;o['ada']=0;return o
 # ---------------------------------------------------------------- malzemeler
@@ -208,7 +208,7 @@ def resim(yol,ad,h,cikis,gorus,px=(1500,1000),ornek=48):
     bpy.ops.mesh.primitive_plane_add(size=R*60,location=(o[0],o[1],a[2]));z=bpy.context.object;q=bpy.data.materials.new('z');q.use_nodes=True;q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.72,.72,.71,1);q.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.8;z.data.materials.append(q)
     for d,e,s in(((-.7,-1.,1.3),900,1.6),((1.2,-.5,.8),280,1.2),((.3,1.2,1.1),500,.8)):
         l=bpy.data.lights.new('l','AREA');l.size=R*s;l.energy=e*R*R*.42;k=bpy.data.objects.new('l',l);sc.collection.objects.link(k);k.location=V(o)+V(d)*R*2.4;k.rotation_euler=(V(o)-k.location).to_track_quat('-Z','Y').to_euler()
-    sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=ornek;sc.cycles.use_denoising=True;sc.cycles.max_bounces=4;sc.view_settings.view_transform='AgX';sc.render.resolution_x,sc.render.resolution_y=px;f=[]
+    sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=ornek;sc.cycles.use_denoising=True;sc.cycles.max_bounces=4;sc.view_settings.view_transform='Standard';sc.view_settings.exposure=-.55;sc.render.resolution_x,sc.render.resolution_y=px;f=[]
     for i,(yon,dik,hed,uz,mm) in enumerate(gorus):
         cd=bpy.data.cameras.new('c');cd.lens=mm;cd.clip_start=.005;k=bpy.data.objects.new('c',cd);sc.collection.objects.link(k);T=V(o)+V(hed)*R if len(hed)==3 else V(hed[:3]);A,B=math.radians(yon),math.radians(dik);k.location=T+V((S(A)*C(B),-C(A)*C(B),S(B)))*R*uz;k.rotation_euler=(T-k.location).to_track_quat('-Z','Y').to_euler();sc.camera=k;sc.render.filepath=f'{cikis}_{i}.png';bpy.ops.render.render(write_still=True);f.append(sc.render.filepath)
     return f

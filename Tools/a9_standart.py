@@ -47,4 +47,10 @@ T7=open('Tools/a9_tn_kur.py',encoding='utf-8').read()
 if T7.count('KABSL')!=2 or "('SL_Beton_S',None)):" not in T7: K.append('POM YASAK: a9_tn_kur.py içinde SILO-4 dışına çıkmış olabilir')
 for f in glob.glob('Kaynak_Varliklar/Florida/**/yer.json',recursive=True):
     if '"derin"' in open(f,encoding='utf-8').read(): K.append('POM YASAK: '+f)
+# 8 YOL BOŞ (sahip, 29 Aralık 2026 11:01): asfalta 2,5 m'den yakın direk, çit, kutu duramaz; ölçü a9_yol_bos.py'nin, burada tazeliğine ve sonucuna bakılır
+import json as j8,hashlib as h8,os as o8
+Y8=j8.load(open('Kaynak_Varliklar/Florida/yol_bos.json',encoding='utf-8'))
+for b8 in Y8['cisim']: K.append('YOL BOS DEGIL: %s'%b8)
+for f8,z8 in Y8['ozet'].items():
+    if not o8.path.exists('Kaynak_Varliklar/Florida/'+f8) or h8.sha256(open('Kaynak_Varliklar/Florida/'+f8,'rb').read()).hexdigest()[:16]!=z8: K.append('YOL BOS: %s degisti, python3 Tools/a9_yol_bos.py yeniden kosulmali'%f8)
 print('STANDART: %d dosya, %d kalan'%(len(D),len(K)));print('\n'.join(K));sys.exit(1 if K else 0)

@@ -1100,10 +1100,12 @@ void UA9Recovery::Haul_(float Dt)
 }
 
 /** Sınama: araçları yolun buhar yerinde (1817 m) kurar ve o bölümün kaydından uyanır. */
+/** Sınama: atlanan adımda arızalı kamyonun yolda duracağı yer, m (a9.Agir adim 6 965). */
+static double GJumpAt = 0.0;
 void UA9Recovery::Jump(int32 To)
 {
 	if (To == static_cast<int32>(EA9Haul::Next)) { UA9FloridaSave* M = NewObject<UA9FloridaSave>(); M->Parts.Add(TEXT("Gorev/Agir"), To); Resume(*M); return; }
-	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 13)); double Yaw = 0.0; const FVector P0 = Point(S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
+	UA9FloridaSave* K = NewObject<UA9FloridaSave>(); const EA9Haul S = static_cast<EA9Haul>(FMath::Clamp(To, 2, 13)); double Yaw = 0.0; const FVector P0 = Point(GJumpAt > 0.0 ? GJumpAt : S == EA9Haul::Road ? 780.0 : 1817.0, &Yaw); const FRotator F(0.0, Yaw, 0.0); const FVector X = F.RotateVector(FVector::ForwardVector), Y = F.RotateVector(FVector::RightVector);
 	const double Z = Ground(P0.X * 0.01, P0.Y * 0.01), Zg = Z < -9.0e5 ? 300.0 : Z; const FVector Bir = P0 + Y * 190.0 + FVector(0, 0, Zg + 105.0), Dorse = P0 + Y * 190.0 - X * 780.0 + FVector(0, 0, Zg + 85.0), Yuk = Dorse + X * (602.5 - 422.0) + FVector(0, 0, -83.0 + 303.6);
 	auto N = [K](const TCHAR* A, int32 V) { K->Parts.Add(FString(TEXT("Gorev/Agir/")) + A, V); }; K->Parts.Add(TEXT("Gorev/Agir"), static_cast<int32>(S));
 	N(TEXT("Degis"), 32); N(TEXT("Zincir"), 40); N(TEXT("Kurtuldu"), 1); N(TEXT("Kelepce"), 1); N(TEXT("Su"), S == EA9Haul::Road ? 80 : 96); N(TEXT("Bagli"), S < EA9Haul::Hitch ? 1 : S >= EA9Haul::Home ? 2 : 0); N(TEXT("Hortum"), S != EA9Haul::Hitch); N(TEXT("Ayak"), S == EA9Haul::Hitch); for (int32 i = 0; i < 4; ++i) { N(*FString::Printf(TEXT("Dis%d"), i), 40); }
@@ -1141,6 +1143,6 @@ FString UA9Recovery::State() const
 static FAutoConsoleCommandWithWorldAndArgs GHaul(TEXT("a9.Agir"), TEXT("Agir Kurtarma: a9.Agir basla | durum | yap | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	UA9Recovery* G = W ? W->GetSubsystem<UA9Recovery>() : nullptr; if (!G || !A.Num()) { UE_LOG(LogA9Haul, Warning, TEXT("[A9] GOREV bu haritada yok")); return; }
-	if (A[0] == TEXT("basla")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("adim") && A.Num() > 1) { if (FCString::Atoi(*A[1]) == 1) { G->BeginCrane(); } else { G->Jump(FCString::Atoi(*A[1])); } } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
+	if (A[0] == TEXT("basla")) { G->Begin(); } else if (A[0] == TEXT("yap")) { G->Help(); } else if (A[0] == TEXT("kayit")) { UA9FloridaSave* B = NewObject<UA9FloridaSave>(); G->Remember(*B); G->Resume(*B); } else if (A[0] == TEXT("adim") && A.Num() > 1) { GJumpAt = A.Num() > 2 ? FCString::Atod(*A[2]) : 0.0; if (FCString::Atoi(*A[1]) == 1) { G->BeginCrane(); } else { G->Jump(FCString::Atoi(*A[1])); } } else if (A[0] == TEXT("bitir")) { G->End(); } else if (A[0] == TEXT("oyna")) { G->AutoKmh = A.Num() > 1 ? FCString::Atod(*A[1]) : 40.0; if (!G->Running() && G->AutoKmh > 0.0) { G->Begin(); } }
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] %s"), *G->State());
 }));

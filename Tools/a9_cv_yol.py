@@ -7,7 +7,7 @@ def yazma(ad): V.clear();F.clear();U.clear()
 c9=sus(c_);i=c9.index("exec(open('/home/claude/aether9/Tools/a9_cv_avlu.py'");exec(c9[:i]);a9_=sus(a_);exec(a9_[:a9_.index('yer=lambda *a')]);yazma('');CAMD.clear()
 L=lambda X,Y_:(-560.-X,Y_+800.)      # dünya -> çiftliğin yerel ekseni
 # ---- direk hattı: yolun doğu ve güney kenarı, 42 m arayla; köşelerde gergi teli
-KS=[(-552.,-925.),(-346.,-925.),(-346.,-1277.),(-575.,-1276.)];DR=[]
+KS=[(-552.,-920.5),(-346.,-920.5),(-346.,-1272.),(-575.,-1272.)];DR=[]      # asfaltın kenarından en az 3,5 m (sahip, 29 Aralık 11:01: ikinci çekici ilk direğe çarpıyordu)
 for (xa,ya),(xb,yb) in zip(KS,KS[1:]):
     n=max(1,round(math.hypot(xb-xa,yb-ya)/42.));DR+=[(xa+(xb-xa)*k/n,ya+(yb-ya)*k/n,math.atan2(yb-ya,xb-xa)) for k in range(0 if not DR else 1,n+1)]
 UC=[]
@@ -24,13 +24,13 @@ for A9,B9 in zip(UC,UC[1:]):
     for a,b in zip(A9,B9): boru([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t-.95*4*t*(1-t)) for t in np.linspace(0,1,11)],.007,'koyu',4)
 # posta kutuları: yolun kenarında, komşuların ağzında
 def pk(X,Y_,a): x,y=L(X,Y_);z=direk9(x,y,1.02);ku((x,y,z+1.03),(.16,.50,.05),'eski',don(a),olc=1.);yer(posta,x,y,z+1.055,a)
-pk(-478.,-925.9,0.);pk(-347.6,-1052.,math.pi/2);pk(-358.0,-1168.,-math.pi/2)
+pk(-478.,-923.4,0.);pk(-346.9,-1052.,math.pi/2);pk(-358.0,-1168.,-math.pi/2)
 def cit9(P):      # dikenli tel çit, köşeden köşeye
     for (Xa,Ya),(Xb,Yb) in zip(P,P[1:]):
         n=max(1,round(math.hypot(Xb-Xa,Yb-Ya)/3.4));Q=[L(Xa+(Xb-Xa)*k/n,Ya+(Yb-Ya)*k/n) for k in range(n+1)];Z=[direk9(*p) for p in Q]
         for (p,za),(r,zb) in zip(zip(Q,Z),list(zip(Q,Z))[1:]):
             for h9 in(.40,.80,1.20): boru([(p[0]+(r[0]-p[0])*t,p[1]+(r[1]-p[1])*t,za+(zb-za)*t+h9-.04*math.sin(t*math.pi)) for t in(0,.5,1)],.003,'pas',3)
-cit9([(-545.,-926.),(-484.,-926.)]);cit9([(-472.,-926.),(-420.,-926.)]);cit9([(-344.,-1000.),(-344.,-1046.)]);cit9([(-344.,-1058.),(-344.,-1110.)]);cit9([(-362.,-1120.),(-362.,-1162.)]);cit9([(-362.,-1175.),(-362.,-1225.)])
+cit9([(-545.,-922.4),(-484.,-922.4)]);cit9([(-472.,-922.4),(-420.,-922.4)]);cit9([(-344.,-1000.),(-344.,-1046.)]);cit9([(-344.,-1058.),(-344.,-1110.)]);cit9([(-362.,-1120.),(-362.,-1162.)]);cit9([(-362.,-1175.),(-362.,-1225.)])
 yaz('CvDirek')
 # ---- üç komşu: A iki odalı ahşap ev ve mısır tarlası, B narenciye bahçesi ve römork, C balıkçı: tersine çevrilmiş sandal, ağ askısı
 def pen9(x0,z0,w9,h9,y,s,isikli=False):

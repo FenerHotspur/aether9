@@ -5,7 +5,7 @@ RU,RA,ZU,ZA=.555,.450,.80,.035;RD=lambda z:RA+(RU-RA)*(z-ZA)/(ZU-ZA)
 P3=lambda a,z,d=0.:V(((RD(z)+d)*C(a),(RD(z)+d)*S(a),z))
 def kur():
     CE=(.36,.345,.315)
-    mal=dict(celik=malzeme('celik',CE,.38,1.,('firca',30.,500.),.12,cizik=.5,olcek=1.5,kirk=.35,kir=(.16,.085,.04)),taban=malzeme('taban',(.38,.36,.33),.46,1.,None,.16,cizik=.7,olcek=2,kirk=.5,kir=(.17,.10,.055),kab=2),halat=malzeme('halat',(.40,.335,.235),.90,0.,('halat',.0062,.030),.16,olcek=2,kirk=.35),sari=malzeme('sari',(.62,.375,.035),.50,0.,('bez',.0016,5.,.0011),.10,cizik=.25,olcek=1.5,kirk=.22,kir=(.22,.14,.05)),
+    mal=dict(celik=malzeme('celik',CE,.38,1.,('firca',30.,500.),.12,cizik=.5,olcek=1.5,kirk=.35,kir=(.16,.085,.04)),taban=malzeme('taban',(.38,.36,.33),.46,1.,None,.16,cizik=.7,olcek=2,kirk=.5,kir=(.17,.10,.055),kab=2),halat=malzeme('halat',(.55,.475,.35),.90,0.,('halat',.0062,.030),.16,olcek=2,kirk=.35),sari=malzeme('sari',(.62,.375,.035),.50,0.,('bez',.0016,5.,.0011),.10,cizik=.25,olcek=1.5,kirk=.22,kir=(.22,.14,.05)),
         serit=malzeme('serit',(.40,.265,.055),.88,0.,('dokuma',.0028,.0050,0,None),.12,olcek=3),tel=malzeme('tel',(.30,.29,.265),.42,1.,('teltel',.0055,.045),olcek=2),dovme=malzeme('dovme',(.27,.26,.24),.44,1.,None,.16,cizik=.3,olcek=3,kirk=.35,kab=2))
     g=Parca('SM_A9_SPACE_090_Sepet');n=64;H=8;hal=lambda r,z:[(r*C(2*pi*i/n),r*S(2*pi*i/n),z) for i in range(n)]
     g.boru(hal(RU,ZU),.0165,'celik',14,True);g.boru(hal(RA,ZA),.0165,'celik',14,True);g.boru(hal(RA+.004,.012),.012,'celik',10,True)
@@ -31,14 +31,14 @@ def kur():
             for i in range(K):
                 p0,p1=ag(2*q+s*i,i),ag(2*q+s*(i+1),i+1);nd=V((p0.x,p0.y,0)).normalized()
                 for f in(0,.33,.67): L.append(p0.lerp(p1,f)+nd*(s*.0035*(1 if f==0 else .2)-.006*S(pi*f))-V((0,0,.004*S(pi*f))))
-            L.append(ag(2*q+s*K,K));g.boru(L,.0062,'halat',6,uc=False,yo=.62)
+            L.append(ag(2*q+s*K,K));g.boru(L,.0062,'halat',5,uc=False,yo=.62)
     for i in range(1,K):
         for q in range(m):
             p=ag(2*q+(i%2),i);nd=V((p.x,p.y,0)).normalized();t=nd.cross(V((0,0,1)));
-            for s in(-1,1): e=(t*s+V((0,0,.95))).normalized();w=nd.cross(e);g.boru([p+nd*.0100*C(u)+w*.0098*S(u)+e*s*.0045*S(u*.5) for u in np.linspace(0,2*pi,9)[:-1]],.0056,'halat',5,True,yo=.55)
+            for s in(-1,1): e=(t*s+V((0,0,.95))).normalized();w=nd.cross(e);g.boru([p+nd*.0100*C(u)+w*.0098*S(u)+e*s*.0045*S(u*.5) for u in np.linspace(0,2*pi,7)[:-1]],.0058,'halat',4,True,yo=.55)
     for z,i in((ZA,0),(ZU,K)):      # çembere bağlanan iki sarımlı ilmekler
         for q in range(m):
-            a=2*pi*(q+(.5 if i%2 else 0))/m;p=V((RD(z)*C(a),RD(z)*S(a),z));nd=V((C(a),S(a),0));t=V((-S(a),C(a),0));u=np.linspace(0,4*pi,19);g.boru([p+(nd*C(w)+V((0,0,1))*S(w))*.0225+t*(w/(4*pi)-.5)*.022 for w in u],.0060,'halat',6,yo=.55)
+            a=2*pi*(q+(.5 if i%2 else 0))/m;p=V((RD(z)*C(a),RD(z)*S(a),z));nd=V((C(a),S(a),0));t=V((-S(a),C(a),0));u=np.linspace(0,4*pi,14);g.boru([p+(nd*C(w)+V((0,0,1))*S(w))*.0225+t*(w/(4*pi)-.5)*.022 for w in u],.0060,'halat',5,uc=False,yo=.55)
             b=ag(2*q+(i%2),i);g.boru([p+nd*.022,p.lerp(b,.5)+nd*.013,b],.0060,'halat',6,uc=False,yo=.55)
     # yüzdürme yastığı: dört yay, uçları büzgülü, dikişli; ortasında kolon
     for k in range(4):
