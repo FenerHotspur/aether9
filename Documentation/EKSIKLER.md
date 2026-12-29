@@ -89,6 +89,8 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | UE5 Master Knowledge Database okundu (sahip, 29 Aralık 04:40) | `HIZ_KITABI.md` son bölüm | SIRADA: beş maddelik ölçüm listesi | uzaklık alanı, doku havuzu, PSO, AgX, videodan hareket |
 | SILO-4 su birikintisinin kenarında parlak beyaz çizgi; varil, dolap ve ilk yardım aletleri fazla karanlık; derz içinde kumlanma | sl6 kareleri, 29 Aralık 04:40 | SIRADA: eski şehir test alanı | kabartma ışığa dokunmadı (50,97 / 50,79) |
 | Sıradan videodan beden hareketi (sahip, 29 Aralık 04:42): Epic işaretsiz yakalama eklentisi | izin verildi | SIRADA: indir, RX 560X üstünde dene | kaynak: hakkı serbest 1960lar filmleri (tek tek kontrol) ve sahibin kendi çekimi; başkalarının YouTube videoları kullanılmaz |
+| Ay güç ve haberleşme takımı 066-068 (sahip, 29 Aralık 05:06) | resimler `Uzay/Ay_Aletleri_sahip` içinde | SIRADA: 063-065 ile aynı kum sahası, tek zincir halinde çalışır | Ay haritası ayrıca izin ister |
+| Komuta modülü içi 082-084 (sahip, 29 Aralık 05:10): koltuk, sekstant, su tabancası ve yemek torbası | resimler `Uzay/Komuta_Modulu_sahip` içinde | SIRADA: Dünya eğitim kabini | onaylı kokpitlere dokunulmaz; koltuğun yatış açısı kaynaktan |
 
 ## YENİ ŞEHRİ BİTİR (sahip, 29 Aralık 2026 04:45: "Yeni şehri mükemmel hale getir, yarım kalan işlerin hepsini tespit et ve bitir. Half-life Alyx AAA ışık, mekanikler, gameplay istiyorum senden. Full otonom yetki sende.")
 Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alınan kareyle kapanır.
