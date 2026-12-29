@@ -49,8 +49,8 @@ Raporun oyun bilgileri (başka oyunların sayıları) ayrıca doğrulanmadı; bi
 ## MetaHuman ve hareket araştırması (sahip, 29 Aralık 2026 03:52; 19 sayfa, hepsi okundu)
 PDF: `El_Kitaplari/Aether9_UE5_MetaHuman_AAA_Animation_Research.pdf`. İddialar rapora aittir; burada denenmeden "çalışıyor" denmez.
 - **Yapılacak, sırayla:** 1) sesten yüz (MetaHuman Animator, Audio Driven): eklenti laptopta kurulu (`Engine/Plugins/MetaHuman/MetaHumanAnimator`, 29 Aralık 03:53'te görüldü), sonuç hazır eğri olarak bizim 88 kemiğe pişirilir; önce Eddie'nin tek cümlesi. 2) göz: küçük sıçramalar, yakında birleşme, kapağın bakışı izlemesi. 3) gülüş yanak ve gözle birlikte (AU12 + AU6), başlangıç sırası göz, yanak, ağız; iki yan biraz farklı. 4) M, B, P'de dudak kapanır; ağız sesten 1-2 kare önce gelir. 5) uzaktaki insanın güncellenmesi seyrekleşir (Animation Budget Allocator).
-- **Sahibin iPhone 16'sı** yüz oynatmaya yarar (TrueDepth, sonradan çözme): ister o ister başkası oynar; yalnız o isterse.
+- **iPhone ile yüz kaydı (Live Link Face): İPTAL** (sahip, 29 Aralık 04:06: "Live link iptal"). Yüz yalnız sesten oynatılır.
 - **Kullanılmaz:** tel saç (Strands), UE Cine ayarı (kişi başı 1-2 GB), NVIDIA Audio2Face (kart yetmez), LaFAN1, Bandai Namco, FreeMoCap (ticari kullanım yasak ya da kısıtlı), deneysel Mover.
-- **İzin ister:** Game Animation Sample (büyük indirme), KawaiiPhysics (MIT; dış eklenti).
+- **Game Animation Sample:** sahip izin verdi ve indi (29 Aralık 03:56, `F:\Aether9_Hareket`). **İzin ister:** KawaiiPhysics (MIT; dış eklenti).
 - Raporun "0,935 ölçekli iki aşamalı aktarma" düzeltmesi 5.7'nin özel MetaHuman'ı içindir; el kemikleri bozulursa ilk bakılacak yer.
 

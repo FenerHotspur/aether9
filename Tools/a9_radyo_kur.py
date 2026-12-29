@@ -22,5 +22,5 @@ def _():
 @adim('Modeller')
 def _():
     for ad,ml in(('Ceviz','M_FR_CevizIsik'),('Krem','M_CV_FrKrem'),('CevizIsik','M_FR_CevizIsik'),('KremIsik','M_FR_KremIsik'),('Ibre','M_CV_FrKrem'),('Dugme','M_CV_FrKrem')):
-        x=model(KR+'SM_FR_%s.fbx'%ad,'SM_FR_'+ad,FR,eal.load_asset(G+FR+'/'+ml),False);b=x.get_bounds();R.setdefault('kutu',{})[ad]=[round(v,2) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+        x=iceri(KR+'SM_FR_%s.fbx'%ad,FR,'SM_FR_'+ad);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,eal.load_asset(G+FR+'/'+ml));unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).remove_collisions(x);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('kutu',{})[ad]=[round(v,2) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

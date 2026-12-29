@@ -17,3 +17,6 @@ u.log_error=lambda s:print('UE',s)
 u.SystemLibrary.get_command_line=lambda:''
 sys.modules['unreal']=u;sys.argv=['x',sys.argv[1]]
 exec(compile(open(P+'Tools/a9_kos.py').read(),'kos','exec'),globals())
+# adımlar hatayı yutar ve rapora yazar (radyo modelleri 29 Aralık'ta böyle atlandı): rapordaki hata burada da hatadır
+if R_:=globals().get('R'):
+    if isinstance(R_,dict) and R_.get('hata'): [print('ADIM HATASI',str(h)[-700:]) for h in R_['hata']];sys.exit(1)

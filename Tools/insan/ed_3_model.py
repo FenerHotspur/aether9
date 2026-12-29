@@ -18,6 +18,7 @@ d("np.linalg.norm(np.array(f.calc_center_median())-mr) < yr", "yak(np.array(f.ca
 d("np.linalg.norm(np.array(e.verts[0].co)-mr) < yr", "yak(np.array(e.verts[0].co), mr, yr)")
 i = s.index("b_ = bol(p); bl = "); j = s.index('\n', i); s = s[:i]+"b_ = bol(p); bl = np.max([np.where(yak(p, k_, 15.), (p-KOL[k_][0])@KOL[k_][1], -99) for k_ in 'lr'], axis=0)"+s[j:]
 i = s.index("bb = bol(bed['P']); el = "); j = s.index("S = el[bed['T']].any(1)", i); s = s[:i]+"el = np.any([yak(bed['P'], k_, 15.) & (((bed['P']-KOL[k_][0])@KOL[k_][1]) > -7.) for k_ in 'lr'], axis=0); "+s[j:]
+d("YAKA = J['neck_01'][2]+2.6", "YAKA = J['neck_01'][2]+4.4")      # ed4: yaka ağzı boynun dibine çıkar, omuzda açılmaz
 # ---- renkler: gri iş tulumu, koyu dikiş, deri kemer, kahverengi bot
 d("np.array([.150, .178, .235])", "np.array([.262, .270, .268])")
 for a, b in (("(.075, .09, .12)", "(.120, .122, .120)"), ("(.42, .40, .36)", "(.215, .220, .217)"), ("(.21, .24, .30)", "(.300, .308, .305)"), ("(.09, .105, .14)", "(.215, .220, .217)"), ("(.24, .27, .33)", "(.345, .350, .345)"), ("(.45, .44, .42)", "(.10, .10, .098)")): d(a, b)
@@ -91,14 +92,14 @@ d("astar() if tam else", """def devrik():
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
         # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .22*rc_+.78*(BR+.50); boy_ = 2.9-.9*on_
-        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.0+3.5*on_
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .35*rc_+.65*(BR+.35); boy_ = 1.55-.35*on_
+        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.9+2.5*on_
         for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
-        m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.42; son_ = q+m_*.42; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
+        m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.30; son_ = q+m_*.24; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
         for k in range(1, NB):
-            f_ = (k-1)/(NB-2); p_ = dis_*(1-f_)+son_*f_+(d_*.55+np.array([0, 0, .30]))*np.sin(np.pi*f_)*(1-.4*f_); c2, m2 = otur(p_); m2 = m2 if m2@d_ > -.2 else -m2; u_ = (p_-c2)@m2
-            sat.append(p_ if u_ > .38 or f_ < .2 else p_+m2*(.38-u_))
-        sat.append(son_-m_*.36); S_.append(sat)
+            f_ = (k-1)/(NB-2); p_ = dis_*(1-f_)+son_*f_+(d_*.16+np.array([0, 0, .10]))*np.sin(np.pi*f_)*(1-.6*f_); c2, m2 = otur(p_); m2 = m2 if m2@d_ > -.2 else -m2; u_ = (p_-c2)@m2
+            sat.append(p_ if u_ > .22 or f_ < .15 else p_+m2*(.22-u_))
+        sat.append(son_-m_*.20); S_.append(sat)
     S_ = np.array(S_)
     for _ in range(3): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
     uc = [S_[0].copy(), S_[-1].copy()]

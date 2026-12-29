@@ -13,6 +13,7 @@
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9Walker.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Gamepad/A9PadGuide.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
@@ -109,7 +110,20 @@ bool UA9PaperRound::Throw()
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const APawn* Me = PC ? PC->GetPawn() : nullptr; if (!Me || !PC->PlayerCameraManager || Left <= 0 || Stage != 2) { return false; }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(); FRotator View = PC->PlayerCameraManager->GetCameraRotation(); View.Roll = 0.0;
 	// Yandan, bilekle: bakılan yöne 9 m/sn, 16 derece yukarı. Bisikletin hızı eklenir; giderken eve bakıp atan ileri kaçırır, biraz erken atan tutturur.
-	const FVector Side = FRotationMatrix(FRotator(0.0, View.Yaw, 0.0)).GetUnitAxis(EAxis::Y), From = Eye + View.Vector() * 45.0 + Side * 20.0 - FVector(0, 0, 22.0), V = FRotator(FMath::Clamp(View.Pitch + 16.0, -30.0, 60.0), View.Yaw, 0.0).Vector() * 900.0 + Me->GetVelocity();
+	const FVector Side = FRotationMatrix(FRotator(0.0, View.Yaw, 0.0)).GetUnitAxis(EAxis::Y), From = Eye + View.Vector() * 45.0 + Side * 20.0 - FVector(0, 0, 22.0); FVector V = FRotator(FMath::Clamp(View.Pitch + 16.0, -30.0, 60.0), View.Yaw, 0.0).Vector() * 900.0 + Me->GetVelocity();
+	// Çocuk bu işi her sabah yapar: baktığı ev yakınsa kolu sundurmayı bilir. Fizik değişmez, yalnız kolun hızı ve yönü seçilir (en çok 15 m/sn); en zor düzeyde atış bütünüyle oyuncunundur.
+	const int32 Ease = UA9PadGuide::Level(); double Best = Ease <= 0 ? 0.0 : Ease == 1 ? 9.0 : 16.0;
+	for (int32 k = 0; k < UE_ARRAY_COUNT(A9Round::Homes); ++k)
+	{
+		if (Got & (1u << k)) { continue; }
+		const FVector2D In2 = (A9Round::Homes[k].Aim * 100.0 - FVector2D(From)).GetSafeNormal(), To = A9Round::Homes[k].Aim * 100.0 + In2 * 70.0; const double D = FVector2D::Distance(To, FVector2D(From)), Off = FMath::Abs(FMath::FindDeltaAngleDegrees(View.Yaw, FMath::RadiansToDegrees(FMath::Atan2(In2.Y, In2.X))));
+		if (D < 350.0 || D > 2100.0 || Off > Best) { continue; }
+		FHitResult Deck; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Sundurma), false, Me);      // yukarıdan değil göz hizasından: çatı değil döşeme bulunur
+		if (!GetWorld()->LineTraceSingleByChannel(Deck, FVector(To, From.Z + 60.0), FVector(To, From.Z - 400.0), ECC_Visibility, Q)) { continue; }
+		const double Up = Deck.ImpactPoint.Z + 12.0 - From.Z, A = FMath::DegreesToRadians(33.0), Drop = D * FMath::Tan(A) - Up; if (Drop < 20.0) { continue; }
+		const double Fast = FMath::Sqrt(980.0 * D * D / (2.0 * FMath::Square(FMath::Cos(A)) * Drop)) * 1.03; if (Fast > 1500.0) { continue; }
+		Best = Off; V = FVector(In2 * FMath::Cos(A), FMath::Sin(A)) * Fast;      // bisikletin hızı kolun içinde: çocuk onu da hesaba katar
+	}
 	FActorSpawnParameters P; P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn; AA9NewsRoll* R = GetWorld()->SpawnActor<AA9NewsRoll>(From, FRotator(0.0, View.Yaw + 90.0, 0.0), P); if (!R) { return false; }
 	R->Send(V, FVector(0.0, 0.0, 620.0)); Thrown.Add(R); --Left;
 	A9Round::Sound(this, *FString::Printf(TEXT("/Game/Florida/Espri/Ses/SW_ESP_Kagit_%d"), FMath::RandRange(1, 3)), From, 0.7f, FMath::FRandRange(0.95f, 1.08f)); UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM atildi, hiz %.1f m/sn, kalan %d"), V.Size() * 0.01, Left); return true;
