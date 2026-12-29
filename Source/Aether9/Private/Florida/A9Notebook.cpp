@@ -199,7 +199,7 @@ void AA9Notebook::Tick(float Dt)
 		}
 		if (Show(Cord, true))
 		{
-			const FTransform L = Left->GetRelativeTransform(); const FVector Hole = L.TransformPosition(FVector(-0.85, -(Tall * 0.5 - 1.05), -Board)); const FVector HoleW = GetActorTransform().TransformPosition(Hole);      // delik ön kapağın sırt köşesindedir
+			const FTransform Flap = Left->GetRelativeTransform(); const FVector Hole = Flap.TransformPosition(FVector(-0.85, -(Tall * 0.5 - 1.05), -Board)); const FVector HoleW = GetActorTransform().TransformPosition(Hole);      // delik ön kapağın sırt köşesindedir
 			if (HungAt.IsZero()) { HungAt = HoleW; HungV = FVector::ZeroVector; } const FVector V = (HoleW - HungAt) / FMath::Max(D, 0.004f), Acc = ((V - HungV) / FMath::Max(D, 0.004f)).GetClampedToMaxSize(2600.0); HungAt = HoleW; HungV = V;
 			const FVector Down = (FVector(0.0, 0.0, -980.0) - Acc).GetSafeNormal(); const FVector N = GetActorTransform().InverseTransformVectorNoScale(Down);
 			// sarkaç: ipin boyu 9 cm, denge yönü o anki yerçekimi ve ivme
@@ -215,7 +215,7 @@ void AA9Notebook::Tick(float Dt)
 	for (int32 i = 0; i < Leaf.Num(); ++i)
 	{
 		const double P = FMath::Clamp((Turned * 1.52 - 0.34 - 0.13 * i) / 0.66, 0.0, 1.0); const bool bFly = P > 0.0 && P < 1.0 && Thin.IsValidIndex(i); if (Leaf[i]->GetVisibleFlag() != bFly) { Leaf[i]->SetVisibility(bFly); } if (!bFly) { continue; }
-		const double S = P * P * (3.0 - 2.0 * P), Late = FMath::Clamp(P * 1.25 - 0.25, 0.0, 1.0), Tip = Late * Late * (3.0 - 2.0 * Late), A = FMath::Lerp(1.02, UE_DOUBLE_PI - 1.02, S), B = FMath::Lerp(-1.12, 1.12, Tip) + FMath::Sin(T * 23.0 + i * 1.7) * 0.05 * FMath::Sin(P * UE_DOUBLE_PI);
+		const double Up01 = P * P * (3.0 - 2.0 * P), Late = FMath::Clamp(P * 1.25 - 0.25, 0.0, 1.0), Tip = Late * Late * (3.0 - 2.0 * Late), A = FMath::Lerp(1.02, UE_DOUBLE_PI - 1.02, Up01), B = FMath::Lerp(-1.12, 1.12, Tip) + FMath::Sin(T * 23.0 + i * 1.7) * 0.05 * FMath::Sin(P * UE_DOUBLE_PI);
 		Leaf[i]->SetRelativeLocation(FVector(0.0, 0.0, Thick * 0.10 + 0.03 * i)); UMaterialInstanceDynamic* M = Thin[i];
 		M->SetScalarParameterValue(TEXT("Aci"), static_cast<float>(A)); M->SetScalarParameterValue(TEXT("Bukum"), static_cast<float>(B)); M->SetScalarParameterValue(TEXT("En"), static_cast<float>((Wide - 0.06) * Shrink)); M->SetVectorParameterValue(TEXT("EksenX"), FLinearColor(AX)); M->SetVectorParameterValue(TEXT("EksenZ"), FLinearColor(AZ)); M->SetScalarParameterValue(TEXT("Kapali"), Roof);
 	}
