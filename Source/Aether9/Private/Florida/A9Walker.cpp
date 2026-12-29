@@ -9,6 +9,7 @@
 #include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
 #include "Florida/A9Notebook.h"
+#include "Florida/A9PaperMap.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9Tracks.h"
@@ -587,7 +588,8 @@ bool AA9FloridaMode::TickMap(float Dt)
 	{
 		const bool bDown = Hit({ EKeys::Gamepad_DPad_Down });
 		if (W->Resting() || !(bDown || Hit({ EKeys::M }))) { return false; }
-		if (!Table) { Table = CreateWidget<UA9MapTable>(PC, UA9MapTable::StaticClass()); if (!Table) { return false; } Table->AddToViewport(12); }
+		if (!Table) { Table = CreateWidget<UA9MapTable>(PC, UA9MapTable::StaticClass()); if (!Table) { return false; } }
+		AA9PaperMap* Paper = AA9PaperMap::Get(GetWorld(), true); const bool bReal = Paper && Paper->Take(Table); Table->Real(bReal); if (!bReal && !Table->IsInViewport()) { Table->AddToViewport(12); }
 		bPad = bDown;
 		// Yeni Dünya'nın kendi kâğıdı: oyuncu gerçek yerinde görünür, en yakın iğne seçilidir.
 		Table->Sheet(true); Table->Me(W->GetActorLocation(), PC->GetControlRotation().Yaw); const FVector2D Here = FVector2D(640.0 + (W->GetActorLocation().X * 0.01 + 1150.0) / 3000.0 * 940.0, 70.0 + (W->GetActorLocation().Y * 0.01 + 1700.0) / 3000.0 * 940.0);

@@ -80,4 +80,24 @@ def _():
             x.set_editor_property('static_materials',L);
             if p=='Yaprak': x.set_editor_property('positive_bounds_extension',unreal.Vector(4,4,q['olcu'][0]+4));x.set_editor_property('negative_bounds_extension',unreal.Vector(2*q['olcu'][0]+4,4,q['olcu'][0]+4))
             eal.save_loaded_asset(x,False);b=x.get_bounds().box_extent;R.setdefault('model',{})[n]=[Y,round(b.x,2),round(b.y,2),round(b.z,2)]
+@adim('Kâğıt harita')
+def _():      # sekiz panel ve on iki iğne (Tools/defter/harita.py). Murekkep: oyunun çizdiği yazı ve kalem izi, önceden çarpılmış saydamlıkla
+    for n,b in(('T_HR_Harita',4096),('T_HR_Kapak',1024),('T_HR_Igne',2048)):
+        t=iceri(KD+n+'.png',FD,n)
+        for k,v in dict(srgb=True,compression_settings=TC.TC_BC7,max_texture_size=b,lod_group=unreal.TextureGroup.TEXTUREGROUP_WORLD).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t,False)
+    MH={}
+    for ad,do,px,gu in(('Harita','T_HR_Harita',(4096,2048),2.0),('Arka','T_HR_Kapak',(1024,1024),2.2),('Igne','T_HR_Igne',(2048,2048),2.0)):
+        m=MatF('M_HR_'+ad,FD,two_sided=False);wp,cam=m.n('WorldPosition'),m.n('CameraPositionWS');uv=m.n('TextureCoordinate');vc=m.n('VertexColor');nw=m.n('PixelNormalWS');ko=m.n('ScalarParameter',parameter_name='Kapali',default_value=0.);tx=m.n('TextureObject',texture=dk(do),sampler_type=S.SAMPLERTYPE_COLOR)
+        if ad=='Harita':
+            mu=m.n('TextureObjectParameter',parameter_name='Murekkep',texture=dk(do),sampler_type=S.SAMPLERTYPE_COLOR);x=m.h('float4 a=t.Sample(tSampler,uv),i=y.Sample(ySampler,uv);return float4(a.rgb*(1.-i.a)+i.rgb,a.a);',F4,t=tx,y=mu,uv=uv)
+        else: x=m.h('return t.Sample(tSampler,uv);',F4,t=tx,uv=uv)
+        c=m.h('return x.rgb*lerp(.45,1.,v);',x=x,v=(vc,'R'));m.cik(m.h('return %s;'%('.42' if ad=='Igne' else 'x.a'),F1,x=x),'MP_ROUGHNESS')
+        m.cik(m.h('float2 e=float2(1.3/%d.,0.),f=float2(0.,1.3/%d.);float3 L=float3(.3,.59,.11);float a=dot(t.Sample(tSampler,uv).rgb,L),b=dot(t.Sample(tSampler,uv+e).rgb,L),d=dot(t.Sample(tSampler,uv+f).rgb,L);return normalize(float3((a-b)*%g*%s,(a-d)*%g*%s,1.));'%(px[0],px[1],gu,'smoothstep(.45,.62,a)' if ad=='Harita' else '1.',gu,'smoothstep(.45,.62,a)' if ad=='Harita' else '1.'),t=tx,uv=uv),'MP_NORMAL')      # baskı çizgisi kabartma değildir: koyu yerde yüzey düzdür
+        m.cik(m.n('Constant',r=.42 if ad=='Igne' else .28),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
+        isikla(m,c,wp,cam,nw,yan='float gu=dot(am,float3(.3,.59,.11));yan_=-c*am*.55*ko+c*max(0.,.030-gu)*float3(.80,.90,1.10);',gol='0.',ko=ko);m.bit();eal.save_loaded_asset(m.m,False);MH[ad]=m.m
+    for n in ['SM_HR_P%d%d'%(r,c) for r in(0,1) for c in range(4)]+['SM_HR_Igne%d'%i for i in range(12)]:
+        x=model(KD+n+'.fbx',n,FD,MH['Harita'],False);L=list(x.get_editor_property('static_materials'));Y=[]
+        for s in L: y=str(s.get_editor_property('imported_material_slot_name'));s.set_editor_property('material_interface',MH['Igne' if 'Igne' in n else 'Arka' if 'Arka' in y else 'Harita']);Y.append(y)
+        x.set_editor_property('static_materials',L);eal.save_loaded_asset(x,False);b=x.get_bounds();R.setdefault('harita',{})[n]=[Y]+[round(float(v),2) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

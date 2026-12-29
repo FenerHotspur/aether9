@@ -34,6 +34,12 @@ public:
 	/** Fare: kurşun kalemin ucu kayar, yakınındaki yuva seçilir. true: seçim değişti. */
 	bool Slide(float X, float Y);
 	void SetPad(bool bIn) { bPad = bIn; }
+	/** true: kâğıt ve iğneler gerçek modeldir (AA9PaperMap); burada yalnız mürekkep, kalem izi ve gölge çizilir. */
+	void Real(bool bIn) { bReal = bIn; }
+	/** Kâğıt haritanın saati: yazı, kâğıt açıldıktan sonra belirir. */
+	void Beat(float D);
+	/** Kalem kâğıtta mı, ucu nerede. */
+	bool Writing(FVector2f& At) const { At = Tip; return TipFor > 0.f; }
 
 protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
@@ -48,5 +54,5 @@ private:
 	FVector2f Tip = FVector2f::ZeroVector;
 	int32 Pin = 0;
 	float Shown = 0.f, Since = 0.f, TipFor = 0.f;
-	bool bOpen = false, bPad = false;
+	bool bOpen = false, bPad = false, bReal = false;
 };

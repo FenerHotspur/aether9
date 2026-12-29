@@ -58,7 +58,7 @@ void UA9MapTable::Job(const FVector* World)
 
 void UA9MapTable::Ring()
 {
-	if (!Pins(bSheet).IsValidIndex(Pin)) { return; } const FString& Id = Pins(bSheet)[Pin].Id; if (Rings.Contains(Id)) { Rings.Remove(Id); } else { Rings.Add(Id); }
+	if (!Pins(bSheet).IsValidIndex(Pin)) { return; } const FString& Id = Pins(bSheet)[Pin].Id; Tip = Pins(bSheet)[Pin].At + FVector2f(25.f, 0.f); TipFor = 1.3f; if (Rings.Contains(Id)) { Rings.Remove(Id); } else { Rings.Add(Id); }
 }
 
 void UA9MapTable::Open(int32 InPin, bool bInPad)
@@ -67,6 +67,7 @@ void UA9MapTable::Open(int32 InPin, bool bInPad)
 	Pin = Pins(bSheet).IsValidIndex(InPin) ? InPin : 0;
 	Tip = Pins(bSheet)[Pin].At + FVector2f(26.f, 30.f);
 	bOpen = true; bPad = bInPad; Shown = Since = TipFor = 0.f;
+	if (bReal && bSheet) { SetVisibility(ESlateVisibility::HitTestInvisible); UE_LOG(LogA9Map, Display, TEXT("[A9] HARITA kagitta acildi, %d yuva"), Pins(bSheet).Num()); return; }
 	Board = FImageUtils::ImportFileAsTexture2D(FPaths::ProjectContentDir() / (bSheet ? TEXT("Data/Media/harita_fl.img") : TEXT("Data/Media/harita.img")));
 	if (!Board) { UE_LOG(LogA9Map, Error, TEXT("[A9] EKSIK RESIM: Data/Media/harita%s.img"), bSheet ? TEXT("_fl") : TEXT("")); }
 	BoardBrush = FSlateBrush();
@@ -120,6 +121,11 @@ bool UA9MapTable::Slide(float X, float Y)
 void UA9MapTable::NativeTick(const FGeometry& MyGeometry, float Dt)
 {
 	Super::NativeTick(MyGeometry, Dt);
+	if (!bReal) { Beat(Dt); }
+}
+
+void UA9MapTable::Beat(float Dt)
+{
 	if (!bOpen) { return; }
 	const float D = FMath::Min(Dt, 0.05f);
 	Shown = FMath::Min(1.f, Shown + D * 2.2f); Since += D; TipFor -= D;
@@ -133,7 +139,7 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	const int32 Tongue = FMath::Clamp(A9Language::Interface(), 0, 2);
 	const FVector2D Size = G.GetLocalSize();
 	const float S = static_cast<float>(FMath::Min(Size.X / 1920.0, Size.Y / 1080.0)), Ease = 1.f - FMath::Pow(1.f - Shown, 3.f);
-	const FVector2f O(static_cast<float>((Size.X - 1920.0 * S) * 0.5), static_cast<float>((Size.Y - 1080.0 * S) * 0.5 + (1.f - Ease) * 40.f * S));
+	const FVector2f O(static_cast<float>((Size.X - 1920.0 * S) * 0.5), static_cast<float>((Size.Y - 1080.0 * S) * 0.5 + (bReal ? 0.f : 1.f - Ease) * 40.f * S));
 	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 	static const FSlateRoundedBoxBrush Round(FLinearColor::White);
 	const TSharedRef<FSlateFontMeasure> M = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
@@ -144,8 +150,8 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	auto Text = [&](const FString& T, const FSlateFontInfo& F, float X, float Y, const FLinearColor& C) { const FVector2D Z = M->Measure(T, F, 1.f); FSlateDrawElement::MakeText(Out, Layer + 9, Geo(X, Y, static_cast<float>(Z.X) + 4.f, static_cast<float>(Z.Y) + 2.f), T, F, ESlateDrawEffect::None, C); };
 	auto Serif = [](float Px) { return A9Type::Font(A9Type::EFace::Serif, Px * 0.75); };
 	auto Typed = [](float Px) { return A9Type::Font(A9Type::EFace::Typed, Px * 0.75); };
-	FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(), White, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, Ease));
-	if (Board) { FSlateDrawElement::MakeBox(Out, Layer + 2, Geo(0.f, 0.f, 1920.f, 1080.f), &BoardBrush, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Ease)); }
+	if (!bReal) { FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(), White, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, Ease)); }
+	if (Board && !bReal) { FSlateDrawElement::MakeBox(Out, Layer + 2, Geo(0.f, 0.f, 1920.f, 1080.f), &BoardBrush, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Ease)); }
 
 	// Yer: yuvarlak başlı raptiye. Görev: küçük kırmızı bayrak. Seçilen yuvasından kalkar, gölgesi uzar.
 	for (int32 i = 0; i < Pins(bSheet).Num(); ++i)
@@ -153,12 +159,12 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 		const FPin& P = Pins(bSheet)[i];
 		const bool bHere = i == Pin;
 		const float Up = bHere ? FMath::InterpEaseOut(0.f, 1.f, FMath::Min(Since * 5.f, 1.f), 2.f) : 0.f, X = P.At.X, Y = P.At.Y, Rise = 12.f * Up, Scale = 1.f + 0.35f * Up;
-		if (bSheet && Brass && P.Art >= 0 && P.Art < 12)      // sahibin pirinç iğneleri: seçilen yuvasından kalkar, gölgesi uzar
+		if (bSheet && (Brass || bReal) && P.Art >= 0 && P.Art < 12)      // sahibin pirinç iğneleri: seçilen yuvasından kalkar, gölgesi uzar
 		{
 			const float Z = 0.37f * Scale, Yb = Y - Rise;
 			if (Rings.Contains(P.Id)) { TArray<FVector2f> Hoop; for (int32 k = 0; k <= 40; ++k) { const float T = k * UE_TWO_PI / 38.f, Rr = 25.f + 1.6f * FMath::Sin(T * 2.f + X) + 0.05f * k; Hoop.Add(FVector2f(X + Rr * FMath::Cos(T), Y + Rr * 0.94f * FMath::Sin(T))); } Line(3, Hoop, 2.4f, MapInk(0xB0, 0x2A, 0x20, 0.85f * Ease)); }
-			Line(3, { FVector2f(X, Y), FVector2f(X + 30.f + 20.f * Up, Y + 15.f + 10.f * Up) }, 3.5f, FLinearColor(0.f, 0.f, 0.f, 0.18f * Ease));
-			FSlateDrawElement::MakeBox(Out, Layer + (bHere ? 7 : 5), Geo(X - 100.f * Z, Yb - 212.f * Z, 260.f * Z, 220.f * Z), &PinBrush[P.Art], ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Ease));
+			if (bReal) { Disc(3, X, Y, 5.f, FLinearColor(0.f, 0.f, 0.f, 0.10f * Ease)); Disc(3, X, Y, 2.6f, FLinearColor(0.f, 0.f, 0.f, 0.22f * Ease)); } else { Line(3, { FVector2f(X, Y), FVector2f(X + 30.f + 20.f * Up, Y + 15.f + 10.f * Up) }, 3.5f, FLinearColor(0.f, 0.f, 0.f, 0.18f * Ease)); }
+			if (!bReal) { FSlateDrawElement::MakeBox(Out, Layer + (bHere ? 7 : 5), Geo(X - 100.f * Z, Yb - 212.f * Z, 260.f * Z, 220.f * Z), &PinBrush[P.Art], ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Ease)); }
 			if (!bHere) { const FSlateFontInfo F = Typed(15.f); const float Wt = Wide(P.Name[Tongue], F); const float Lx = P.Id == TEXT("bay3") ? X - Wt - 16.f : P.Id == TEXT("ramp") ? X + 16.f : X - Wt * 0.5f, Ly = P.Id == TEXT("bay3") ? Y - 34.f : P.Id == TEXT("ramp") ? Y - 78.f : Y + 9.f;      // yan yana üç iğne: yazılar üst üste binmez
 				Text(P.Name[Tongue], F, Lx, Ly, MapInk(0x2A, 0x27, 0x24, 0.80f * Ease)); }
 			continue;
@@ -192,7 +198,7 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 		const FVector2f N(-MeWay.Y, MeWay.X), T = MeAt + MeWay * 15.f, L = MeAt - MeWay * 9.f + N * 9.f, R = MeAt - MeWay * 9.f - N * 9.f, B = MeAt - MeWay * 4.f; const float Beat = 0.75f + 0.25f * FMath::Sin(Since * 4.f);
 		Line(8, { T, L, B, R, T }, 3.2f, MapInk(0xB0, 0x2A, 0x20, Ease * Beat)); Disc(8, MeAt.X, MeAt.Y, 2.6f, MapInk(0xB0, 0x2A, 0x20, Ease));
 	}
-	if (TipFor > 0.f) { Line(8, { Tip, Tip + FVector2f(20.f, 26.f) }, 5.f, MapInk(0x2E, 0x2B, 0x28, Ease * FMath::Min(TipFor, 1.f))); Disc(8, Tip.X, Tip.Y, 2.2f, MapInk(0x14, 0x12, 0x10, Ease * FMath::Min(TipFor, 1.f))); }
+	if (TipFor > 0.f && !bReal) { Line(8, { Tip, Tip + FVector2f(20.f, 26.f) }, 5.f, MapInk(0x2E, 0x2B, 0x28, Ease * FMath::Min(TipFor, 1.f))); Disc(8, Tip.X, Tip.Y, 2.2f, MapInk(0x14, 0x12, 0x10, Ease * FMath::Min(TipFor, 1.f))); }
 
 	// Sol boşluk: seçilen yerin adı ve açıklaması, kurşun kalem karası.
 	const FPin& P = Pins(bSheet)[Pin];
