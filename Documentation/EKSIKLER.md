@@ -118,4 +118,5 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | No | İstek | Kaynak | Durum |
 |---|---|---|---|
 | Z1 | Eddie'nin omuzları ve tulumu şekilsiz | sahip 10:17 | YAPILIYOR: kumaş bedenin üstüne gerçek kumaş gibi düşürülüyor |
-| Z2 | BAY 3'ün ölçüm dolapları ve basınç panosu yalnız dekor: vana ibreyi kaldırmalı, kalem çizmeli; iki kahverengi kutu belirsiz | sahip 10:21 | BEKLİYOR: altı resim istendi (EKSIK_RESIMLER_3.txt) |
+| Z2 | BAY 3'ün ölçüm dolapları ve basınç panosu yalnız dekor: vana ibreyi kaldırmalı, kalem çizmeli; iki kahverengi kutu belirsiz | sahip 10:21 | SIRADA (Eddie'den sonra): altı resim 10:27'de geldi (Bay3/sahip/01-06_A9_*) |
+| Z3 | Kenetlenme sondası, hunisi, tünel kilit halkası (085-087) | sahip 10:31 | BEKLİYOR: Dünya'daki eğitim odası; sonda huniye girer, üç tırnak yakalar, piston çeker, on iki mandal kapanır |
