@@ -86,6 +86,11 @@ def govde():
     for (y0,z0),(y1,z1),(Y0,Z0),(Y1,Z1) in zip(I,I[1:],P,P[1:]): e=.35;k=lambda y,z:(y*(1+e/Y2),z+(e if z>ZD else (0 if z<.1 else e*.5)));(A0,B0),(A1,B1)=k(Y0,Z0),k(Y1,Z1);g.q([(0,A0,B0),(0,A1,B1),(0,y1,z1),(0,y0,z0)],[uv(340,740),uv(360,740),uv(360,760),uv(340,760)])
     g.q([(0,-Y2+.35,.35),(-L+.4,-Y2+.35,.35),(-L+.4,Y2-.35,.35),(0,Y2-.35,.35)],[uv(10,810),uv(290,810),uv(290,1010),uv(10,1010)]);g.q([(-L+.4,y,z) for y,z in I],[uv(150+y*14,1000-z*10) for y,z in I])
     g.q([(-L,y*(1+.35/Y2),z+(.35 if z>ZD else 0)) for y,z in P][::-1],[uv(748+y*11.5,412-z*17.6 if 0 else 640-z*20) if 0 else uv(320+y*24,560-z*18) for y,z in P][::-1]);g.q([(0,-Y2,0),(0,Y2,0),(-L,Y2,0),(-L,-Y2,0)],[uv(10,810),uv(290,810),uv(290,1010),uv(10,1010)])
+    # sacın yönü: dış yüz dışarı, iç yüz içeri bakar. Bütün kabuk terstti: oyunda kutunun loş içi dışarıdan görünüyor, kutu kapkara duruyordu (cv8, 29 Aralık)
+    C_=np.array((-L/2,0,ZD*.6))
+    for i,f in enumerate(g.F):
+        Q=np.array([g.V[k] for k in f]);n_=sum((np.cross(Q[j]-Q[0],Q[j+1]-Q[0]) for j in range(1,len(Q)-1)),np.zeros(3));T_=np.mean(g.U[i],0);ic=T_[0]<.30 and T_[1]<.30;dis=n_@(Q.mean(0)-C_)>0
+        if dis==ic: g.F[i]=f[::-1];g.U[i]=g.U[i][::-1]
     for x in np.linspace(-4,-L+4,6): [g.silin((x,t*Y2,1.6),(0,t,0),.32,.18,m=8) for t in(-1,1)]
     g.ku((-6.5,-Y2-.55,9.2),(3.4,1.1,3.6));g.silin((-6.5,-Y2-1.1,9.2),(0,-1,0),.42,.75,m=10)      # bayrağın ayağı ve mili
     g.ku((-1.6,0,ZD+Y2+.55),(4.2,2.0,.22));g.ku((.35,0,ZD+Y2+1.35),(.22,2.0,1.8));return g
