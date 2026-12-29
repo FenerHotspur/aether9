@@ -12,6 +12,7 @@
 #include "Florida/A9Sky.h"
 #include "Florida/A9TwoWheel.h"
 #include "Florida/A9Walker.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Gamepad/A9PadGuide.h"
 #include "GameFramework/PlayerController.h"
@@ -102,7 +103,11 @@ bool UA9PaperRound::Start()
 	Stage = 1; In = Rode = 0.f; Got = Good = 0; Left = A9Round::Bag; bTold = false; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM basladi")); return true;
 }
 
-void UA9PaperRound::Stop() { Stage = 0; Wait = 0.f; }
+void UA9PaperRound::Stop()
+{
+	Stage = 0; Wait = 0.f;
+	if (bAuto && FSlateApplication::IsInitialized()) { for (const FKey& K : { EKeys::Gamepad_LeftX, EKeys::Gamepad_RightX, EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(K, FModifierKeysState(), 0, false, 0, 0, 0.f)); } } bAuto = false;      // sınama sürücüsü elini çeker
+}
 
 int32 UA9PaperRound::Next() const { for (int32 k = 0; k < UE_ARRAY_COUNT(A9Round::Homes); ++k) { if (!(Got & (1u << k))) { return k; } } return -1; }
 
@@ -149,7 +154,7 @@ void UA9PaperRound::Tick(float Dt)
 	}
 	if (Stage == 2)
 	{
-		if (Me == Bike) { Rode += Dt; }
+		if (Me == Bike) { Rode += Dt; if (bAuto) { Ride(Dt); } }
 		if (!bTold && In > 3.2f) { bTold = true; UA9FloridaCard::Tell(this, EA9Moment::Started, TEXT("dagitim"), TEXT("The paper boy"), TEXT("PORT HALCYON    14 JULY 1969"), TEXT("Four papers left, four houses. Throw when you are close.")); }
 		if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::Gamepad_RightShoulder)) { Throw(); }
 		for (const TObjectPtr<AA9NewsRoll>& R : Thrown)
@@ -175,6 +180,38 @@ void UA9PaperRound::Tick(float Dt)
 	}
 }
 
+void UA9PaperRound::Ride(float Dt)
+{
+	// Yol: sahil yolundan güneye, her evin kendi ağzından girilir, sundurmanın önünde küçük bir halka çizilip çıkılır. Son sayı: durulacak ev.
+	struct FLeg { double X, Y; int32 House; double Fast; };
+	static const FLeg Way[] = { { -350.4, -1262.0, -1, 5.5 }, { -350.4, -1178.0, -1, 5.5 }, { -355.0, -1170.0, -1, 2.4 }, { -366.0, -1170.0, -1, 2.4 }, { -371.0, -1173.0, -1, 1.8 }, { -376.0, -1170.0, 0, 1.8 }, { -371.0, -1167.0, -1, 1.8 }, { -366.0, -1170.0, -1, 1.8 }, { -355.0, -1170.0, -1, 2.4 }, { -350.4, -1163.0, -1, 2.4 },
+		{ -350.4, -1059.0, -1, 5.5 }, { -347.0, -1052.0, -1, 2.4 }, { -342.0, -1052.0, -1, 2.2 }, { -337.0, -1055.0, -1, 1.8 }, { -332.0, -1052.0, 1, 1.8 }, { -337.0, -1049.0, -1, 1.8 }, { -342.0, -1052.0, -1, 1.8 }, { -346.5, -1051.0, -1, 2.2 }, { -350.4, -1044.0, -1, 2.4 },
+		{ -350.4, -940.0, -1, 5.5 }, { -358.0, -931.5, -1, 2.6 }, { -470.0, -931.5, -1, 5.5 }, { -477.6, -926.0, -1, 2.2 }, { -477.6, -922.0, -1, 2.0 }, { -480.6, -917.0, -1, 1.8 }, { -477.6, -912.0, 2, 1.8 }, { -474.6, -917.0, -1, 1.8 }, { -477.6, -922.0, -1, 1.8 }, { -479.5, -927.5, -1, 2.0 }, { -486.0, -931.5, -1, 2.4 },
+		{ -552.0, -931.0, -1, 5.5 }, { -561.0, -925.0, -1, 2.4 }, { -560.4, -830.0, -1, 5.0 }, { -560.0, -815.5, 3, 2.6 } };
+	const int32 N = UE_ARRAY_COUNT(Way); if (!Bike || !FSlateApplication::IsInitialized() || Leg >= N) { return; }
+	auto Send = [](const FKey& Key, double Value) { FSlateApplication::Get().ProcessAnalogInputEvent(FAnalogInputEvent(Key, FModifierKeysState(), 0, false, 0, 0, static_cast<float>(Value))); };
+	auto Press = [](bool bOn) { const FKeyEvent E(EKeys::Gamepad_RightShoulder, FModifierKeysState(), 0, false, 0, 0); if (bOn) { FSlateApplication::Get().ProcessKeyDownEvent(E); } else { FSlateApplication::Get().ProcessKeyUpEvent(E); } };
+	const FVector2D Spot = FVector2D(Bike->GetActorLocation()) * 0.01, Nose = FVector2D(Bike->GetActorForwardVector()).GetSafeNormal(); const double V = Bike->GetVelocity().Size2D() * 0.01;
+	auto P2 = [](int32 k) { return FVector2D(Way[k].X, Way[k].Y); };
+	auto Along = [&](int32 k, double& U) { const FVector2D A = P2(k - 1), S = P2(k) - A; U = FVector2D::DotProduct(Spot - A, S) / FMath::Max(S.SizeSquared(), 0.01); return A + S * FMath::Clamp(U, 0.0, 1.0); };
+	double U = 0.0; FVector2D On = Along(Leg, U); while (Leg < N - 1 && U >= 1.0 && Way[Leg].House < 0) { ++Leg; On = Along(Leg, U); }
+	const int32 House = Way[Leg].House; const double Left_ = FVector2D::Distance(Spot, P2(Leg)); const bool bHere = House >= 0 && (Left_ < 1.4 || U >= 0.97); static float Tremble = 0.006f; Tremble = -Tremble;
+	if ((Note -= Dt) < 0.f) { Note = 6.f; UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus yeri %.1f %.1f, parca %d, sapma %.2f m, hiz %.1f, vurus %d"), Spot.X, Spot.Y, Leg, FVector2D::Distance(Spot, On), V, Bike->Knocks); }
+	if (bHere)
+	{
+		// Durur, sundurmaya bakar, atar; gazete durana kadar bekler.
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const FVector2D To = (A9Round::Homes[House].Aim - Spot).GetSafeNormal(); const double Off = PC && PC->PlayerCameraManager ? FMath::FindDeltaAngleDegrees(PC->PlayerCameraManager->GetCameraRotation().Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X))) : 0.0;
+		Send(EKeys::Gamepad_LeftX, 0.0); Send(EKeys::Gamepad_RightTriggerAxis, 0.0); Send(EKeys::Gamepad_LeftTriggerAxis, V > 0.35 ? 0.7 : 0.0); if (V > 0.5) { return; }
+		Pause += Dt; Send(EKeys::Gamepad_RightX, FMath::Abs(Off) > 2.5 ? FMath::Clamp(Off * 0.03, -0.9, 0.9) + FMath::Sign(Off) * 0.18 : 0.0);
+		if (bPressed) { Press(false); bPressed = false; } if (Got & (1u << House)) { Send(EKeys::Gamepad_RightX, 0.0); Pause = 0.f; ++Leg; return; }
+		if (Pause > 1.2f && FMath::Abs(Off) < 6.0) { UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM surus: %s onunde, %.1f m, bakis farki %.1f"), A9Round::Homes[House].Who, FVector2D::Distance(Spot, A9Round::Homes[House].Aim), Off); Press(true); bPressed = true; Pause = -4.5f; }
+		return;
+	}
+	double Ahead = 1.8 + 0.8 * V; int32 k9 = Leg; FVector2D To = On; while (Ahead > 0.0) { const double Gap = FVector2D::Distance(To, P2(k9)); if (Gap >= Ahead) { To += (P2(k9) - To).GetSafeNormal() * Ahead; break; } Ahead -= Gap; To = P2(k9); if (k9 == N - 1 || Way[k9].House >= 0) { break; } ++k9; }
+	const FVector2D T = (To - Spot).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); double Want = FMath::Abs(Turn) > 0.35 ? FMath::Min(Way[Leg].Fast, 2.0) : Way[Leg].Fast; if (Leg < N - 1 && Left_ < 12.0) { Want = FMath::Min(Want, FMath::Max(Way[Leg + 1].Fast, 1.8)); } if (House >= 0) { Want = FMath::Min(Want, 0.7 + 0.5 * Left_); }
+	const double Stick = FMath::Clamp(Turn * 1.0, -0.9, 0.9); Send(EKeys::Gamepad_LeftX, FMath::Abs(Stick) > 0.01 ? Stick + Tremble : 0.0); Send(EKeys::Gamepad_RightTriggerAxis, FMath::Clamp((Want - V) * 0.5 + 0.2, 0.0, 1.0)); Send(EKeys::Gamepad_LeftTriggerAxis, V > Want + 0.8 ? 0.35 : 0.0);
+}
+
 void UA9PaperRound::Help()
 {
 	const int32 k = Next(); if (Stage != 2 || k < 0 || !Bike) { return; } const A9Round::FHome& H = A9Round::Homes[k];
@@ -185,9 +222,9 @@ void UA9PaperRound::Help()
 
 FString UA9PaperRound::State() const { return FString::Printf(TEXT("DAGITIM asama %d, kalan %d, dagitilan %d, sundurmada %d, siradaki %d, %.0f sn"), Stage, Left, FMath::CountBits(Got), FMath::CountBits(Good), Next(), Rode); }
 
-static FAutoConsoleCommandWithWorldAndArgs GA9Round(TEXT("a9.Dagitim"), TEXT("Gazeteci cocuk: a9.Dagitim basla | at | yap | durum | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+static FAutoConsoleCommandWithWorldAndArgs GA9Round(TEXT("a9.Dagitim"), TEXT("Gazeteci cocuk: a9.Dagitim basla | at | yap | surus | durum | bitir"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
 	UA9PaperRound* R = W ? W->GetSubsystem<UA9PaperRound>() : nullptr; if (!R) { UE_LOG(LogA9Round, Display, TEXT("[A9] DAGITIM bu haritada yok")); return; }
-	if (A.Num()) { if (A[0] == TEXT("basla")) { R->Start(); } else if (A[0] == TEXT("at")) { R->Throw(); } else if (A[0] == TEXT("yap")) { R->Help(); } else if (A[0] == TEXT("bitir")) { R->Stop(); } }
+	if (A.Num()) { if (A[0] == TEXT("basla")) { R->Start(); } else if (A[0] == TEXT("at")) { R->Throw(); } else if (A[0] == TEXT("yap")) { R->Help(); } else if (A[0] == TEXT("surus")) { R->Pedal(); } else if (A[0] == TEXT("bitir")) { R->Stop(); } }
 	UE_LOG(LogA9Round, Display, TEXT("[A9] %s"), *R->State());
 }));

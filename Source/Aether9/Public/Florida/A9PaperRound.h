@@ -49,9 +49,13 @@ public:
 	FString State() const;
 	/** Sınama: gazeteyi sıradaki eve atacak yerden, eve bakarak fırlatır. */
 	void Help();
+	/** Sınama: çocuk bütün yolu gerçek kumanda girdisiyle sürer, bakar ve RB ile atar; ışınlanma yok. */
+	void Pedal() { bAuto = true; Leg = 1; Pause = 0.f; }
 	static UA9PaperRound* Get(const UObject* Context);
 
 private:
+	void Ride(float Dt);
+	bool bAuto = false, bPressed = false; int32 Leg = 1; float Pause = 0.f, Note = 0.f;
 	double Floor(double X, double Y) const;
 	int32 Next() const;
 	UPROPERTY(Transient) TObjectPtr<AA9TwoWheel> Bike;
