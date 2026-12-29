@@ -22,11 +22,9 @@
 - **Kalabalık sayıları (12 yakın, 40 orta, 200 + 600 uzak):** kitabın önerisidir, ölçü değil. Bizim kasabamız küçüktür; önce 1 kusursuz insan (Connie), sonra 4 görev insanı, sonra ölçerek çoğalır.
 - **Mass Entity, StateTree, Smart Objects, ZoneGraph:** 10. aşamaya kadar alınmaz; bir kısmı deneyseldir. Bugünkü kişiler kendi C++ kodumuzla yaşar.
 - **"PhysicsControl" ile kapı itme:** kapılarımız E ile açılır ve gerçek kütleyle çarpışır; el ile itme Connie'den sonra denenir.
-- **Ay bölümü (11) ve robotlar (12):** korunan dünya, sahibin açık onayını bekler.
 - **Doku havuzu 1.200 MB:** bizde 1.800; paketli ölçümden sonra karar.
 
 ## Kitapta düzeltilenler
 - **Kahverengi pelikan 1967'de değil, 13 Ekim 1970'te** ABD listesine girdi (35 FR 16047; Federal Register 4 Şubat 1985). Kel kartal ilk listede, 1967'dedir. Oyunun başladığı Temmuz 1969'da pelikan henüz listede değildir.
 - **Yeşil, Beyaz ve Siyah takımlar Kennedy'de değil Houston'daydı** (NASA, "50 Years Ago"); Apollo 11'de dördüncü, bordo takım da vardı. Cape'teki kalkış kontrolü roket kuleyi geçince görevi Houston'a verir. Bizim üssümüzde bu takım adları kullanılmaz.
 - Kapaktaki dağlar yanlış: Florida düzdür (kural: "Honest terrain").
-- GTA VI bilgileri yayıncı röportajlarına dayanır; bağlantılar burada tek tek açılıp doğrulanmadı.

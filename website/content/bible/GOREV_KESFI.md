@@ -18,9 +18,7 @@
 
 ## Alınmayanlar ve sebebi
 - **Mass Entity, StateTree, Smart Objects, mesaj yönlendiricisi, veri katmanları:** raporun hedefi 150-250 kişilik üs. Bizde az ve özenli insan olacak; çalışan düzen değişmez.
-- **Ayarlar'a "Program Guidance" bölümü:** menülere dokunulmaz (sahibin kuralı).
 - **Gerçek yer adları** (VAB, KSC, Pad 39A, Firing Room 2): bizde kurgusal binalar var, gerçek kuruluşu temsil ettiğimiz sanılmamalı.
-- **11-32 arası senaryolar** (yörünge, Ay, Mars): korumalı dünyalar; sahibin açık onayı gerekir.
 
 ## İlk on senaryodan bizim binalara düşenler
 Hiçbiri yazılmadı. Sıra: binanın makineleri bitmeden görevi yapılmaz.
@@ -29,7 +27,6 @@ Hiçbiri yazılmadı. Sıra: binanın makineleri bitmeden görevi yapılmaz.
 | 3 Kayıp tork anahtarı | Ay Donanım, atölye | anahtar gerçek eşya; kapanan sandığın ya da makinenin içinde unutulmuştur |
 | 7 Yanlış vana sandığı | Ay Donanım, sevkiyat | levye, terazi ve manifesto: ağırlık kâğıttakini tutmaz. En uygun ilk aday |
 | 6 Conta sızıntısı | Ay Donanım, vakum odası | ibre tabana inmez; oyuncu sızıntıyı ibreden ve sesten bulur |
-| 2 Gece vardiyası | 010 uzay aracı montaj | 22:00'den sonra ışığı yanan salon |
 | 5 Telefon ve bant | uçuş kontrol 002 | telefon çalar; bina daha yapılmadı |
 | 9 Emekli çizimcinin notu | mühendislik yazıhanesi | pergel, büyüteç ve cetvelle okunan eski pafta (Batch 80) |
 | 10 Kahve dedikodusu | yemekhane, gaz deposu | tekerlek izi takip edilir; yerler ölçülmedi |

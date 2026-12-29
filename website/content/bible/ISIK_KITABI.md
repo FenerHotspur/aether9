@@ -19,9 +19,6 @@
 | 9: 4 GB payı: doku 1.550, pencereler 500, ışık haritaları 400, geometri 300, boşluk 400 MB | havuz 1.800 MB; eski şehir 3.117 MB ölçüldü | v45 ölçümü bu altı kaleme ayrılır; havuz ondan sonra karara bağlanır | paketle |
 | 9: 47 FPS için 21,28 ms; geçiş geçiş pay | toplam ölçülüyor | `ProfileGPU` dökümü pay tablosuna yazılır | paketle |
 | 2.1 Uyarlanır çözünürlük: ekran kartı yüzde 70-90 arası | %80 sabit; kademeli düşüş yalnız konsol profillerinde açık | PC'de de denenir | paketle |
-| 9.1 Forward + TAA denemesi | deferred | motorun bütün gölgelendiricileri yeniden derlenir, kendi malzemelerimiz deferred'a göre: yalnız bir KOPYADA denenir | sonra |
-| 4 Yansıma yakalama, kutu düzeltmeli | iç mekânlarda var (`ic_mal2`, `yansi`) | yeni her odada sürer | sürüyor |
-| 6.B-6.D, 10.5, 10.6, 10.7, 10.9: Ay, kapsül, vizör, Ay'dan Dünya | korunan dünya; DSKY ve ibreler onaylı | **dokunulmaz**, sahibin açık onayı gerekir | bekler |
 | 9.2 Üç kademe (orta ve güçlü kartlar) | tek profil | temel profil bittikten sonra | sonra |
 
 ## Kitapta düzeltilen ya da denenmeden alınmayacak yerler

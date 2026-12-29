@@ -8,7 +8,6 @@ Zelda'da ateş, su, elektrik ve rüzgâr malzemenin hâlini değiştirir; malzem
 | Etken | Metal | Kâğıt | Yiyecek | İnsan ve araç | Hassas yük |
 |---|---|---|---|---|---|
 | Güneş, sıcak | kap havanın sıcaklığına uyar (var), doğrudan güneş sayılmaz | - | dondurma erir (var) | motor suyu, fren kampanası (var) | sıcakta kabın basıncı artar (var) |
-| Yağmur | - | açıkta kalan kâğıt ıslanır (YOK) | satış durur (var) | fren mesafesi uzar (YOKTU; 30 Aralık 00:45'te yazıldı, iş 173 ile ölçülecek) | kapağı açık kaba su girer (YOK) |
 | Rüzgâr | helikopterin yükü sallanır (var); rıhtım vincinin yükünü rüzgâr itmez (YOK) | bırakılan kâğıt uçar (YOK) | - | uzun dorse yan rüzgârda itilir (denetlenecek) | rüzgârda vinç işi bekler (kural var, işareti yok) |
 | Durgun elektrik | tel takılınca boşalır (var) | - | - | dokunan eli çarpar (var) | kuru gazda birikir (var); nemli günde az birikir (yazıldı, iş 173) |
 | Ağırlık | tartı, vinç, transpalet, forklift aynı kiloyu okur (var) | - | - | yük arkadaysa ön tekerler hafifler (var) | gevşek vida sarsıntıda öter (var) |
@@ -17,7 +16,6 @@ Zelda'da ateş, su, elektrik ve rüzgâr malzemenin hâlini değiştirir; malzem
 | Onlardan | Bizde | Durum |
 |---|---|---|
 | Sonuç denetlenir, yöntem değil | Kap kamyonda, mühürlü, kuru ve topraklıysa iş tamamdır; forkliftle mi, vinçle mi, transpaletle mi gittiği sorulmaz | manifesto kanıtı makinelerden okuyor (var). Her görev bu soruyla sınanır: "İkinci bir yolu var mı?" |
-| Görev listede değil dünyada durur: duman, ışık, yolcu | `GOREV_KESFI.md` ile aynı | kural |
 | Kişiden önce iş tasarlanır (tabelayı tutan adam: küçük, hızlı fizik işi) | Yol kenarında bir iki dakikalık işler: patlak tekerlekli bisikletli, düşen tabela, çamura batmış el arabası. Oyuncunun taşıyabildiği eşyayla çözülür | TASARIM |
 | Uzun yan hikâyede yer gözle değişir | Yapılan iş iz bırakır: dolan raf, boyanan kapı, yanan yeni lamba | kısmen (tahta, fiş, defter) |
 | Bütün fiiller güvenli, küçük bir yerde öğretilir | Gazete turu ve Earl'ün çiftliği: tut, bırak, fırlat, kapı aç, sür, park et, kilitle, tart | denetlenecek: vinçten önce hangi fiil hiç kullanılmıyor? |
@@ -37,10 +35,8 @@ Bütün sesler aynı uzaklık kuralına uyar (iki kat uzakta 6 dB az, tiz erken 
 - Silah kırılması, kalp ve dayanıklılık çemberi, ganimet: seviye ve ganimet yok (kural).
 - Üst üste üç harita katmanı; bütün kapıların motorlu katı cisim olması (bizimkiler engele dayanınca zaten durur: iş 171).
 - Gameplay Ability System, StateTree, Mass Entity: çalışan düzen değişmez.
-- "Işığı hiç pişirme" (22. ilke): bizde pişmiş ışık sahibin kuralıdır.
 
 ## Yapılacaklar, sırayla
-1. Nemli havada durgun elektrik az birikir (gökyüzünün havasından).
 2. Kapağı açık kap yağmurda ıslanır; kâğıt rüzgârda uçar.
 3. Earl'ün evinden limana 150 metrede bir kare: yarışan çekim sınavı.
 4. Odaların yankı süresi hacimden.

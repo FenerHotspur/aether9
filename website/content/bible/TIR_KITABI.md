@@ -22,12 +22,10 @@
 | Yol olayı ancak uygun yerde çıkar: genişlik, dönemeç, önünde en az 35 m boş yol | geyik ve geçen araç için aynı sınır yazılı kural olur | KURAL oldu |
 | Görünmeyen sürücüler yalnız hesapla yaşar | uzaktaki kişi ve aracı veriyle ilerler; yakına gelince beden bulur | `YASAYAN_INSANLAR.md` ile aynı |
 | Uykusuzluk | ceza ve kararma yok; Earl esner, radyoda Gus fark eder | düşük öncelik |
-| Haritada olmayan gizli yollar | haritaya oyuncu kendi raptiyesini takar | var |
 
 ## Alınmayanlar
 - Kredi, garaj satın alma, şoför tutma, puan ve beceri ağacı: seviye ve para döngüsü yok (kural).
 - Dijital ayna, şerit yardımı, uyarlamalı hız sabitleme, ABS: 1969'da yoktu.
 - Hazır araç bileşeni (Chaos Wheeled Vehicle), Mass Entity trafiği: kendi fiziğimiz çalışıyor ve sınandı.
 - Kıtayı küçültme (1:19): haritamız gerçek ölçüdür. Yolun kısa olması olayla ve görüntüyle karşılanır.
-- 120 Hz direksiyon kuvveti: sahibin kumandası gamepad; `DOKUNMA_MOTORU.md` geçerli.
 - Çok oyunculu ve sunucu: kapsam dışı.

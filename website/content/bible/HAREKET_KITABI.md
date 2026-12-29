@@ -16,14 +16,12 @@ Kitap UE 5.3-5.5 için yazılmış; oyun 5.8.4'tür. Sayılar kendi ölçümüm�
 ## Bu kitaptan alınanlar
 | Ne | Nerede | Durum |
 |---|---|---|
-| Görünmez duvar taraması: gövde çevrede yürütülür, çarptığı yerde 12 cm içinde görünen yüzey yoksa yazılır | `a9.Duvar [m]`, sınama `A9S_kf1` | geçti (kf1, 22:07): altı yerde 66 bin adım, 604 çarpma, 9 görünmeyen; dokuzu da tek adımlık, sekizi bina köşesinde. Bakılacak: BkEv 118,5 / 71,0 (4 kez) |
 | Oda sınaması: her odaya yürünebiliyor mu | `Tools/a9_yuru_sina.py` | çalışıyor |
 | Zemin ayağa etki eder: çakıl, ot, kum | `AA9Walker::Step` | kodda, denenmedi |
 | Su derinliği eğrisi ve yüzme sınırında 19 cm pay | `AA9Walker::Swim` | kodda, denenmedi |
 | Düz tabanlı zemin denetimi (basamak kenarında batma olmaz) | `AA9Walker` | kodda, denenmedi |
 | Aynı yürüyüş 30, 47 ve 60 karede aynı yere varmalı (±%2) | `A9S_kf1` | geçersiz: sınama sırasında gerçek kumanda oyuncuyu sürüyordu; sınama penceresi artık onu dinlemez, yeniden koşulacak |
 | Zemini bellekten çıkan araç düşmez | `AA9Car::Tick`, sınama `A9S_ad1` | kodda, denenmedi |
-| İnince basılı tuş ve çubuk bırakılır | `AA9Walker::Settle` | geçti (bs1, 22:54): bisikletten indikten sonra 6 sn'de 1 cm |
 
 ## Sırası gelince
 - Ayak kayması ölçümü (yere basan ayak 8 cm/sn'den az kayar), ayak IK, hareket eşleme: Connie ve Eddie yapılırken. Önce tek kadın, tek erkek.

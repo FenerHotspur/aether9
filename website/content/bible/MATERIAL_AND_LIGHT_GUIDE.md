@@ -51,7 +51,6 @@ Outside there is no air. A sound is heard only through the suit: low and muffled
 6. Was it judged in the game, at the real exposure, on the RX 560X?
 7. Is there something that could be removed?
 
-## Work order (owner's request, 2026-12-23)
 
 All eight are wanted. A line is marked done only after it has run in the game.
 
@@ -68,7 +67,6 @@ All eight are wanted. A line is marked done only after it has run in the game.
 
 A gauge, lever or lamp that a player can read must show a real value. The painted propellant panel on Meridian broke this rule and is being replaced with moving parts.
 
-## The owner's taste: check before showing anything (2026-12-24)
 Every new room, vehicle, prop, screen or sign passes these five questions first.
 1. **Is it worn?** Cracked, scratched, patched, dusty or folded, with a cause for each mark. Nothing looks new.
 2. **Is it free of words on the screen?** During play there are only signs and keys (`a9.EkranYazi 0`). Words live on objects: the mission tablet, a label, a letter.
@@ -76,9 +74,7 @@ Every new room, vehicle, prop, screen or sign passes these five questions first.
 4. **Is the colour quiet?** Few colours, pale and close to white, period paint. No neon.
 5. **Does it belong to someone?** No empty or generic place: each thing shows who used it and for what.
 
-### Reference object: the owner's tablet (2026-12-24)
 
-Picture: `Documentation/Referans/sahibin_tableti.jpg` (AI-generated with Google Gemini, directed by Alpis Bayram). It is the measuring stick for every panel, box, console and hand tool.
 
 | Part | What it is | Colour measured on it (sRGB) |
 |---|---|---|
@@ -99,5 +95,4 @@ Rules taken from it:
 
 ## İki sınır (Ay Donanım, 29 Aralık 2026)
 - **Pürüz (dokunun alfası) 0,27-0,32 arasında durmaz:** oda malzemesi 0,30'un altını parlak, üstünü mat okur; sınırda gezinen beton kurt yeniği gibi görünür. Metal bandı 0,225-0,268'dir. Boya, taş, ahşap: en az 0,33.
-- **Işık haritasının payı göze göre verilir:** zemin ve göz hizası büyük, çatı ve üst raflar küçük ada alır (`pay_`, `Tools/a9_oda_pisir.py`). Yoksa eşya havada durur.
 - **Kapalı parçanın her yüzü dışa bakar** (`disa`): içeriden görünmeyen yüz ters dönerse dışarıdan saydam olur.

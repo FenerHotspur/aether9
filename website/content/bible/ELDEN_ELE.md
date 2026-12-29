@@ -1,5 +1,4 @@
 # ELDEN ELE: görevin öbür insanları (sahibin fikri, 26 Aralık 2026 18:43)
-> "her görevde görevin diğer elemanlarını da biz oynayalım, örneğin mekik okyanusa indi paraşütle, kamera birden helikoptere dönsün kokpitten astronotları alalım."
 
 Durum: **tasarım**; hiçbir parçası oyunda çalışmıyor. İlk uygulanacak dilim: denizden kurtarma (Huey uçuşu yapılıyor).
 
@@ -26,7 +25,6 @@ Sapma: gerçek kurtarma helikopteri Sea King'di; Cape Halcyon Huey kullanır (ku
 - Fırlatma: rampa teknisyeni son vidayı sıkar -> ateşleme odasında tuşa basan -> koltuktaki sen. Sıktığın vida titreşimde ses verir ya da vermez.
 - 1202 alarmı: kapsüldeki soru -> yer odasında cevabı arayan genç mühendis -> yine kapsül. Aradaki saniyeler gerçek saniyelerdir.
 - Yer istasyonu: çanağı elle çeviren kişi -> Ay'dan gelen ses sen iyi çevirdikçe temizlenir.
-- Dönüş: Thomas'ın yola çıkarken selamladığı kişi, kurtarmada kullandığın dalgıç çıkar.
 
 ## Teknik
 Var olan sistemler bağlanır, yenisi kurulmaz: SkySplash olayı (A9ExpeditionSky), Huey uçuşu (A9HeliSim), sualtı ve vinç. İki yer birden yüklenmez (4 GB): kesme anında önceki yer boşalır; 1,5 saniyelik ses köprüsü yüklemeyi örter.

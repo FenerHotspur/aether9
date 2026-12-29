@@ -1,44 +1,12 @@
-"""The Notebook and the Game Design Bible of the AETHER9 site. `H` is the build module."""
+"""The Game Design Bible of the AETHER9 site. `H` is the build module."""
 import json, re
 from pathlib import Path
-DOC = Path(__file__).resolve().parent / "content" / "bible"      # copied from Documentation/ by tools/book_from_docs.py
+DOC = Path(__file__).resolve().parent / "content" / "bible"      # copied from Documentation/; lines with the owner's own words are left out
 MON = "January February March April May June July August September October November December".split()
 BOOKS = [("OYUN_KITABI", "Play"), ("GOREV_KITABI", "Missions"), ("GOREV_KESFI", "Finding missions"), ("ELDEN_ELE", "Hand to hand"), ("ZELDA_KITABI", "Open worlds"),
          ("TIR_KITABI", "Trucks and roads"), ("YASAYAN_DUNYA", "A living world"), ("HAREKET_KITABI", "Movement"), ("SES_DERSI", "Sound"), ("MUZIK_KITABI", "Music"),
          ("ISIK_KITABI", "Light"), ("MATERIAL_AND_LIGHT_GUIDE", "Material"), ("HIZ_KITABI", "Speed"), ("ARAC_KITABI", "Vehicles")]
 HIDE = re.compile(r"\bMAY\b|MAY'|Jack|Reed|[A-Z]:\\|/home/|/mnt/|El_Kitaplari", re.I)
-
-
-def day(d):
-    y, m, a = d.split("-")
-    return f"{int(a)} {MON[int(m) - 1]} {y}"
-
-
-def page_book(H, p, data):
-    E = data["entries"]; e = H.e; up = "../"; days = {}
-    for x in E:
-        days.setdefault(x["d"], []).append(x)
-    who = {"A": "Alpis", "B": "Ada", "G": "Ada, at work"}
-    plain = "".join(f'<section class="bk-day" data-day="{d}" data-label="{day(d)}"><h2>{day(d)}</h2>' + "".join(
-        f'<p class="bk-e bk-{x["w"]}" data-w="{x["w"]}"><span class="bk-h">{e(x["t"])}{" · " if x["t"] else ""}{who[x["w"]]}</span>{e(x["x"])}</p>' for x in v) + "</section>" for d, v in days.items())
-    opt = "".join(f'<option value="{d}">{day(d)}</option>' for d in days); last = day(max(days))
-    note = ("Both sides of the conversation, from the first day." if data.get("complete") else
-            "First edition: his words as they were written down in the project's documents, and a selection of each day's finished work from Git. The full conversation, both sides, is added when its export arrives.")
-    body = f"""<div class="wrap bk-top"><p class="kicker">The Notebook</p><h1>How this game is talked into being</h1>
-<p class="lead">Alpis directs, Ada (an AI, Claude) builds. This is what they wrote. {e(note)} Entries stay in the language they were written in.</p></div>
-<div class="bk" id="bk" hidden>
-  <div class="bk-bar wrap"><label>Day <select id="bk-day">{opt}</select></label><label>Who <select id="bk-who"><option value="">Everyone</option><option value="A">Alpis</option><option value="BG">Ada</option></select></label>
-  <label class="bk-find">Find <input id="bk-q" type="search" placeholder="radio, Moon, bicycle"></label></div>
-  <div class="bk-stage" id="bk-stage" tabindex="0" aria-label="Notebook. Use the arrow keys to turn pages.">
-    <button class="bk-cover" id="bk-cover"><img src="../assets/book/cover.webp" width="880" height="1240" alt="A worn brown leather notebook tied with a strap, a pencil in its loop"><span>Open the notebook</span></button>
-    <div class="bk-spread" id="bk-spread"><div class="bk-pg bk-l" id="bk-l"></div><div class="bk-pg bk-r" id="bk-r"></div><div class="bk-sheet" id="bk-sheet" aria-hidden="true"><div class="bk-f"></div><div class="bk-b"></div></div></div>
-  </div>
-  <div class="bk-nav wrap"><button class="btn" id="bk-prev">Back</button><span class="mono" id="bk-no" aria-live="polite"></span><button class="btn" id="bk-next">Turn the page</button></div>
-</div>
-<div class="wrap bk-plain" id="bk-plain">{plain}</div>
-<div class="wrap"><p class="small muted">Last entry: {last}. Left out: private life, accounts and passwords. The notebook picture is AI-generated with Google Gemini, directed by Alpis Bayram.</p></div>
-<script src="../assets/book.js?v={H.VERSION}" defer></script>"""
-    return H.shell("book/index.html", "The Notebook", "The working conversation behind AETHER9, page by page: what its director asked for and what was built.", body, p, active="book/")
 
 
 def md(H, text):

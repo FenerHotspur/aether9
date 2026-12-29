@@ -9,7 +9,6 @@
 4. **Amaç ile yol ayrıdır:** işi gören her mantıklı çözüm geçerlidir. Kod sonucu dünyadan okur (zincir gergin mi, dorse çizgide mi), hangi düğmeye basıldığını değil.
 5. **"Kaybettin" ekranı yok** (Cyberpunk 2077): kötü seçim, başka bir devama götürür.
 6. **Yükün ağırlığı oynanışın kendisidir** (Death Stranding): fren, viraj, denge.
-7. **Kalıcı iz:** görev bitince dünyada en az üç şey değişmiş kalır.
 8. **Elden ele** (GTA V'in kişi geçişi; bizde `ELDEN_ELE.md`): sorumluluk telsizle geçer.
 9. **Yazılmış derinlik, üretilmiş kalabalıktan iyidir** (RDR2): doldurma iş yok.
 10. **Tekrar eden kolay yol fark edilir** (MGSV): denetimi atlayanın karşısına sonucu çıkar.
@@ -26,7 +25,6 @@
 | Kalıcı iz | Sonuç kaydı: yükün gördüğü en sert değiş, zincir, motor kurtuldu mu | 1) sıkışan çekici Motor Pool'da kaputu açık bekler, 2) montaj binasındaki motorun ezik koruyucusu, 3) Gus, Ruth ve Eddie bunu hatırlar |
 | Elden ele | Vinççi → Eddie → Walt | Helikopter ve montaj bölümü |
 
-## Alınan mekanikler (sahip, 13:57: "kocaman rapordan 3 mekanik mi aldın")
 Sıra: görev önce baştan sona çalışır, sonra 1-8 birer birer eklenir ve her biri oyunda sınanır. Durum: hepsi YAPILACAK, 0 dışında.
 
 | No | Mekanik | Kitaptaki yeri | Bizde ne olur |
@@ -43,11 +41,7 @@ Sıra: görev önce baştan sona çalışır, sonra 1-8 birer birer eklenir ve h
 | 9-13 | fırtına bekletmesi, vardiya, oyuncusuz süren iş, geciken parça, yol olayları | bölüm 3-5, 9 | dünya geneli, 10. aşama |
 
 ## Kitabın öteki görevleri
-A (rampaya vana taşıma, uzun iyi yol ya da kısa yumuşak yol): Dünya üssünün ikinci görevi için uygun; yağmur sistemi gelince. B, C, D (uzay ve Ay): korunan dünya, sahibin açık onayını bekler.
 
 ## Şimdilik alınmayanlar, sebebiyle
-- **GAS, Mass Entity, StateTree, Smart Objects:** 330 kişilik kalabalık içindir. Bizde tek bitmiş insan yok (önce Connie). Kendi küçük durum makinemiz bugün yeter; kalabalık 10. aşamada ölçülerek seçilir. Kitabın 15/65/250 kişi ve 3 ms payı "AETHER9 DESIGN" etiketlidir: öneridir, ölçü değil.
-- **Vardiyalar (07:00, 15:00, 23:00):** 10. aşamaya yazıldı; saatler kitabın önerisidir, NASA kaydı değil.
-- **İşaret okları ve göreve özel yazılar:** sahibin kuralı "ekranda yazı görmek istemiyorum". Yardım ayarı olarak sonra sorulur.
 - **CAPCOM gecikmesi 2,56 sn:** Ay'a dönülünce; bugün Dünya'dayız.
 - Kitap UE 5.4/5.5 içindir; biz 5.8.4'teyiz.

@@ -171,7 +171,7 @@ def validate(project, roadmap, changelog, media):
 
 # ---------------------------------------------------------------- page shell
 NAV = [("project/", "Project"), ("experience/", "Experience"), ("earth-return/", "Earth Return"), ("spacecraft/", "Spacecraft"), ("devlog/", "Dev Log"),
-       ("roadmap/", "Roadmap"), ("media/", "Media"), ("technology/", "Technology"), ("book/", "Notebook"), ("design-bible/", "Design Bible")]
+       ("roadmap/", "Roadmap"), ("media/", "Media"), ("technology/", "Technology"), ("design-bible/", "Design Bible")]
 NAV_MORE = [("manual/", "Flight Manual"), ("changelog/", "Changelog"), ("press/", "Press")]
 
 
@@ -678,7 +678,6 @@ def main():
         "spacecraft/index.html": pages_mission.page_spacecraft(H, project),
         "experience/index.html": pages_experience.page_experience(H, project, media),
         "manual/index.html": pages_mission.page_manual(H, project),
-        "book/index.html": pages_book.page_book(H, project, load("book.json")),
         "design-bible/index.html": pages_book.page_bible(H, project),
         "404.html": page_404(project),
         "devlog/commits/index.html": page_commits(project),
