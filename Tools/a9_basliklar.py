@@ -38,3 +38,10 @@ for f in sorted(glob.glob(K+'Private/**/*.cpp',recursive=True)):
     for (c,m),h in UYE.items():
         if h in var and re.search(r'It->%s\s*->|\w+->%s->'%(m,m),s) and not any(i.endswith('/'+c[1:]+'.h') for i in inc) and os.path.normpath(h)!=os.path.normpath(f.replace('Private','Public')[:-3]+'h'): print('MOTOR',f[len(K):],c,m);n+=1
 print('eksik',n);sys.exit(n>0)
+
+# Parantez dengesi (29 Aralık 2026, iş 134): fazla bir } yarım saatlik derlemeyi boşa çalıştırdı.
+import glob as _g, re as _r
+for _f in _g.glob('Source/Aether9/**/*.cpp', recursive=True) + _g.glob('Source/Aether9/**/*.h', recursive=True):
+    _s = _r.sub(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+\'''', '', open(_f, encoding='utf-8', errors='replace').read(), flags=_r.S)
+    _d = [_s.count(a) - _s.count(b) for a, b in ('{}', '()', '[]')]
+    if any(_d): print('PARANTEZ', _f, _d)

@@ -165,7 +165,6 @@ void AA9Passer::Glass(int32 i, const FVector& Spot, const FLinearColor& Hue, flo
 	// Düzlem kameraya bakar; uzakta lamba bir pikselin altına inmez (gerçekte de nokta olarak görünür kalır).
 	if (!P->IsVisible()) { P->SetVisibility(true); } P->SetWorldLocationAndRotation(Me + To.GetSafeNormal() * 3.0, FRotationMatrix::MakeFromZ(To).Rotator()); P->SetWorldScale3D(FVector(FMath::Max(1.2, Far / 100.0 * 0.018))); P->SetCustomPrimitiveDataFloat(3, Seen);
 }
-}
 
 // a9.Gecen dur|karsi|sap <ileride m> [arac] | temizle      Sınama: bisikletin önüne duran ya da üstüne gelen araç.
 static FAutoConsoleCommandWithWorldAndArgs GA9GecenCmd(TEXT("a9.Gecen"), TEXT("Gecen arac sinamasi: dur|karsi|sap <m> [arac] | temizle"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
