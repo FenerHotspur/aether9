@@ -38,6 +38,7 @@
     2.2
    ],
    "kabart": 0.7,
+   "derin": true,
    "mat": 0.35,
    "asin": "va=.80*pow(saturate(va/.87),1.35);vk.rgb=pow(saturate(vk.rgb),1.12);",
    "ek": "float q9=dot(l,float3(.3,.59,.11));l*=.58*pow(max(q9,.02)/2.,.55);"

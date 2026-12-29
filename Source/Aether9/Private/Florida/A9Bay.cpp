@@ -15,7 +15,7 @@
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Bay, Log, All);
-static TAutoConsoleVariable<float> GBayHall(TEXT("a9.BaySalon"), 0.22f, TEXT("BAY 3: gece motorun metalinde yansiyan salon isigi (gok karanlikken motor simsiyahti, 29 Aralik 03:18)"));
+static TAutoConsoleVariable<float> GBayHall(TEXT("a9.BaySalon"), 0.70f, TEXT("BAY 3: gece motorun metalinde yansiyan salon isigi (gok karanlikken motor simsiyahti, 29 Aralik 03:18)"));
 static TAutoConsoleVariable<float> GBayLight(TEXT("a9.BayIsik"), 1.5e6f, TEXT("BAY 3 motorunun üstündeki iki tavan lambası (kandela)"));
 
 namespace A9Bay

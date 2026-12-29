@@ -10,6 +10,7 @@
 #include "Florida/A9Paper.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Tracks.h"
 #include "Florida/A9RoadLink.h"
 
 #include "Camera/CameraComponent.h"
@@ -372,7 +373,7 @@ void AA9Walker::Step(float Dt)
 		else if (N.Contains(TEXT("_Oda")) || N.Contains(TEXT("SM_EV_Ev")) || N.Contains(TEXT("Iskele")) || N.Contains(TEXT("Merdiven"))) { Floor = TEXT("Tahta"); }
 		else if (N.Contains(TEXT("Avlu")) || N.Contains(TEXT("Cakil"))) { Floor = TEXT("Cakil"); }
 		else if (!N.IsEmpty()) { Floor = TEXT("Asfalt"); }
-		else if (UA9Ears* Ears = UA9Ears::Get(this)) { Earth = Ears->Soil(H.ImpactPoint); if (!Ears->Mapped() && H.ImpactPoint.Z < 90.0) { Earth.X = 0.6f; } }      // kıyıda kum
+		else if (UA9Ears* Ears = UA9Ears::Get(this)) { Earth = Ears->Soil(H.ImpactPoint); if (!Ears->Mapped() && H.ImpactPoint.Z < 90.0) { Earth.X = 0.6f; } if (UA9Tracks* T = UA9Tracks::Get(this)) { const FVector Go = GetVelocity(); T->Foot(H.ImpactPoint, static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Go.Y, Go.X))), FMath::Clamp(0.30f + 0.70f * Earth.X + 0.35f * Earth.Y, 0.f, 1.f), V > 2.6f); } }      // kıyıda kum
 	}
 	// Zeminin ayağa verdiği (Documentation/HAREKET_KITABI.md): çakıl ve ot biraz, kuru kum çok yavaşlatır; tutunma da azalır, durmak uzar.
 	const float Sand = FString(Floor) == TEXT("Cim") ? FMath::Clamp(Earth.X, 0.f, 1.f) : 0.f; const bool bGravel = FString(Floor) == TEXT("Cakil"), bGrass = FString(Floor) == TEXT("Cim");

@@ -7,7 +7,7 @@ z1=z_[:i].replace("'Florida/Benzinci/').replace(","'Florida/Bay3/').replace(",1)
 z1=z1.replace("'STAND CLEAR OF LIFT'","'LOOK UP BEFORE YOU LIFT'").replace("'CASH IS BEST. GOATS CONSIDERED'","'CAPACITY 15 TONS. NOT 16.'").replace("'REST ROOM. ASK FOR KEY'","'RECEIVING INSPECTION'").replace("'Where is it, Ray?'","'It was here Tuesday'").replace("(11,8,'YOU ARE HERE')","(745,-845,'YOU ARE HERE')").replace("'CREDIT'","'RECEIVED'")
 z1=z1.replace("""(('J. Reed, 10 gal.','3.39'),('Pad crew bus','on the Pad'),('Lady with goat','goat paid'),('Preacher, tires','has faith'),('Ray (me)','no'))""","""(('Pump, 1','dent. ours'),('Pump, 1 again','no dent'),('Crate, empty','why'),('Engine, 1',''),('Cone, 1',''))""")
 exec(h_[h_.index('z1=z1.replace("cv2.imwrite(K+'):h_.index('exec(z1)\n')].replace('T_HG_','T_BA_'))
-z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'")
+z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'").replace("cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]","cv2.imwrite(K+'T_BA_Kabart.png',np.dstack([KB[:,:,::-1],np.clip(KH*255,0,255).astype('uint8')])")
 MS_='/home/claude/aether9/Kaynak_Varliklar/Florida/AgirKurtarma/montaj_sahip/'
 exec(open('/home/claude/aether9/Tools/a9_ba_evi.py',encoding='utf-8').read())
 def dokuma(k,w,h,n=9,al=1.):      # küçük örnekten dikişsiz, tekrarı seçilmeyen yüzey: rastgele yamalar yumuşak kenarla, halka üstünde
@@ -18,14 +18,18 @@ def dokuma(k,w,h,n=9,al=1.):      # küçük örnekten dikişsiz, tekrarı seçi
     return S/W_
 def gp(h,w,s):      # dikişsiz gürültü
     g=np.fft.rfft2(rg.normal(0,1,(h,w)));fy=np.fft.fftfreq(h)[:,None];fx=np.fft.rfftfreq(w)[None];g*=np.exp(-2*(math.pi*s)**2*(fx**2+fy**2));o=np.fft.irfft2(g,s=(h,w)).astype('f');return o/o.std()
+KH=np.ones((4096,4096),'f')
 def YUZEY_():      # sahibin malzeme tablosu (montaj_sahip/11): 05 beton, 03 pul pul emaye, 06 lastik; 03'ün yeşil panosu ve limon arabası. Oyunda oda bembeyaz ve düzdü (ba1, 28 Aralık)
     m11=cv2.imread(MS_+'11_malzeme_tablosu.jpg').astype('f');w=1020;yy,xx=np.mgrid[0:w,0:w].astype('f')
     be=cv2.resize(m11[136:330,1086:1212],None,fx=1.5,fy=1.5,interpolation=cv2.INTER_CUBIC);t=dokuma(be,w,w);t*=np.float32((104,110,112))/t.mean((0,1));n1,n2,n3=gp(w,w,120),gp(w,w,30),gp(w,w,7);t*=(1+.055*n1+.035*n2+.02*n3)[...,None]
     fz=np.minimum(np.minimum(xx,w-1-xx),np.minimum(yy,w-1-yy));dz=np.exp(-(fz/2.2)**2);t*=(1-.62*dz-.10*np.exp(-(fz/14)**2))[...,None];cila=np.clip(92+34*n1+16*n2+12*n3+70*dz,74,205);koy('beton',1026,2,t,cila,cv2.GaussianBlur(ayr(t,.8,7),(0,0),1.6)*1.6-3.*dz,3.)      # vernikli beton: dokunulan yer parlak, döküntülü yer mat; lambayı ve kapıyı yansıtır
-    bh,bw=w//10,w//5;kay=((yy//bh)%2)*(bw//2);dx=np.minimum((xx+kay)%bw,bw-1-(xx+kay)%bw);dy=np.minimum(yy%bh,bh-1-yy%bh);dr=np.minimum(dx,dy).astype('f');h9=-3.*(1-sm(1,5,dr));bn=rg.normal(0,1,(10,6));tn=bn[(yy//bh).astype(int)%10,((xx+kay)//bw).astype(int)%6]
+    bh,bw=w//10,w//5;yb=yy+bh//2;kay=((yb//bh)%2)*(bw//2)+bw//4;dx=np.minimum((xx+kay)%bw,bw-1-(xx+kay)%bw);dy=np.minimum(yb%bh,bh-1-yb%bh);dr=np.minimum(dx,dy).astype('f');h9=-3.*(1-sm(1,5,dr));bn=rg.normal(0,1,(10,6));tn=bn[(yb//bh).astype(int)%10,((xx+kay)//bw).astype(int)%5]      # derzler karenin kıyısına gelmez: orada derinlik kesiliyor
     ak=np.zeros((w,w),'f')
     for _ in range(26): x9=int(rg.integers(0,w));y9=int(rg.integers(0,w));l9=int(rg.integers(60,420));b9=float(rg.uniform(.4,1.));k=np.arange(l9);ak[(y9+k)%w,(x9+(2*np.sin(k/40.)).astype(int))%w]+=b9*(1-k/l9)
     ak=cv2.GaussianBlur(ak,(0,0),2.2)*7;kir=(1+.03*tn+.035*gp(w,w,90)+.018*gp(w,w,2.)-.20*(1-sm(0,4,dr))-.16*np.clip(ak,0,1))[...,None];koy('blok',2050,2,duz((150,150,136),w,w)*kir,158,h9+.25*gp(w,w,1.6),2.)
+    # gerçek derinlik (Kabart'ın alfası, 1 = yüz, 0 = 12 mm içeride): malzeme bunu bakışa göre kaydırır (sahip, 29 Aralık 03:49). Karenin kıyısı yüz kalır: komşu kareye taşmaz
+    KH[:]=1.;kh9=np.clip(9.5*(1-sm(1.5,6.5,dr))+.9*np.clip(gp(w,w,2.2)-1.2,0,2),0,12)/12.;ke9=np.clip(np.minimum(np.minimum(xx,w-1-xx),np.minimum(yy,w-1-yy))/14.,0,1);KH[2:2+w,2050:2050+w]=1-kh9*np.clip(ke9*2-1,0,1)
+    x0,y0,ww,hh=Y['blokt'];kt9=cv2.resize(KH[2:2+w,2050:2050+w],(ww,hh),interpolation=cv2.INTER_AREA);KH[y0:y0+hh,x0:x0+ww]=kt9
     x0,y0,ww,hh=Y['blokt'];zt=dokuma(cv2.resize(m11[150:330,572:772],None,fx=1.4,fy=1.4,interpolation=cv2.INTER_CUBIC),ww,hh);zt*=np.float32((74,92,84))/zt.mean((0,1));kb9=cv2.resize(kir[...,0],(ww,hh),interpolation=cv2.INTER_AREA)[...,None];koy('blokt',x0,y0,zt*kb9,128);KB[y0:y0+hh,x0:x0+ww]=cv2.resize(KB[2:2+w,2050:2050+w],(ww,hh),interpolation=cv2.INTER_AREA)
     x0,y0,ww,hh=Y['sac'];yy,xx=np.mgrid[0:hh,0:ww].astype('f');o9=np.abs(((xx/ww*8)%1)-.5)*2;pr=sm(.25,.55,o9);oy=(1-pr);c=duz((138,146,138),hh,ww)*(1-.30*oy+.05*gp(hh,ww,50)+.03*gp(hh,ww,5))[...,None];vd=np.minimum((yy-60)%255,254-(yy-60)%255);c*=(1-.45*np.exp(-(vd/3.)**2)*(pr>.8))[...,None];ps=np.clip(gp(hh,ww,9)+.6*gp(hh,ww,2)-1.9,0,1)[...,None];c=c*(1-ps)+duz((92,66,48),hh,ww)*ps;koy('sac',x0,y0,c,138+60*ps[...,0],pr*30.,1.6)
     # yeni kareler: benzincinin yağ kutularının yerine
