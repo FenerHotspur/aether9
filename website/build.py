@@ -20,6 +20,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import pages_experience  # noqa: E402  (website/pages_experience.py)
 import pages_mission  # noqa: E402  (website/pages_mission.py)
+import pages_book
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
@@ -170,7 +171,7 @@ def validate(project, roadmap, changelog, media):
 
 # ---------------------------------------------------------------- page shell
 NAV = [("project/", "Project"), ("experience/", "Experience"), ("earth-return/", "Earth Return"), ("spacecraft/", "Spacecraft"), ("devlog/", "Dev Log"),
-       ("roadmap/", "Roadmap"), ("media/", "Media"), ("technology/", "Technology")]
+       ("roadmap/", "Roadmap"), ("media/", "Media"), ("technology/", "Technology"), ("book/", "Notebook"), ("design-bible/", "Design Bible")]
 NAV_MORE = [("manual/", "Flight Manual"), ("changelog/", "Changelog"), ("press/", "Press")]
 
 
@@ -223,7 +224,7 @@ def shell(path, title, description, body, project, og_image="assets/brand/og-ima
   <div class="wrap foot-in">
     <div>
       <img src="{up}assets/brand/aether9-logo.webp" width="128" height="40" alt="AETHER9" loading="lazy">
-      <p class="mono small">{e(project['engine'])} · {e(project['developer'])}</p>
+      <p class="mono small">{e(project['engine'])} · {e(project['developer'])} · in development since {e(project['started']).lower()}</p>
     </div>
     <nav aria-label="Footer"><ul>{nav}{more}<li><a href="{up}devlog/feed.xml">Feed</a></li><li><a href="{REPO}">GitHub</a></li></ul></nav>
     <p class="small muted disclaimer">{e(project['disclaimer'])}</p>
@@ -590,7 +591,7 @@ def page_press(p, media):
 </article>
 <aside class="panel">
 <p class="kicker">Fact sheet</p>
-<dl class="facts"><dt>Title</dt><dd>AETHER9</dd><dt>Developer</dt><dd>{e(p['developer'])}</dd><dt>Engine</dt><dd>{e(p['engine'])}</dd><dt>Platforms</dt><dd>{e(p['platforms'])}</dd><dt>Status</dt><dd>{e(st['phase'])} — {e(st['label'])}</dd><dt>Latest build</dt><dd>{e(st['latest_build'])}, {fmt(st['latest_build_date'])}</dd><dt>Release date</dt><dd>Not announced</dd><dt>Price</dt><dd>Not announced</dd><dt>AI content</dt><dd>Radio voices are synthetic speech. The menu backdrop, the Earth Return surface textures and its mission photographs are AI-generated images. All of this will be declared on any store page.</dd></dl>
+<dl class="facts"><dt>Title</dt><dd>AETHER9</dd><dt>Developer</dt><dd>{e(p['developer'])}</dd><dt>In development since</dt><dd>{e(p['started'])}. The public repository covers only the most recent part of the work.</dd><dt>Engine</dt><dd>{e(p['engine'])}</dd><dt>Platforms</dt><dd>{e(p['platforms'])}</dd><dt>Status</dt><dd>{e(st['phase'])} — {e(st['label'])}</dd><dt>Latest build</dt><dd>{e(st['latest_build'])}, {fmt(st['latest_build_date'])}</dd><dt>Release date</dt><dd>Not announced</dd><dt>Price</dt><dd>Not announced</dd><dt>AI content</dt><dd>Radio voices are synthetic speech. The menu backdrop, the Earth Return surface textures and its mission photographs are AI-generated images. All of this will be declared on any store page.</dd></dl>
 </aside>
 </section>"""
     return shell("press/index.html", "Downloads & Press", "AETHER9 press kit: fact sheet, description, logo and screenshots. No public build is available yet.", body, p, active="press/")
@@ -677,6 +678,8 @@ def main():
         "spacecraft/index.html": pages_mission.page_spacecraft(H, project),
         "experience/index.html": pages_experience.page_experience(H, project, media),
         "manual/index.html": pages_mission.page_manual(H, project),
+        "book/index.html": pages_book.page_book(H, project, load("book.json")),
+        "design-bible/index.html": pages_book.page_bible(H, project),
         "404.html": page_404(project),
         "devlog/commits/index.html": page_commits(project),
     }
