@@ -6,10 +6,10 @@ z_=open('/home/claude/aether9/Tools/a9_bz_oda.py',encoding='utf-8').read();h_=op
 z1=z_[:i].replace("'Florida/Benzinci/').replace(","'Florida/Bay3/').replace(",1).replace('T_BZ_','T_BA_').replace("cv2.imread(KS+'05_beton_yagli.jpg')","cv2.imread('%s06_beton_yagli.jpg')"%T_)
 z1=z1.replace("'STAND CLEAR OF LIFT'","'LOOK UP BEFORE YOU LIFT'").replace("'CASH IS BEST. GOATS CONSIDERED'","'CAPACITY 15 TONS. NOT 16.'").replace("'REST ROOM. ASK FOR KEY'","'RECEIVING INSPECTION'").replace("'Where is it, Ray?'","'It was here Tuesday'").replace("(11,8,'YOU ARE HERE')","(745,-845,'YOU ARE HERE')").replace("'CREDIT'","'RECEIVED'")
 z1=z1.replace("""(('J. Reed, 10 gal.','3.39'),('Pad crew bus','on the Pad'),('Lady with goat','goat paid'),('Preacher, tires','has faith'),('Ray (me)','no'))""","""(('Pump, 1','dent. ours'),('Pump, 1 again','no dent'),('Crate, empty','why'),('Engine, 1',''),('Cone, 1',''))""")
-exec(h_[h_.index('z1=z1.replace("cv2.imwrite(K+'):h_.index('exec(z1)\n')].replace('T_HG_','T_BA_'))
+exec(h_[h_.index('z1=z1.replace("cv2.imwrite(K+'):h_.index('exec(z1)\n')].replace('T_HG_','T_BA_').replace('exec(E9_[i9:e9]);ESYA_DOKU();',''))      # garajın kendi eşya dokusu buraya girmez: sayfanın yeri Evi'nin aletlerinin
 z1=z1.replace("duz((196,196,186),510,510)","duz((150,156,152),510,510)").replace("cv2.imwrite(K+'T_BA_Esya.png'","YER_();cv2.imwrite(K+'T_BA_Esya.png'").replace("cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]","cv2.imwrite(K+'T_BA_Kabart.png',KB[:,:,::-1]")
 MS_='/home/claude/aether9/Kaynak_Varliklar/Florida/AgirKurtarma/montaj_sahip/'
-exec(open('/home/claude/aether9/Tools/a9_ba_evi.py',encoding='utf-8').read())
+exec(open('/home/claude/aether9/Tools/a9_ba_evi.py',encoding='utf-8').read());exec(open('/home/claude/aether9/Tools/a9_ba_pano.py',encoding='utf-8').read())
 def dokuma(k,w,h,n=9,al=1.):      # küçük örnekten dikişsiz, tekrarı seçilmeyen yüzey: rastgele yamalar yumuşak kenarla, halka üstünde
     kh,kw=k.shape[:2];o=cv2.GaussianBlur(k,(0,0),40);k=k*(o.mean((0,1))/np.maximum(o,8));S=np.zeros((h,w,3),'f');W_=np.zeros((h,w,1),'f')+1e-4;yy,xx=np.mgrid[0:kh,0:kw].astype('f');m=(np.clip(np.minimum(np.minimum(yy,kh-1-yy),np.minimum(xx,kw-1-xx))/(min(kh,kw)*.30),0,1)**2)[...,None]
     for j in range(int(h/(kh*.45))+1):
@@ -94,7 +94,7 @@ def YER_():
     for k in range(10): koy('r%d'%k,1030+100*k,1026,ciz(100,150,(238,232,210),lambda d,k=k:d.text((50,78),str(k),font=fo(120,FC),fill=(70,70,80),anchor='mm')),210)
     koy('rn',1030,1180,ciz(60,90,(238,232,210),lambda d:d.ellipse([24,64,36,76],fill=(70,70,80))),210)
 _YER0=YER_
-def YER_(): _YER0();EVI_DOKU()
+def YER_(): _YER0();EVI_DOKU();PANO_DOKU()
 exec(z1)
 BX0,BX1,BY0,BY1,BZ=-12.,12.,-13.,13.,12.;KW=8.4;KHB=8.2;KP=(-10.6,-9.6);RZ=9.2;YC=[-13.+5.2*i for i in range(6)];CL=(9.9,11.5)
 dos('beton',BX0,BX1,BY0,BY1,0.,False,3.)
@@ -283,23 +283,7 @@ boru([(-6.9+.9,3.9,.02)]+[(-5.6+.42*math.cos(a)*(1+.02*a),3.9+.42*math.sin(a)*(1
 def mrd2(): [boru([(sx*.24,0,0),(sx*.20,.55,2.3)],.025,'mese',7) for sx in(-1,1)];[boru([(sx*.24,1.15,0),(sx*.20,.60,2.3)],.022,'mese',7) for sx in(-1,1)];[ku((0,.24*k*.24+.05,.27*k+.25),(.46,.09,.025),'mese') for k in range(8)]
 yer(mrd2,8.0,6.4,0.,.7);tor((11.3,-10.2,0),(0,0,1),[(0,0),(.001,.17),(.34,.20),(.341,.185),(.03,.16),(.031,0)],'galvaniz',22);boru([(11.45,-10.5,.03),(11.62,-10.55,1.45)],.014,'mese',7);ku((11.45,-10.5,.06),(.30,.09,.12),'supurge')
 # ---- duvar donanımı (montaj_sahip/03 ve 06): gösterge panosu ve boruları, ölçü dolapları, çizim masası, hava kanalı, çerçeveli çizim, saat, uyarılar
-def gosterge(L9=2.2,H9=1.5):      # yeşil emaye pano: iki büyük, altı küçük gösterge, altında iğne vanalar, bakır boru
-    ku((0,0,0),(L9,.03,H9),'zeytin',pah=.004,olc=1.);[ku((sx*(L9/2-.03),.10,-.05),(.05,.20,H9+.1),'kursun',olc=1.) for sx in(-1,1)]
-    for k9,(x,z,r9) in enumerate(((-.62,.36,.20),(-.10,.36,.20),(.48,.50,.10),(.82,.50,.10),(.48,.20,.10),(.82,.20,.10),(-.80,-.12,.08),(-.48,-.12,.08),(-.16,-.12,.08),(.16,-.12,.08),(.48,-.12,.08),(.80,-.12,.08))):
-        tor((x,-.015,z),(0,-1,0),[(0,r9+.018),(.035,r9+.018),(.042,r9)],'siyah' if k9%5 else 'krom',26);disk((x,-.0585,z),(0,-1,0),r9,'kadran',26);ku((x,-.018,z-r9-.05),(r9*1.3,.004,.035),'kir',pah=0.)
-        if k9>5: tor((x,-.015,z-.24),(0,-1,0),[(0,.012),(.05,.012),(.051,.034),(.066,.034),(.067,0)],('kirmizi','siyah')[k9%2],12);boru([(x,-.03,z-.25),(x,-.03,z-.36),(x+.02,-.035,z-.42),(x+.02,.0,z-.62)],.007,'pirinc',6)
-        elif k9>1: boru([(x,-.03,z-r9-.015),(x,-.05,z-r9-.06),(x+.05,-.05,z-r9-.09)],.006,'pirinc',6)
-    boru([(-L9/2,-.05,-.74),(L9/2,-.05,-.74)],.020,'celik',8);boru([(-L9/2,-.05,-.82),(L9/2,-.05,-.82)],.014,'pirinc',8)
-yer(gosterge,-11.36,.55,1.92,math.pi/2)
-def olcudolap(n9):      # 19 inçlik ölçü dolabı: yazıcı, osiloskop, düğme sıraları
-    ku((0,0,.98),(.60,.62,1.90),'gri',pah=.01,olc=1.);ku((0,-.318,.98),(.52,.012,1.80),'kir',pah=.002,olc=1.);z=.20;R9=np.random.RandomState(n9)
-    while z<1.74:
-        h9=float(R9.choice((.13,.18,.27)));h9=min(h9,1.86-z);ku((0,-.330,z+h9/2),(.50,.016,h9-.008),('gri','kursun','krem')[R9.randint(3)],pah=.002,olc=.6);t=R9.randint(4)
-        if t==0 and h9>.2: tor((-.12,-.338,z+h9/2),(0,-1,0),[(0,.085),(.010,.085),(.014,.075)],'siyah',22);disk((-.12,-.3535,z+h9/2),(0,-1,0),.075,'yesil9' if 'yesil9' in Y else 'zeytin',22)
-        elif t==1: [disk((-.16+.16*k9,-.3395,z+h9/2+.01),(0,-1,0),min(.05,h9*.32),'kadran',18) for k9 in range(3)]
-        elif t==2 and h9>.2: ku((0,-.341,z+h9/2),(.30,.006,h9-.07),'kagit',pah=0.);boru([(-.15,-.346,z+h9*.4),(-.06,-.346,z+h9*.55),(-.02,-.346,z+h9*.35),(.05,-.346,z+h9*.62),(.15,-.346,z+h9*.48)],.0012,'kirmizi',3)
-        _x9=np.linspace(-.20,.20,R9.randint(3,7));_d9=('d_buy','d_kuc','d_buy','d_salt','d_kir','d_sar','d_yes','d_son');[tor((x,-.338,z+.045),(0,-1,0),[(0,.0145),(.013,.0135),(.0135,0)],'siyah',14) for x in _x9];[disk((x,-.3522,z+.045),(0,-1,0),.0135,_d9[R9.randint(8)],18) for x in _x9];[tor((sx*.235,-.338,z+h9/2),(0,-1,0),[(0,.006),(.003,.005),(.004,0)],'krom',7) for sx in(-1,1)];z+=h9
-for k,y in enumerate((-2.35,-1.72,-1.09)): yer(lambda k=k:olcudolap(5+k),-11.30,y,0.,math.pi/2)
+PANO_SEKIL()      # a9_ba_pano.py
 def cizimm():      # eğik çizim masası, üstünde pafta; paralel cetvel, lamba
     e9=don(-.30,0);ku((0,0,1.02),(1.5,.95,.035),'mese',e9,olc=1.5);n9=e9@np.array((0,0,1.));y9=e9@np.array((0,1.,0));res('harita' if 0 else 'defter',np.array((-.05,0,1.02))+n9*.0195,(1,0,0),y9,1.05,.72);o9=np.array((0,-.12,1.02))+n9*.030;ku(o9,(1.40,.05,.012),'pirinc',e9,olc=1.)
     for sx in(-1,1): boru([(sx*.55,-.36,0),(sx*.55,.0,.98),(sx*.55,.36,0)],.022,'mese',7);boru([(-.55,.18,.45),(.55,.18,.45)],.016,'mese',7)
@@ -319,7 +303,7 @@ ku((-2.2,BY1-.16,4.46),(18.6,.26,.05),'galvaniz',olc=1.);[ku((-2.2,BY1-.16+s9*.1
 tor((-.0,BY1-.03,6.6),(0,-1,0),[(0,.62),(.10,.62),(.12,.56)],'siyah',40);disk((0,BY1-.1535,6.6),(0,-1,0),.56,'saat9',40)
 for x,ad9 in((-3.35,'mavi_a'),(-2.40,'mavi_b')): ku((x,BY1-.035,1.85),(.75,.03,1.42),'mese',olc=1.);res(ad9,(x,BY1-.0515,1.85),(0,0,-1),(1,0,0),1.34,.67)
 # yerde: ızgara kapağı, kablo köprüsü, hurda bezi kutusu; masanın altında sandıklar
-ku((3.9,-6.2,.006),(.72,.72,.012),'galvaniz',olc=.5);tor((-10.9,-4.0,0),(0,0,1),[(0,0),(.001,.22),(.62,.24),(.64,.26),(.70,.22),(.74,.05),(.76,.05),(.761,0)],'kirmizi',22)
+ku((3.9,-6.2,.006),(.72,.72,.012),'galvaniz',olc=.5);0
 # ---- muayene arabası: motorun yanında, teknisyen +x tarafında durur ve motora bakar. Kaydedici, ibreli alet, kablo ucu kutusu
 AX,AY,AZ_=2.75,.6,.90
 yer(lambda:araba9(1.72,.58,AZ_-.020),AX,AY,0.);araba2=lambda:araba9(.82,.46,.74,True,False);yer(araba2,AX+.12,AY+1.62,0.,.12);yer(takim9,AX+.12,AY+1.60,.736,math.pi/2+.12)

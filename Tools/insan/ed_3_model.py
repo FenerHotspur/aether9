@@ -122,7 +122,7 @@ d("astar() if tam else", """def devrik():
     G_ = np.concatenate([uc[0][None], S_, uc[1][None]]); V_ = [[b.verts.new(Vector(q)) for q in r_] for r_ in G_]
     for i in range(len(V_)-1):
         for k in range(len(V_[0])-1): b.faces.new((V_[i][k], V_[i+1][k], V_[i+1][k+1], V_[i][k+1]))
-    bmesh.update_edit_mesh(o.data); sik = lambda A, ax, m: np.concatenate([np.take(A, range(A.shape[ax]-1), ax)*(1-w)+np.take(A, range(1, A.shape[ax]), ax)*w for w in np.arange(m)/m]+[np.take(A, [A.shape[ax]-1], ax)], ax); globals()['DEVRIK'] = sik(sik(S_[:, 2:-1], 0, 8), 1, 4).reshape(-1, 3); globals()['DUCU'] = np.concatenate([sik(S_[:, -2], 0, 10), sik(S_[0, 2:-1], 0, 8), sik(S_[-1, 2:-1], 0, 8)])      # örnek seyrekken yakanın gölgesi diş diş çıkıyordu (ed7); globals()['GOVSC'] = sc_
+    bmesh.update_edit_mesh(o.data); sik = lambda A, ax, m: np.concatenate([np.take(A, range(A.shape[ax]-1), ax)*(1-w)+np.take(A, range(1, A.shape[ax]), ax)*w for w in np.arange(m)/m]+[np.take(A, [A.shape[ax]-1], ax)], ax); globals()['DEVRIK'] = sik(sik(S_[:, 2:-1], 0, 8), 1, 4).reshape(-1, 3); globals()['DUCU'] = np.concatenate([sik(S_[:, -2], 0, 10), sik(S_[0, 2:-1], 0, 8), sik(S_[-1, 2:-1], 0, 8)]); globals()['GOVSC'] = sc_
 _a = astar
 def astar(): _a(); devrik()
 astar() if tam else""")
