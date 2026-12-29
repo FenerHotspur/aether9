@@ -951,8 +951,10 @@ void UA9Recovery::Hands(double Wheel, double Pedal, double Brake, bool bTrue)
 	Send(EKeys::Gamepad_LeftX, A9Gamepad::Unshape(static_cast<float>(bTrue ? Wheel : Old < 1e-4 ? 0.0 : FMath::Sign(Wheel) * (0.02 + 0.98 * Old)))); Send(EKeys::Gamepad_RightTriggerAxis, Pedal); Send(EKeys::Gamepad_LeftTriggerAxis, Brake);
 	bAutoHand = Wheel != 0.0 || Pedal != 0.0 || Brake != 0.0;
 }
+static TAutoConsoleVariable<float> CVarAgirSerit(TEXT("a9.AgirSerit"), 0.f, TEXT("Sinama soforu seridin bu kadar sagindan gider (metre): bankette duran seylere carpma denemesi."));
 bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 {
+	Side += CVarAgirSerit.GetValueOnGameThread();
 	const FVector Loc = Car->GetActorLocation(); const FVector2D At = FVector2D(Loc) * 0.01, Nose = FVector2D(Car->GetActorForwardVector()).GetSafeNormal(); const double V = Car->Pace(), S = Along(Loc), Left = To - S;
 	const double Look = 9.0 + 0.8 * FMath::Max(V, 0.0); double Yaw = 0.0; const FVector G = Point(FMath::Min(S + Look, To + 12.0), &Yaw) * 0.01; const double R = FMath::DegreesToRadians(Yaw); const FVector2D Aim = FVector2D(G) + FVector2D(-FMath::Sin(R), FMath::Cos(R)) * Side;
 	double Want = Kmh / 3.6; for (int32 k = 1; k < 9; ++k) { double Y0 = 0.0, Y1 = 0.0; const double D = k * 8.0; Point(S + D - 6.0, &Y0); Point(S + D + 6.0, &Y1); const double Bend = FMath::Abs(FMath::DegreesToRadians(FMath::FindDeltaAngleDegrees(Y0, Y1))) / 12.0; Want = FMath::Min(Want, FMath::Sqrt(1.1 / FMath::Max(Bend, 1e-4) + 2.0 * 0.9 * D)); }
@@ -968,7 +970,9 @@ bool UA9Recovery::Drive(AA9HeavyTruck* Car, double To, double Side, double Kmh)
 			for (const FOverlapResult& O : Hit) { const UPrimitiveComponent* P9 = O.GetComponent(); if (!O.bBlockingHit || !P9 || !P9->GetOwner() || P9->GetOwner() == Two.Get() || P9->GetOwner() == One.Get() || LaneSaid.Contains(P9->GetUniqueID())) { continue; } LaneSaid.Add(P9->GetUniqueID()); UE_LOG(LogA9Haul, Warning, TEXT("[A9] SERIT engel: %s / %s, yol %.0f m, yer %.1f %.1f %.1f"), *P9->GetOwner()->GetName(), *GetNameSafe(P9->IsA<UStaticMeshComponent>() ? static_cast<const UObject*>(CastChecked<UStaticMeshComponent>(P9)->GetStaticMesh()) : P9), S + D, W.X * 0.01, W.Y * 0.01, Z * 0.01); }
 		}
 	}
-	const FVector2D T = (Aim - At).GetSafeNormal(); const double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T)); const bool bStop = Left < 0.6;
+	const FVector2D T = (Aim - At).GetSafeNormal(); double Turn = FMath::Atan2(Nose.X * T.Y - Nose.Y * T.X, FVector2D::DotProduct(Nose, T));
+	{ double Y9 = 0.0; const FVector C9 = Point(S, &Y9) * 0.01; const double R9 = FMath::DegreesToRadians(Y9), Out = -(At.X - C9.X) * FMath::Sin(R9) + (At.Y - C9.Y) * FMath::Cos(R9) - Side; if (FMath::Abs(FMath::FindDeltaAngleDegrees(Yaw, Y9)) < 4.0) { Turn -= FMath::Clamp(Out * 0.05, -0.14, 0.14); } }      // düz yolda yana kayıklığı da kapatır: ikinci çekici virajdan 4,5 m geniş çıkıp 150 m bankette gidiyordu (tam2, 29 Aralık)
+	const bool bStop = Left < 0.6;
 	Hands(FMath::Clamp(Turn * 2.4, -1.0, 1.0), bStop ? 0.0 : FMath::Clamp((Want - V) * 0.25 + 0.25, 0.0, 1.0), bStop ? (V > 0.3 ? 0.5 : 0.0) : V > Want + 0.7 && V > 1.2 ? FMath::Min(0.5, 0.12 + 0.12 * (V - Want)) : 0.0);
 	// Sınama şoförü takıldı mı: neden günlüğe yazılır (29 Aralık 01:09: ikinci çekici 69 m kala durdu, pencere odağı mı yol mu bilinmiyor).
 	{

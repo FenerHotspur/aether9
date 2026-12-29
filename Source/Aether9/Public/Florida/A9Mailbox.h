@@ -40,6 +40,8 @@ private:
 	void Lay();
 	bool Seen() const;
 	void Carrier();
+	void Struck(float Dt);
+	TMap<TWeakObjectPtr<APawn>, FVector> Last; FTransform Stood; FVector Over = FVector::ForwardVector; float Fall = -1.f; int32 FellOn = 0;      // devrilme: 0-1; dik dururken -1
 	int32 Top() const;
 	UPROPERTY(Transient) TObjectPtr<AA9Paper> Page;
 	UPROPERTY(Transient) TArray<TObjectPtr<AA9Handy>> Spots;

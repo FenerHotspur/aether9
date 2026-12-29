@@ -1,4 +1,5 @@
 #include "Florida/A9Mailbox.h"
+#include "Florida/A9Car.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/BoxComponent.h"
@@ -98,9 +99,43 @@ void AA9Mailbox::Carrier()
 	if (New) { bOpen = false; } UE_LOG(LogA9Mail, Display, TEXT("[A9] POSTA %s: postaci ugradi, saat %.2f, yeni mektup %d"), *Whose.ToString(), S->Hour, New);
 }
 
+/** Ahşap direk ağır bir aracı durduramaz: yaslanan araç kutuyu devirir. Dibi toprakta kalır, kendi sahibi ertesi gün kimse bakmazken doğrultur. */
+void AA9Mailbox::Struck(float Dt)
+{
+	if (Fall < 0.f)
+	{
+		const FVector Me = GetActorLocation(); const APawn* Hot = nullptr; FVector Go = FVector::ZeroVector;
+		for (TActorIterator<APawn> It(GetWorld()); It; ++It)
+		{
+			if (!It->IsA<AA9Car>() || FVector::DistSquared2D(It->GetActorLocation(), Me) > FMath::Square(1400.0)) { if (Last.Contains(*It)) { Last.Remove(*It); } continue; }
+			const FVector Now = It->GetActorLocation(); const FVector* Was = Last.Find(*It); const FVector V = Was && Dt > 1e-4f ? (Now - *Was) / Dt : FVector::ZeroVector; Last.Add(*It, Now); if (V.Size2D() < 60.0 || V.Size2D() > 6000.0) { continue; }
+			// Aracın kendi ekseninde kutunun yeri: önündeki 45 cm ve bu karede gideceği yol sayılır, tekerin yetişmesi beklenmez.
+			const FBox B = It->CalculateComponentsBoundingBoxInLocalSpace(false); const FVector L = It->GetActorTransform().InverseTransformPosition(Me + FVector(0, 0, -50.0)), D = It->GetActorTransform().InverseTransformVector(V.GetSafeNormal2D()); const double Ahead = 45.0 + V.Size2D() * 0.08;
+			if (L.Y > B.Min.Y - 12.0 && L.Y < B.Max.Y + 12.0 && L.X > B.Min.X - (D.X < 0.0 ? Ahead : 0.0) && L.X < B.Max.X + (D.X > 0.0 ? Ahead : 0.0)) { Hot = *It; Go = V; break; }
+		}
+		if (!Hot) { return; }
+		Fall = 0.f; FellOn = LastDay; Stood = GetActorTransform(); Over = FVector::CrossProduct(FVector::UpVector, Go.GetSafeNormal2D()); Shell->SetCollisionEnabled(ECollisionEnabled::NoCollision); Stake->SetCollisionEnabled(ECollisionEnabled::NoCollision); for (AA9Handy* H : Spots) { if (H) { H->SetActorEnableCollision(false); } }
+		if (UA9Ears* E = UA9Ears::Get(this))      // direk çatlar: iki odun vuruşu ve sac kutunun kendi sesi
+		{
+			float Low = 0.55f; for (const TCHAR* N : { TEXT("/Game/Florida/Ses/SW_FL_VurOdun_1"), TEXT("/Game/Florida/Ses/SW_FL_VurOdun_3") }) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, N, nullptr, LOAD_NoWarn | LOAD_Quiet)) { E->Strike(S, Me, 1.f, Low, 0.2f); } else { UE_LOG(LogA9Mail, Error, TEXT("[A9] EKSIK SES: %s"), N); } Low += 0.2f; }
+		}
+		Hear(TEXT("Kapa"), 1.f);
+		bOpen = true; UE_LOG(LogA9Mail, Display, TEXT("[A9] POSTA %s: %s kutuyu devirdi, hiz %.1f m/sn"), *Whose.ToString(), *Hot->GetName(), Go.Size2D() * 0.01);
+	}
+	if (Fall < 1.f)
+	{
+		Fall = FMath::Min(1.f, Fall + Dt * 1.9f); const double A = 82.0 * (Fall < 0.72f ? FMath::Square(Fall / 0.72f) : 1.0 - 0.07 * FMath::Sin((Fall - 0.72f) / 0.28f * UE_PI));      // ağırlığıyla düşer, yerde bir kez seker
+		const FVector Foot = Stood.TransformPosition(FVector(-24.0, 0.0, -104.0)); const FQuat Q(Over, FMath::DegreesToRadians(A)); SetActorLocationAndRotation(Foot + Q.RotateVector(Stood.GetLocation() - Foot), Q * Stood.GetRotation());
+	}
+	else if (LastDay != FellOn && !Seen())
+	{
+		SetActorTransform(Stood); Shell->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); Stake->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); for (AA9Handy* H : Spots) { if (H) { H->SetActorEnableCollision(true); } } Fall = -1.f; bOpen = false; UE_LOG(LogA9Mail, Display, TEXT("[A9] POSTA %s: sahibi kutuyu dogrultu"), *Whose.ToString());
+	}
+}
+
 void AA9Mailbox::Tick(float Dt)
 {
-	Super::Tick(Dt);
+	Super::Tick(Dt); Struck(Dt);
 	if ((LookIn -= Dt) <= 0.f)
 	{
 		LookIn = 0.35f; Carrier(); Lay();
