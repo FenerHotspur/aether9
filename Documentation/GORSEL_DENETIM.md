@@ -31,3 +31,8 @@ Beş ilke: 1 malzeme, 2 hikâye, 3 ışık, 4 tutarlılık, 5 etkileşim. Altın
 - İsmænd dışı ve direksiyonu (15:31): 1, 2, 4 geçti; arka bölme yapılmadı.
 - Köşe sokak akşamı (15:28 köşe 04): 1, 2, 3, 4 geçti; içine girilmiyor.
 - Motosiklet gidonu, eldiven, yatış (15:33): 1, 4, 5 geçti; ıslak yol ve çukur denenmedi.
+- BAY 3 (29 Aralık 09:24, ba4): 1, 2, 3, 4 geçti; duvardaki iki mavi çizim okunuyor.
+- Walt'ın garajı (09:33, hg2): 1, 2, 3, 4 geçti; tezgâhın önü fazla turuncuydu, yeniden pişiyor.
+- Oyuncunun evi (09:23, ye7): 1, 3, 4 geçti; banyodaki yeşil lekeler yok.
+- Çiftlik, deniz, yağmur, gece ağaçları (cva, dz1, yg3, iz3): 1, 3, 4 geçti.
+- İşçi kulübesinin içi: bugünkü ışıkla denenmedi (hg3).

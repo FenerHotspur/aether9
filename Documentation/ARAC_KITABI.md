@@ -22,5 +22,8 @@ Tamamı okundu. PDF yalnız yerelde (`El_Kitaplari`). Dokunma bölümü: `DOKUNM
 Alınmayan: Unreal'in hazır araç bileşeni (araçların kendi fiziği çalışıyor ve sınandı); çarpmayı sağ ve sol gövde motoruyla anlatmak (motorlar ağır ve hafif diye ayrılır, yön anlatmaz); `bTickPhysicsAsync` ayarlarının değiştirilmesi (fizik zaten sabit 120 adımda).
 MAY'in freni ve sürüşü değiştirilmedi.
 
-## Geçen araçlar (29 Aralık 2026 05:25, oyunda DENENMEDİ)
+## Geçen araçlar (29 Aralık 2026 05:25, oyunda GÖRÜLDÜ: ge2)
 Far, stop ve ön sinyalin camı parlar (`M_FL_Lamba`), dönüşe 45 m kala sinyal verilir (dakikada 85), arkada sinyal kırmızıdır (1960'ların Amerikan arabası). Geçen kamyonet Motor Pool 08'in parçalarından kurulur, kapısında numara yoktur, tekeri döner. Park eden arabalar bekler: eldeki sedan ve steyşın modelleri standardın altında, iyi model yapılmadan konmaz.
+
+## Motosiklet (29 Aralık 2026 07:53, oyunda GÖRÜLDÜ: mt4)
+Çiftlikten limana 0 çarpmayla gitti. Takılmanın sebebi binince yüksekliğin sıfırlanmasıydı.

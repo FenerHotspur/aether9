@@ -17,3 +17,6 @@ Bir eşya ancak şunların hepsi varsa geçer:
 | Telefon | montaj salonu masaları | kutudan |
 | Kumbaralı telefon | lokanta | bakılacak |
 | Evi'nin ölçü aleti, uçları, kutusu, kaydedicisi, arabası, masası | BAY 3 | resimden yapıldı, pişiyor, oyunda denenmedi |
+| Takım dolabı, alet panosu, tezgâh, mengene, V8 bloku ve ayağı, variller ve pompaları, kompresör, yedek parça rafı | Walt'ın garajı | sahibin 03, 04, 05 numaralı resimlerinden yapıldı, oyunda GÖRÜLDÜ (hg2, 29 Aralık 09:33); çekmece ve mengene kolu oyunda denenecek (hg3) |
+| Tulumba, su kovası, yem kovası, posta kutuları | Earl'ün çiftliği, Walt, oyuncunun evi | resimden, oyunda GÖRÜLDÜ (cva, pkd) |
+| Ekmek kutusu | oyuncunun mutfağı | kapağıyla GÖRÜLDÜ (ye7); açılması denenmedi |

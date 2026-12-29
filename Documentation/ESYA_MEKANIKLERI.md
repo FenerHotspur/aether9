@@ -49,3 +49,5 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Bisikletin zili | H / Y: iki kez çınlar | - | kodda, denenmedi |
 | İşbaşı saati, kart, yük kâğıdı, eldiven, baret, Earl'ün dolabı | Kart yarığa girer, kol iner, damga vurur; pano göze kalkar okunur; eldiven alınır | - | kodda, denenmedi |
 | **Elde tutulan eşya, Dünya haritası (`AA9Loose`):** top, domates, tabak, çatal, konserve, tuzluk, çekiç, odun | Bakıp basınca alınır; bir daha basınca bırakılır, el savruluyorsa fırlar; basılı tutunca göze yaklaşır ve bakış onu çevirir; öteki el kapı ve çekmece açar | kütleye göre ağırlaşan yay, kendi malzemesinin gerçek kaydı, altındaki yüzeye düşen gölge, kayıtta kalan yer | kodda, denenmedi |
+| Posta kutuları (Earl, Walt, ev) | E kapağı açar, mektup okunur; bayrak ayrı. Ağır araç çarpınca direğiyle devrilir, sahibi ertesi gün doğrultur | - | GÖRÜLDÜ; ertesi gün doğrulma denenmedi |
+| Tulumba, kova, bostan | Üçüncü çekişte su gelir, kova dolar, sıra sulanınca toprak koyulaşır | - | tulumba GÖRÜLDÜ; koyulaşma hâlâ zayıf, düzeltiliyor |
