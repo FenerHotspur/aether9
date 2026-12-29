@@ -41,8 +41,8 @@ namespace
 	// Ölçüler eski oyundaki modellerin ölçüleridir (A9ExpeditionMoto.cpp, A9ExpeditionBike.cpp).
 	const FVector Yoke(-0.2949, 0.0, 0.8591), SteerAxis(-0.4915, 0.0, 0.8709), FrontAxle(0.0, 0.0, 0.3365), RearAxle(-1.63, 0.0, 0.323), Swing(-1.277, 0.0, 0.338), KickAt(-1.0534, -0.135, 0.2973), StandAt(-0.6385, 0.13, 0.1758);
 	const FVector Speedo(-0.6123, 0.0, 1.0002), Grips(-0.5462, 0.4239, 1.0727), LampAt(-0.2283, 0.0, 0.948), Rider(-1.10, 0.0, 1.47);
-	const FVector Pivot(-0.196, 0.0, 0.70), HeadAxis(-0.342, 0.0, 0.940), HubF(0.0, 0.0, A9Bike::WheelR), HubR(-A9Bike::Base, 0.0, A9Bike::WheelR), CrankAt(-0.68, 0.0, 0.29), DialAt(-0.146, 0.034, 1.168), GripAt(-0.235, 0.0, 1.125), Cyclist(-0.74, 0.0, 1.56);
-	constexpr double SpeedoTilt = -57.8, DialTilt = -48.0, GripOut = 0.300, PedalR = 0.170, PedalOut = 0.135;
+	const FVector Pivot(-0.196, 0.0, 0.70), HeadAxis(-0.342, 0.0, 0.940), HubF(0.0, 0.0, A9Bike::WheelR), HubR(-A9Bike::Base, 0.0, A9Bike::WheelR), CrankAt(-0.68, 0.0, 0.29), DialAt(-0.146, 0.034, 1.168), GripAt(-0.257, 0.0, 1.122), Cyclist(-0.74, 0.0, 1.56);
+	constexpr double SpeedoTilt = -57.8, DialTilt = -48.0, GripOut = 0.315, PedalR = 0.170, PedalOut = 0.135;
 	constexpr float Catch = 1.30f, MotorAt[4] = { 850.f, 1700.f, 2900.f, 4500.f };
 	enum { MFrame, MFork, MSlider, MFront, MSwing, MBack, MKick, MStand, MNeedle };
 	enum { BFrame, BFork, BFront, BBack, BCrank, BPedalL, BPedalR, BNeedle };
@@ -58,10 +58,10 @@ namespace
 		P.Oppose = 27.f;
 		return P;
 	}
-	/** Elin duruşu: Y gidonun dışa bakan ekseni, X koldan gelen yönün ona dik payı, Z el sırtı. */
+	/** Elin duruşu: Y gidonun dışa bakan ekseni, X koldan gelen yönün ona dik payı, Z el sırtı. Avuç sapı biraz çapraz tutar: dörtte bir payla ön kola döner (dirsekler dışarıdayken bilek 47 derece kırılıyordu, şimdi 16; Tools/a9_el_tutus.py ile çizildi, sahip 29 Aralık 03:32). */
 	FQuat GripFrame(const FVector& Bar, const FVector& From, bool bLeft)
 	{
-		const FVector X = (From - Bar * FVector::DotProduct(From, Bar)).GetSafeNormal(), Y = bLeft ? -Bar : Bar;
+		const FVector Flat = (From - Bar * FVector::DotProduct(From, Bar)).GetSafeNormal(), X = (Flat + (From - Flat) * 0.25).GetSafeNormal(), Side = bLeft ? -Bar : Bar, Y = (Side - X * FVector::DotProduct(X, Side)).GetSafeNormal();
 		return FQuat(FMatrix(X, Y, FVector::CrossProduct(X, Y), FVector::ZeroVector));
 	}
 }
@@ -579,7 +579,7 @@ void AA9TwoWheel::Hands(float Brake)
 			Q = GripFrame(Bar, From, s == 1); if (bMotor && !s) { Q = FQuat(Bar, -0.42 * Gas) * Q; }      // sağ bilek gazı açınca aşağı düşer
 			Cuff = Grip - Q.RotateVector(HoldAt);
 			const FVector Way = Cuff - Shoulder; const double Far = FMath::Clamp(Way.Size(), 8.0, UpperArm + ForeArm - 0.4); const FVector U = Way.GetSafeNormal();
-			const double Along = (UpperArm * UpperArm - ForeArm * ForeArm + Far * Far) / (2.0 * Far), Out = FMath::Sqrt(FMath::Max(UpperArm * UpperArm - Along * Along, 0.0)); const FVector Drop(-0.2, 0.42 * S, -1.0);
+			const double Along = (UpperArm * UpperArm - ForeArm * ForeArm + Far * Far) / (2.0 * Far), Out = FMath::Sqrt(FMath::Max(UpperArm * UpperArm - Along * Along, 0.0)); const FVector Drop(-0.35, -0.30 * S, -1.0);      // geriye kıvrık gidonda dirsek gövdeye yakın durur
 			Elbow = Shoulder + U * Along + (Drop - U * FVector::DotProduct(Drop, U)).GetSafeNormal() * Out; From = (Cuff - Elbow).GetSafeNormal();
 		}
 		Hand[s]->SetRelativeTransform(FTransform(Q, Cuff));
