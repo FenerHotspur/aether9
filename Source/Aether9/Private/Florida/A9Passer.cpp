@@ -4,12 +4,15 @@
 #include "Components/BoxComponent.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Florida/A9Birds.h"
 #include "Florida/A9Car.h"
 #include "Florida/A9Ears.h"
+#include "Florida/A9Sky.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundAttenuation.h"
@@ -34,7 +37,7 @@ void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 	FA9RideData R; if (Ride == 8 || Metres.Num() < 2 || !A9Base::RideData(Ride, R)) { Destroy(); return; } UStaticMesh* M = Ride == 0 ? LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Florida/Araclar/SM_FL_Minibus"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (!M) { M = LoadObject<UStaticMesh>(nullptr, *R.Mesh); }
 	if (!M) { UE_LOG(LogA9Pass, Error, TEXT("[A9] EKSIK MODEL: %s"), *R.Mesh); bDone = true; return; }
 	const bool bAgain = Hum != nullptr || Tyre != nullptr; const FVector Stood = GetActorLocation(); const double WasYaw = Yaw; bDone = false; SetActorTickEnabled(true);
-	Skin->SetStaticMesh(M); { const FBox X = M->GetBoundingBox(); const FVector E = X.GetExtent(); Hull->SetBoxExtent(FVector(E.X * 0.97, E.Y * 0.90, FMath::Max(E.Z - 18.0, 20.0))); Hull->SetRelativeLocation(X.GetCenter() + FVector(0, 0, 16.0)); Front = X.Max.X * 0.01; Half = E.Y * 0.01; }
+	Skin->SetStaticMesh(M); { const FBox X = M->GetBoundingBox(); const FVector E = X.GetExtent(); Hull->SetBoxExtent(FVector(E.X * 0.97, E.Y * 0.90, FMath::Max(E.Z - 18.0, 20.0))); Hull->SetRelativeLocation(X.GetCenter() + FVector(0, 0, 16.0)); Front = X.Max.X * 0.01; Back = X.Min.X * 0.01; Half = E.Y * 0.01; }
 	Way = Metres; At = 1; Base = R.Base; Motor = FMath::Clamp(R.Motor, 0, 5); Top = Kmh / 3.6; V = Top * 0.8; const FVector2D D = Way[1] - Way[0]; Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.Y, D.X)); SetActorLocationAndRotation(FVector(Way[0].X * 100.0, Way[0].Y * 100.0, 400.0), FRotator(0.0, Yaw, 0.0)); Z = 400.0;
 	if (bAgain)      // duraktan kalkan araç: olduğu yerden, durduğu yönden, durgun başlar
 	{
@@ -52,7 +55,7 @@ void AA9Passer::Go(int32 Ride, const TArray<FVector2D>& Metres, double Kmh)
 
 void AA9Passer::Tick(float Dt)
 {
-	Super::Tick(Dt); if (Way.Num() < 2) { Destroy(); return; } if (bDone) { SetActorTickEnabled(false); if (Hum) { Hum->FadeOut(0.8f, 0.f); } if (Tyre) { Tyre->FadeOut(0.3f, 0.f); } return; } Dt = FMath::Min(Dt, 0.05f); Age += Dt; HornIn -= Dt;
+	Super::Tick(Dt); if (Way.Num() < 2) { Destroy(); return; } if (bDone) { SetActorTickEnabled(false); Lights(0.0); if (Hum) { Hum->FadeOut(0.8f, 0.f); } if (Tyre) { Tyre->FadeOut(0.3f, 0.f); } return; } Dt = FMath::Min(Dt, 0.05f); Age += Dt; HornIn -= Dt;
 	FVector2D Here = FVector2D(GetActorLocation()) * 0.01; const FVector2D Nose(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
 	while (At < Way.Num() - 1 && FVector2D::Distance(Here, Way[At]) < 5.0 + V * 0.35) { ++At; } const FVector2D To = Way[At] - Here; const double Left = To.Size(); if (At == Way.Num() - 1) { Top = FMath::Min(Top, FMath::Max(FMath::Sqrt(2.0 * 1.3 * FMath::Max(Left - 0.8, 0.0)), 0.5)); if (Left < 1.6) { bDone = true; UE_LOG(LogA9Pass, Display, TEXT("[A9] GECEN evine vardi")); return; } }
 	const double Err = FMath::FindDeltaAngleDegrees(Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
@@ -77,8 +80,28 @@ void AA9Passer::Tick(float Dt)
 	const double F = Floor(Here, Z), B = Floor(Here - Dir * Base, Z); Z = bSet ? FMath::FInterpTo(Z, F, static_cast<double>(Dt), 16.0) : F; bSet = true;
 	Tilt = FMath::FInterpTo(Tilt, FMath::RadiansToDegrees(FMath::Atan2(F - B, Base * 100.0)), static_cast<double>(Dt), 10.0); Nod = FMath::FInterpTo(Nod, Acc * 0.55, static_cast<double>(Dt), 4.0); Lean = FMath::FInterpTo(Lean, FMath::DegreesToRadians(Turn) * V * 0.45, static_cast<double>(Dt), 4.0);
 	const double Hum_ = V * 0.05 * FMath::Sin(Age * 23.0) + V * 0.03 * FMath::Sin(Age * 14.3 + 1.0); SetActorLocationAndRotation(FVector(Here.X * 100.0, Here.Y * 100.0, Z + Hum_ * 0.4), FRotator(Tilt + Nod, Yaw, -Lean), false, nullptr, ETeleportType::TeleportPhysics);
+	Lights(Acc);
 	if (Hum) { Hum->SetVolumeMultiplier(0.35f + 0.35f * static_cast<float>(FMath::Clamp(Acc / 1.5, 0.0, 1.0)) + 0.012f * static_cast<float>(V)); Hum->SetPitchMultiplier(0.62f + 0.034f * static_cast<float>(V)); }
 	if (Tyre) { Tyre->SetVolumeMultiplier(0.02f + 0.045f * static_cast<float>(V)); Tyre->SetPitchMultiplier(0.75f + 0.022f * static_cast<float>(V)); }
+}
+
+void AA9Passer::Lights(double Acc)
+{
+	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Night = Sky ? FMath::Clamp(static_cast<float>(1.0 - (Sky->SunHeight() + 2.0) / 10.0), 0.f, 1.f) : 0.f; const bool bOn = Night > 0.25f;
+	if (bOn && !Head.Num())
+	{
+		for (int32 i = 0; i < 2; ++i)
+		{
+			const double S = i ? 1.0 : -1.0; USpotLightComponent* L = NewObject<USpotLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocationAndRotation(FVector(Front * 100.0 + 4.0, S * Half * 74.0, 72.0), FRotator(-3.0, S * 1.5, 0.0));
+			L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(9000.f); L->SetInnerConeAngle(9.f); L->SetOuterConeAngle(30.f); L->SetLightColor(FLinearColor(1.f, 0.84f, 0.60f)); L->SetCastShadows(false); L->SetVolumetricScatteringIntensity(0.f); L->RegisterComponent(); Head.Add(L);
+			UPointLightComponent* R = NewObject<UPointLightComponent>(this); R->SetMobility(EComponentMobility::Movable); R->SetupAttachment(Skin); R->SetRelativeLocation(FVector(Back * 100.0 - 14.0, S * Half * 78.0, 78.0));
+			R->SetIntensityUnits(ELightUnits::Candelas); R->SetIntensity(0.f); R->SetAttenuationRadius(420.f); R->SetLightColor(FLinearColor(1.f, 0.045f, 0.02f)); R->SetCastShadows(false); R->RegisterComponent(); Rear.Add(R);
+		}
+	}
+	// 1960'ların mühürlü farı kısa huzmede 20 bin kandeladır; gece pozlamasıyla aynı oranda büyür (A9MotorPool08::Lamps). Kuyruk lambası 2, stop 80 kandela.
+	const float Gain = FMath::Pow(230.f, Night);
+	for (USpotLightComponent* L : Head) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(20000.f * Gain); } }
+	for (UPointLightComponent* R : Rear) { if (R->IsVisible() != bOn) { R->SetVisibility(bOn); } if (bOn) { R->SetIntensity((Acc < -0.35 || V < 0.05 ? 80.f : 8.f) * Gain); } }
 }
 
 // a9.Gecen dur|karsi <ileride m> [arac] | temizle      Sınama: bisikletin önüne duran ya da üstüne gelen araç.

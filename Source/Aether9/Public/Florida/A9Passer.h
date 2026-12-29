@@ -28,4 +28,6 @@ private:
 	UPROPERTY() TObjectPtr<UAudioComponent> Hum;
 	UPROPERTY() TObjectPtr<UAudioComponent> Tyre;
 	int32 Motor = 0;
+	/** Karanlıkta herkes farını yakar; fren yapınca arkadaki kırmızı parlar (sahip, 28 Aralık: far, stop). */
+	void Lights(double Acc); UPROPERTY() TArray<TObjectPtr<class USpotLightComponent>> Head; UPROPERTY() TArray<TObjectPtr<class UPointLightComponent>> Rear; double Back = -3.0;
 };
