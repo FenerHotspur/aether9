@@ -54,3 +54,7 @@ PDF: `El_Kitaplari/Aether9_UE5_MetaHuman_AAA_Animation_Research.pdf`. İddialar 
 - **Game Animation Sample:** sahip izin verdi ve indi (29 Aralık 03:56, `F:\Aether9_Hareket`). **İzin ister:** KawaiiPhysics (MIT; dış eklenti).
 - Raporun "0,935 ölçekli iki aşamalı aktarma" düzeltmesi 5.7'nin özel MetaHuman'ı içindir; el kemikleri bozulursa ilk bakılacak yer.
 
+## Eddie konuşuyor (29 Aralık 2026 05:35, oyunda DENENMEDİ)
+Yanına gelene kendisi selam verir, sonra E ile sorulur; görev konuşurken susar. Sekiz söz; seçim saate, yağmura, sıcaklığa ve oyuncunun görevde yaptığına bakar (dört numara kurtuldu mu, yandı mı). En uzun süredir söylenmeyen seçilir.
+Ağız, sözün kendi sesinden çıkarılır (`Tools/a9_agiz.py`): saniyede 50 kare, açıklık = 250-3500 Hz gücü, genişlik = 1700-3200 / 300-800 Hz oranı. Bu gerçek ses-biçim (viseme) çözümü değildir: dudak kapanışları (m, b, p) yalnız gücün düşmesinden okunur. Sınama: `a9.Insan konus EdYandi`.
+Pantolon düz iş kesimi, yaka ucu sivri oldu (05:22, Blender ön izlemesi; oyunda bakılacak).

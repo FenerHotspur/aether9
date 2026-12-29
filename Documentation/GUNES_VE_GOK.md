@@ -25,3 +25,6 @@ Sahibin sözü, 27 Aralık 2026 18:38: "Half-Life Alyx seviyesi grafik, mekanik 
 ## Yaz sağanağı (29 Aralık 2026, Ada; sahip 04:45 "yeni şehri mükemmel hale getir")
 Haziran-eylül, çift günler, ikindi (15.1-16.6 arası başlar, 33-51 dakika sürer); 16 Temmuz açıktır. Bulut 54 dakikada toplanır, ışık onda bire iner, yağar, yer ıslanır, güneşte yaklaşık 35 dakikada kurur. Kod: `A9SkyState.h StormAt`, `AA9Sky::Weather`; yüzey: `a9_fl_gokhlsl.py YUZ` (bl2.w ıslaklık, yz.w yağış, ga.w çatı altındaki kuru yarıçap).
 KABUL: gün aşırı düzen kıyı Florida'sının olağan yazıdır; 1969'un o günlerinin ölçülmüş hava kaydı DEĞİLDİR ve öyle sunulmaz. Eksik: gök gürültüsü ve şimşek, kendi yağmur sesi (şimdilik eski üssün çelik güverte yağmuru), silecekler. Yalnız malzemesi yeniden kurulan yüzeyler ıslanır.
+
+## Şimşek (29 Aralık 2026 05:28, oyunda DENENMEDİ)
+Sağanak bulutu toplanınca 16-48 saniyede bir, 2,5-9 km uzakta. Bulut ve yer bir an aydınlanır (iki darbe, 0,16 sn arayla), gürültü uzaklık / 343 m/s sonra gelir. Ses gerçek kayıttır (ABD Ulusal Parklar Servisi). Yakına düşmez: eldeki kayıtlar uzak göktür. KABUL: darbe süresi ve parlaklığı, ölçülmüş değer değildir. Sınama: `a9.Hava simsek 2500`.
