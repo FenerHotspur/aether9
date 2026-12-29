@@ -39,9 +39,16 @@ namespace
 {
 	int32 GA9PadEvents = 0;
 
+	// Test penceresi arkada kalinca klavye odagi bosalir ve basilan tus hicbir yere gitmez (is2 ve cv5, 29 Aralik 03:22). Yalniz bos odak doldurulur: acik menunun odagina dokunulmaz.
+	void KeepFocus()
+	{
+		if (!FSlateApplication::Get().GetUserFocusedWidget(0).IsValid()) { FSlateApplication::Get().SetAllUserFocusToGameViewport(); UE_LOG(LogA9Pad, Display, TEXT("[A9] PAD: odak bostu, oyuna verildi")); }
+	}
+
 	void SendAnalog(const FKey& Key, float Value)
 	{
 		if (!FSlateApplication::IsInitialized()) { return; }
+		KeepFocus();
 		const FAnalogInputEvent E(Key, FModifierKeysState(), 0, false, 0, 0, Value);
 		FSlateApplication::Get().ProcessAnalogInputEvent(E);
 		++GA9PadEvents;
@@ -50,6 +57,7 @@ namespace
 	void SendKey(const FKey& Key, bool bDown)
 	{
 		if (!FSlateApplication::IsInitialized()) { return; }
+		KeepFocus();
 		const FKeyEvent E(Key, FModifierKeysState(), 0, false, 0, 0);
 		if (bDown) { FSlateApplication::Get().ProcessKeyDownEvent(E); }
 		else { FSlateApplication::Get().ProcessKeyUpEvent(E); }

@@ -207,6 +207,7 @@ void AA9Walker::Settle()
 
 void AA9Walker::Use()
 {
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] KULLAN: oturus %d, ev parcasi %d, bakilan %s"), Seat, Home.IsValid() ? HomePart : -1, Look.IsValid() ? *Look->GetName() : TEXT("-"));
 	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
 	else if (AA9Loose* L = Cast<AA9Loose>(Look.Get())) { if (!InHand.IsValid()) { InHand = L; Press = -1.f; L->Grab(Eye->GetComponentLocation(), GetControlRotation()); } }
