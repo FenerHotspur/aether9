@@ -13,4 +13,7 @@ def _():
         b=x.get_bounds();s=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R.setdefault('kutu',{})[ad]=[round(v,2) for v in(b.box_extent.x,b.box_extent.y,b.box_extent.z)]+[s.get_simple_collision_count(x),s.get_convex_collision_count(x)]
         if kati and s.get_simple_collision_count(x)+s.get_convex_collision_count(x)==0: s.add_simple_collisions(x,unreal.ScriptCollisionShapeType.CAPSULE);R['hata'].append('UCX gelmedi, kapsul kondu')
         eal.save_loaded_asset(x,False)
+@adim('Yeni sozler')
+def _():
+    for ad in('SW_AK_Soz_EarlMotor',): w=iceri(KF+'AgirKurtarma/gorev/ses/'+ad+'.wav','AgirKurtarma/Ses',ad);eal.save_loaded_asset(w,False);R.setdefault('ses',[]).append(ad)
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

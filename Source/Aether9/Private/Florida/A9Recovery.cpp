@@ -237,6 +237,7 @@ void UA9Recovery::Start(EA9Haul First, double Hour)
 	if (AA9Sky* S = AA9Sky::Get(GetWorld())) { S->Year = 1969; S->Month = 7; S->Day = 14; S->Hour = Hour; S->Pass(0.0); }      // sabahın ilk işi: güneş yeni doğmuş
 	UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV basladi: Agir Kurtarma, %s"), A9Haul::Names[static_cast<int32>(First)]);
 }
+static TAutoConsoleVariable<int32> CVarEarlMotor(TEXT("a9.EarlMotor"), 1, TEXT("1: Earl limana motosikletle iner (sahip, 29 Aralik 01:46); 0: bisikletle"));
 static TAutoConsoleVariable<int32> CVarBoy(TEXT("a9.Gazeteci"), 1, TEXT("1: Agir Kurtarma safakta gazeteci cocukla acilir; 0: Earl'un yatagindan"));
 void UA9Recovery::Begin(bool bFromBoy)
 {
@@ -306,14 +307,14 @@ void UA9Recovery::Dawn_(float Dt)
 	if (Sub == 0)
 	{
 		const FVector B = H->BikeAt().GetLocation() * 0.01; const double Z = Ground(B.X, B.Y); if (In < 1.f || Z < -9.0e5) { return; }
-		if (!Bike) { FTransform T = H->BikeAt(); T.SetLocation(FVector(B.X * 100.0, B.Y * 100.0, Z + 4.0)); Bike = GetWorld()->SpawnActorDeferred<AA9TwoWheel>(AA9TwoWheel::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); if (Bike) { Bike->bMotor = false; UGameplayStatics::FinishSpawningActor(Bike, T); } }
+		if (!Bike) { FTransform T = H->BikeAt(); T.SetLocation(FVector(B.X * 100.0, B.Y * 100.0, Z + 4.0)); Bike = GetWorld()->SpawnActorDeferred<AA9TwoWheel>(AA9TwoWheel::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); if (Bike) { Bike->bMotor = CVarEarlMotor.GetValueOnGameThread() > 0; UGameplayStatics::FinishSpawningActor(Bike, T); } }
 		FVector Foot, Head; H->Morning(Foot, Head, Me); Stand(Foot, H->BedYaw(), -14.0); if (AA9Walker* W = Person(true)) { W->Wake(Head, static_cast<float>(H->GetActorRotation().Yaw + 90.0), 34.f); } H->Ring(true); Card(TEXT("Earl"), TEXT("A SMALL FARM, PORT HALCYON    14 JULY 1969"), TEXT("Get up. The crane on the quay needs you at eight. The tomatoes need you now.")); Sub = 1; In = 0.f; HintIn = 0.f; Told = 0; return;
 	}
 	for (int32 k = 0; k < UE_ARRAY_COUNT(A9Dawn::Lines); ++k) { if ((H->Did() & A9Dawn::Lines[k].Bit) && !(Told & (1 << k))) { Told |= 1 << k; Say(A9Dawn::Lines[k].Id); HintIn = 0.f; } }      // söz işten sonra gelir, işi istemez
 	const bool bOn = Bike && Me == Bike; const FVector At = Me->GetActorLocation() * 0.01; const double Far = FVector2D::Distance(FVector2D(At), FVector2D(A9Dawn::Rack));
 	if (!bSet && Far < 520.0) { Site(); }
 	if (bOn) { Rode += Dt; }
-	if (Sub == 1) { if (bOn || Far < 330.0) { Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklette, isler %u"), H->Did()); } else { Hint(Dt, 170.f, TEXT("EarlBisiklet")); } return; }
+	if (Sub == 1) { if (bOn || Far < 330.0) { Sub = 2; In = 0.f; UE_LOG(LogA9Haul, Display, TEXT("[A9] GOREV sabah: bisiklette, isler %u"), H->Did()); } else { Hint(Dt, 170.f, Bike && Bike->bMotor ? TEXT("EarlMotor") : TEXT("EarlBisiklet")); } return; }
 	if (Sub == 2)
 	{
 		// Yoldan geçenler: gece balığından dönen komşu (sahilden eve, kamyonetle) ve fidelikten portakal almaya giden minibüs. İkisi de kendi evinin ağzında durur ve orada kalır.

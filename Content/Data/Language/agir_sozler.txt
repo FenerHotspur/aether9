@@ -101,6 +101,7 @@ EarlTavuk|Earl|Ladies. One at a time. Nobody listens to me before seven.|De dame
 EarlBostan|Earl|Tomatoes. Do not do anything until I am back.|Tomater. Lad være med at gøre noget, før jeg er tilbage.|Domatesler. Ben dönene kadar bir şey yapmayın.
 EarlGazete|Earl|Rain on Tuesday. Rocket on Wednesday. I know which one the corn is reading about.|Regn tirsdag. Raket onsdag. Jeg ved godt, hvad majsen læser om.|Salı yağmur. Çarşamba roket. Mısırın hangisini okuduğunu biliyorum.
 EarlBisiklet|Earl|Gus wants me at eight. The bicycle does not ride itself. I have asked.|Gus vil have mig klokken otte. Cyklen kører ikke af sig selv. Jeg har spurgt.|Gus beni sekizde bekliyor. Bisiklet kendi kendine gitmiyor. Sordum.
+EarlMotor|Earl|Gus wants me at eight. She starts on the second kick. Never the first. It is a matter of principle.|Gus vil have mig klokken otte. Hun starter på andet spark. Aldrig det første. Det er en principsag.|Gus beni sekizde bekliyor. İkinci tekmede çalışır. Birincide asla. Prensip meselesi.
 EarlYol|Earl|There she is. Tallest thing on the coast, and they let a farmer drive it.|Der er hun. Det højeste på hele kysten, og de lader en landmand køre den.|İşte orada. Kıyının en uzun şeyi, onu da bir çiftçiye veriyorlar.
 EarlPark|Earl|Stay. Good girl.|Bliv. Dygtig pige.|Dur orada. Aferin kızıma.
 EarlKilit|Earl|Lock it, Earl. It is a harbor, not a church.|Lås den, Earl. Det er en havn, ikke en kirke.|Kilitle, Earl. Burası liman, kilise değil.
