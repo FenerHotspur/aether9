@@ -7,11 +7,12 @@ T_='/home/claude/aether9/Kaynak_Varliklar/Florida/Tamirhane/sahip/'
 z1=z_[:i].replace("'Florida/Benzinci/').replace(","'Florida/AgirGaraj/').replace(",1).replace('T_BZ_','T_HG_').replace("cv2.imread(KS+'05_beton_yagli.jpg')","cv2.imread('%s06_beton_yagli.jpg')"%T_)
 z1=z1.replace("yz('y_lift'","TK_=1;yz('y_lift'").replace("'STAND CLEAR OF LIFT'","'LOOK BEHIND YOU. THEN LOOK AGAIN'").replace("'CASH IS BEST. GOATS CONSIDERED'","'WE TOW ANYTHING. ONCE.'").replace("'Where is it, Ray?'","'Eddie. Bring it back.'").replace("(11,8,'YOU ARE HERE')","(-880,-1030,'YOU ARE HERE')")
 z1=z1.replace("'CREDIT'","'TOWED'").replace("""(('J. Reed, 10 gal.','3.39'),('Pad crew bus','on the Pad'),('Lady with goat','goat paid'),('Preacher, tires','has faith'),('Ray (me)','no'))""","""(('Mon. school bus','no kids'),('Tue. boat. yes','a boat'),('Wed. Eddie','again'),('Thu. nobody','suspicious'),('Fri. Eddie','?'))""").replace("(('siva',","(('siva',")
-z1=z1.replace("cv2.imwrite(K+'T_HG_Esya.png'","KUSAK_();TEL_DOKU('27');cv2.imwrite(K+'T_HG_Esya.png'")
+z1=z1.replace("cv2.imwrite(K+'T_HG_Esya.png'","KUSAK_();TEL_DOKU('27');exec(E9_[i9:e9]);ESYA_DOKU();cv2.imwrite(K+'T_HG_Esya.png'")
 exec(open('/home/claude/aether9/Tools/a9_telefon.py',encoding='utf-8').read())
 def KUSAK_():      # turkuaz alt kuşak: aynı blok duvar, boyalı; dokuda boş duran ilk kare
     w=396;x,y=1100,2540      # yazarkasa resminin yeri: garajda kasa yok
     x0,y0,ww,hh=Y['blok'];t=cv2.resize(A[y0:y0+hh,x0:x0+ww,:3].astype('f'),(w,w),interpolation=cv2.INTER_AREA);m=(gr(w,w,14)+.5*gr(w,w,3)>2.2)[...,None];t=np.where(m,t*.94,t*np.float32((.78,.80,.54)));koy('blokt',x,y,t,140);KB[y:y+w,x:x+w]=cv2.resize(KB[y0:y0+hh,x0:x0+ww],(w,w),interpolation=cv2.INTER_AREA)
+E9_=open('/home/claude/aether9/Tools/a9_hg_esya.py',encoding='utf-8').read();e9=E9_.index('# ---- takım dolabı');i9=E9_.index('TK3,TK4,TK5=')      # eşyaların dokusu z1'in içinde (ESYA_DOKU), gövdeleri tezgâh sırasında
 exec(z1)
 OX0,OX1,OY0,OY1,OZ=-8.,-3.8,-8.,-2.6,2.9;GX0,GX1,GY0,GY1,GZ=-3.6,8.,-8.,8.,5.4;GD=((-2.9,1.5),(3.1,7.5));DZ=4.4
 KA=(-5.0,-4.05);PV=(-7.55,-5.35);PS=(-6.9,-4.6);GK=(-3.72,-2.82);IP=(-7.1,-4.5);WZ0,WZ1,KH=.95,2.35,2.12
@@ -105,10 +106,7 @@ for g_,x in((0,1.86),(1,2.74)): tor((x,KY+.16,DZ+.42),(1,0,0),[(-.02,0),(-.0199,
 # çatı vinci: kiriş boyunca raylı zincir vinç; kancası Dört'ün boş gözünde asılı
 ku((5.3,1.2,GZ-.42),(.12,9.2,.20),'sari',olc=1.);ku((5.3,2.6,GZ-.66),(.30,.46,.28),'kirmizi',pah=.03);boru([(5.3,2.6,GZ-.80),(5.3,2.6,2.55)],.012,'galvaniz',6);tor((5.3,2.6,2.55),(0,0,-1),[(0,.03),(.02,.055),(.13,.055),(.15,.02)],'sari',14);boru([(5.3,2.6,2.40),(5.3,2.6,2.32),(5.36,2.6,2.27),(5.37,2.6,2.20),(5.31,2.6,2.15),(5.24,2.6,2.18),(5.235,2.6,2.23)],.016,'siyah',8)
 # arka duvar: uzun tezgâh, mengene, alet panosu, motor bloku ayaklıkta
-i0=z_.index('BY=GY1-.36');exec(z_[i0:z_.index('# lastikler: sağ duvarda')].replace('TX_,TY_=3.15,3.4','TX_,TY_=2.2,5.6'))
-def blok():      # resim 04: ayaklıkta V8 bloku
-    for s in(-1,1): n=len(V);ku((0,s*.13,.86),(.56,.20,.26),'kursun',don(s*.0),pah=.012);[tor((-.21+.14*i,s*.20,.98),(0,s*.7,.7),[(0,.05),(.004,.05),(.0041,.042,'yag'),(-.06,.040,'yag'),(-.0601,0,'yag')],'celik',14) for i in range(4)]
-    ku((0,0,.74),(.52,.24,.16),'kursun',pah=.01);boru([(.30,0,.84),(.42,0,.84),(.42,0,.10)],.035,'kirmizi',8);boru([(.42,-.34,.07),(.42,.34,.07)],.03,'kirmizi',8);boru([(.42,0,.07),(-.38,0,.07)],.03,'kirmizi',8);[tor((x,y,.035),(0,1,0),[(-.015,0),(-.0149,.035),(.015,.035),(.0151,0)],'siyah',12) for x,y in((.42,-.34),(.42,.34),(-.38,0))]
+exec(E9_[e9:]);ESYA_YERI()
 yer(blok,.6,6.3,0.,-.5)
 # sağ duvar: büyük kamyon lastikleri; zincir askısı ve kızak
 def lst(x,y,z,n,r=.52,g=.27): tor(np.array((x,y,z))-np.array(n)*g/2,n,[(.03,.26),(0.,.31),(.0,r-.07),(.05,r-.012),(.07,r,'dis'),(g-.07,r,'dis'),(g-.05,r-.012),(g,r-.07),(g,.31),(g-.03,.26),(.03,.26)],'lastik',30)
@@ -120,9 +118,8 @@ for k in range(6):      # asılı zincirler ve kancalar
     y=3.8+.42*k;tor((GX1-.055,y,2.05),(-1,0,0),[(0,.012),(.12,.012),(.13,.022),(.14,0)],'siyah',8);H=.75+.12*(k%3)
     for s in(-1,1):
         for j in range(int(H/.055)): z=2.02-.055*j;n=len(V);tor((GX1-.13+.004*(j%2),y+s*(.03+.05*math.sin(j/(H/.055)*math.pi)),z),((1,0,0) if j%2 else (0,1,0)),[(-.007,.020),(.007,.020),(.007,.030),(-.007,.030),(-.007,.020)],'celik' if k%2 else 'kursun',8)
-i0=z_.index("def varil(x,y,ad)");exec(z_[i0:z_.index("yer(kmp,6.4,4.6,0.,.0)")])
-varil(GX0+.42,3.2,'mavi');varil(GX0+.46,3.95,'kirmizi');varil(GX0+1.10,3.55,'kursun');tor((GX0+.42,3.2,.885),(0,0,1),[(0,.02),(.30,.02),(.31,.035),(.36,.035),(.37,0)],'celik',10);boru([(GX0+.42,3.2,1.20),(GX0+.62,3.2,1.24),(GX0+.72,3.2,1.12)],.014,'celik',7);yer(kmp,GX0+.55,6.6,0.,math.pi/2)
-i0=z_.index("def pr_():");exec(z_[i0:z_.index("def varil(x,y,ad)")].replace('cevir(pr_,GX0+.26,4.4,math.pi/2)','cevir(pr_,GX0+.26,.1,math.pi/2)'))
+varil(GX0+.42,3.10,'mavi',True,.3);varil(GX0+.46,3.80,'kirmizi',True,1.1);varil(GX0+1.12,3.48,'kursun',False,2.);yer(kmp,GX0+.62,6.55,0.,math.pi/2)
+cevir(raf9,GX0+.26,.1,math.pi/2)
 i0=z_.index("tor((GX0+.02,-4.9,2.35)");exec(z_[i0:z_.index("res('y_sigara'")].replace('-4.9','5.2').replace('-5.07','5.03').replace('-5.09','5.01').replace('-5.05','5.05').replace('-5.0,','5.1,'))
 res('y_sigara',(GX0+.006,-7.45,1.75),(0,-1,0),(0,0,1),.62,.124);tor((GX0+.14,-7.45,.70),(0,0,1),[(0,0),(.001,.075),(.46,.075),(.50,.04),(.54,.02),(.541,0)],'kirmizi',16);res('y_lift',(2.3,GY0+.006,2.55),(-1,0,0),(0,0,1),1.0,.20)
 # Dört'ün boş gözü: yağ tavası, takozlar, sürünme tahtası; söktüğü eski su hortumu ve boş antifriz tenekesi (arızanın sebebi burada başlar)
