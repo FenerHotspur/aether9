@@ -23,6 +23,7 @@
 #include "Engine/OverlapResult.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
+#include "Language/A9Language.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "UObject/UObjectHash.h"
 #include "InputCoreTypes.h"
