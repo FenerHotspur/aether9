@@ -97,7 +97,7 @@ void AA9Farmhouse::BeginPlay()
 				for (int32 n = 0; n < 8 && !bSoil && GetWorld()->LineTraceSingleByChannel(Hit, W + FVector(0, 0, 220), W - FVector(0, 0, 300), ECC_Visibility, Q); ++n) { bSoil = Hit.GetComponent() && Hit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape")); if (!bSoil) { Q.AddIgnoredComponent(Hit.GetComponent()); } }
 				if (bSoil) { Soak.Add(FTransform(FQuat(FVector::UpVector, 0.12 * ((k * 5) % 3 - 1)), Hit.ImpactPoint + FVector(0, 0, 20.5), FVector(1.15, 0.62, 1.0))); }
 			}
-			UE_LOG(LogA9Farm, Display, TEXT("[A9] CIFTLIK bostan sirasi %d: %d islak yer"), r, Soak.Num());
+			UE_LOG(LogA9Farm, Display, TEXT("[A9] CIFTLIK bostan sirasi %d: %d islak yer, ilkinin yerel kotu %.1f cm, model %d"), r, Soak.Num(), Soak.Num() ? GetActorTransform().InverseTransformPosition(Soak.Last().GetLocation()).Z : 0.0, Wet && Wet->GetStaticMesh() ? 1 : 0);
 		});
 	}
 	// Yol ağzındaki gazete borusu: kır evine gazete kapıya değil boruya bırakılır. Çekilen gazete gerçekten okunur (Tools/a9_gz_sayfa.py, 14 Temmuz sayısı).
