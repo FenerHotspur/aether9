@@ -5,7 +5,7 @@ _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=ope
 exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_BK_Kol'))
 exec(compile(open(P+'Tools/a9_arac_malzeme.py',encoding='utf-8').read(),'a9_arac_malzeme','exec'),globals())
 KB_='Bisiklet';S=unreal.MaterialSamplerType;SM=unreal.MaterialShadingModel;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;TC=unreal.TextureCompressionSettings;MA={}
-TEN=(.355,.141,.095)      # el dokusunun düz teni, doğrusal: 161, 105, 86
+TEN=(.418,.234,.160)      # el dokusunun düz teni, doğrusal
 @adim('Dokular')
 def _():
     for ad in('T_BK_El_BC','T_BK_El_N'):
@@ -19,12 +19,12 @@ def _():
     m=MatF('M_BK_El',KB_,blend_mode=unreal.BlendMode.BLEND_MASKED,shading_model=SM.MSM_PREINTEGRATED_SKIN,used_with_skeletal_mesh=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');cv=m.n('CameraVectorWS')
     b=m.n('VectorParameter',parameter_name='Bilek',default_value=unreal.LinearColor(0,0,0,0));y=m.n('VectorParameter',parameter_name='Yon',default_value=unreal.LinearColor(0,0,0,0));m.cik(m.h('return dot(wp-b,y)+4.5;',F1,wp=wp,b=b,y=y),'MP_OPACITY_MASK')
     t=m.n('TextureSample',texture=MA['T_BK_El_BC'],sampler_type=S.SAMPLERTYPE_COLOR);n=m.n('TextureSample',texture=MA['T_BK_El_N'],sampler_type=S.SAMPLERTYPE_NORMAL);m.cik(n,'MP_NORMAL','RGB');c=m.h('return t.rgb;',t=(t,'RGB'))
-    m.cik(m.n('Constant',r=.52),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.36),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return c*float3(.80,.34,.24);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.5),'MP_OPACITY');isikla(m,c,wp,cam,nw,yan=YAN,cv=cv);m.bit();eal.save_loaded_asset(m.m,False);MA['El']=m.m
+    m.cik(m.n('Constant',r=.52),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.36),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return c*float3(.80,.42,.31);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.5),'MP_OPACITY');isikla(m,c,wp,cam,nw,yan=YAN,cv=cv);m.bit();eal.save_loaded_asset(m.m,False);MA['El']=m.m
     # kol teni: aynı renk, hafif leke ve gözenek
     m=MatF('M_BK_Ten',KB_,shading_model=SM.MSM_PREINTEGRATED_SKIN);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');cv=m.n('CameraVectorWS');uv=m.n('TextureCoordinate');vc=m.n('VertexColor')
     d=m.n('TextureSample',texture=INCE_,sampler_type=ALIN);u=m.h('return uv*float2(.9,2.);',unreal.CustomMaterialOutputType.CMOT_FLOAT2,uv=uv);mel.connect_material_expressions(u,'',d,'UVs')
     c=m.h('return float3(%g,%g,%g)*(.93+.14*d.b)*lerp(float3(.72,.60,.56),1.,k);'%TEN,d=(d,'RGB'),k=(vc,'G'))
-    m.cik(m.n('Constant',r=.54),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.36),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return c*float3(.80,.34,.24);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.5),'MP_OPACITY');isikla(m,c,wp,cam,nw,yan=YAN,cv=cv);m.bit();eal.save_loaded_asset(m.m,False);MA['Ten']=m.m
+    m.cik(m.n('Constant',r=.54),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.36),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return c*float3(.80,.42,.31);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.5),'MP_OPACITY');isikla(m,c,wp,cam,nw,yan=YAN,cv=cv);m.bit();eal.save_loaded_asset(m.m,False);MA['Ten']=m.m
     # tişört: soluk çizgili penye (1969), çizgiler kolu dolanır
     m=MatF('M_BK_Tisort',KB_,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');cv=m.n('CameraVectorWS');uv=m.n('TextureCoordinate');vc=m.n('VertexColor');d=m.n('TextureSample',texture=INCE_,sampler_type=ALIN);u=m.h('return uv*float2(3.,9.);',unreal.CustomMaterialOutputType.CMOT_FLOAT2,uv=uv);mel.connect_material_expressions(u,'',d,'UVs')
     c=m.h('float x=uv.x*25.;float s=smoothstep(.0,.12,frac(x/3.6))*smoothstep(.36,.24,frac(x/3.6));float3 a=lerp(float3(.60,.57,.50),float3(.115,.165,.27),s);return a*(.86+.26*d.b)*lerp(.45,1.,k);',uv=uv,d=(d,'RGB'),k=(vc,'G'))

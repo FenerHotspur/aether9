@@ -42,8 +42,10 @@ def el(e,sol):
             if k is None: continue
             ag[i,max(k,0)]+=g;s+=g
         if s>.55: ag[i]/=ag[i].sum();use[i]=True
-    use&=((P-elj)@nr(kol0-elj))<7.5      # bilekten 7,5 cm geriye
+    use&=((P-elj)@nr(kol0-elj))<5.2      # bilekten geriye: kesik kenar ön kolun içinde kalır
     for k,(M,a,b) in enumerate(T): yeni+=ag[:,k:k+1]*((P-a)@M.T+b)
+    # eldivenin kemikleri büyüktür; el ona oturunca bilek 8 x 7 cm olmuş, ön kolun üstünde kesik eldiven ağzı gibi duruyordu (gz4, 29 Aralık). Bilek insan ölçüsüne iner ve ön kolun içine girer
+    X_=[-5.5,-3.,-1.,1.,3.];fy=np.interp(yeni[:,0],X_,[.58,.64,.74,.90,1.]);fz=np.interp(yeni[:,0],X_,[.58,.66,.78,.92,1.]);yeni[:,1]=(yeni[:,1]+.3)*fy-.3;yeni[:,2]*=fz
     F=[f for f in YU if all(use[v] for v in f[0])];ku=sorted({v for f in F for v in f[0]});no={v:i for i,v in enumerate(ku)}
     print(e,'köşe',len(ku),'yüz',len(F),'ölçek %.3f'%olc,'sınır',yeni[ku].min(0).round(1),yeni[ku].max(0).round(1));return yeni[ku],[[no[v] for v in f[0]] for f in F],[[me_uv[l] for l in f[1]] for f in F],ag[ku]
 KUTU=None
@@ -56,7 +58,7 @@ np.savez('/tmp/cocuk_el.npz',**{'%s%s'%(k,e):np.array(S[e][i],dtype=object) if i
 H=bc.shape[0];u0,v0=a%1.0001;u1,v1=(a[0]%1.0001)+(b[0]-a[0]),b[1]
 def kes(I,ad):
     H=I.shape[0]
-    X=np.arange(int(u0*H),int(u1*H))%H;Y=slice(int((1-v1)*H),int((1-v0)*H));cv2.imwrite(C+ad,cv2.resize(I[Y][:,X],(2048,1024),interpolation=cv2.INTER_AREA))
+    X=np.arange(int(u0*H),int(u1*H))%H;Y=slice(int((1-v1)*H),int((1-v0)*H));t=cv2.resize(I[Y][:,X],(2048,1024),interpolation=cv2.INTER_AREA);t=np.clip(((t/255.)**2.2*np.array((1.74,1.64,1.15)))**(1/2.2)*255,0,255).astype(np.uint8) if ad.endswith('BC.png') else t;cv2.imwrite(C+ad,t)      # ten gün doğumunda turuncuya kaçıyordu: kırmızı/mavi oranı 3,9'dan 2,6'ya
 kes(bc,'T_BK_El_BC.png');kes(nm,'T_BK_El_N.png')
 for e,yn in(('_r','Sag'),('_l','Sol')):
     Y_,F,U,A=S[e];bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.fbx(filepath=KO+'Eller/SK_HD_Ic_%s.fbx'%yn);ar=bpy.data.objects['Iskelet'];o=[x for x in bpy.data.objects if x.type=='MESH'][0];eski=o.data;yer=np.linalg.inv(np.array(o.matrix_world))

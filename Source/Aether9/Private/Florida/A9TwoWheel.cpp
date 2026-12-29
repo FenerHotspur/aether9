@@ -155,7 +155,14 @@ double AA9TwoWheel::Road(double X, double Y, int& Kind) const
 	const double Near = GetActorLocation().Z;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiTeker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); }
 	FHitResult H; const FVector P(X * 100.0, -Y * 100.0, 0.0);
-	if (!GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, Near + 75.0), FVector(P.X, P.Y, Near - 700.0), ECC_Visibility, Q)) { Kind = A9Bike::Grass; return Near * 0.01; }
+	if (!GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, Near + 75.0), FVector(P.X, P.Y, Near - 700.0), ECC_Visibility, Q))
+	{
+		// Zemin bulunamazsa aracın kendi yüksekliği zemin sayılıyordu: burnu öne eğilen motosiklet kendi kendine 115 m/sn'ye çıktı (mt2, 29 Aralık 06:36). Önce yukarıdan bakılır, o da yoksa son bilinen zemin düz sayılır.
+		const bool bAbove = GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, Near + 700.0), FVector(P.X, P.Y, Near + 60.0), ECC_Visibility, Q) && H.GetComponent() && H.GetComponent()->IsA<ULandscapeHeightfieldCollisionComponent>();
+		if (Clock > LostSaid) { LostSaid = Clock + 3.f; UE_LOG(LogA9Two, Warning, TEXT("[A9] IKITEKER zemin yok: %.1f %.1f, arac %.2f m, ustteki arazi %.2f m"), X, Y, Near * 0.01, bAbove ? H.ImpactPoint.Z * 0.01 : -99.0); }
+		if (!bAbove) { Kind = A9Bike::Grass; return LastRoad; }
+	}
+	LastRoad = H.ImpactPoint.Z * 0.01;
 	const bool bLand = H.GetComponent() && H.GetComponent()->IsA<ULandscapeHeightfieldCollisionComponent>();
 	Kind = !bLand ? A9Bike::Asphalt : (P.X > 90000.0 && H.ImpactPoint.Z < 260.0 ? A9Bike::Sand : A9Bike::Grass);
 	// Yalnız görünen pürüz sarsar. Eski üssün yolunda her 4,6 m'de çizilmiş bir çatlak vardı; bu haritanın asfaltında yok, o yüzden burada tekere de gelmez (sahip, 28 Aralık 21:41-21:43: "önünde çukur yok, niye zıplıyor").
@@ -179,7 +186,7 @@ bool AA9TwoWheel::Fits(const FVector& P) const
 FString AA9TwoWheel::Blocker(const FVector& P) const
 {
 	int Kind = 0; const double Z = Road(P.X, P.Y, Kind); if (Z < -1.45 || Z > GetActorLocation().Z * 0.01 + 0.45) { return FString::Printf(TEXT("yer %.2f, arac %.2f"), Z, GetActorLocation().Z * 0.01); }
-	FString Out; for (const bool bFine : { false, true })
+	FString Out = FString::Printf(TEXT("zemin %.2f arac %.2f: "), Z, GetActorLocation().Z * 0.01); for (const bool bFine : { false, true })
 	{
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9IkiKim), bFine, this); if (Driver) { Q.AddIgnoredActor(Driver); } TArray<FOverlapResult> O; GetWorld()->OverlapMultiByChannel(O, FVector(P.X, -P.Y, Z + 0.72) * 100.0, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(bFine ? 20.f : 24.f), Q);
 		for (const FOverlapResult& R : O) { if (R.bBlockingHit) { Out += FString::Printf(TEXT("%s/%s "), *GetNameSafe(R.GetActor()), *GetNameSafe(R.GetComponent())); } }

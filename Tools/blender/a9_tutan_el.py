@@ -30,7 +30,7 @@ def cik(ad,Vv,FF,UU,mi):
         from mathutils import Vector
         im=bpy.data.images.load(K+'T_BK_El_BC.png')
         for i,m in enumerate(me.materials):
-            m.use_nodes=True;bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(.355,.141,.095,1);bs.inputs['Roughness'].default_value=.55
+            m.use_nodes=True;bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(.418,.234,.160,1);bs.inputs['Roughness'].default_value=.55
             if i==0: t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=im;m.node_tree.links.new(t.outputs[0],bs.inputs[0])
         bpy.ops.import_scene.fbx(filepath=R+'Kaynak_Varliklar/Florida/Ismaend/SM_IS_%s.fbx'%('Cubuk0' if 'Ince' in ad else 'Vanilya0'));q=[x for x in bpy.context.selected_objects if x.type=='MESH'][0];q.scale*=100;q.location=(0,0,-3. if 'Ince' in ad else -6.)
         sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24;sc.render.resolution_x=640;sc.render.resolution_y=480;sc.world=bpy.data.worlds.new('w');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.5,.6,.75,1)
