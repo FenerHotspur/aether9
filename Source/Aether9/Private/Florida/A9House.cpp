@@ -118,7 +118,7 @@ void AA9House::BeginPlay()
 			const FVector F = Parts[i].Axis.GetSafeNormal2D();
 			S->SetRelativeTransform(FTransform(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), 0.0), Parts[i].At + (bTv ? F * 0.6 : FVector(0.0, 0.0, -8.0)), bTv ? FVector(1.0, 1.82, 1.25) : FVector::OneVector));
 			S->RegisterComponent();
-			S->Build(bTv, !bTv, bTv ? 4.0 : 1240.0, 0, 1.f);
+			S->Build(bTv, !bTv && !Radio(i), bTv ? 4.0 : 1240.0, 0, 1.f);
 			Sets.Add(i, S);
 		}
 	}
@@ -292,9 +292,43 @@ void AA9House::Focus(int32 i)
 	if (Own(Lit)) { Comps[Lit]->SetCustomPrimitiveDataFloat(0, 1.f); }
 }
 
+bool AA9House::Radio(int32 i)
+{
+	const UMaterialInterface* Own = Body->GetMaterial(0) ? Body->GetMaterial(0)->GetBaseMaterial() : nullptr; if (!Own) { return false; }
+	FString Code = Own->GetName(); if (!Code.Split(TEXT("_Esya"), &Code, nullptr)) { return false; }
+	const TCHAR* Kind = nullptr; UMaterialInterface* Mat = nullptr;
+	for (const TCHAR* K : { TEXT("Krem"), TEXT("Ceviz") }) { const FString N = FString::Printf(TEXT("%s_Fr%s"), *Code, K); Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Florida/Radyo/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (Mat) { Kind = K; break; } }
+	if (!Mat || !Parts[i].Mesh) { return false; }
+	bDialPlain = FCString::Strcmp(Kind, TEXT("Krem")) == 0;
+	// Radyo eski kutunun yerine, onun altının değdiği yere oturur: masanın üstünde havada durmaz.
+	const FBox B = Parts[i].Mesh->GetBoundingBox(); FVector F = Parts[i].Axis.GetSafeNormal2D(); if (F.IsNearlyZero()) { F = FVector(0.989, -0.149, 0.0); }      // Earl'ün masası: Tools/a9_cv_oda.py, radyo9
+	const FTransform Seat(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), 0.0), Parts[i].At + FVector(B.GetCenter().X, B.GetCenter().Y, B.Min.Z + (bDialPlain ? 0.5 : 0.35)));
+	for (const FString& N : { FString::Printf(TEXT("SM_FR_%s"), Kind), FString(TEXT("SM_FR_Ibre")), FString(TEXT("SM_FR_Dugme")), FString::Printf(TEXT("SM_FR_%sIsik"), Kind) })
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/Radyo/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK MODEL: %s"), *N); }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetupAttachment(Dial.Num() ? static_cast<USceneComponent*>(Dial[0]) : static_cast<USceneComponent*>(Body));
+		if (!Dial.Num()) { C->SetRelativeTransform(Seat); } C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(4500.f); C->RegisterComponent();
+		if (Dial.Num() < 3) { C->SetMaterial(0, Mat); Dress(C, true); } else { C->SetVisibility(false); }
+		Dial.Add(C);
+	}
+	DialOf = i; DialWas = -1.0; return true;
+}
+
+/** İbre kadranda istasyonun yerinde durur, düğme onunla döner, lamba yavaşça ısınır ve söner. */
+void AA9House::RadioTick(float Dt)
+{
+	if (Dial.Num() < 4) { return; } const UA9MediaSet* S = Sets.FindRef(DialOf); if (!S) { return; }
+	DialGlow = FMath::FInterpTo(DialGlow, S->IsOn() ? 1.f : 0.f, Dt, S->IsOn() ? 1.6f : 5.f); const bool bLit = DialGlow > 0.02f; if (Dial[3]->IsVisible() != bLit) { Dial[3]->SetVisibility(bLit); }
+	if (bLit) { Dial[3]->SetCustomPrimitiveDataFloat(1, DialGlow); }
+	const double To = S->Dial(), Now = DialWas < 0.0 ? To : FMath::FInterpTo(DialWas, To, static_cast<double>(Dt), 5.0); if (FMath::Abs(Now - DialWas) < 0.02) { return; } DialWas = Now;
+	const FVector2D R = A9Media::Range(0); const double T = FMath::Clamp((Now - R.X) / (R.Y - R.X), 0.0, 1.0);
+	Dial[1]->SetRelativeLocation(bDialPlain ? FVector(6.09, -1.31 - 9.20 * T, 11.3) : FVector(7.62, 9.0 - 15.8 * T, 15.0));
+	Dial[2]->SetRelativeLocationAndRotation(bDialPlain ? FVector(5.98, -9.51, 4.83) : FVector(7.45, -10.66, 8.76), FRotator(0.0, 0.0, -T * 1500.0));
+}
+
 void AA9House::Tick(float Dt)
 {
-	Super::Tick(Dt);
+	Super::Tick(Dt); RadioTick(Dt);
 	Dt = FMath::Min(Dt, 0.05f);
 	for (int32 i = 0; i < Moves.Num(); ++i)
 	{

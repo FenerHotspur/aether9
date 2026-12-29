@@ -216,9 +216,12 @@ par('Radyo','Radyo',-5.02,3.96,.84,math.pi,(0,0,.08),(0,1,0),0,lambda:ku((0,0,.0
 yer(lambda:(res('aile',[(-.07,.0,.004),(.07,.0,.004),(.07,-.035,.142),(-.07,-.035,.142)][::-1] if 0 else [(.07,.02,.004),(-.07,.02,.004),(-.07,-.015,.142),(.07,-.015,.142)]),ku((0,-.02,.004),(.10,.08,.006),'mese')),-4.18,3.98,.841,math.pi)
 # televizyonun camı, telefonun ahizesi
 TV=(2.86,1.02,0,-math.pi*.30);par('TV','TV',*TV,(-.05,-.234,.512),(0,-1,0),0,lambda:res('siyah',[(-.372,-.2345,.327),(.272,-.2345,.327),(.272,-.2345,.697),(-.372,-.2345,.697)]))
-def ahize(): tor((.055,-.12,.135),(0,1,0),[(0,.030),(.03,.034),(.055,.016),(.185,.016),(.21,.034),(.24,.030),(.241,.001)],'siyah',14)
-def govde(): ku((0,0,.045),(.20,.17,.09),'siyah');tor((-.03,0,.085),(-.25,0,1),[(0,.052),(.012,.050),(.014,.02,'beyaz')],'celik',20);[tor((-.03+.037*math.cos(t),.037*math.sin(t),.0985-.25*-.037*math.cos(t)*-1),(-.25,0,1),[(0,.0075),(.0008,.007)],'siyah',8) for t in np.arange(.9,6.0,.56)];[ku((.055,s_*.055,.107),(.03,.022,.035),'siyah') for s_ in(1,-1)];boru([(.055,-.12,.12)]+[(.08+.02*math.sin(i*2.1),-.13-.012*i,.10-.018*i if i<5 else .012) for i in range(9)],.006,'siyah',5)
-yer(govde,-2.25,4.24,.597,math.pi*1.5);par('Telefon','Telefon',-2.25,4.24,.597,math.pi*1.5,(.055,0,.135),(1,0,0),70,ahize)
+_t=open('/home/claude/aether9/Tools/a9_telefon.py',encoding='utf-8').read();exec(_t[_t.index('def _yk('):_t.index('def TEL_KARE(')])      # ortak telefon: sahibin 'her alet Evi'nin aletleri gibi' kararı (29 Aralık 01:29)
+_k0=ku;ku=lambda c,s,ad,D=None,**k:_k0(c,s,ad,*(() if D is None else (D,)));_b0=boru;boru=lambda P,r,ad,m=8,kap=True:_b0(P,r,ad,m)
+def disk(o,n,r,ad,m=32,yuk=(0,0,1)):
+    n=np.array(n,float);n/=np.linalg.norm(n);y_=np.array(yuk,float);y_-=n*(y_@n);y_/=np.linalg.norm(y_);x_=np.cross(y_,n);o=np.array(o,float);A_=[2*math.pi*j/m for j in range(m)];q([o+r*(x_*math.cos(a)+y_*math.sin(a)) for a in A_],[bol(ad,.5+.5*math.cos(a),.5-.5*math.sin(a)) for a in A_])
+T4=((0,1),(1,1),(1,0),(0,0))
+yer(lambda:(tel9(),kordon9()),-2.25,4.24,.597,math.pi*1.5);par('Telefon','Telefon',-2.25,4.24,.597,math.pi*1.5,(0,.046,.150),(1,0,0),14,lambda:(ahz9(),sark9()))
 # lamba düğmeleri: her oda kendi lambası
 dil=lambda:(ku((0,.004,0),(.010,.012,.026),'beyaz'))
 for ad,X9,Y9,Z9,a9,od in(('LmbSalon',-.90,1.278,1.18,0.,0),('LmbMutfak',.62,4.618,1.18,0.,1),('LmbYatak',-2.668,2.85,1.18,math.pi/2,2),('LmbBanyo',BX1-.008,7.22,1.22,math.pi/2,3)): par(ad,'Lamba',X9,Y9,Z9,a9,(0,0,0),(1,0,0),34,dil,oda=od)
@@ -246,4 +249,6 @@ dg("boru([(tx+.10,ty+.19,.735),(tx+.125,ty+.19,.735),(tx+.125,ty+.12,.725)],.007
 PAR+="\n_y=Y['cicek'];json.dump([-7.0,-4.6,(_y[0]-2)/A.shape[1],(_y[0]+_y[2]+2)/A.shape[1],1-(_y[1]+_y[3]+2)/2048,1-(_y[1]-2)/2048],open('/tmp/t/ye_ortu.json','w'))\n"
 i=S_.index("print('köşe'");S_=S_[:i]+PAR+S_[i:]
 dg("exec(k1[:k1.index(\"json.dump\")]","exec(k1[:k1.index(\"json.dump\")].replace(\"l=me.uv_layers.new(name='UV0')\",\"at=me.attributes.new('parca','INT','FACE');pn=np.zeros(len(F),np.int32);[pn.__setitem__(slice(*p['yuz']),i+1) for i,p in enumerate(PR)];at.data.foreach_set('value',pn);l=me.uv_layers.new(name='UV0')\")")
+# telefonun kareleri: satılık evin iki levhası bu evde yok, yeri boş
+dg("exec(son)","_t=open('/home/claude/aether9/Tools/a9_telefon.py',encoding='utf-8').read();_g={};exec(_t.split('\\ndef TEL_DOKU')[0].split('\"\"\"')[2]+'\\n'+_t[_t.index('def TEL_KARE('):],_g)\nfor _k,(_x,_y,_w) in dict(kad=(2212,1604,440),bak=(2656,1604,152),krt=(2656,1760,152)).items():\n    _r=_g['TEL_KARE']('14')['tb_'+_k];A[_y:_y+_w,_x:_x+_w]=cv2.resize(_r,(_w,_w),interpolation=cv2.INTER_AREA);Y['tb_'+_k]=(_x,_y,_w,_w)\nexec(son)")
 exec(compile(S_,'ye','exec'))

@@ -10,9 +10,10 @@ for (u0, u1), D in G.items():
     for a, b in zip(kes[:-1], kes[1:]):
         s = (U[:, 1] >= v[a]-.002) & (U[:, 1] <= v[b-1]+.002); lo, hi = v[a], v[b-1]
         if hi-lo < .01: continue
-        yl, yh = Q[s & (np.abs(U[:, 1]-lo) < .003), 1].mean(), Q[s & (np.abs(U[:, 1]-hi) < .003), 1].mean(); kok, uc = (lo, hi) if yl > yh else (hi, lo); n = max(3, int((u1-u0)*230))      # kök göz tarafındadır (y büyük)
+        yl, yh = Q[s & (np.abs(U[:, 1]-lo) < .003), 1].mean(), Q[s & (np.abs(U[:, 1]-hi) < .003), 1].mean(); kok, uc = (lo, hi) if yl > yh else (hi, lo); n = max(3, int((u1-u0)*230)); zl, zh = [Q[s & (np.abs(U[:, 1]-e9) < .003), 2].mean() for e9 in (kok, uc)]; alt = zh < zl-.02; n = max(2, int(n*.42)) if alt else n      # alt kirpik seyrek, kısa, ince; ed2'de ikisi aynıydı ve kömür çizgisi gibi duruyordu
+             # kök göz tarafındadır (y büyük)
         for _ in range(n):
-            x = r.uniform(u0+.06*(u1-u0), u1-.06*(u1-u0)); e = (u1-u0)*r.normal(0, .16); boy = r.uniform(.72, 1.); t = np.linspace(0, 1, 9); X = np.clip(x+e*t**1.7, u0, u1)*N; Y = (1-(kok+(uc-kok)*boy*t))*N
-            for j in range(8): cv2.line(A, (int(X[j]*16), int(Y[j]*16)), (int(X[j+1]*16), int(Y[j+1]*16)), int(255*(1-.45*j/8)), 3 if j < 5 else 1, cv2.LINE_AA, 4)
+            x = r.uniform(u0+.06*(u1-u0), u1-.06*(u1-u0)); e = (u1-u0)*r.normal(0, .16); boy = r.uniform(.34, .58) if alt else r.uniform(.70, 1.); t = np.linspace(0, 1, 9); X = np.clip(x+e*t**1.7, u0, u1)*N; Y = (1-(kok+(uc-kok)*boy*t))*N
+            for j in range(8): cv2.line(A, (int(X[j]*16), int(Y[j]*16)), (int(X[j+1]*16), int(Y[j+1]*16)), int((165 if alt else 255)*(1-.45*j/8)), 1 if alt else (3 if j < 2 else 2 if j < 6 else 1), cv2.LINE_AA, 4)
             say += 1
 cv2.imwrite(C, np.dstack([B, B, B, A])); print('kirpik', say, 'kart', sum(1 for _ in G), 'dolu', (A > 90).mean().round(4))

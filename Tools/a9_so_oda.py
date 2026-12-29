@@ -136,7 +136,7 @@ t=duz((128,132,128),252,252)
 for j in range(21):
     for i in range(21): cv2.circle(t,(6+12*i,6+12*j),4,(16,16,16),-1,cv2.LINE_AA)
 koy('hoparlor',2+256*0,2690+256*3,t,110)
-cv2.imwrite(K+'T_SO_Esya.png',A,[cv2.IMWRITE_PNG_COMPRESSION,4]);cv2.imwrite(K+'T_SO_Kabart.png',KB[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,4])
+exec(open(R0+'Tools/a9_telefon.py',encoding='utf-8').read());TEL_DOKU('04',(22,18,158),kadran=False);cv2.imwrite(K+'T_SO_Esya.png',A,[cv2.IMWRITE_PNG_COMPRESSION,4]);cv2.imwrite(K+'T_SO_Kabart.png',KB[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,4])
 # ================ biçimler
 V,F,U,PR,CAM=[],[],[],[],[]
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/N,(y+k+min(max(b,0),1)*(h-2*k))/N)
@@ -263,16 +263,8 @@ for s_ in(-1,1): c=(GX+s_*.033,GY,TZ+.022);boru([(c[0]+.027*math.cos(a),c[1]-.00
 boru(yay((GX-.007,GY-.003,TZ+.028),(GX,GY-.004,TZ+.036),(GX+.007,GY-.003,TZ+.028),5),.0022,'gozluk',6)
 # kırmızı telefon (kadransız): gövde ve ahize ayrı parça
 TX,TY=MX+.60,MY-.10
-def tel():
-    P0=[(-.105,-.115,0),(.105,-.115,0),(.105,.115,0),(-.105,.115,0)];P1=[(-.105,-.115,.035),(.105,-.115,.035),(.105,.115,.035),(-.105,.115,.035)];P2=[(-.080,.010,.105),(.080,.010,.105),(.080,.100,.112),(-.080,.100,.112)];f=lambda i:bol('kirmizi',.2+.2*(i%3),.3)
-    for a,b in((P0,P1),(P1,P2)): [q([a[i],a[(i+1)%4],b[(i+1)%4],b[i]],[f(0),f(1),f(2),f(1)]) for i in range(4)]
-    q(P2,[f(0),f(1),f(2),f(1)]);n=np.cross(np.array(P1[1])-P1[0],np.array(P2[0])-P1[0]);n/=np.linalg.norm(n);m=(np.array(P1[0])+P1[1]+P2[0]+P2[1])/4;tor(m,n,[(0,.058),(.004,.058),(.006,.052),(.004,.048),(.0045,0)],'kirmizi',28)
-    for sx in(-1,1): ku((sx*.052,.050,.122),(.016,.030,.030),'kirmizi');ku((sx*.052,.092,.124),(.016,.014,.040),'kirmizi')
-    boru([(-.105,.02,.02),(-.13,.01,.012),*[(-.150-.010*math.cos(t*1.2),-.02-.010*t+.008*math.sin(t*6),.012+.007*math.cos(t*6)) for t in np.linspace(0,9,56)]],.0024,'kirmizi',5)
-yer(tel,TX,TY,TZ,-.25)
-def ahize():
-    boru([(-.085,.0,.004),(-.05,0,.022),(0,0,.027),(.05,0,.022),(.085,0,.004)],.0145,'kirmizi',10);[tor((s_*.090,0,.012),(0,0,-1),[(0,.010),(.006,.026),(.022,.031),(.036,.031),(.038,.026),(.0385,0,'siyah')],'kirmizi',18) for s_ in(-1,1)]
-par('Telefon','Telefon',(TX,TY,TZ+.145),(1,0,0),-14,lambda:yer(lambda:yer(ahize,0,.068,.145),TX,TY,TZ,-.25))
+yer(lambda:(tel9(kadran=False),kordon9()),TX,TY,TZ,-.25)      # ortak telefon (Tools/a9_telefon.py), kırmızı bakalit
+par('Telefon','Telefon',(TX,TY,TZ+.150),(1,0,0),-14,lambda:yer(lambda:(ahz9(),sark9()),TX,TY,TZ,-.25))
 # ---- sandalye: çelik kol, yama işi minder (ona birisi dikmiş)
 SX,SY=MX+.02,.50
 def san():

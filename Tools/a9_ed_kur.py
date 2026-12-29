@@ -46,7 +46,7 @@ def _():
     m,wp,cam,cv=ortak('M_ED_Dis');bc=tex(m,'BC',ad,'Dis_BC',S.SAMPLERTYPE_COLOR);nw=m.n('VertexNormalWS');c=m.h('return T0.rgb*.42;',T0=(bc,'RGB'));m.cik(m.n('Constant',r=.3),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_METALLIC');isikla(m,c,wp,cam,nw);MA['Dis']=son(m)
     # SAÇ: gerçek saç ışığı (iki parıltı); yön, kartın boyudur
     m,wp,cam,cv=ortak('M_ED_Sac',shading_model=SM.MSM_HAIR,two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.36);ms=tex(m,'Maske',ad,'Hair',S.SAMPLERTYPE_LINEAR_COLOR);rk=m.n('VectorParameter',parameter_name='Renk',default_value=unreal.LinearColor(.05,.03,.017,1));nw=m.n('VertexNormalWS')
-    m.cik(ms,'MP_OPACITY_MASK','A');m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(0.,1.,0.,1.)),'MP_NORMAL');c=m.h('return R0.rgb*(.62+.76*M0.b);',R0=rk,M0=(ms,'RGB'))
+    m.cik(m.h('float2 p=Parameters.SvPosition.xy+float(View.StateFrameIndexMod8)*float2(32.665,11.815);float n=frac(52.9829189*frac(dot(p,float2(.06711056,.00583715))));return saturate((a-.10)/.62)-n+.36;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,a=(ms,'A')),'MP_OPACITY_MASK');m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(0.,1.,0.,1.)),'MP_NORMAL');c=m.h('return R0.rgb*(.42+1.10*M0.b);',R0=rk,M0=(ms,'RGB'))
     m.cik(m.n('Constant',r=.46),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.38),'MP_SPECULAR');m.cik(m.n('Constant',r=.35),'MP_METALLIC')
     isikla(m,c,wp,cam,nw,yan='yan_=am*c*.25;');MA['Sac']=son(m)
 def ornek(ad,y,ana):

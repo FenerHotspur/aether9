@@ -4,18 +4,20 @@ Ev sahibi betiğin ad alanında çalışır (tor, boru, ku, q, bol, res, disk, k
 Yerel eksen: tabanın ortası sıfırda, ön -Y, +Z yukarı. Ahize x boyunca, ortası (0, .046, .150).  Kadransız biçim: tel9(kadran=False)."""
 import math,numpy as np,cv2
 from PIL import Image,ImageDraw
-def TEL_DOKU(no='27',renk=(24,22,22),on='tb_',yer_=None):
+def TEL_DOKU(no='27',renk=(24,22,22),on='tb_',yer_=None,kadran=True):      # kadran=False: yalnız bakalit karesi (260 x 260)
     # boş yer: dolu karelerin haritasından ilk sığan 516 x 776
     d_=np.zeros((N//4+1,N//4+1),bool)
     for x,y,w,h in Y.values(): d_[max(0,y//4-1):(y+h)//4+2,max(0,x//4-1):(x+w)//4+2]=True
     if yer_ is None:
-        g_,h_=134,198;I_=np.pad(d_.astype('i4').cumsum(0).cumsum(1),((1,0),(1,0)));S_=I_[h_:,g_:]-I_[:-h_,g_:]-I_[h_:,:-g_]+I_[:-h_,:-g_];S_=S_[:N//4-h_,:N//4-g_];Z_=np.argwhere(S_==0)
+        g_,h_=(134,198) if kadran else (67,67);I_=np.pad(d_.astype('i4').cumsum(0).cumsum(1),((1,0),(1,0)));S_=I_[h_:,g_:]-I_[:-h_,g_:]-I_[h_:,:-g_]+I_[:-h_,:-g_];S_=S_[:N//4-h_,:N//4-g_];Z_=np.argwhere(S_==0)
         assert len(Z_),'telefona dokuda yer yok';yer_=(int(Z_[0][1])*4+4,int(Z_[0][0])*4+4)
     x0,y0=yer_
     # bakalit: koyu, parlak; ince gelişigüzel çizik, köşede mat toz
-    s=256;c=np.float32(renk)*(1+.05*gr(s,s,30)+.03*gr(s,s,1.2))[...,None];p=58+9*gr(s,s,22);im=Image.new('L',(s,s),0);dr=ImageDraw.Draw(im);r_=np.random.default_rng(9)
+    s=256;c=np.float32(renk)*(1+.05*gr(s,s,30)+.03*gr(s,s,1.2))[...,None];p=np.maximum(82+7*gr(s,s,22),73)      # .225-.268 arası odaların malzemesinde METAL demektir: bakalit onun üstünde kalır
+    im=Image.new('L',(s,s),0);dr=ImageDraw.Draw(im);r_=np.random.default_rng(9)
     for i in range(70): a=r_.uniform(0,math.pi);l=r_.uniform(8,70);x,y=r_.uniform(0,s,2);dr.line([x,y,x+l*math.cos(a),y+l*math.sin(a)],fill=int(r_.uniform(40,150)),width=1)
     z=np.asarray(im).astype('f')/255;koy(on+'bak',x0,y0,c*(1+.35*z)[...,None]+z[...,None]*16,p+z*70)
+    if not kadran: return
     # numara levhası: dışta siyah çember, krem rakam ve harf; içte sararmış krem
     s=512;im=Image.new('RGB',(s*2,s*2),(20,20,21));dr=ImageDraw.Draw(im);m=s;C=lambda r:[m-r,m-r,m+r,m+r]
     dr.ellipse(C(735//2+4),fill=(150,140,112));dr.ellipse(C(735//2),fill=(222,211,178))
@@ -88,3 +90,8 @@ def kordon9(las='siyah'):      # yerde kalan yarı: gövdeden masaya, kulağın 
     boru(_sar([(-.113,-.030,.031),(-.122,-.034,.016),(-.136,-.052,.0082),(-.160,-.062,.0082),(-.180,-.040,.0082),(-.176,-.006,.0082),(-.158,.018,.0082)]),.0021,las,4,False)
 def sark9(las='siyah'): boru(_sar([(-.128,.046,.1455),(-.139,.046,.132),(-.146,.043,.100),(-.150,.036,.060),(-.153,.027,.026),(-.158,.018,.0100)]),.0021,las,4,False)      # ahizeyle kalkan yarı
 def duvar9(P,las='siyah'): boru(P,.0028,las,6)
+
+def TEL_KARE(no='27',renk=(24,22,22),on='tb_'):      # kendi fırçası olmayan eski odalar için: üç kareyi ayrı resim olarak verir (BGRA)
+    g={'math':math,'np':np,'cv2':cv2,'Image':Image,'ImageDraw':ImageDraw,'Y':{},'N':1024,'A':np.zeros((1024,1024,4),'uint8'),'KB':np.full((1024,1024,3),128,'uint8')}
+    h=open('/home/claude/aether9/Tools/a9_so_oda.py',encoding='utf-8').read();exec("rg=np.random.default_rng(1969);from PIL import ImageFont\n"+h[h.index("FB='/root"):h.index("sm=lambda a,b,x")]+h[h.index("def koy(ad"):h.index("def al(r,P")],g)
+    t=open('/home/claude/aether9/Tools/a9_telefon.py',encoding='utf-8').read();exec(t[t.index("def TEL_DOKU"):t.index("def _yk(")],g);g['TEL_DOKU'](no,renk,on,(0,0));return {k:g['A'][y:y+h_,x:x+w].copy() for k,(x,y,w,h_) in g['Y'].items()}

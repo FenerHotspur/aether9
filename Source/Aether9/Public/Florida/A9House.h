@@ -98,6 +98,11 @@ protected:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Comps;
 	UPROPERTY(Transient) TMap<int32, TObjectPtr<UAudioComponent>> Loops;
 	UPROPERTY(Transient) TMap<int32, TObjectPtr<UA9MediaSet>> Sets;
+	/** Sahibin resimlerinden radyo (Tools/a9_radyo_yap.py): kasa, ibre, ayar düğmesi, yanan kadran. */
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Dial;
+	int32 DialOf = -1; bool bDialPlain = false; double DialWas = -1.0; float DialGlow = 0.f;
+	bool Radio(int32 i);
+	void RadioTick(float Dt);
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Skin;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Tone;

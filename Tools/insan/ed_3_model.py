@@ -90,10 +90,15 @@ d("astar() if tam else", """def devrik():
             q = np.array([BM[0]+d_[0]*r_, BM[1]+d_[1]*r_, 0.]); q[2] = YAKA+.22*(q[1]-ny_)-.5; c_, _n = otur(q)
             if np.linalg.norm(c_-q) < .25: break
             r_ += .15
-        on_ = np.exp(-(min(th, 2*np.pi-th)/.62)**2); L_ = 4.6+3.4*on_; yan = np.sign(np.sin(th))*on_*.55; g_ = d_+np.array([yan, 0, -.35-.5*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .30*rc_+.70*(BR+.55); tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+1.7+.30*(rc_-rn_)]); sat = [tp_-d_*.25-[0, 0, .5], tp_+d_*.22]; q = c_.copy(); yon = g_
+        # yaka iki parçadır: boynu saran dik bant ve üst kenarından geri katlanıp omuza inen kanat (ed2: katlanma omuzdaydı, pelerin gibi yayılıyordu)
+        on_ = np.exp(-(min(th, 2*np.pi-th)/.60)**2); yan = np.sign(np.sin(th))*on_*.42; g_ = d_+np.array([yan, 0, -.35-.7*on_]); g_ /= np.linalg.norm(g_); rc_ = np.linalg.norm(c_[:2]-BM); rn_ = .22*rc_+.78*(BR+.50); boy_ = 2.9-.9*on_
+        tp_ = np.array([BM[0]+d_[0]*rn_, BM[1]+d_[1]*rn_, c_[2]+boy_]); q = c_.copy(); L_ = 1.0+3.5*on_
+        for k in range(6): _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = g_-m_*(g_@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/6)
+        m_ = m_ if m_@d_ > -.2 else -m_; dis_ = tp_+d_*.42; son_ = q+m_*.42; sat = [tp_-d_*.10-[0, 0, .6], tp_+d_*.16+[0, 0, .16]]
         for k in range(1, NB):
-            _c, m_ = otur(q); m_ = m_ if m_@d_ > -.2 else -m_; t_ = yon-m_*(yon@m_); t_ /= max(np.linalg.norm(t_), 1e-6); q, m_ = otur(_c+t_*L_/(NB-1)); m_ = m_ if m_@d_ > -.2 else -m_; kal = 1.05-.5*k/(NB-1) if k < NB-1 else .5; sat.append(q+m_*kal)
-        sat.append(q+m_*.06); S_.append(sat)
+            f_ = (k-1)/(NB-2); p_ = dis_*(1-f_)+son_*f_+(d_*.55+np.array([0, 0, .30]))*np.sin(np.pi*f_)*(1-.4*f_); c2, m2 = otur(p_); m2 = m2 if m2@d_ > -.2 else -m2; u_ = (p_-c2)@m2
+            sat.append(p_ if u_ > .38 or f_ < .2 else p_+m2*(.38-u_))
+        sat.append(son_-m_*.36); S_.append(sat)
     S_ = np.array(S_)
     for _ in range(3): S_[1:-1] = .5*S_[1:-1]+.25*(S_[:-2]+S_[2:])      # kanat kırışmadan döner
     uc = [S_[0].copy(), S_[-1].copy()]
