@@ -79,3 +79,4 @@ Bu bölüm sahibin isteklerinin, paketlerinin (`PAKET_LISTESI.csv`) ve eski dün
 | Eddie sürekli gelişir (sahip, 29 Aralık 02:57: "fırsat buldukça geliştir, daha çok yolu var onun") | ilk hâli oyunda | sürüyor | yüz, saç, el, tulum yakası, yürüyüş, nefes, konuşma; her biri oyunda görülerek |
 | Radyolar ve kalan kutu eşyalar (sahip, 29 Aralık 03:18: "hâlâ sürükle bırak assetler görüyorum, radyolar falan, sana çok fazla fotorealistik eşya verdim") | basit kutular | yapılıyor | önce onun resimleri aranır; oyuncunun evi, Earl, garaj, siren odası, bisiklet; sonra oda oda |
 | Bisiklette eller yamuk (sahip, 29 Aralık 03:32) | eller elcikte yan duruyor, bilek kırık | yapılıyor | elcik ekseni ile avuç hizalanır, oyunda yakından görülür |
+| Görüntü teknolojisi raporu (sahip, 29 Aralık 03:41: "ilginç bir şey buldum, okusana") | yoktu | okundu, `HIZ_KITABI.md` son bölüm | denenecek: kabartmalı yüzey, temas gölgesi, kumda iz; laptopta ölçülmeden oyuna girmez |

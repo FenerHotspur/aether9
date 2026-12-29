@@ -297,7 +297,7 @@ bool AA9House::Radio(int32 i)
 	const UMaterialInterface* Own = Body->GetMaterial(0) ? Body->GetMaterial(0)->GetBaseMaterial() : nullptr; if (!Own) { return false; }
 	FString Code = Own->GetName(); if (!Code.Split(TEXT("_Esya"), &Code, nullptr)) { return false; }
 	const TCHAR* Kind = nullptr; UMaterialInterface* Mat = nullptr;
-	for (const TCHAR* K : { TEXT("Krem"), TEXT("Ceviz") }) { const FString N = FString::Printf(TEXT("%s_Fr%s"), *Code, K); Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Florida/Radyo/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (Mat) { Kind = K; break; } }
+	for (const TCHAR* K : { TEXT("Krem"), TEXT("Ceviz") }) { const FString N = FString::Printf(TEXT("%s_Fr%s"), *Code, K); Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Florida/RadyoAlici/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (Mat) { Kind = K; break; } }
 	if (!Mat || !Parts[i].Mesh) { return false; }
 	bDialPlain = FCString::Strcmp(Kind, TEXT("Krem")) == 0;
 	// Radyo eski kutunun yerine, onun altının değdiği yere oturur: masanın üstünde havada durmaz.
@@ -305,7 +305,7 @@ bool AA9House::Radio(int32 i)
 	const FTransform Seat(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F.Y, F.X)), 0.0), Parts[i].At + FVector(B.GetCenter().X, B.GetCenter().Y, B.Min.Z + (bDialPlain ? 0.5 : 0.35)));
 	for (const FString& N : { FString::Printf(TEXT("SM_FR_%s"), Kind), FString(TEXT("SM_FR_Ibre")), FString(TEXT("SM_FR_Dugme")), FString::Printf(TEXT("SM_FR_%sIsik"), Kind) })
 	{
-		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/Radyo/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK MODEL: %s"), *N); }
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/RadyoAlici/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) { UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK MODEL: %s"), *N); }
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetupAttachment(Dial.Num() ? static_cast<USceneComponent*>(Dial[0]) : static_cast<USceneComponent*>(Body));
 		if (!Dial.Num()) { C->SetRelativeTransform(Seat); } C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetCachedMaxDrawDistance(4500.f); C->RegisterComponent();
 		if (Dial.Num() < 3) { C->SetMaterial(0, Mat); Dress(C, true); } else { C->SetVisibility(false); }

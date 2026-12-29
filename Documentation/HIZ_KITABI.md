@@ -20,3 +20,11 @@ Tamamı okundu; PDF yalnız yerelde (`El_Kitaplari`). Her yeni harita, oda, ara�
 | Tanı aracı yalnız okur, kendisi düzeltmez | var (sahibin 24 Aralık kuralı) | |
 
 **Alınmayanlar:** FSR 3.1 (bizde FSR eklentisi seçenek olarak var, varsayılan motorun kendi ölçekleyicisi; değiştirmek görüntü onayı ister). Alyx eldivenleri (1969'da yeri yok; `AA9Loose` var). Bulutları kubbe dokusuna çevirmek (gökyüzü onaylı).
+
+## Görüntü teknolojisi raporu (sahip, 29 Aralık 2026 03:41; 18 sayfa, hepsi okundu)
+PDF: `El_Kitaplari/Aether9_Rendering_Technology_Report_TR.pdf`. Konusu: Crimson Desert'in yüzey derinliği ve RX 560X'te ne kullanılabilir. UE 5.3-5.6 için yazılmıştır; biz 5.8.4 kullanıyoruz. Bellek tablosu (doku 1450, güvenlik payı 520 MB) raporun kendi sözüyle tahmindir, ölçüm değildir: bizim ölçülen tavanımız (3.400 MB) geçerlidir.
+- **Doğruladığı:** Nanite, Lumen, sanal gölge haritası kapalı; klasik LOD + HLOD; katmanlı gölge.
+- **Denenecek (sırayla, her biri ölçülerek):** 1) yakında kabartmalı yüzey (POM, 8-32 adım, uzakta söner; önce tek beton duvar; sınır: 1080p'de en çok 1,5 ms); 2) yeni haritanın güneşinde ince temas gölgesi (eski haritada var: A9ExpeditionScene.cpp); 3) kum ve çamurda lastik ve ayak izi, yükseklik haritasıyla, yalnız Dünya'da.
+- **Kullanılmayacak:** SSDM (kaynağı doğrulanmamış; ekran kenarında ve harekette bozulur), her yüzeye ağır POM, serbest derinlik yazımı (PDO erken elemeyi kapatır; gerekirse yalnız küçük yüzeyde), VHM, mesh shader.
+- **Onay bekleyen:** Ay ve Mars için önerdikleri (LOLA/HiRISE arazisi, Ay tozunda iz).
+
