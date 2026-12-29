@@ -11829,6 +11829,243 @@
       "summary": "E while a vehicle rolls brakes it and lets the player out; town pin moved off the traffic lane.",
       "update": "the-porch-light",
       "reviewed": true
+    },
+    "8722cfcb": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "PHYSICS",
+      "areas": [
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "db6c2321": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "61dd8478": {
+      "date": "2026-12-27",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "e4fea034": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "c8d225a0": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "3d847b2c": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "measurement files committed",
+      "limits": "",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "fc019c48": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "92835687": {
+      "date": "2026-12-27",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "40d5bc5e": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "c4111897": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "f113c982": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "805ea2c2": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "a1fdf3f6": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "876a66f7": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "783688cb": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "8a3eded6": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "aeb355e5": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "0169ac2d": {
+      "date": "2026-12-27",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
     }
   }
 }
