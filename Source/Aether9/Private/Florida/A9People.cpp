@@ -8,6 +8,7 @@
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Florida/A9Crane.h"
 #include "Florida/A9Garage.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Sky.h"
@@ -33,7 +34,14 @@ TStatId UA9People::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9People
 double UA9People::Floor(const FVector& P) const
 {
 	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Insan), false, Eddie);
-	return GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, P.Z + 90.0), FVector(P.X, P.Y, P.Z - 400.0), ECC_WorldStatic, Q) ? H.ImpactPoint.Z : -1.0e6;
+	// Yer yalnızca yerdir: araç, dorse ve yük basılacak zemin sayılmaz. Sayılınca Eddie kamyonunun damına çıkıyordu (sahip, 29 Aralık 11:16).
+	for (int32 i = 0; i < 6; ++i)
+	{
+		if (!GetWorld()->LineTraceSingleByChannel(H, FVector(P.X, P.Y, P.Z + 90.0), FVector(P.X, P.Y, P.Z - 400.0), ECC_WorldStatic, Q)) { return -1.0e6; }
+		const AActor* On = H.GetActor(); if (!On || !(On->IsA<APawn>() || On->IsA<AA9Cargo>())) { return H.ImpactPoint.Z; }
+		Q.AddIgnoredActor(On);
+	}
+	return -1.0e6;
 }
 
 bool UA9People::Wanted(FVector& At, double& Face, bool& bSit, TArray<FVector, TInlineAllocator<4>>& Path, double& Face2) const

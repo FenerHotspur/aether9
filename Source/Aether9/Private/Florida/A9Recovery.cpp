@@ -281,7 +281,9 @@ namespace A9Dawn
 bool UA9Recovery::EddieAt(FVector& At, double& Yaw, bool& bSit) const
 {
 	if (!One || Step < EA9Haul::Second || Step > EA9Haul::Home) { return false; }      // öncesinde Eddie oyuncunun kendisidir
-	const FTransform T(FRotator(0.0, One->GetActorRotation().Yaw, 0.0), One->Skin->GetComponentLocation()); bSit = Step == EA9Haul::Clear && FMath::Abs(One->Pace()) > 0.05;
+	const FTransform T(FRotator(0.0, One->GetActorRotation().Yaw, 0.0), One->Skin->GetComponentLocation()); 
+	// Çekilirken direksiyondadır. Kamyon durunca hemen atlamaz: dört saniye kıpırdamadan durmalıdır; yoksa her sarsıntıda bir inip bir biniyordu (sahip, 29 Aralık 11:16).
+	const double Now = GetWorld()->GetTimeSeconds(); if (FMath::Abs(One->Pace()) > 0.05) { Rolled = Now; } bSit = Step >= EA9Haul::Clear && Now - Rolled < 4.0;
 	At = T.TransformPosition(bSit ? FVector(-172.0, -42.0, 158.0) : FVector(40.0, -205.0, 30.0)); Yaw = T.Rotator().Yaw + (bSit ? 0.0 : 28.0); return true;
 }
 

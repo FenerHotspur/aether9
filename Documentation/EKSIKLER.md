@@ -126,3 +126,4 @@ Yeni bina yok; önce başlanmış olanlar biter. Bir satır ancak oyundan alına
 | Z7 | Kontrol merkezi konsolu, kulaklık ve anahtar kutusu, telemetri bağlantı panosu (CTRL 055-057) | sahip 11:08 | BEKLİYOR: 002 fırlatma kontrol binasının ilk odası; kablo doğru yuvaya takılınca telsiz hattı açılır |
 | Z8 | Bant sürücü, delikli kart okuyucu, operatör sandalyesi (CTRL 058-060) | sahip 11:12 | BEKLİYOR: DANUBE bilgisayar odası; kart destesi okuyucuya konur, bant döner, makine Mavi Tuna'yı çalar |
 | Z9 | Çizim masası, pafta dolabı, pafta tüpleri (ENG 061-063) | sahip 11:16 | BEKLİYOR: 007 laboratuvarın çizim odası; masa çarkla eğilir, cetvel telde kayar, çekmeceden çıkan pafta masaya serilip okunur |
+| Z10 | Eddie arızalı kamyondan inip damına sıçrıyor, sürekli inip biniyor | sahip 11:16 | DÜZELTİLDİ, iş 142'de sınanıyor: araç zemin sayılmaz, kamyon 4 saniye durmadan inmez |
