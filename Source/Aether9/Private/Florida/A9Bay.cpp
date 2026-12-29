@@ -15,6 +15,7 @@
 #include "Sound/SoundWave.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Bay, Log, All);
+static TAutoConsoleVariable<float> GBayHall(TEXT("a9.BaySalon"), 0.22f, TEXT("BAY 3: gece motorun metalinde yansiyan salon isigi (gok karanlikken motor simsiyahti, 29 Aralik 03:18)"));
 static TAutoConsoleVariable<float> GBayLight(TEXT("a9.BayIsik"), 1.5e6f, TEXT("BAY 3 motorunun üstündeki iki tavan lambası (kandela)"));
 
 namespace A9Bay
@@ -169,6 +170,7 @@ void AA9Bay::Write()
 void AA9Bay::Tick(float Dt)
 {
 	Super::Tick(Dt); Dt = FMath::Min(Dt, 0.05f); const FTransform T = GetActorTransform();
+	if (Engine.Num()) { const AA9Sky* Sky0 = AA9Sky::Get(GetWorld()); const float Hall = GBayHall.GetValueOnGameThread() * (Sky0 ? static_cast<float>(Sky0->Night()) : 0.f); if (FMath::Abs(Hall - HallWas) > 0.002f) { HallWas = Hall; for (UStaticMeshComponent* C : Engine) { if (C) { C->SetCustomPrimitiveDataFloat(2, Hall); } } } }
 	if (High.Num()) { const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float N = Sky ? Sky->Night() : 0.f, P = GBayLight.GetValueOnGameThread() * FMath::Lerp(1.f, 0.28f, N); for (USpotLightComponent* L : High) { if (L && !FMath::IsNearlyEqual(L->Intensity, P, P * 0.01f)) { L->SetIntensity(P); } } }      // gece pozlaması 1,9 EV açıktır
 	// Kapı: iki kanat birlikte, ağır başlar, tamponda durur.
 	if (FMath::Abs(DoorTo - DoorAt) > 1e-4f)

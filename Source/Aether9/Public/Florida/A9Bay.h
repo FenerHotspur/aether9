@@ -53,7 +53,7 @@ private:
 	int32 Seen[3] = { 0, 0, 0 }, On = -1, Slip = 0, Wrote = 0, BridgeGo = 0, BridgeWas = 1;
 	float DoorAt = 0.f, DoorTo = 0.f, DoorV = 0.f, StampT = -1.f, WriteIn = -1.f, HoldT = 0.f;
 	double Peak = 0.0, Loose[3] = { 0.0, 0.0, 0.0 }, Rec = 0.0, RecV = 0.0, Ohm = 0.0, OhmV = 0.0, Lead = 0.0, Bridge = 0.0, BridgeV = 0.0, Spin = 0.0, SpinV = 0.0;
-	bool bRead = false, bMended = false;
+	bool bRead = false, bMended = false; float HallWas = -1.f;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Engine;
 	UPROPERTY() TArray<TObjectPtr<class USpotLightComponent>> High;      // motoru aydınlatan iki tavan lambası; salonun kendi ışığı pişmiştir, motor ise sonradan girer
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Ink;
