@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 K = '/home/claude/aether9/Kaynak_Varliklar/Florida/Defter/'
 def egri(a, e, r):      # el titremesi ve bastırma: harfin kendi biçimi her seferinde biraz değişir (yalnız döndürmek yetmez, göz yazı tipini yakalar)
     h, w = a.shape; g = lambda n: cv2.resize(r.normal(0, 1, (n+2, n+2)).astype('f'), (w, h), interpolation=cv2.INTER_CUBIC); X, Y = np.meshgrid(np.arange(w, dtype='f'), np.arange(h, dtype='f')); n = max(3, int(h/e*2.2))
-    a = cv2.remap(a, X+g(n)*e*.021, Y+g(n)*e*.018, cv2.INTER_LINEAR); u = cv2.GaussianBlur(a, (0, 0), e*.012); kal = g(n)*.13; return np.clip((u-.5+kal)*3.2+.5, 0, 1)*np.clip(1+.20*g(n), .55, 1.25)*(u > .02)
+    a = cv2.remap(a, X+g(n)*e*.021, Y+g(n)*e*.018, cv2.INTER_LINEAR); u = cv2.GaussianBlur(a, (0, 0), e*.012); kal = g(n)*.13; return np.clip((u-.5+kal)*3.2+.5, 0, 1)*np.clip(1.04+.16*g(n), .74, 1.25)*(u > .02)
 def satir(metin, font, px, tohum):      # bir satırın maskesi, 2 kat büyük; geri: maske, taban çizgisi, genişlik
     k = 2; F = ImageFont.truetype(K+'yazi/%s.ttf' % font, int(px*k)); r = np.random.default_rng(tohum); up, dn = int(px*k*1.25), int(px*k*.55); W = int(F.getlength(metin)*1.1+px*k*2); M = np.zeros((up+dn, W), 'f'); x = px*k*.5; egim = r.normal(0, .004)
     for i, h in enumerate(metin):

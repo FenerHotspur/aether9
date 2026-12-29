@@ -8,6 +8,7 @@
 #include "Sound/SoundWave.h"
 #include "Florida/A9Loose.h"
 #include "Florida/A9Paper.h"
+#include "Florida/A9Notebook.h"
 #include "Florida/A9Recovery.h"
 #include "Florida/A9Ears.h"
 #include "Florida/A9Tracks.h"
@@ -572,6 +573,13 @@ bool AA9FloridaMode::TickMap(float Dt)
 	}
 	const bool bOpen = Table && Table->IsOpen();
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	// Cep defteri: ilk basış defteri çıkarır (araçta da), ikincisi yayayken haritayı açar, araçtayken defteri cebe koyar.
+	if (PC && !bOpen && !(Menu && Menu->IsMenuOpen()) && !(W && W->Resting()))
+	{
+		const bool bKey = PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down); AA9Notebook* Book_ = AA9Notebook::Get(GetWorld(), bKey);
+		if (Book_ && Book_->IsOpen()) { if (bKey) { Book_->Close(); if (!W) { return false; } } else { if (PC->WasInputKeyJustPressed(EKeys::Q) || PC->WasInputKeyJustPressed(EKeys::BackSpace)) { Book_->Close(); } return false; } }
+		else if (bKey && Book_ && Book_->Ready()) { Book_->Open(); return false; }
+	}
 	if (!PC || !W || (Menu && Menu->IsMenuOpen())) { return bOpen; }
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Click = [this](const TCHAR* Name, float Volume, float Pitch) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); } };

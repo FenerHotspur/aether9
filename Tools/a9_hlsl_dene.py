@@ -41,7 +41,8 @@ for k_,(kod_,_,g_) in enumerate(KOD):
 import slangpy as sp
 f=lambda n:'float' if n==1 else 'float%d'%n;D=sp.Device(type=sp.DeviceType.cpu) if hasattr(sp.DeviceType,'cpu') else sp.Device();kot=0
 for k,(kod,tur,g) in enumerate(KOD):
-    kod=kod.replace('View.GameTime','.7')
+    kod=kod.replace('View.GameTime','.7');dt_=[a for a in g if a+'.Sample(' in kod];g={a:v for a,v in g.items() if a not in dt_}      # doku nesnesi: taklit
+    if dt_: kod='struct T2_{float4 Sample(int s,float2 u){return u.xyxy;}};'+''.join('T2_ %s;int %sSampler=0;'%(a,a) for a in dt_)+kod
     if 'lt.SampleLevel' in kod and 'struct LT_' not in kod: kod='struct LT_{float3 SampleLevel(int s,float2 u,float l){return u.xyy;}};LT_ lt,nt;int sm=0;'+''.join('float4 %s=wp.xyzx;'%q for q in YASAKLI if q not in g)+kod      # deniz: ortak ışığı kendi içinde kullanır (29 Aralık: sınanmadığı için kapkara kalmıştı)
     if 'MaterialCollection' in kod or 'View.' in kod or 'Parameters' in kod: print(k,'motor işlevi var, atlandı');continue
     s='SamplerState S0;struct W_{SamplerState MaterialTextureBilinearWrapedSampler;};cbuffer c_{float4 ga_,ir_,ev_;}\n%s fn(%s){%s}\n[shader("compute")][numthreads(1,1,1)]void main(uint3 i:SV_DispatchThreadID,uniform RWStructuredBuffer<float> o){o[0]=dot(float4(fn(%s)%s),1.);}'%(f(tur),','.join('%s %s'%(f(v),a) for a,v in g.items()),kod+'\n',','.join('%s(i.x)'%f(v) for v in g.values()),{1:',0,0,0',2:',0,0',3:',0',4:''}[tur])

@@ -46,6 +46,7 @@ public:
 	virtual void PawnClientRestart() override;
 	virtual void Enter(AA9Walker* Who);
 	/** Öteki haritadan bu yola giren araç: kapı ve marş yok, zaten gidiyordu. */
+	/** Ön tekerin gerçek açısı (derece). */ double Steered() const { return FMath::RadiansToDegrees(SeenSteer.load()); }
 	void Arrive(AA9Walker* Who, const FVector& Ground, const FRotator& Face, double Pace);
 	/** Dışarıdan bir parçaya dokunma (kaput, kapak, yolcu kapısı). Göz ve bakış yönü dünya ölçüsünde. true: iş görüldü, binilmez. */
 	virtual bool Touch(AA9Walker* Who, const FVector& From, const FVector& Dir) { return false; }
