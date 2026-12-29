@@ -31,3 +31,8 @@ sak = cv2.resize(K_, (N, N), interpolation=cv2.INTER_AREA).astype(np.float32)/25
 R = np.array([22, 34, 52], np.float32); B *= 1-.34*np.clip(g*1.6, 0, 1)[..., None]; B = B*(1-np.clip(kas*1.25, 0, .94)[..., None])+R*np.clip(kas*1.25, 0, .94)[..., None]
 B = B*(1-go[..., None]*np.array([.055, .075, .135]))      # derinin altındaki kökler mavimsi gri gösterir
 S_ = np.clip(sak*1.05, 0, .72)[..., None]; B = B*(1-S_)+np.array([28, 40, 58])*S_; cv2.imwrite(Y, np.clip(B, 0, 255).astype(np.uint8)); print('kil', say)
+# kol ve el derisi yüzle aynı tonda olsun: boyun ortalamasına çekilir
+import os
+E_ = Y.replace('Yuz_BC', 'El_BC')
+if os.path.exists(E_):
+    e = cv2.imread(E_).astype(np.float32); b1 = B[int(N*.74):int(N*.84), int(N*.35):int(N*.65)].reshape(-1, 3).mean(0); b2 = np.median(e.reshape(-1, 3), 0); k_ = np.clip(b1/b2, .8, 1.25); cv2.imwrite(E_, np.clip(e*k_, 0, 255).astype(np.uint8)); print('el tonu', b2.round(), '->', b1.round())

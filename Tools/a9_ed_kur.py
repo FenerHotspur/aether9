@@ -30,9 +30,9 @@ def _():
     ad=KISI[0];F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
     # DERİ: ön hesaplı saçılma (gölge sınırı kızarır), gözenek pürüzü SRMF dokusundan, dudak ve alın biraz daha parlak
     m,wp,cam,cv=ortak('M_ED_Deri',shading_model=SM.MSM_PREINTEGRATED_SKIN);bc=tex(m,'BC',ad,'Yuz_BC',S.SAMPLERTYPE_COLOR);nm=tex(m,'N',ad,'Yuz_N',S.SAMPLERTYPE_NORMAL);sr=tex(m,'SR',ad,'Yuz_SRMF',S.SAMPLERTYPE_LINEAR_COLOR);nw=m.n('PixelNormalWS')
-    m.cik(nm,'MP_NORMAL','RGB');c=m.h('return max(T0.rgb,0.);',T0=(bc,'RGB'))
+    m.cik(nm,'MP_NORMAL','RGB');c=m.h('float3 a=T0.rgb;return max(lerp(dot(a,float3(.30,.59,.11)).xxx,a,.80)*float3(.95,1.01,1.06),0.);',T0=(bc,'RGB'))
     m.cik(m.h('return clamp(s.g*1.04+.02,.28,.78);',F1,s=(sr,'RGB')),'MP_ROUGHNESS');m.cik(m.h('return clamp(s.r,.2,.5);',F1,s=(sr,'RGB')),'MP_SPECULAR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
-    m.cik(m.h('return c*float3(.95,.34,.20);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.72),'MP_OPACITY')
+    m.cik(m.h('return c*float3(.80,.34,.24);',c=c),'MP_SUBSURFACE_COLOR');m.cik(m.n('Constant',r=.50),'MP_OPACITY')
     isikla(m,c,wp,cam,nw,yan='float fr=pow(1.-saturate(dot(normalize(nw),normalize(cv))),4.);yan_=am*(.045*fr+c*float3(.10,.025,.012));',cv=cv);MA['Deri']=son(m)
     # KUMAŞ: mat pamuklu, kenarda hafif tüy
     m,wp,cam,cv=ortak('M_ED_Kumas',two_sided=True);bc=tex(m,'BC',ad,'Tulum_BC',S.SAMPLERTYPE_COLOR);nm=tex(m,'N',ad,'Tulum_N',S.SAMPLERTYPE_NORMAL);nw=m.n('PixelNormalWS');uv=m.n('TextureCoordinate')
