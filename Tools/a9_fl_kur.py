@@ -124,7 +124,7 @@ def _():
     m=MatF('M_FL_CimYap','Bitki',**LIF);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     c=m.h(GUR+'float v=1.-uv.y;float g=q.b(float3(wp.xy*.0042,3.));float3 a=lerp(float3(.050,.105,.022),float3(.125,.215,.050),uv.x);a=lerp(a,float3(.30,.27,.11),smoothstep(.60,.85,g*.7+uv.x*.35)*.55);a=lerp(a,float3(.33,.29,.15),smoothstep(.90,1.,v)*step(.45,uv.x)*.5);return a*lerp(.42,1.12,v);',uv=uv,wp=wp)
     m.cik(m.h('return normalize(float3(0.,0.,1.));'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.55),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.20),'MP_SPECULAR');m.cik(m.h('return c*float3(1.05,1.05,.35)*.8;',c=c),'MP_SUBSURFACE_COLOR')
-    isikla(m,c,wp,cam,m.h('return float3(0.,0.,1.);'),yan='am*=lerp(.35,1.,1.-uv.y);',uv=uv)
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.97);'),yan='am*=lerp(.35,1.,1.-uv.y);',uv=uv)
     m.cik(m.h('float v=1.-uv.y;float g=sin(t*1.3+p.x*.011+p.y*.007)*.6+sin(t*3.1+p.x*.031)*.3;return float3(g,g*.5,0.)*v*v*1.6*gr.w;',t=tm,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MCI=m.m
     if not EVLI: return
     for ad in('SM_FL_Cim0','SM_FL_Cim1'):
