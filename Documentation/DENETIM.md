@@ -40,3 +40,11 @@ Her satır bir belirtiyi değil sebebini yazar. Durum: **geçti** (oyunda görü
 - **06:34 Gazetenin hedefi evlerden 15 m uzaktaydı**, sundurmaya hiç düşmüyordu. Düzeltme: noktalar evlerin kendi ölçüsünden. Durum: gz5.
 - **06:08 İki derleme hatası** 6 dakikalık derlemeyi boşa çalıştırdı (fazla `}`, özel üye). Düzeltme: `a9_basliklar.py` parantezleri sayar.
 **Geçen (oyundan kare var):** yem kovası, tavuklar, posta kutusu (cv8); dondurmayı tutan el (is5); Eddie'nin konuşurken oynayan ağzı (ed6); gece far, stop, sinyal (ge2); şimşek (yg2); kumda ayak izi, soluk (iz2); SILO-4 varilleri ve su birikintisi (sl7).
+
+## 29 Aralık 2026, 07:30-08:00 (iş 135 ve 136)
+- **Motosiklet: kapandı.** Asıl sebep binme anıydı: yükseklik sıfırlanıyor, araç zeminin altından başlıyordu. Oyunda (mt4) çiftlikten limana vardı: 0 çarpma, yoldan en çok 2,36 m sapma, sonra vinç adımı açıldı.
+- **İş başlarken 2,8 sn donma: kapandı** (gz5). **Gazete sundurmaya düşüyor: kapandı** (gz5, 3/3 ve Earl'ün kapısı).
+- **Bostan sulanıyor ama toprak kuru kalıyordu** (cva). Sebep: ışın yukarıdan inip domates yaprağına çarpıyordu. Düzeltme: yaprağın altından bakılır, ıslaklık sıra boyunca yürür. Oyunda henüz GÖRÜLMEDİ (cvb).
+- **Garaj gözündeki eşyalar kutu gibiydi** (od1). Dolap, tezgâh, mengene, V8, variller, kompresör, raf resimlerinden yeniden yapıldı. Yalnız önizlemede görüldü; ışığı pişecek, oyunda bakılacak (hg2).
+- **07:57 Denetimsiz itme (benim hatam).** Özel dosya denetimi hata verdi, aynı satırdaki `git push` yine de çalıştı. Giden 37 dosyaya sonradan bakıldı: özel ya da gizli bir şey yoktu. Düzeltme: `Tools/a9_it.sh`, denetim çalışamazsa itmez.
+**Geçen (oyundan kare var):** görevin sonu, vinç helikopterinden kayıt defterine (sn1); yeni tulumba, kova ve posta kutusu (cva); dondurma (is6); yağmur ve deniz (yg3, dz1).
