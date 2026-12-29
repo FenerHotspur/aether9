@@ -228,16 +228,19 @@ void AA9TwoWheel::Enter(AA9Walker* Who)
 	{
 		const FString N = FString::Printf(TEXT("SK_HD_Ic_%s"), s ? TEXT("Sol") : TEXT("Sag"));
 		USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Hands/Meshes/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		// Gazete dağıtan çocuk eldivensizdir: aynı iskelete oturan çıplak el (Tools/insan/cocuk_el.py)
+		const FString Bare = FString::Printf(TEXT("SK_BK_El_%s"), s ? TEXT("Sol") : TEXT("Sag")); USkeletalMesh* Skin = Child > 0.5f ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Florida/Bisiklet/%s.%s"), *Bare, *Bare), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (Skin) { Mesh = Skin; }
 		if (!Mesh) { UE_LOG(LogA9Two, Warning, TEXT("[A9] El modeli yok: %s"), *N); break; }
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(this);
 		C->SetupAttachment(Parts[bMotor ? static_cast<int32>(MFork) : static_cast<int32>(BFork)]); C->SetSkinnedAssetAndUpdate(Mesh);
 		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_HD_Surucu.M_HD_Surucu"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Mat); } }
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetBoundsScale(2.f); C->RegisterComponent();
 		Hand[s] = C;
-		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Florida/Motosiklet/M_FL_Eldiven.M_FL_Eldiven"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Glove[s] = UMaterialInstanceDynamic::Create(Mat, this); for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Glove[s]); } }
+		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, Skin ? TEXT("/Game/Florida/Bisiklet/M_BK_El.M_BK_El") : TEXT("/Game/Florida/Motosiklet/M_FL_Eldiven.M_FL_Eldiven"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Glove[s] = UMaterialInstanceDynamic::Create(Mat, this); for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Glove[s]); } }
 		for (int32 k = 0; k < 2; ++k)
 		{
 			UStaticMesh* Sleeve = LoadObject<UStaticMesh>(nullptr, k ? TEXT("/Game/Florida/Motosiklet/SM_FL_OnKol.SM_FL_OnKol") : TEXT("/Game/Florida/Motosiklet/SM_FL_UstKol.SM_FL_UstKol"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (Skin) { if (UStaticMesh* Own = LoadObject<UStaticMesh>(nullptr, k ? TEXT("/Game/Florida/Bisiklet/SM_BK_OnKol.SM_BK_OnKol") : TEXT("/Game/Florida/Bisiklet/SM_BK_UstKol.SM_BK_UstKol"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Sleeve = Own; } }      // çıplak ön kol, kısa kollu tişört
 			if (!Sleeve) { UE_LOG(LogA9Two, Warning, TEXT("[A9] Kol modeli yok")); break; }
 			UStaticMeshComponent* A = NewObject<UStaticMeshComponent>(this); A->SetMobility(EComponentMobility::Movable); A->SetupAttachment(C->GetAttachParent()); A->SetStaticMesh(Sleeve); A->SetCollisionEnabled(ECollisionEnabled::NoCollision); A->SetCastShadow(false); A->SetCustomPrimitiveDataFloat(0, 200.f); A->RegisterComponent(); Sleeves[s * 2 + k] = A;
 		}
