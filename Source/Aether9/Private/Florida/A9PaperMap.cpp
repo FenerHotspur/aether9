@@ -161,8 +161,8 @@ void AA9PaperMap::Tick(float Dt)
 	if (bWrite) { const FQuat Hold = FQuat(FVector::UnitZ(), FMath::DegreesToRadians(-38.0)) * A9Paper::AboutX(FMath::DegreesToRadians(-42.0)); const FBoxSphereBounds Bd = Pencil->GetStaticMesh()->GetBounds(); const FVector Point(Bd.Origin.X, Bd.Origin.Y - Bd.BoxExtent.Y, Bd.Origin.Z); Pencil->SetRelativeLocationAndRotation(OnPaper(Tip) + FVector(0.0, 0.0, 0.05) - Hold.RotateVector(Point), Hold); }
 
 	// Gece küçük cep lambası yanar: ışık soldan yukarıdan gelir, iğnelerin gölgesi kâğıda düşer.
-	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Dark = Sky ? FMath::Clamp(Sky->Night() * 1.4f, 0.f, 1.f) : 0.f, Glow = Dark * static_cast<float>(Ease) * 15.f; if (Torch->GetVisibleFlag() != (Glow > 0.05f)) { Torch->SetVisibility(Glow > 0.05f); }
-	if (Glow > 0.05f) { Torch->SetIntensity(Glow * Shrink * Shrink); const FVector From(-15.0, -21.0, 36.0), Aim(5.0, 3.0, 0.0); Torch->SetRelativeLocationAndRotation(From, (Aim - From).Rotation()); }
+	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Dark = Sky ? FMath::Clamp(Sky->Night() * 1.4f, 0.f, 1.f) : 0.f, Glow = Dark * static_cast<float>(Ease) * 1700.f; if (Torch->GetVisibleFlag() != (Glow > 1.f)) { Torch->SetVisibility(Glow > 1.f); }
+	if (Glow > 1.f) { Torch->SetIntensity(Glow * Shrink * Shrink); const FVector From(-15.0, -21.0, 36.0), Aim(5.0, 3.0, 0.0); Torch->SetRelativeLocationAndRotation(From, (Aim - From).Rotation()); }
 	for (UMaterialInstanceDynamic* M : Skins) { M->SetScalarParameterValue(TEXT("Kapali"), RoofNow); }
 	if (Table) { Table->Beat(Spread > 0.86f ? D : 0.f); } Ink(D);
 }

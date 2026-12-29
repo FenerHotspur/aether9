@@ -195,7 +195,7 @@ void AA9Notebook::Tick(float Dt)
 		if (Show(Glass, true) && Glow)
 		{
 			const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Dark = Sky ? Sky->Night() : 0.f;
-			Burn = FMath::FInterpTo(Burn, Turned > 0.55f ? Dark : 0.f, D, 9.f); Glow->SetScalarParameterValue(TEXT("Yanik"), Burn); Red->SetVisibility(Burn > 0.01f); Red->SetIntensity(Burn * 85.f); Red->SetRelativeLocation(FVector(6.8, -8.6, 7.5));
+			Burn = FMath::FInterpTo(Burn, Turned > 0.55f ? Dark : 0.f, D, 9.f); Glow->SetScalarParameterValue(TEXT("Yanik"), Burn); Red->SetVisibility(Burn > 0.01f); Red->SetIntensity(Burn * 240.f); Red->SetRelativeLocation(FVector(6.8, -8.6, 7.5));
 		}
 		if (Show(Cord, true))
 		{
